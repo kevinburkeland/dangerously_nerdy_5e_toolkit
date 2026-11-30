@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class LegalDialogs {
   static void _show(
@@ -76,6 +77,16 @@ class LegalDialogs {
 class _PrivacyPolicyContent extends StatelessWidget {
   const _PrivacyPolicyContent();
 
+  static const String _privacyPolicyUrl =
+      'https://5e.dangerouslynerdy.com/legal/PRIVACY_POLICY.md';
+
+  Future<void> _launchPrivacyPolicy() async {
+    final uri = Uri.parse(_privacyPolicyUrl);
+    if (await canLaunchUrl(uri)) {
+      await launchUrl(uri, mode: LaunchMode.externalApplication);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -110,13 +121,34 @@ class _PrivacyPolicyContent extends StatelessWidget {
         ),
         const SizedBox(height: 4),
         Text(
-          '• Local Storage: Custom presets are stored locally on your device in browser cache.\n'
-          '• Live Rooms: Shared room records (room code, campaign name, ruleset, host-key hash, presence, shared character summaries, loot list, event log) are stored in Cloud Firestore and are not deleted automatically; relay messages expire after 1 hour and dice rolls after 24 hours.\n'
-          '• Security: Data in transit is secured using TLS 1.3 via Firebase Cloud Infrastructure.',
+          '• Local storage: your characters, campaigns and homebrew are saved in this browser on your device. Clearing this site\'s browser data deletes them.\n'
+          '• Shared rooms: when you create or join a room, the room record, the loot list and the event log are kept in Google Cloud Firestore and are not deleted automatically today. Anyone with a room\'s code can read them, so share codes only with your group.\n'
+          '• Security: data sent to and from the room database is encrypted in transit.',
           style: TextStyle(
               color: theme.colorScheme.onSurface.withValues(alpha: 0.85),
               fontSize: 13,
               height: 1.4),
+        ),
+        const SizedBox(height: 8),
+        Semantics(
+          label: 'External Link: Read the full Privacy Policy',
+          link: true,
+          child: TextButton(
+            style: TextButton.styleFrom(
+              minimumSize: const Size(48, 48),
+              padding: const EdgeInsets.symmetric(horizontal: 0, vertical: 8),
+            ),
+            onPressed: _launchPrivacyPolicy,
+            child: Text(
+              'Read the full Privacy Policy',
+              style: TextStyle(
+                color: headingColor,
+                fontSize: 13,
+                fontWeight: FontWeight.bold,
+                decoration: TextDecoration.underline,
+              ),
+            ),
+          ),
         ),
         const SizedBox(height: 12),
         Text(

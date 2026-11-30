@@ -1,8 +1,8 @@
 # Privacy Policy
 
-**Last Updated:** November 15, 2026
+**Last Updated:** November 26, 2026
 
-**DangerouslyNerdy 5e Toolkit** ("we", "us", "our", or the "Application") is committed to protecting user privacy. This Privacy Policy explains how data is handled when you access and use our web application.
+**DangerouslyNerdy 5e Toolkit** ("we", "us", "our", or the "Application") is committed to protecting user privacy. This Privacy Policy explains how data is handled when you access and use our web application at 5e.dangerouslynerdy.com. The Application is only offered as a web app; there is no Android or iOS app.
 
 ---
 
@@ -29,18 +29,26 @@ Map images are sent directly between devices and are never stored in Firestore. 
 
 **How long it is kept:** relay messages carry an expiry time one hour after they are sent, and dice rolls 24 hours after. Room records, the loot list and the event log are not deleted automatically today.
 
-### C. Analytics & Tracking Cookies
-- **No Tracking Cookies:** We **do not** use tracking cookies, advertising IDs, or cross-site tracking technologies.
+### C. Loading and using the app
+These services see your IP address and basic browser information (such as the user agent) when your browser talks to them. We do not receive or keep these logs ourselves.
+- **Hosting (Google Firebase Hosting):** serves the app's files to your browser.
+- **App engine files and fonts (Google, `gstatic.com`):** the app's graphics engine and fallback fonts are downloaded from Google's servers when the app loads.
+- **Abuse protection (Google Firebase App Check with reCAPTCHA Enterprise):** when the app starts, reCAPTCHA checks that the shared room database is being used by a real browser running this app and not by a bot. To do this, Google collects browser and device signals and may set its own cookie. This site is protected by reCAPTCHA and the Google [Privacy Policy](https://policies.google.com/privacy) and [Terms of Service](https://policies.google.com/terms) apply.
+- **Direct connections (WebRTC):** to connect devices in a room directly, the app asks public connection-helper (STUN) servers run by Google (`stun.l.google.com`) and Cloudflare (`stun.cloudflare.com`) for your public IP address. The other devices in a room you join can also see your IP address, because that is how direct connections work.
+- **Homebrew import from GitHub (only if you use it):** when you import homebrew from a GitHub repository, your browser downloads it from GitHub (`api.github.com` and `raw.githubusercontent.com`).
+
+### D. Analytics, Tracking & Crash Reports
+- **No Analytics or Crash Reports:** The app sends no analytics, usage statistics or crash reports.
+- **No Tracking Cookies:** We **do not** use tracking cookies, advertising IDs, or cross-site tracking technologies. The only third-party cookie is the reCAPTCHA security cookie described in section C.
 - **No Third-Party Ad Networks:** We do not partner with or serve third-party advertisements.
-- **No Crash Reports:** The web app sends no crash reports.
 
 ---
 
 ## 3. Global Privacy Regulation Compliance
 
 ### A. EU / UK General Data Protection Regulation (GDPR)
-- **Legal Basis for Processing:** Processing of shared room records is strictly based on contractual necessity to fulfill your request to join a shared room (Art. 6(1)(b) GDPR).
-- **Data Subject Rights:** Because we do not collect personal identifiers, emails, or user accounts, we do not store identifiable personal data. You retain total control over your local browser data and can erase all local presets at any time by clearing your browser cache.
+- **Legal Basis for Processing:** Processing of shared room records is strictly based on contractual necessity to fulfill your request to join a shared room (Art. 6(1)(b) GDPR). Abuse protection (reCAPTCHA) and the network data needed to serve the app and connect devices are based on our legitimate interest in keeping the service secure and working (Art. 6(1)(f) GDPR).
+- **Data Subject Rights:** Because we do not collect personal identifiers, emails, or user accounts, we do not store identifiable personal data. IP addresses and browser signals are handled by the providers listed in section 4 under their own privacy policies. You retain total control over your local browser data and can erase all local presets at any time by clearing your browser cache.
 
 ### B. California Consumer Privacy Act (CCPA / CPRA)
 - **Do Not Sell or Share Personal Information:** We **do not sell** or share personal information with third parties for monetary or other valuable consideration.
@@ -50,6 +58,11 @@ Map images are sent directly between devices and are never stored in Firestore. 
 
 ## 4. Third-Party Infrastructure Services
 - **Google Firebase / Cloud Firestore:** stores the shared room records described in section 2B. Data is encrypted in transit.
+- **Google Firebase Hosting:** serves the app (section 2C).
+- **Google (`gstatic.com`):** serves the app's graphics engine files and fonts (section 2C).
+- **Google Firebase App Check with reCAPTCHA Enterprise:** abuse protection (section 2C).
+- **Google and Cloudflare STUN servers:** help devices find each other for direct connections (section 2C).
+- **GitHub:** only when you import homebrew from a GitHub repository (section 2C).
 
 Firestore collections used: `rooms`, `hostProof`, `nodes`, `signals`, `signaling`, `relay_messages`, `loot`, `events`, `rolls`.
 

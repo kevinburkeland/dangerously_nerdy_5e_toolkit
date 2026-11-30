@@ -45,6 +45,6 @@ void main() {
 
     final policy = File('web/legal/PRIVACY_POLICY.md').readAsStringSync();
     expect(policy, isNot(contains('Crashlytics')));
-    expect(policy, isNot(contains('Android')));
+    expect(policy, isNot(contains('Android app only')));
   });
 }

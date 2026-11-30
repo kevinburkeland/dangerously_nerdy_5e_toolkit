@@ -1,6 +1,28 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:dangerously_nerdy_5e_toolkit/widgets/dialogs/legal_dialogs.dart';
+import 'package:plugin_platform_interface/plugin_platform_interface.dart';
+import 'package:url_launcher_platform_interface/link.dart';
+import 'package:url_launcher_platform_interface/url_launcher_platform_interface.dart';
+
+class _FakeUrlLauncherPlatform extends UrlLauncherPlatform
+    with MockPlatformInterfaceMixin {
+  String? launchedUrl;
+  PreferredLaunchMode? launchMode;
+
+  @override
+  LinkDelegate? get linkDelegate => null;
+
+  @override
+  Future<bool> canLaunch(String url) async => true;
+
+  @override
+  Future<bool> launchUrl(String url, LaunchOptions options) async {
+    launchedUrl = url;
+    launchMode = options.mode;
+    return true;
+  }
+}
 
 void main() {
   Widget createTestableWidget(Widget child) {
@@ -11,6 +33,9 @@ void main() {
 
   testWidgets('Privacy Policy dialog renders and closes cleanly',
       (WidgetTester tester) async {
+    final fakeUrlLauncher = _FakeUrlLauncherPlatform();
+    UrlLauncherPlatform.instance = fakeUrlLauncher;
+
     await tester.pumpWidget(createTestableWidget(
       Builder(
         builder: (context) => ElevatedButton(
@@ -25,8 +50,22 @@ void main() {
 
     expect(find.text('Privacy Policy'), findsAtLeastNWidgets(1));
     expect(find.textContaining('ephemeral'), findsNothing);
+    expect(find.textContaining('stream-only'), findsNothing);
+    expect(find.textContaining('TLS 1.3'), findsNothing);
+    expect(find.textContaining('browser cache'), findsNothing);
     expect(find.textContaining('not deleted automatically'), findsOneWidget);
+    expect(find.text('Read the full Privacy Policy'), findsOneWidget);
     expect(find.text('Contact: kevin@burke.land'), findsOneWidget);
+
+    await tester.ensureVisible(find.text('Read the full Privacy Policy'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Read the full Privacy Policy'));
+    await tester.pumpAndSettle();
+    expect(
+      fakeUrlLauncher.launchedUrl,
+      'https://5e.dangerouslynerdy.com/legal/PRIVACY_POLICY.md',
+    );
+    expect(fakeUrlLauncher.launchMode, PreferredLaunchMode.externalApplication);
 
     await tester.tap(find.text('Close'));
     await tester.pumpAndSettle();
