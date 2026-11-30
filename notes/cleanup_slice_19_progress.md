@@ -92,6 +92,7 @@ b01ffa6256ad99130623b77196d0bbb4b981afa4 red run 46112631848
 c01500b6573294d3958f5d977b57d03754fc6eae red run 46116375449
 db0b4a04d3086f4b186da7e8bee44590e2fd5ec5 red run 46117786024
 bd10c7e0ea1f5667ea020f8bf9ae8ec368f9369a red run 46118779882
+ce00b8631a571d7b50b21bc92520c37b212cf170 red run 46119959614
 
 ## Resets
 None
@@ -114,3 +115,4 @@ Run 46112869852 cause: web_http_fetcher_chrome_test.dart lacked TestOn browser, 
 Run 46116375449 cause: renamed flutter_free_packages_test.dart test name without entry in test/removed_test_names.txt; fixed by a91c92a8851f4b56f7f3b869c91150767298c710
 Run 46117786024 cause: Fix 6.1 line in notes named a run id without its 40-char head SHA; fixed by 8e1a2463c6307bda8796208f22dae8f2ee40882d
 Run 46118779882 cause: root PRIVACY_POLICY.md was not synced with web/legal/PRIVACY_POLICY.md; fixed by e215dc142b93a6fc6f2f6fe4c3454ec9d97ed7c1
+Run 46119959614 cause: Fix 7.1 line named the deleted infrastructure logging folder; fixed by 2dbce8d776b6c15f22587c0a3eda9479345a0502
