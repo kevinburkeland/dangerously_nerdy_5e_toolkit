@@ -156,9 +156,8 @@ class ArenaCombatant {
         conditions = _parseConditions(conditions, activeConditions),
         activeConditions = _parseActiveConditions(activeConditions, conditions),
         maxSpellSlots = _parseUnmodifiableMap<int, int>(maxSpellSlots),
-        currentSpellSlots = currentSpellSlots != null
-            ? _parseUnmodifiableMap<int, int>(currentSpellSlots)
-            : _parseUnmodifiableMap<int, int>(maxSpellSlots),
+        currentSpellSlots =
+            currentSpellSlots ?? _parseUnmodifiableMap<int, int>(maxSpellSlots),
         knownSpellIds =
             knownSpellIds != null ? List<String>.from(knownSpellIds) : [],
         savingThrowBonuses = _parseUnmodifiableMap<String, int>(savingThrowBonuses),
