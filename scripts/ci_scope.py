@@ -28,9 +28,8 @@ def decide_scope(
         return "full", f"scope=full reason=not_single_parent(count={parent_count})"
     if not changed_files:
         return "full", "scope=full reason=no_changed_files"
-    non_notes = [f for f in changed_files if not f.startswith("notes/")]
-    if non_notes:
-        return "full", f"scope=full reason=non_notes_changed({','.join(non_notes[:5])})"
+    if not any(f.startswith("notes/") for f in changed_files):
+        return "full", f"scope=full reason=non_notes_changed({','.join(changed_files[:5])})"
     if not has_token:
         return "full", "scope=full reason=missing_token"
     if runs is None:
