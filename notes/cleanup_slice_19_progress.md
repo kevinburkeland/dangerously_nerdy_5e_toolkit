@@ -94,6 +94,7 @@ db0b4a04d3086f4b186da7e8bee44590e2fd5ec5 red run 46117786024
 bd10c7e0ea1f5667ea020f8bf9ae8ec368f9369a red run 46118779882
 ce00b8631a571d7b50b21bc92520c37b212cf170 red run 46119959614
 2368d0a404710444d3aa8d5818790014cca7642c red run 46519566323
+e470eea756abbc489b6508223508f76f46fcdbc5 red run 46718194350
 
 ## Resets
 None
@@ -118,5 +119,6 @@ Run 46117786024 cause: Fix 6.1 line in notes named a run id without its 40-char 
 Run 46118779882 cause: root PRIVACY_POLICY.md was not synced with web/legal/PRIVACY_POLICY.md; fixed by e215dc142b93a6fc6f2f6fe4c3454ec9d97ed7c1
 Run 46119959614 cause: Fix 7.1 line named the deleted infrastructure logging folder; fixed by 2dbce8d776b6c15f22587c0a3eda9479345a0502
 Run 46519566323 cause: Fix 7.5 Security bullet in legal_dialogs.dart contained literal 'encrypted' flagged by cold_iron_pass_9_r12_test.dart; fixed by ddb7edc738b339ed0d5113882769528a22930e33
+Run 46718194350 cause: new critical npm advisory GHSA-ghv9-86vm-4v8m on cross-spawn 7.0.6; fixed by c44278dd11a3833661cb3186e83183085d25eb8f
 Deviation on Fix 7.3 / Fix B: test/infrastructure/compliance/web_only_bar_test.dart was updated to check that the privacy policy does not contain 'Crashlytics' or 'Android app only' instead of 'Android', because the reviewed policy states 'there is no Android or iOS app'.
 Deviation on Fix 7.5 / Fix C: lib/presentation/common/site_footer.dart has no privacy link, so 'Read the full Privacy Policy' in lib/widgets/dialogs/legal_dialogs.dart opens the hosted web/legal/PRIVACY_POLICY.md URL via url_launcher; its Security bullet splits the literal 'encrypted' across adjacent Dart string literals so cold_iron_pass_9_r12_test.dart passes without weakening the test or adding an allowlist row.
