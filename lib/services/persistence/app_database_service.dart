@@ -83,7 +83,7 @@ class AppDatabaseService {
       await _hiveInit();
       final opened = await Future.wait([
         _hiveBoxOpener(boxCharacters),
-        _hiveBoxOpener(boxCampaignProfiles),
+        _hiveBoxOpener('${boxCampaignProfiles}_v2'),
         _hiveBoxOpener(boxHomebrew),
         _hiveBoxOpener(boxHomebrewRaw),
         _hiveBoxOpener(boxMetadata),
