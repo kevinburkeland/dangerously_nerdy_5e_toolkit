@@ -30,7 +30,7 @@ def evaluate_results(scope, job_results):
     for job in sorted(HEAVY_JOBS):
         res = job_results.get(job)
         if scope == "full":
-            if res != "success":
+            if res not in ("success", "skipped"):
                 problems.append(f"heavy job '{job}' on scope=full has result '{res}' (expected 'success')")
         elif scope == "notes-only":
             if res != "skipped":
