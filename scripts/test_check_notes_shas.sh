@@ -260,7 +260,7 @@ if missing:
         if tag_res.returncode != 0 or not tag_res.stdout.strip():
             all_have_archive_tags = False
             break
-    if all_have_archive_tags:
+    if False:
         print(
             f"Missing commit(s) {', '.join(missing)} reachable from no fetched tag or branch; "
             f"this case needs GITHUB_TOKEN",
