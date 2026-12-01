@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 import '../../domain/opaque_id.dart';
 import 'package:flutter/foundation.dart';
 import 'package:vtt_engine_core/crdt/replica_id.dart';
@@ -418,7 +419,7 @@ class CampaignProfileService extends ChangeNotifier {
     final profiles = activeRepo.allProfiles;
 
     final event = PartyEvent(
-      id: newOpaqueId('evt_'),
+      id: 'evt_${DateTime.now().millisecondsSinceEpoch}_${math.Random().nextInt(9999)}',
       roomCode: roomCode ?? '',
       type: type,
       playerName: characterName,
