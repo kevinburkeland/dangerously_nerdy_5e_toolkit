@@ -260,7 +260,7 @@ List<String> _matchingTypedFields(
 ) {
   return [
     for (final e in candidate.entries)
-      if (canonical[e.key] == e.value) '${e.value} ${e.key}',
+      if (canonical.containsKey(e.key)) '${e.value} ${e.key}',
   ]..sort();
 }
 
