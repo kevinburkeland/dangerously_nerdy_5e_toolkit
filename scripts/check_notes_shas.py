@@ -6,8 +6,19 @@ import argparse
 import subprocess
 import urllib.request
 import urllib.error
+import urllib.parse
 import json
+import time
+import socket
+import http.client
 from datetime import datetime, timezone
+
+RETRY_MAX_RETRIES = 3
+RETRY_DELAY_1_SECONDS = 2
+RETRY_DELAY_2_SECONDS = 4
+RETRY_DELAY_3_SECONDS = 8
+RETRY_DELAYS_SECONDS = (RETRY_DELAY_1_SECONDS, RETRY_DELAY_2_SECONDS, RETRY_DELAY_3_SECONDS)
+DEFAULT_HTTP_TIMEOUT_SECONDS = 15
 
 
 def is_git_repo(path):
@@ -55,6 +66,22 @@ FROZEN_RED_RUNS_NOTES = {
     'cleanup_slice_8_progress.md',
     'cleanup_slice_9_progress.md',
 }
+
+# Frozen notes that existed before Cleanup slice 20 Fix 2.3 (exempt from failed-attempt disclosure rule)
+FROZEN_FAILED_ATTEMPTS_NOTES = {
+    'cleanup_slice_19_progress.md',
+}
+
+
+def is_frozen_for_failed_attempts(base_name):
+    if base_name in FROZEN_RED_RUNS_NOTES or base_name in FROZEN_FAILED_ATTEMPTS_NOTES:
+        return True
+    if base_name.startswith('bonus_slice_'):
+        return True
+    m = re.match(r'^cleanup_slice_(\d+)_progress\.md$', base_name)
+    if m and int(m.group(1)) < 20:
+        return True
+    return False
 
 # Frozen notes that existed at start heads of Cleanup slice 11 (exempt from Fix 2.4 ancestor and same-repo rule)
 # Bonus slice 2 notes name 9dceefe2... for 1.1 run 42936489472, which Fix 2.4 would reject.
@@ -119,7 +146,8 @@ def main():
 
     hex_pattern = re.compile(r'(?<![0-9a-zA-Z])([0-9a-fA-F]+)(?![0-9a-zA-Z])')
     claim_pattern = re.compile(r'(?<![0-9a-fA-F])([0-9a-fA-F]{40}) run ([0-9]+)(?![0-9])')
-    red_claim_pattern = re.compile(r'(?<![0-9a-fA-F])([0-9a-fA-F]{40}) red run ([0-9]+)(?![0-9])')
+    red_attempt_claim_pattern = re.compile(r'(?<![0-9a-fA-F])([0-9a-fA-F]{40}) red run ([0-9]+) attempt ([0-9]+)(?![0-9])')
+    red_claim_pattern = re.compile(r'(?<![0-9a-fA-F])([0-9a-fA-F]{40}) red run ([0-9]+)(?![0-9])(?!\s+attempt\b)')
     cancelled_claim_pattern = re.compile(r'(?<![0-9a-fA-F])([0-9a-fA-F]{40}) cancelled run ([0-9]+)(?![0-9])')
 
     mention_pattern = re.compile(r'(?i)(?<![a-zA-Z])runs?[^a-zA-Z0-9\n]{1,3}([0-9]{6,})(?![0-9])')
@@ -138,8 +166,10 @@ def main():
     failed_commits = set()
     run_cache = {}
     run_jobs_cache = {}
+    run_attempt_cache = {}
     job_logs_cache = {}
     repo_runs_cache = {}
+    workflow_scope_cache = {}
 
     headers = {
         'Accept': 'application/vnd.github+json',
@@ -149,70 +179,110 @@ def main():
     if github_token:
         headers['Authorization'] = f'Bearer {github_token}'
 
+    no_retry_wait = os.environ.get('CHECK_NOTES_NO_RETRY_WAIT') == '1'
+    try:
+        http_timeout = float(os.environ.get('CHECK_NOTES_TIMEOUT_SECONDS', DEFAULT_HTTP_TIMEOUT_SECONDS))
+    except ValueError:
+        http_timeout = DEFAULT_HTTP_TIMEOUT_SECONDS
+
+    def api_get(url, parse_json=True):
+        url_path = urllib.parse.urlparse(url).path
+        for attempt_idx in range(RETRY_MAX_RETRIES + 1):
+            req = urllib.request.Request(url, headers=headers)
+            try:
+                with urllib.request.urlopen(req, timeout=http_timeout) as resp:
+                    status_code = resp.getcode()
+                    raw = resp.read()
+                    if parse_json:
+                        return status_code, json.loads(raw.decode('utf-8')), url_path
+                    return status_code, raw.decode('utf-8', errors='replace'), url_path
+            except urllib.error.HTTPError as e:
+                status_code = e.code
+                if 500 <= status_code <= 599 and attempt_idx < RETRY_MAX_RETRIES:
+                    print(f"Retry {attempt_idx + 1}/{RETRY_MAX_RETRIES} for {url_path} (HTTP {status_code})", file=sys.stderr)
+                    if not no_retry_wait:
+                        time.sleep(RETRY_DELAYS_SECONDS[attempt_idx])
+                    continue
+                if parse_json:
+                    try:
+                        body = e.read().decode('utf-8')
+                        data_or_err = json.loads(body)
+                    except Exception:
+                        data_or_err = None
+                    return status_code, data_or_err, url_path
+                return status_code, '', url_path
+            except (TimeoutError, socket.timeout, ConnectionResetError, urllib.error.URLError, http.client.HTTPException) as e:
+                if attempt_idx < RETRY_MAX_RETRIES:
+                    print(f"Retry {attempt_idx + 1}/{RETRY_MAX_RETRIES} for {url_path} ({e})", file=sys.stderr)
+                    if not no_retry_wait:
+                        time.sleep(RETRY_DELAYS_SECONDS[attempt_idx])
+                    continue
+                return 0, str(e), url_path
+            except Exception as e:
+                return 0, str(e), url_path
+
+    def commit_has_scope_job(repo_path, sha):
+        cache_key = (repo_path, sha)
+        if cache_key in workflow_scope_cache:
+            return workflow_scope_cache[cache_key]
+        res = subprocess.run(
+            ['git', '-C', repo_path, 'show', f'{sha}:.github/workflows/release.yml'],
+            capture_output=True, text=True,
+        )
+        if res.returncode == 0:
+            val = (True, 'Decide CI scope' in res.stdout)
+            workflow_scope_cache[cache_key] = val
+            return val
+        err = res.stderr.strip()
+        if ('does not exist in' in err or 'exists on disk, but not in' in err):
+            t_res = subprocess.run(
+                ['git', '-C', repo_path, 'cat-file', '-e', f'{sha}^{{tree}}'],
+                capture_output=True, text=True,
+            )
+            if t_res.returncode == 0:
+                val = (True, False)
+                workflow_scope_cache[cache_key] = val
+                return val
+            err = t_res.stderr.strip() or f'missing tree for {sha}'
+        val = (False, err or f'git show exit {res.returncode}')
+        workflow_scope_cache[cache_key] = val
+        return val
+
     def fetch_run(owner_repo, run_id):
         cache_key = (owner_repo, str(run_id))
         if cache_key in run_cache:
             return run_cache[cache_key]
-
         url = f"{args.api_base.rstrip('/')}/repos/{owner_repo}/actions/runs/{run_id}"
-        req = urllib.request.Request(url, headers=headers)
-        try:
-            with urllib.request.urlopen(req, timeout=15) as resp:
-                status_code = resp.getcode()
-                body = resp.read().decode('utf-8')
-                data_or_err = json.loads(body)
-                run_cache[cache_key] = (status_code, data_or_err)
-                return status_code, data_or_err
-        except urllib.error.HTTPError as e:
-            status_code = e.code
-            try:
-                body = e.read().decode('utf-8')
-                data_or_err = json.loads(body)
-            except Exception:
-                data_or_err = None
-            run_cache[cache_key] = (status_code, data_or_err)
-            return status_code, data_or_err
-        except Exception as e:
-            status_code = 0
-            data_or_err = str(e)
-            run_cache[cache_key] = (status_code, data_or_err)
-            return status_code, data_or_err
+        status_code, data_or_err, url_path = api_get(url, parse_json=True)
+        run_cache[cache_key] = (status_code, data_or_err, url_path)
+        return status_code, data_or_err, url_path
+
+    def fetch_run_attempt(owner_repo, run_id, attempt_num):
+        cache_key = (owner_repo, str(run_id), int(attempt_num))
+        if cache_key in run_attempt_cache:
+            return run_attempt_cache[cache_key]
+        url = f"{args.api_base.rstrip('/')}/repos/{owner_repo}/actions/runs/{run_id}/attempts/{attempt_num}"
+        status_code, data_or_err, url_path = api_get(url, parse_json=True)
+        run_attempt_cache[cache_key] = (status_code, data_or_err, url_path)
+        return status_code, data_or_err, url_path
 
     def fetch_run_jobs(owner_repo, run_id):
         cache_key = (owner_repo, str(run_id))
         if cache_key in run_jobs_cache:
             return run_jobs_cache[cache_key]
         url = f"{args.api_base.rstrip('/')}/repos/{owner_repo}/actions/runs/{run_id}/jobs?per_page=50"
-        req = urllib.request.Request(url, headers=headers)
-        try:
-            with urllib.request.urlopen(req, timeout=15) as resp:
-                data = json.loads(resp.read().decode('utf-8'))
-                run_jobs_cache[cache_key] = (resp.getcode(), data)
-                return resp.getcode(), data
-        except urllib.error.HTTPError as e:
-            run_jobs_cache[cache_key] = (e.code, None)
-            return e.code, None
-        except Exception as e:
-            run_jobs_cache[cache_key] = (0, str(e))
-            return 0, str(e)
+        status_code, data_or_err, url_path = api_get(url, parse_json=True)
+        run_jobs_cache[cache_key] = (status_code, data_or_err, url_path)
+        return status_code, data_or_err, url_path
 
     def fetch_job_logs(owner_repo, job_id):
         cache_key = (owner_repo, str(job_id))
         if cache_key in job_logs_cache:
             return job_logs_cache[cache_key]
         url = f"{args.api_base.rstrip('/')}/repos/{owner_repo}/actions/jobs/{job_id}/logs"
-        req = urllib.request.Request(url, headers=headers)
-        try:
-            with urllib.request.urlopen(req, timeout=15) as resp:
-                body = resp.read().decode('utf-8', errors='replace')
-                job_logs_cache[cache_key] = (resp.getcode(), body)
-                return resp.getcode(), body
-        except urllib.error.HTTPError as e:
-            job_logs_cache[cache_key] = (e.code, '')
-            return e.code, ''
-        except Exception as e:
-            job_logs_cache[cache_key] = (0, str(e))
-            return 0, str(e)
+        status_code, body, url_path = api_get(url, parse_json=False)
+        job_logs_cache[cache_key] = (status_code, body, url_path)
+        return status_code, body, url_path
 
     def fetch_repo_runs(owner_repo, oldest_commit_date=None):
         if owner_repo in repo_runs_cache:
@@ -222,55 +292,42 @@ def main():
         page = 1
         while True:
             url = f"{args.api_base.rstrip('/')}/repos/{owner_repo}/actions/runs?branch=main&per_page=100&page={page}"
-            req = urllib.request.Request(url, headers=headers)
-            try:
-                with urllib.request.urlopen(req, timeout=15) as resp:
-                    status_code = resp.getcode()
-                    if status_code != 200:
-                        repo_runs_cache[owner_repo] = (status_code, None)
-                        return status_code, None
-                    body = resp.read().decode('utf-8')
-                    data = json.loads(body)
-                    w_runs = data.get('workflow_runs', [])
-                    if not w_runs and isinstance(data, list):
-                        w_runs = data
-                    all_runs.extend(w_runs)
-                    for r in w_runs:
-                        r_id = str(r.get('id', ''))
-                        if r_id:
-                            run_cache[(owner_repo, r_id)] = (200, r)
+            status_code, data, _ = api_get(url, parse_json=True)
+            if status_code != 200 or not isinstance(data, (dict, list)):
+                if page > 1 and status_code == 404:
+                    break
+                repo_runs_cache[owner_repo] = (status_code, None)
+                return status_code, None
+            w_runs = data.get('workflow_runs', []) if isinstance(data, dict) else data
+            all_runs.extend(w_runs)
+            for r in w_runs:
+                r_id = str(r.get('id', ''))
+                if r_id:
+                    run_cache[(owner_repo, r_id)] = (200, r, f"/repos/{owner_repo}/actions/runs/{r_id}")
 
-                    if len(w_runs) < 100:
-                        break
+            if len(w_runs) < 100:
+                break
 
-                    if oldest_commit_date:
-                        all_older = True
-                        for r in w_runs:
-                            c_at = r.get('created_at')
-                            if c_at:
-                                try:
-                                    r_date = datetime.fromisoformat(c_at.replace('Z', '+00:00'))
-                                    if r_date >= oldest_commit_date:
-                                        all_older = False
-                                        break
-                                except Exception:
-                                    all_older = False
-                                    break
-                            else:
+            if oldest_commit_date:
+                all_older = True
+                for r in w_runs:
+                    c_at = r.get('created_at')
+                    if c_at:
+                        try:
+                            r_date = datetime.fromisoformat(c_at.replace('Z', '+00:00'))
+                            if r_date >= oldest_commit_date:
                                 all_older = False
                                 break
-                        if all_older:
+                        except Exception:
+                            all_older = False
                             break
-
-                    page += 1
-            except urllib.error.HTTPError as e:
-                if page > 1 and e.code == 404:
+                    else:
+                        all_older = False
+                        break
+                if all_older:
                     break
-                repo_runs_cache[owner_repo] = (e.code, None)
-                return e.code, None
-            except Exception as e:
-                repo_runs_cache[owner_repo] = (0, str(e))
-                return 0, str(e)
+
+            page += 1
 
         repo_runs_cache[owner_repo] = (200, all_runs)
         return 200, all_runs
@@ -328,6 +385,7 @@ def main():
         in_red_runs_section = False
         in_deviations_section = False
         red_run_claims_in_file = {}
+        red_attempt_claims_in_file = {}
         cancelled_run_claims_in_file = {}
         file_content = ''.join(lines)
         has_slice_metadata = ('Status:' in file_content or 'Start heads:' in file_content)
@@ -371,12 +429,14 @@ def main():
                 for m in claim_pattern.finditer(line):
                     valid_claim_spans.add(m.span())
                 if in_red_runs_section:
+                    for m in red_attempt_claim_pattern.finditer(line):
+                        valid_claim_spans.add(m.span())
                     for m in red_claim_pattern.finditer(line):
                         valid_claim_spans.add(m.span())
                     for m in cancelled_claim_pattern.finditer(line):
                         valid_claim_spans.add(m.span())
                 if in_deviations_section:
-                    for m in re.finditer(r'(?i)\bruns?\s+[0-9]+\s+cause(\s+correction)?:', line):
+                    for m in re.finditer(r'(?i)\bruns?\s+[0-9]+(?:\s+attempt\s+[0-9]+)?\s+cause(\s+correction)?:', line):
                         valid_claim_spans.add(m.span())
 
                 mentions_in_line = []
@@ -422,7 +482,7 @@ def main():
                     continue
 
                 owner_repo = repo['github_name']
-                status_code, data_or_err = fetch_run(owner_repo, run_id)
+                status_code, data_or_err, url_path = fetch_run(owner_repo, run_id)
 
                 if status_code == 404:
                     problems.append(f"{file_path}:{line_idx}: run {run_id}: not found")
@@ -434,45 +494,82 @@ def main():
                     elif conclusion != 'success':
                         problems.append(f"{file_path}:{line_idx}: run {run_id}: conclusion is {conclusion}")
                     else:
-                        j_st, j_data = fetch_run_jobs(owner_repo, run_id)
-                        if j_st == 200 and isinstance(j_data, dict):
-                            jobs = j_data.get('jobs', [])
-                            scope_job = next((j for j in jobs if 'Decide CI scope' in str(j.get('name', ''))), None)
-                            is_notes_only = scope_job is not None and any(
-                                'Notes text checks' in str(j.get('name', '')) and j.get('conclusion') == 'success'
-                                for j in jobs
-                            )
-                            if is_notes_only:
-                                l_st, l_text = fetch_job_logs(owner_repo, scope_job.get('id'))
-                                if l_st != 200:
-                                    problems.append(f"{file_path}:{line_idx}: run {run_id}: could not verify notes-only scope log (HTTP {l_st})")
-                                else:
-                                    sm = re.search(r'scope=notes-only\s+parent=([0-9a-fA-F]{40})\s+parent_run=([0-9]+)', l_text)
-                                    if not sm:
-                                        problems.append(f"{file_path}:{line_idx}: run {run_id}: notes-only run has no valid scope line")
+                        wf_ok, has_scope_job = commit_has_scope_job(repo['path'], sha)
+                        if not wf_ok:
+                            problems.append(f"{file_path}:{line_idx}: run {run_id}: could not read workflow at {sha}: {has_scope_job}")
+                        elif has_scope_job:
+                            j_st, j_data, j_url_path = fetch_run_jobs(owner_repo, run_id)
+                            if j_st == 200 and isinstance(j_data, dict):
+                                jobs = j_data.get('jobs', [])
+                                scope_job = next((j for j in jobs if 'Decide CI scope' in str(j.get('name', ''))), None)
+                                is_notes_only = scope_job is not None and any(
+                                    'Notes text checks' in str(j.get('name', '')) and j.get('conclusion') == 'success'
+                                    for j in jobs
+                                )
+                                if is_notes_only:
+                                    l_st, l_text, l_url_path = fetch_job_logs(owner_repo, scope_job.get('id'))
+                                    if l_st != 200:
+                                        problems.append(f"{file_path}:{line_idx}: run {run_id}: could not verify notes-only scope log (HTTP {l_st} at {l_url_path})")
                                     else:
-                                        p_sha = sm.group(1).lower()
-                                        p_run_id = sm.group(2)
-                                        p_st, p_data = fetch_run(owner_repo, p_run_id)
-                                        if p_st == 404:
-                                            problems.append(f"{file_path}:{line_idx}: run {run_id}: parent run {p_run_id} not found")
-                                        elif p_st == 200 and isinstance(p_data, dict):
-                                            p_head = str(p_data.get('head_sha', '')).lower()
-                                            p_conc = p_data.get('conclusion')
-                                            if p_head != p_sha:
-                                                problems.append(f"{file_path}:{line_idx}: run {run_id}: parent run {p_run_id} head_sha is {p_head} (expected {p_sha})")
-                                            elif p_conc != 'success':
-                                                problems.append(f"{file_path}:{line_idx}: run {run_id}: parent run {p_run_id} conclusion is {p_conc}")
+                                        sm = re.search(r'scope=notes-only\s+parent=([0-9a-fA-F]{40})\s+parent_run=([0-9]+)', l_text)
+                                        if not sm:
+                                            problems.append(f"{file_path}:{line_idx}: run {run_id}: notes-only run has no valid scope line")
                                         else:
-                                            problems.append(f"{file_path}:{line_idx}: run {run_id}: could not verify parent run {p_run_id}")
-                        elif j_st != 200:
-                            problems.append(f"{file_path}:{line_idx}: run {run_id}: could not verify run jobs (HTTP {j_st})")
+                                            p_sha = sm.group(1).lower()
+                                            p_run_id = sm.group(2)
+                                            p_st, p_data, p_url_path = fetch_run(owner_repo, p_run_id)
+                                            if p_st == 404:
+                                                problems.append(f"{file_path}:{line_idx}: run {run_id}: parent run {p_run_id} not found")
+                                            elif p_st == 200 and isinstance(p_data, dict):
+                                                p_head = str(p_data.get('head_sha', '')).lower()
+                                                p_conc = p_data.get('conclusion')
+                                                if p_head != p_sha:
+                                                    problems.append(f"{file_path}:{line_idx}: run {run_id}: parent run {p_run_id} head_sha is {p_head} (expected {p_sha})")
+                                                elif p_conc != 'success':
+                                                    problems.append(f"{file_path}:{line_idx}: run {run_id}: parent run {p_run_id} conclusion is {p_conc}")
+                                            else:
+                                                p_err = f"HTTP {p_st}" if p_st else str(p_data)
+                                                problems.append(f"{file_path}:{line_idx}: run {run_id}: could not verify parent run {p_run_id} ({p_err} at {p_url_path})")
+                            elif j_st != 200:
+                                j_err = f"HTTP {j_st}" if j_st else str(j_data)
+                                problems.append(f"{file_path}:{line_idx}: run {run_id}: could not verify run jobs ({j_err} at {j_url_path})")
                 else:
                     err_msg = f"HTTP {status_code}" if status_code else str(data_or_err)
-                    problems.append(f"{file_path}:{line_idx}: run {run_id}: could not verify run {run_id} ({err_msg})")
+                    problems.append(f"{file_path}:{line_idx}: run {run_id}: could not verify run {run_id} ({err_msg} at {url_path})")
 
             # 4. Red and cancelled run claims in ## Red runs on main
             if in_red_runs_section:
+                for match in red_attempt_claim_pattern.finditer(line):
+                    sha = match.group(1).lower()
+                    run_id = match.group(2)
+                    attempt_num = int(match.group(3))
+                    red_attempt_claims_in_file[(str(run_id), attempt_num)] = (sha, line_idx)
+                    total_red_runs_checked += 1
+
+                    repo = find_repo_for_sha(sha)
+                    if not repo:
+                        continue
+
+                    if not repo['github_name']:
+                        problems.append(f"{file_path}:{line_idx}: no GitHub name for repo {repo['path']}")
+                        continue
+
+                    owner_repo = repo['github_name']
+                    status_code, data_or_err, url_path = fetch_run_attempt(owner_repo, run_id, attempt_num)
+
+                    if status_code == 404:
+                        problems.append(f"{file_path}:{line_idx}: run {run_id} attempt {attempt_num}: not found")
+                    elif status_code == 200 and isinstance(data_or_err, dict):
+                        head_sha = str(data_or_err.get('head_sha', '')).lower()
+                        conclusion = data_or_err.get('conclusion')
+                        if head_sha != sha:
+                            problems.append(f"{file_path}:{line_idx}: run {run_id} attempt {attempt_num}: head_sha is {head_sha}")
+                        elif conclusion == 'success' or not conclusion:
+                            problems.append(f"{file_path}:{line_idx}: run {run_id} attempt {attempt_num}: is not red (conclusion {conclusion})")
+                    else:
+                        err_msg = f"HTTP {status_code}" if status_code else str(data_or_err)
+                        problems.append(f"{file_path}:{line_idx}: run {run_id} attempt {attempt_num}: could not verify ({err_msg} at {url_path})")
+
                 for match in red_claim_pattern.finditer(line):
                     sha = match.group(1).lower()
                     run_id = match.group(2)
@@ -488,7 +585,7 @@ def main():
                         continue
 
                     owner_repo = repo['github_name']
-                    status_code, data_or_err = fetch_run(owner_repo, run_id)
+                    status_code, data_or_err, url_path = fetch_run(owner_repo, run_id)
 
                     if status_code == 404:
                         problems.append(f"{file_path}:{line_idx}: run {run_id}: not found")
@@ -501,7 +598,7 @@ def main():
                             problems.append(f"{file_path}:{line_idx}: run {run_id}: is not red (conclusion {conclusion})")
                     else:
                         err_msg = f"HTTP {status_code}" if status_code else str(data_or_err)
-                        problems.append(f"{file_path}:{line_idx}: run {run_id}: could not verify run {run_id} ({err_msg})")
+                        problems.append(f"{file_path}:{line_idx}: run {run_id}: could not verify run {run_id} ({err_msg} at {url_path})")
 
                 for match in cancelled_claim_pattern.finditer(line):
                     sha = match.group(1).lower()
@@ -518,7 +615,7 @@ def main():
                         continue
 
                     owner_repo = repo['github_name']
-                    status_code, data_or_err = fetch_run(owner_repo, run_id)
+                    status_code, data_or_err, url_path = fetch_run(owner_repo, run_id)
 
                     if status_code == 404:
                         problems.append(f"{file_path}:{line_idx}: run {run_id}: not found")
@@ -531,7 +628,7 @@ def main():
                             problems.append(f"{file_path}:{line_idx}: run {run_id}: is not cancelled (conclusion {conclusion})")
                     else:
                         err_msg = f"HTTP {status_code}" if status_code else str(data_or_err)
-                        problems.append(f"{file_path}:{line_idx}: run {run_id}: could not verify run {run_id} ({err_msg})")
+                        problems.append(f"{file_path}:{line_idx}: run {run_id}: could not verify run {run_id} ({err_msg} at {url_path})")
 
         # 5. Slice range & undisclosed red runs check
         if has_slice_metadata and has_any_github_name:
@@ -657,6 +754,18 @@ def main():
                                                 problems.append(
                                                     f"{file_path}: undisclosed cancelled run {r_id} (run number {r_num}) on {h_sha} in {owner_repo}"
                                                 )
+                                        run_attempt = int(run.get('run_attempt') or 1)
+                                        if run_attempt > 1 and not is_frozen_for_failed_attempts(base_name):
+                                            for att in range(1, run_attempt):
+                                                att_st, att_data, att_url = fetch_run_attempt(owner_repo, r_id, att)
+                                                if att_st != 200 or not isinstance(att_data, dict):
+                                                    att_err = f"HTTP {att_st}" if att_st else str(att_data)
+                                                    problems.append(f"{file_path}: could not verify attempt {att} of run {r_id} ({att_err} at {att_url})")
+                                                elif att_data.get('conclusion') != 'success':
+                                                    if (r_id, att) not in red_attempt_claims_in_file:
+                                                        problems.append(
+                                                            f"{file_path}: undisclosed failed attempt {att} of run {r_id} on {h_sha} in {owner_repo}"
+                                                        )
 
         # 6. Fix checklist & Fix titles verification (Fix 1.2)
         base_name = os.path.basename(file_path)
@@ -864,8 +973,17 @@ def main():
         # 6.5. Fix 1.3 cause line verification
         if base_name not in FROZEN_RED_RUNS_NOTES:
             cause_lines = {}
+            attempt_cause_lines = {}
             for l_idx, raw_line in deviation_lines:
                 s = raw_line.strip()
+                m_att = re.match(r'^Run\s+([0-9]+)\s+attempt\s+([0-9]+)\s+cause:\s*(.+?);\s*fixed by\s+([0-9a-fA-F]{40})$', s)
+                if m_att:
+                    c_run_id = m_att.group(1)
+                    c_att = int(m_att.group(2))
+                    c_text = m_att.group(3).strip()
+                    c_sha = m_att.group(4).lower()
+                    attempt_cause_lines[(c_run_id, c_att)] = (l_idx, c_text, c_sha)
+                    continue
                 m = re.match(r'^Run\s+([0-9]+)\s+cause:\s*(.+?);\s*fixed by\s+([0-9a-fA-F]{40})$', s)
                 if m:
                     c_run_id = m.group(1)
@@ -875,33 +993,45 @@ def main():
 
             is_frozen_ancestor = base_name in FROZEN_FIX_COMMIT_ANCESTOR_NOTES
 
-            def verify_cause(r_id, head_sha, l_idx, run_type):
-                if r_id not in cause_lines:
-                    problems.append(f"{file_path}: run {r_id} ({run_type}) has no 'Run {r_id} cause: <text>; fixed by <sha>' line under '## Open issues and deviations'")
+            def verify_cause(r_id, head_sha, l_idx, run_type, att_num=None):
+                if att_num is not None:
+                    key = (r_id, att_num)
+                    if key not in attempt_cause_lines:
+                        problems.append(f"{file_path}: run {r_id} attempt {att_num} ({run_type}) has no 'Run {r_id} attempt {att_num} cause: <text>; fixed by <sha>' line under '## Open issues and deviations'")
+                        return
+                    c_l_idx, c_text, c_sha = attempt_cause_lines[key]
+                    label = f"Run {r_id} attempt {att_num}"
                 else:
+                    if r_id not in cause_lines:
+                        problems.append(f"{file_path}: run {r_id} ({run_type}) has no 'Run {r_id} cause: <text>; fixed by <sha>' line under '## Open issues and deviations'")
+                        return
                     c_l_idx, c_text, c_sha = cause_lines[r_id]
-                    if not c_text:
-                        problems.append(f"{file_path}:{c_l_idx}: Run {r_id} cause has empty text")
-                    if c_sha == head_sha.lower():
-                        problems.append(f"{file_path}:{c_l_idx}: Run {r_id} cause fixed by commit {c_sha} cannot be the {run_type} run's own head SHA")
-                    else:
-                        c_repo = find_repo_for_sha(c_sha)
-                        if not c_repo:
-                            problems.append(f"{file_path}:{c_l_idx}: Run {r_id} cause fixed by commit {c_sha} is not in any given repo")
-                        elif not is_frozen_ancestor:
-                            r_repo = find_repo_for_sha(head_sha)
-                            if r_repo and c_repo['path'] != r_repo['path']:
-                                problems.append(f"{file_path}:{c_l_idx}: Run {r_id} cause fixed by commit {c_sha} in '{c_repo['path']}' is not in the same repo as the {run_type} run's head SHA '{r_repo['path']}'")
-                            elif r_repo:
-                                anc_res = subprocess.run(
-                                    ['git', '-C', r_repo['path'], 'merge-base', '--is-ancestor', head_sha, c_sha],
-                                    capture_output=True, text=True
-                                )
-                                if anc_res.returncode != 0:
-                                    problems.append(f"{file_path}:{c_l_idx}: Run {r_id} cause fixed by commit {c_sha} is not a descendant of {run_type} run head {head_sha}")
+                    label = f"Run {r_id}"
+                if not c_text:
+                    problems.append(f"{file_path}:{c_l_idx}: {label} cause has empty text")
+                if att_num is None and c_sha == head_sha.lower():
+                    problems.append(f"{file_path}:{c_l_idx}: {label} cause fixed by commit {c_sha} cannot be the {run_type} run's own head SHA")
+                else:
+                    c_repo = find_repo_for_sha(c_sha)
+                    if not c_repo:
+                        problems.append(f"{file_path}:{c_l_idx}: {label} cause fixed by commit {c_sha} is not in any given repo")
+                    elif not is_frozen_ancestor:
+                        r_repo = find_repo_for_sha(head_sha)
+                        if r_repo and c_repo['path'] != r_repo['path']:
+                            problems.append(f"{file_path}:{c_l_idx}: {label} cause fixed by commit {c_sha} in '{c_repo['path']}' is not in the same repo as the {run_type} run's head SHA '{r_repo['path']}'")
+                        elif r_repo and c_sha != head_sha.lower():
+                            anc_res = subprocess.run(
+                                ['git', '-C', r_repo['path'], 'merge-base', '--is-ancestor', head_sha, c_sha],
+                                capture_output=True, text=True
+                            )
+                            if anc_res.returncode != 0:
+                                problems.append(f"{file_path}:{c_l_idx}: {label} cause fixed by commit {c_sha} is not a descendant of {run_type} run head {head_sha}")
 
             for r_id, (head_sha, l_idx) in red_run_claims_in_file.items():
                 verify_cause(r_id, head_sha, l_idx, 'red')
+
+            for (r_id, att_num), (head_sha, l_idx) in red_attempt_claims_in_file.items():
+                verify_cause(r_id, head_sha, l_idx, 'red', att_num=att_num)
 
             for r_id, (head_sha, l_idx) in cancelled_run_claims_in_file.items():
                 verify_cause(r_id, head_sha, l_idx, 'cancelled')

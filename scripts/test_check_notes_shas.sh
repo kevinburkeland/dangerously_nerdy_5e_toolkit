@@ -35,7 +35,7 @@ PORT_FILE="$TMP_DIR/server.port"
 (
   cd "$SERVER_DIR"
   python3 -c "
-import http.server, socketserver, os, urllib.parse
+import http.server, socketserver, os, urllib.parse, json, time
 
 class Handler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, format, *args):
@@ -44,6 +44,25 @@ class Handler(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
         parsed = urllib.parse.urlparse(self.path)
         path = parsed.path
+        with open('requests.log', 'a') as rf:
+            rf.write(path + '\n')
+        seq_file = path.strip('/') + '.seq.json'
+        if os.path.exists(seq_file):
+            with open(seq_file, 'r+') as sf:
+                seq = json.load(sf)
+                if seq:
+                    action = seq.pop(0)
+                    sf.seek(0)
+                    json.dump(seq, sf)
+                    sf.truncate()
+                    if action == 'timeout':
+                        time.sleep(2.0)
+                        return
+                    if isinstance(action, int) and action != 200:
+                        self.send_response(action)
+                        self.end_headers()
+                        self.wfile.write(f'HTTP {action}'.encode('utf-8'))
+                        return
         if os.path.exists('server.status'):
             try:
                 with open('server.status') as sf:
@@ -75,6 +94,20 @@ class Handler(http.server.SimpleHTTPRequestHandler):
                 self.end_headers()
                 self.wfile.write(b'{\"workflow_runs\": []}')
                 return
+        if '/attempts/' in path:
+            base_run, att_num = path.strip('/').rsplit('/attempts/', 1)
+            rel_file = f'{base_run}.attempt_{att_num}.json'
+            if os.path.exists(rel_file):
+                data = open(rel_file, 'rb').read()
+                self.send_response(200)
+                self.send_header('Content-Type', 'application/json')
+                self.send_header('Content-Length', str(len(data)))
+                self.end_headers()
+                self.wfile.write(data)
+                return
+            self.send_response(404)
+            self.end_headers()
+            return
         if path.endswith('/jobs'):
             rel_file = path[:-len('/jobs')].strip('/') + '.jobs.json'
             if os.path.exists(rel_file):
@@ -3136,6 +3169,9 @@ case_NS85() {
 (
   repo="$TMP_DIR/repo_ns85"
   setup_repo "$repo"
+  mkdir -p "$repo/.github/workflows"
+  printf 'jobs:\n  scope:\n    name: 🧭 Decide CI scope\n' > "$repo/.github/workflows/release.yml"
+  git -C "$repo" add .github/workflows/release.yml && git -C "$repo" commit -m "workflow" >/dev/null
   sha_parent=$(git -C "$repo" rev-parse HEAD)
   echo "n" > "$repo/n.md" && git -C "$repo" add n.md && git -C "$repo" commit -m "notes" >/dev/null
   sha_notes=$(git -C "$repo" rev-parse HEAD)
@@ -3158,6 +3194,9 @@ case_NS86() {
 (
   repo="$TMP_DIR/repo_ns86"
   setup_repo "$repo"
+  mkdir -p "$repo/.github/workflows"
+  printf 'jobs:\n  scope:\n    name: 🧭 Decide CI scope\n' > "$repo/.github/workflows/release.yml"
+  git -C "$repo" add .github/workflows/release.yml && git -C "$repo" commit -m "workflow" >/dev/null
   sha_parent=$(git -C "$repo" rev-parse HEAD)
   echo "n" > "$repo/n.md" && git -C "$repo" add n.md && git -C "$repo" commit -m "notes" >/dev/null
   sha_notes=$(git -C "$repo" rev-parse HEAD)
@@ -3183,6 +3222,9 @@ case_NS87() {
 (
   repo="$TMP_DIR/repo_ns87"
   setup_repo "$repo"
+  mkdir -p "$repo/.github/workflows"
+  printf 'jobs:\n  scope:\n    name: 🧭 Decide CI scope\n' > "$repo/.github/workflows/release.yml"
+  git -C "$repo" add .github/workflows/release.yml && git -C "$repo" commit -m "workflow" >/dev/null
   sha_parent=$(git -C "$repo" rev-parse HEAD)
   echo "n" > "$repo/n.md" && git -C "$repo" add n.md && git -C "$repo" commit -m "notes" >/dev/null
   sha_notes=$(git -C "$repo" rev-parse HEAD)
@@ -3217,8 +3259,310 @@ case_NS88() {
 )
 }
 
+# NS89 (Slice 20 Fix 2.1): 20 green runs whose head commits have no scope job pass with zero /jobs requests.
+case_NS89() {
+(
+  repo="$TMP_DIR/repo_ns89"
+  setup_repo "$repo"
+  notes="$TMP_DIR/notes_ns89.md"
+  : > "$notes"
+  for i in $(seq 1 20); do
+    echo "c$i" > "$repo/f$i.txt"
+    git -C "$repo" add "f$i.txt"
+    git -C "$repo" commit -m "commit $i" >/dev/null
+    sha=$(git -C "$repo" rev-parse HEAD)
+    rid=$((7100 + i))
+    echo "{\"head_sha\": \"$sha\", \"conclusion\": \"success\"}" > "$SERVER_DIR/repos/test-org/test-repo/actions/runs/$rid"
+    echo "Step $i: $sha run $rid" >> "$notes"
+  done
+  : > "$SERVER_DIR/requests.log"
+  out=$(python3 -I "$CHECK_SCRIPT" --repo "$repo=test-org/test-repo" --api-base "$API_BASE" "$notes" 2>&1)
+  jobs_reqs=$(grep -c '/jobs$' "$SERVER_DIR/requests.log" || true)
+  echo "NS89 jobs_requests=$jobs_reqs"
+  [[ "$out" == *"All SHAs are valid commits"* ]] || { echo "FAIL NS89: $out" >&2; exit 1; }
+  [ "$jobs_reqs" -eq 0 ] || { echo "FAIL NS89: expected 0 jobs requests, got $jobs_reqs" >&2; exit 1; }
+)
+}
+
+# NS90 (Slice 20 Fix 2.1): a run whose head commit has the scope job and was notes-only with green parent passes with 1 jobs and 1 logs request.
+case_NS90() {
+(
+  repo="$TMP_DIR/repo_ns90"
+  setup_repo "$repo"
+  mkdir -p "$repo/.github/workflows"
+  printf 'jobs:\n  scope:\n    name: 🧭 Decide CI scope\n' > "$repo/.github/workflows/release.yml"
+  git -C "$repo" add .github/workflows/release.yml && git -C "$repo" commit -m "workflow" >/dev/null
+  sha_parent=$(git -C "$repo" rev-parse HEAD)
+  echo "n" > "$repo/n.md" && git -C "$repo" add n.md && git -C "$repo" commit -m "notes" >/dev/null
+  sha_notes=$(git -C "$repo" rev-parse HEAD)
+
+  echo "{\"head_sha\": \"$sha_parent\", \"conclusion\": \"success\"}" > "$SERVER_DIR/repos/test-org/test-repo/actions/runs/7201"
+  echo "{\"head_sha\": \"$sha_notes\", \"conclusion\": \"success\"}" > "$SERVER_DIR/repos/test-org/test-repo/actions/runs/7202"
+  echo '{"jobs":[{"id":8201,"name":"🧭 Decide CI scope","conclusion":"success"},{"id":8202,"name":"📄 Notes text checks","conclusion":"success"}]}' > "$SERVER_DIR/repos/test-org/test-repo/actions/runs/7202.jobs.json"
+  mkdir -p "$SERVER_DIR/repos/test-org/test-repo/actions/jobs/8201"
+  echo "scope=notes-only parent=$sha_parent parent_run=7201" > "$SERVER_DIR/repos/test-org/test-repo/actions/jobs/8201/logs.txt"
+
+  notes="$TMP_DIR/notes_ns90.md"
+  echo "Notes: $sha_notes run 7202" > "$notes"
+  : > "$SERVER_DIR/requests.log"
+  out=$(python3 -I "$CHECK_SCRIPT" --repo "$repo=test-org/test-repo" --api-base "$API_BASE" "$notes" 2>&1)
+  jobs_reqs=$(grep -c '/actions/runs/7202/jobs$' "$SERVER_DIR/requests.log" || true)
+  logs_reqs=$(grep -c '/actions/jobs/8201/logs$' "$SERVER_DIR/requests.log" || true)
+  echo "NS90 jobs_requests=$jobs_reqs logs_requests=$logs_reqs"
+  [[ "$out" == *"All SHAs are valid commits"* ]] || { echo "FAIL NS90: $out" >&2; exit 1; }
+  [ "$jobs_reqs" -eq 1 ] && [ "$logs_reqs" -eq 1 ] || { echo "FAIL NS90: expected 1 jobs & 1 logs request, got jobs=$jobs_reqs logs=$logs_reqs" >&2; exit 1; }
+)
+}
+
+# NS91 (Slice 20 Fix 2.1): notes-only run with red parent fails naming the run and parent.
+case_NS91() {
+(
+  repo="$TMP_DIR/repo_ns91"
+  setup_repo "$repo"
+  mkdir -p "$repo/.github/workflows"
+  printf 'jobs:\n  scope:\n    name: 🧭 Decide CI scope\n' > "$repo/.github/workflows/release.yml"
+  git -C "$repo" add .github/workflows/release.yml && git -C "$repo" commit -m "workflow" >/dev/null
+  sha_parent=$(git -C "$repo" rev-parse HEAD)
+  echo "n" > "$repo/n.md" && git -C "$repo" add n.md && git -C "$repo" commit -m "notes" >/dev/null
+  sha_notes=$(git -C "$repo" rev-parse HEAD)
+
+  echo "{\"head_sha\": \"$sha_parent\", \"conclusion\": \"failure\"}" > "$SERVER_DIR/repos/test-org/test-repo/actions/runs/7211"
+  echo "{\"head_sha\": \"$sha_notes\", \"conclusion\": \"success\"}" > "$SERVER_DIR/repos/test-org/test-repo/actions/runs/7212"
+  echo '{"jobs":[{"id":8211,"name":"🧭 Decide CI scope","conclusion":"success"},{"id":8212,"name":"📄 Notes text checks","conclusion":"success"}]}' > "$SERVER_DIR/repos/test-org/test-repo/actions/runs/7212.jobs.json"
+  mkdir -p "$SERVER_DIR/repos/test-org/test-repo/actions/jobs/8211"
+  echo "scope=notes-only parent=$sha_parent parent_run=7211" > "$SERVER_DIR/repos/test-org/test-repo/actions/jobs/8211/logs.txt"
+
+  notes="$TMP_DIR/notes_ns91.md"
+  echo "Notes: $sha_notes run 7212" > "$notes"
+  set +e
+  out=$(python3 -I "$CHECK_SCRIPT" --repo "$repo=test-org/test-repo" --api-base "$API_BASE" "$notes" 2>&1)
+  rc=$?
+  set -e
+  [ "$rc" -ne 0 ] && [[ "$out" == *"7212"* ]] && [[ "$out" == *"7211"* ]] || { echo "FAIL NS91: expected fail naming 7212 and 7211, got rc=$rc: $out" >&2; exit 1; }
+)
+}
+
+# NS92 (Slice 20 Fix 2.1): a run whose head commit's tree cannot be read (git show fails) fails naming the SHA.
+case_NS92() {
+(
+  repo="$TMP_DIR/repo_ns92"
+  setup_repo "$repo"
+  echo "x" > "$repo/x.txt" && git -C "$repo" add x.txt && git -C "$repo" commit -m "x" >/dev/null
+  sha=$(git -C "$repo" rev-parse HEAD)
+  tree=$(git -C "$repo" rev-parse "$sha^{tree}")
+  rm -f "$repo/.git/objects/${tree:0:2}/${tree:2}"
+  echo "{\"head_sha\": \"$sha\", \"conclusion\": \"success\"}" > "$SERVER_DIR/repos/test-org/test-repo/actions/runs/7221"
+  notes="$TMP_DIR/notes_ns92.md"
+  echo "Step: $sha run 7221" > "$notes"
+  set +e
+  out=$(python3 -I "$CHECK_SCRIPT" --repo "$repo=test-org/test-repo" --api-base "$API_BASE" "$notes" 2>&1)
+  rc=$?
+  set -e
+  [ "$rc" -ne 0 ] && [[ "$out" == *"$sha"* ]] || { echo "FAIL NS92: expected fail naming $sha, got rc=$rc: $out" >&2; exit 1; }
+)
+}
+
+# NS93 (Slice 20 Fix 2.2): 502 twice then 200 passes with two retry lines on stderr.
+case_NS93() {
+(
+  repo="$TMP_DIR/repo_ns93"
+  setup_repo "$repo"
+  sha=$(git -C "$repo" rev-parse HEAD)
+  echo "{\"head_sha\": \"$sha\", \"conclusion\": \"success\"}" > "$SERVER_DIR/repos/test-org/test-repo/actions/runs/7301"
+  echo '[502, 502, 200]' > "$SERVER_DIR/repos/test-org/test-repo/actions/runs/7301.seq.json"
+  notes="$TMP_DIR/notes_ns93.md"
+  echo "Step: $sha run 7301" > "$notes"
+  stderr_file="$TMP_DIR/ns93.stderr"
+  out=$(CHECK_NOTES_NO_RETRY_WAIT=1 python3 -I "$CHECK_SCRIPT" --repo "$repo=test-org/test-repo" --api-base "$API_BASE" "$notes" 2>"$stderr_file")
+  retries=$(grep -c 'Retry ' "$stderr_file" || true)
+  echo "NS93 retries=$retries"
+  cat "$stderr_file" >&2
+  [[ "$out" == *"All SHAs are valid commits"* ]] || { echo "FAIL NS93: $out" >&2; exit 1; }
+  [ "$retries" -eq 2 ] || { echo "FAIL NS93: expected 2 retry lines on stderr, got $retries" >&2; exit 1; }
+)
+}
+
+# NS94 (Slice 20 Fix 2.2): always 502 fails naming run id and HTTP 502 after 4 requests.
+case_NS94() {
+(
+  repo="$TMP_DIR/repo_ns94"
+  setup_repo "$repo"
+  sha=$(git -C "$repo" rev-parse HEAD)
+  echo '[502, 502, 502, 502, 502]' > "$SERVER_DIR/repos/test-org/test-repo/actions/runs/7302.seq.json"
+  notes="$TMP_DIR/notes_ns94.md"
+  echo "Step: $sha run 7302" > "$notes"
+  : > "$SERVER_DIR/requests.log"
+  set +e
+  out=$(CHECK_NOTES_NO_RETRY_WAIT=1 python3 -I "$CHECK_SCRIPT" --repo "$repo=test-org/test-repo" --api-base "$API_BASE" "$notes" 2>&1)
+  rc=$?
+  set -e
+  reqs=$(grep -c '/actions/runs/7302$' "$SERVER_DIR/requests.log" || true)
+  echo "NS94 requests=$reqs"
+  [ "$rc" -ne 0 ] && [[ "$out" == *"7302"* ]] && [[ "$out" == *"HTTP 502"* ]] || { echo "FAIL NS94: expected fail naming 7302 and HTTP 502, got rc=$rc: $out" >&2; exit 1; }
+  [ "$reqs" -eq 4 ] || { echo "FAIL NS94: expected 4 requests, got $reqs" >&2; exit 1; }
+)
+}
+
+# NS95 (Slice 20 Fix 2.2): 404 is not retried (fails at once with not found, 1 request).
+case_NS95() {
+(
+  repo="$TMP_DIR/repo_ns95"
+  setup_repo "$repo"
+  sha=$(git -C "$repo" rev-parse HEAD)
+  echo '[404, 200]' > "$SERVER_DIR/repos/test-org/test-repo/actions/runs/7303.seq.json"
+  notes="$TMP_DIR/notes_ns95.md"
+  echo "Step: $sha run 7303" > "$notes"
+  : > "$SERVER_DIR/requests.log"
+  set +e
+  out=$(CHECK_NOTES_NO_RETRY_WAIT=1 python3 -I "$CHECK_SCRIPT" --repo "$repo=test-org/test-repo" --api-base "$API_BASE" "$notes" 2>&1)
+  rc=$?
+  set -e
+  reqs=$(grep -c '/actions/runs/7303$' "$SERVER_DIR/requests.log" || true)
+  echo "NS95 requests=$reqs"
+  [ "$rc" -ne 0 ] && [[ "$out" == *"not found"* ]] || { echo "FAIL NS95: expected not found, got rc=$rc: $out" >&2; exit 1; }
+  [ "$reqs" -eq 1 ] || { echo "FAIL NS95: expected 1 request, got $reqs" >&2; exit 1; }
+)
+}
+
+# NS96 (Slice 20 Fix 2.2): timeout then 200 passes.
+case_NS96() {
+(
+  repo="$TMP_DIR/repo_ns96"
+  setup_repo "$repo"
+  sha=$(git -C "$repo" rev-parse HEAD)
+  echo "{\"head_sha\": \"$sha\", \"conclusion\": \"success\"}" > "$SERVER_DIR/repos/test-org/test-repo/actions/runs/7304"
+  echo '["timeout", 200]' > "$SERVER_DIR/repos/test-org/test-repo/actions/runs/7304.seq.json"
+  notes="$TMP_DIR/notes_ns96.md"
+  echo "Step: $sha run 7304" > "$notes"
+  out=$(CHECK_NOTES_NO_RETRY_WAIT=1 CHECK_NOTES_TIMEOUT_SECONDS=1 python3 -I "$CHECK_SCRIPT" --repo "$repo=test-org/test-repo" --api-base "$API_BASE" "$notes" 2>&1)
+  [[ "$out" == *"All SHAs are valid commits"* ]] || { echo "FAIL NS96: $out" >&2; exit 1; }
+)
+}
+
+# NS97 (Slice 20 Fix 2.3): undisclosed failed attempt fails naming attempt and run.
+case_NS97() {
+(
+  repo="$TMP_DIR/repo_ns97"
+  setup_repo "$repo"
+  sha_start=$(git -C "$repo" rev-parse HEAD)
+  echo "a" > "$repo/a.txt" && git -C "$repo" add a.txt && git -C "$repo" commit -m "a" >/dev/null
+  sha_end=$(git -C "$repo" rev-parse HEAD)
+
+  echo "{\"id\": 7401, \"run_number\": 1, \"head_sha\": \"$sha_end\", \"status\": \"completed\", \"conclusion\": \"success\", \"run_attempt\": 2}" > "$SERVER_DIR/repos/test-org/test-repo/actions/runs/7401"
+  echo "{\"workflow_runs\": [{\"id\": 7401, \"run_number\": 1, \"head_sha\": \"$sha_end\", \"status\": \"completed\", \"conclusion\": \"success\", \"run_attempt\": 2}]}" > "$SERVER_DIR/repos/test-org/test-repo/actions/runs.list.json"
+  echo "{\"id\": 7401, \"head_sha\": \"$sha_end\", \"status\": \"completed\", \"conclusion\": \"failure\", \"run_attempt\": 1}" > "$SERVER_DIR/repos/test-org/test-repo/actions/runs/7401.attempt_1.json"
+
+  notes="$TMP_DIR/cleanup_slice_20_ns97.md"
+  cat > "$notes" <<EOF
+Status: IN PROGRESS
+Start heads: test $sha_start
+Last pushed heads (CI green): test $sha_end
+Step: $sha_end run 7401
+## Red runs on main
+None
+## Open issues and deviations
+None
+EOF
+  set +e
+  out=$(python3 -I "$CHECK_SCRIPT" --repo "$repo=test-org/test-repo" --api-base "$API_BASE" "$notes" 2>&1)
+  rc=$?
+  set -e
+  [ "$rc" -ne 0 ] && [[ "$out" == *"attempt 1"* ]] && [[ "$out" == *"7401"* ]] || { echo "FAIL NS97: expected fail naming attempt 1 and 7401, got rc=$rc: $out" >&2; exit 1; }
+)
+}
+
+# NS98 (Slice 20 Fix 2.3): disclosed failed attempt with cause line passes.
+case_NS98() {
+(
+  repo="$TMP_DIR/repo_ns98"
+  setup_repo "$repo"
+  sha_start=$(git -C "$repo" rev-parse HEAD)
+  echo "a" > "$repo/a.txt" && git -C "$repo" add a.txt && git -C "$repo" commit -m "a" >/dev/null
+  sha_end=$(git -C "$repo" rev-parse HEAD)
+
+  echo "{\"id\": 7411, \"run_number\": 1, \"head_sha\": \"$sha_end\", \"status\": \"completed\", \"conclusion\": \"success\", \"run_attempt\": 2}" > "$SERVER_DIR/repos/test-org/test-repo/actions/runs/7411"
+  echo "{\"workflow_runs\": [{\"id\": 7411, \"run_number\": 1, \"head_sha\": \"$sha_end\", \"status\": \"completed\", \"conclusion\": \"success\", \"run_attempt\": 2}]}" > "$SERVER_DIR/repos/test-org/test-repo/actions/runs.list.json"
+  echo "{\"id\": 7411, \"head_sha\": \"$sha_end\", \"status\": \"completed\", \"conclusion\": \"failure\", \"run_attempt\": 1}" > "$SERVER_DIR/repos/test-org/test-repo/actions/runs/7411.attempt_1.json"
+
+  notes="$TMP_DIR/cleanup_slice_20_ns98.md"
+  cat > "$notes" <<EOF
+Status: IN PROGRESS
+Start heads: test $sha_start
+Last pushed heads (CI green): test $sha_end
+Step: $sha_end run 7411
+## Red runs on main
+$sha_end red run 7411 attempt 1
+## Open issues and deviations
+Run 7411 attempt 1 cause: GitHub 502 in notes check; fixed by $sha_end
+EOF
+  out=$(python3 -I "$CHECK_SCRIPT" --repo "$repo=test-org/test-repo" --api-base "$API_BASE" "$notes" 2>&1)
+  [[ "$out" == *"All SHAs are valid commits"* ]] || { echo "FAIL NS98: $out" >&2; exit 1; }
+)
+}
+
+# NS99 (Slice 20 Fix 2.3): an attempt line whose attempt was green fails naming it.
+case_NS99() {
+(
+  repo="$TMP_DIR/repo_ns99"
+  setup_repo "$repo"
+  sha_start=$(git -C "$repo" rev-parse HEAD)
+  echo "a" > "$repo/a.txt" && git -C "$repo" add a.txt && git -C "$repo" commit -m "a" >/dev/null
+  sha_end=$(git -C "$repo" rev-parse HEAD)
+
+  echo "{\"id\": 7421, \"run_number\": 1, \"head_sha\": \"$sha_end\", \"status\": \"completed\", \"conclusion\": \"success\", \"run_attempt\": 2}" > "$SERVER_DIR/repos/test-org/test-repo/actions/runs/7421"
+  echo "{\"workflow_runs\": [{\"id\": 7421, \"run_number\": 1, \"head_sha\": \"$sha_end\", \"status\": \"completed\", \"conclusion\": \"success\", \"run_attempt\": 2}]}" > "$SERVER_DIR/repos/test-org/test-repo/actions/runs.list.json"
+  echo "{\"id\": 7421, \"head_sha\": \"$sha_end\", \"status\": \"completed\", \"conclusion\": \"success\", \"run_attempt\": 1}" > "$SERVER_DIR/repos/test-org/test-repo/actions/runs/7421.attempt_1.json"
+
+  notes="$TMP_DIR/cleanup_slice_20_ns99.md"
+  cat > "$notes" <<EOF
+Status: IN PROGRESS
+Start heads: test $sha_start
+Last pushed heads (CI green): test $sha_end
+Step: $sha_end run 7421
+## Red runs on main
+$sha_end red run 7421 attempt 1
+## Open issues and deviations
+Run 7421 attempt 1 cause: runner fault; fixed by $sha_end
+EOF
+  set +e
+  out=$(python3 -I "$CHECK_SCRIPT" --repo "$repo=test-org/test-repo" --api-base "$API_BASE" "$notes" 2>&1)
+  rc=$?
+  set -e
+  [ "$rc" -ne 0 ] && [[ "$out" == *"7421"* ]] && [[ "$out" == *"attempt 1"* ]] || { echo "FAIL NS99: expected fail naming 7421 attempt 1, got rc=$rc: $out" >&2; exit 1; }
+)
+}
+
+# NS100 (Slice 20 Fix 2.3): undisclosed failed attempt in frozen cleanup_slice_19_progress.md passes.
+case_NS100() {
+(
+  repo="$TMP_DIR/repo_ns100"
+  setup_repo "$repo"
+  sha_start=$(git -C "$repo" rev-parse HEAD)
+  echo "a" > "$repo/a.txt" && git -C "$repo" add a.txt && git -C "$repo" commit -m "a" >/dev/null
+  sha_end=$(git -C "$repo" rev-parse HEAD)
+
+  echo "{\"id\": 7431, \"run_number\": 1, \"head_sha\": \"$sha_end\", \"status\": \"completed\", \"conclusion\": \"success\", \"run_attempt\": 2}" > "$SERVER_DIR/repos/test-org/test-repo/actions/runs/7431"
+  echo "{\"workflow_runs\": [{\"id\": 7431, \"run_number\": 1, \"head_sha\": \"$sha_end\", \"status\": \"completed\", \"conclusion\": \"success\", \"run_attempt\": 2}]}" > "$SERVER_DIR/repos/test-org/test-repo/actions/runs.list.json"
+  echo "{\"id\": 7431, \"head_sha\": \"$sha_end\", \"status\": \"completed\", \"conclusion\": \"failure\", \"run_attempt\": 1}" > "$SERVER_DIR/repos/test-org/test-repo/actions/runs/7431.attempt_1.json"
+
+  notes="$TMP_DIR/cleanup_slice_19_progress.md"
+  cat > "$notes" <<EOF
+Status: IN PROGRESS
+Start heads: test $sha_start
+Last pushed heads (CI green): test $sha_end
+Step: $sha_end run 7431
+## Red runs on main
+None
+## Open issues and deviations
+None
+EOF
+  out=$(python3 -I "$CHECK_SCRIPT" --repo "$repo=test-org/test-repo" --api-base "$API_BASE" "$notes" 2>&1)
+  [[ "$out" == *"All SHAs are valid commits"* ]] || { echo "FAIL NS100: $out" >&2; exit 1; }
+)
+}
+
 ALL_CASES=(
-  NS1 NS2 NS3 NS4 NS5 NS6 NS7 NS8 NS9 NS10 NS11 NS12 NS13 NS14 NS15 NS16 NS17 NS18 NS19 NS20 NS21 NS22 NS23 NS24 NS25 NS26 NS27 NS28 NS29 NS30 NS31 NS32 NS33 NS34 NS35 NS36 NS37 NS38 NS39 NS40 NS41 NS42 NS43 NS44 NS45 NS46 NS47 NS48 NS49 NS50 NS51 NS52 NS54 NS55 NS56 NS57 NS58 NS59 NS60 NS61 NS62 NS63 NS64 NS65 NS67 NS68 NS69 NS70 NS71 NS72 NS74 NS75 NS76 NS77 NS78 NS79 NS80 NS81 NS82 NS83 NS84 NS85 NS86 NS87 NS88
+  NS1 NS2 NS3 NS4 NS5 NS6 NS7 NS8 NS9 NS10 NS11 NS12 NS13 NS14 NS15 NS16 NS17 NS18 NS19 NS20 NS21 NS22 NS23 NS24 NS25 NS26 NS27 NS28 NS29 NS30 NS31 NS32 NS33 NS34 NS35 NS36 NS37 NS38 NS39 NS40 NS41 NS42 NS43 NS44 NS45 NS46 NS47 NS48 NS49 NS50 NS51 NS52 NS54 NS55 NS56 NS57 NS58 NS59 NS60 NS61 NS62 NS63 NS64 NS65 NS67 NS68 NS69 NS70 NS71 NS72 NS74 NS75 NS76 NS77 NS78 NS79 NS80 NS81 NS82 NS83 NS84 NS85 NS86 NS87 NS88 NS89 NS90 NS91 NS92 NS93 NS94 NS95 NS96 NS97 NS98 NS99 NS100
 )
 
 SELECTED_CASES=()
@@ -3261,7 +3605,7 @@ if [ "${#FAILED_CASES[@]}" -gt 0 ]; then
 fi
 
 if [ "$#" -eq 0 ]; then
-  echo "All notes SHA check self-tests passed (NS1 - NS88)."
+  echo "All notes SHA check self-tests passed (NS1 - NS100)."
 else
   echo "Selected notes SHA check self-tests passed (${#SELECTED_CASES[@]} case(s))."
 fi
