@@ -39,8 +39,6 @@ def decide_scope(
     parent_lower = parent_sha.lower()
     wf_base = os.path.basename(workflow_name) if workflow_name else ""
     for r in runs:
-        if str(r.get("head_sha", "")).lower() != parent_lower:
-            continue
         if r.get("status") != "completed" or r.get("conclusion") != "success":
             continue
         r_path = str(r.get("path", ""))
