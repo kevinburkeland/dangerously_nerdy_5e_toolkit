@@ -71,13 +71,11 @@ def effective_weights(files, weights):
 
 def assign_shards(files, weights, total):
     eff = effective_weights(files, weights)
-    ordered = sorted(files, key=lambda f: (-eff[f], f.encode("utf-8")))
     shards = [[] for _ in range(total)]
     totals = [0.0] * total
-    for f in ordered:
-        min_idx = min(range(total), key=lambda i: (totals[i], i))
-        shards[min_idx].append(f)
-        totals[min_idx] += eff[f]
+    for idx, f in enumerate(sorted(files)):
+        shards[idx % total].append(f)
+        totals[idx % total] += eff[f]
     return shards, totals
 
 
