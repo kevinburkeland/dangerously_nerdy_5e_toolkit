@@ -49,7 +49,9 @@ class HomebrewLibrarySync {
   static List<Spell> enrichSpellsWithSrdClasses(List<Spell> spells) {
     final parser = CompendiumSpellParser();
     return spells.map((s) {
-      if (s.rules2014.classes.isNotEmpty || s.rules2024.classes.isNotEmpty) {
+      if (s.id.ruleset == RulesetVersion.homebrew ||
+          s.rules2014.classes.isNotEmpty ||
+          s.rules2024.classes.isNotEmpty) {
         return s;
       }
       final fallbackNames =
