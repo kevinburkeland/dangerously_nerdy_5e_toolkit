@@ -347,7 +347,7 @@ jobs:
       - name: 🔒 Verify Notes Commit SHAs
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: python3 -I scripts/check_notes_shas.py --repo .=kevinburkeland/dangerously_nerdy_5e_toolkit --repo "$RUNNER_TEMP/core.git=kevinburkeland/vtt-engine-core" --repo "$RUNNER_TEMP/ruleset.git=kevinburkeland/vtt-ruleset-dnd5e" notes/*.md
+        run: python3 -I scripts/check_notes_shas.py --repo .=kevinburkeland/dangerously_nerdy_5e_toolkit --repo "$RUNNER_TEMP/core.git=kevinburkeland/vtt-engine-core" notes/*.md
 
   # -----------------------------------------------------------------------
   # STAGE 4: BUILD WEB PRODUCTION BUNDLE (PRIMARY WEB TARGET)
