@@ -3,6 +3,9 @@
 One line per slice, newest first. Each line: date, slice name, what changed for a user or a developer.
 Work before Map slice 1.1 (hardening passes 0 to 12) is in the git history.
 
+## 2026-12-01
+- Cleanup slice 20: Step 1 retire 15 cs19 mutation branches, review four N4 npm exception rows (glob 14.0.7, tar 8.0.4 override, ws/websocket-driver lockfile update), and upgrade android_file_picker (2.2.2) and material_ui (1.12.0) for 14-day dependency look-ahead (Fixes 1.1-1.3).
+
 ## 2026-11-27
 - Cleanup slice 19: Step 7 remove firebase_crashlytics, CrashlyticsLogSink, AndroidPlayIntegrityProvider, android/, and linux/, add web_only_bar_test.dart, update PRIVACY_POLICY.md for web-only, and update legal_dialogs.dart room retention text (Fixes 7.1-7.5).
 - Cleanup slice 19: Step 6 replace hive_flutter with hive_ce_flutter backed by VM and Chrome box compatibility guards, replace fast_immutable_collections in ArenaCombatant with plain unmodifiable collections, and lower kDynamicCeiling to 1014 (Fixes 6.1-6.3).
