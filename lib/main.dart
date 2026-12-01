@@ -252,6 +252,7 @@ Future<Widget> completeNormalStartup(
           );
           await FirebaseAppCheck.instance.activate(
             providerWeb: ReCaptchaEnterpriseProvider(recaptchaSiteKey),
+            providerAndroid: const AndroidPlayIntegrityProvider(),
           );
         }
         logger.logInfo('Firebase App Check initialized successfully.');
