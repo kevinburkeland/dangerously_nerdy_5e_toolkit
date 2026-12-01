@@ -1,0 +1,28 @@
+From da3c60e5227c3922b062de88a4bc2c8ca6ad909a Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Tue, 1 Dec 2026 10:42:25 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20W2?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ lib/main.dart | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/lib/main.dart b/lib/main.dart
+index d2e707a5..008a5ab1 100644
+--- a/lib/main.dart
++++ b/lib/main.dart
+@@ -252,6 +252,7 @@ Future<Widget> completeNormalStartup(
+           );
+           await FirebaseAppCheck.instance.activate(
+             providerWeb: ReCaptchaEnterpriseProvider(recaptchaSiteKey),
++            providerAndroid: const AndroidPlayIntegrityProvider(),
+           );
+         }
+         logger.logInfo('Firebase App Check initialized successfully.');
+-- 
+2.53.0
+

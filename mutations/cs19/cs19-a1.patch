@@ -1,0 +1,32 @@
+From 8e7b7708f2ea359dd5568c5d8221ec3167a9f9fb Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Tue, 1 Dec 2026 10:41:59 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20A1?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ lib/models/arena/arena_combatant.dart | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/lib/models/arena/arena_combatant.dart b/lib/models/arena/arena_combatant.dart
+index a23ab229..80490cde 100644
+--- a/lib/models/arena/arena_combatant.dart
++++ b/lib/models/arena/arena_combatant.dart
+@@ -156,9 +156,8 @@ class ArenaCombatant {
+         conditions = _parseConditions(conditions, activeConditions),
+         activeConditions = _parseActiveConditions(activeConditions, conditions),
+         maxSpellSlots = _parseUnmodifiableMap<int, int>(maxSpellSlots),
+-        currentSpellSlots = currentSpellSlots != null
+-            ? _parseUnmodifiableMap<int, int>(currentSpellSlots)
+-            : _parseUnmodifiableMap<int, int>(maxSpellSlots),
++        currentSpellSlots =
++            currentSpellSlots ?? _parseUnmodifiableMap<int, int>(maxSpellSlots),
+         knownSpellIds =
+             knownSpellIds != null ? List<String>.from(knownSpellIds) : [],
+         savingThrowBonuses = _parseUnmodifiableMap<String, int>(savingThrowBonuses),
+-- 
+2.53.0
+

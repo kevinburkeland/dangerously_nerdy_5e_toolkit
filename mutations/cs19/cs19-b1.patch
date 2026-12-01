@@ -1,0 +1,37 @@
+From 0e63f90d9f161e0062635f39a0ce68487cf7580c Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Tue, 1 Dec 2026 10:33:57 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20B1?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ scripts/test_shard.py | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
+
+diff --git a/scripts/test_shard.py b/scripts/test_shard.py
+index 1872829a..dad6d9bc 100755
+--- a/scripts/test_shard.py
++++ b/scripts/test_shard.py
+@@ -71,13 +71,11 @@ def effective_weights(files, weights):
+ 
+ def assign_shards(files, weights, total):
+     eff = effective_weights(files, weights)
+-    ordered = sorted(files, key=lambda f: (-eff[f], f.encode("utf-8")))
+     shards = [[] for _ in range(total)]
+     totals = [0.0] * total
+-    for f in ordered:
+-        min_idx = min(range(total), key=lambda i: (totals[i], i))
+-        shards[min_idx].append(f)
+-        totals[min_idx] += eff[f]
++    for idx, f in enumerate(sorted(files)):
++        shards[idx % total].append(f)
++        totals[idx % total] += eff[f]
+     return shards, totals
+ 
+ 
+-- 
+2.53.0
+

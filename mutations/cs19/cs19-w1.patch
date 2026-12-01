@@ -1,0 +1,29 @@
+From 572370f18796797db31a1cb5b6218c71823dd920 Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Tue, 1 Dec 2026 10:33:33 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20W1?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ .github/workflows/release.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/.github/workflows/release.yml b/.github/workflows/release.yml
+index b0ee1235..06a6ea81 100644
+--- a/.github/workflows/release.yml
++++ b/.github/workflows/release.yml
+@@ -347,7 +347,7 @@ jobs:
+       - name: 🔒 Verify Notes Commit SHAs
+         env:
+           GITHUB_TOKEN: ${{ github.token }}
+-        run: python3 -I scripts/check_notes_shas.py --repo .=kevinburkeland/dangerously_nerdy_5e_toolkit --repo "$RUNNER_TEMP/core.git=kevinburkeland/vtt-engine-core" --repo "$RUNNER_TEMP/ruleset.git=kevinburkeland/vtt-ruleset-dnd5e" notes/*.md
++        run: python3 -I scripts/check_notes_shas.py --repo .=kevinburkeland/dangerously_nerdy_5e_toolkit --repo "$RUNNER_TEMP/core.git=kevinburkeland/vtt-engine-core" notes/*.md
+ 
+   # -----------------------------------------------------------------------
+   # STAGE 4: BUILD WEB PRODUCTION BUNDLE (PRIMARY WEB TARGET)
+-- 
+2.53.0
+

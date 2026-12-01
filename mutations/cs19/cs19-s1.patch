@@ -1,0 +1,32 @@
+From ca60a043cb8686a47213f0f600dfc8e0a8f65094 Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Tue, 1 Dec 2026 10:34:45 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20S1?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ scripts/ci_scope.py | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+
+diff --git a/scripts/ci_scope.py b/scripts/ci_scope.py
+index c25418a9..c9a56d46 100644
+--- a/scripts/ci_scope.py
++++ b/scripts/ci_scope.py
+@@ -28,9 +28,8 @@ def decide_scope(
+         return "full", f"scope=full reason=not_single_parent(count={parent_count})"
+     if not changed_files:
+         return "full", "scope=full reason=no_changed_files"
+-    non_notes = [f for f in changed_files if not f.startswith("notes/")]
+-    if non_notes:
+-        return "full", f"scope=full reason=non_notes_changed({','.join(non_notes[:5])})"
++    if not any(f.startswith("notes/") for f in changed_files):
++        return "full", f"scope=full reason=non_notes_changed({','.join(changed_files[:5])})"
+     if not has_token:
+         return "full", "scope=full reason=missing_token"
+     if runs is None:
+-- 
+2.53.0
+

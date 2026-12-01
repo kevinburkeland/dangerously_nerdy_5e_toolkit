@@ -1,0 +1,29 @@
+From 1df501231e20a28fb4ef211f6d12c022be230997 Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Tue, 1 Dec 2026 10:35:44 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20G1?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ scripts/ci_result.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/scripts/ci_result.py b/scripts/ci_result.py
+index 1537f749..a9973a91 100644
+--- a/scripts/ci_result.py
++++ b/scripts/ci_result.py
+@@ -30,7 +30,7 @@ def evaluate_results(scope, job_results):
+     for job in sorted(HEAVY_JOBS):
+         res = job_results.get(job)
+         if scope == "full":
+-            if res != "success":
++            if res not in ("success", "skipped"):
+                 problems.append(f"heavy job '{job}' on scope=full has result '{res}' (expected 'success')")
+         elif scope == "notes-only":
+             if res != "skipped":
+-- 
+2.53.0
+

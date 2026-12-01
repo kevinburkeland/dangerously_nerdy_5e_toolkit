@@ -1,0 +1,25 @@
+From 22fd69ec42830968b6e35e54393a47703a347e65 Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Tue, 1 Dec 2026 10:36:08 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20T1?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ test/infrastructure/compliance/docs_truth_test.dart | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/test/infrastructure/compliance/docs_truth_test.dart b/test/infrastructure/compliance/docs_truth_test.dart
+index 01def135..79135fa8 100644
+--- a/test/infrastructure/compliance/docs_truth_test.dart
++++ b/test/infrastructure/compliance/docs_truth_test.dart
+@@ -1,4 +1,3 @@
+-@Tags(['repo-text'])
+ library;
+ 
+ import 'dart:convert';
+-- 
+2.53.0
+

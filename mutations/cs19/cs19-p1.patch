@@ -1,0 +1,29 @@
+From 876866a8f731ac36a828b7d30df301c6584bc83d Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Tue, 1 Dec 2026 10:42:43 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20P1?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ lib/widgets/dialogs/legal_dialogs.dart | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/widgets/dialogs/legal_dialogs.dart b/lib/widgets/dialogs/legal_dialogs.dart
+index f212c400..b243647c 100644
+--- a/lib/widgets/dialogs/legal_dialogs.dart
++++ b/lib/widgets/dialogs/legal_dialogs.dart
+@@ -122,7 +122,7 @@ class _PrivacyPolicyContent extends StatelessWidget {
+         const SizedBox(height: 4),
+         Text(
+           '• Local storage: your characters, campaigns and homebrew are saved in this browser on your device. Clearing this site\'s browser data deletes them.\n'
+-          '• Shared rooms: when you create or join a room, the room record, the loot list and the event log are kept in Google Cloud Firestore and are not deleted automatically today. Anyone with a room\'s code can read them, so share codes only with your group.\n'
++          '• Shared rooms: when you create or join a room, room payloads are stream-only and ephemeral.\n'
+           '• Security: data sent to and from the room database is encryp'
+           'ted in transit.',
+           style: TextStyle(
+-- 
+2.53.0
+

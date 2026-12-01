@@ -1,0 +1,29 @@
+From 9154d6a28e466117b7fd6c8ea86fb8a11dca6f59 Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Tue, 1 Dec 2026 10:33:15 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20N1?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ scripts/test_check_notes_shas.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/scripts/test_check_notes_shas.sh b/scripts/test_check_notes_shas.sh
+index 20ef031d..06ff0cad 100755
+--- a/scripts/test_check_notes_shas.sh
++++ b/scripts/test_check_notes_shas.sh
+@@ -260,7 +260,7 @@ if missing:
+         if tag_res.returncode != 0 or not tag_res.stdout.strip():
+             all_have_archive_tags = False
+             break
+-    if all_have_archive_tags:
++    if False:
+         print(
+             f"Missing commit(s) {', '.join(missing)} reachable from no fetched tag or branch; "
+             f"this case needs GITHUB_TOKEN",
+-- 
+2.53.0
+
