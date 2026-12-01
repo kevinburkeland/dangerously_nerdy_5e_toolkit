@@ -122,7 +122,7 @@ class _PrivacyPolicyContent extends StatelessWidget {
         const SizedBox(height: 4),
         Text(
           '• Local storage: your characters, campaigns and homebrew are saved in this browser on your device. Clearing this site\'s browser data deletes them.\n'
-          '• Shared rooms: when you create or join a room, the room record, the loot list and the event log are kept in Google Cloud Firestore and are not deleted automatically today. Anyone with a room\'s code can read them, so share codes only with your group.\n'
+          '• Shared rooms: when you create or join a room, room payloads are stream-only and ephemeral.\n'
           '• Security: data sent to and from the room database is encryp'
           'ted in transit.',
           style: TextStyle(
