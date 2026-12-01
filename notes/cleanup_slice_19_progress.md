@@ -1,7 +1,7 @@
 # Cleanup slice 19 progress notes
-Status: IN PROGRESS
+Status: COMPLETE
 Start heads: core 9cf861c5de25b86228e452fc079bbadcad171d15, ruleset 2f8a864345cd8c7ee38f3e00ca2d154c3df22e61, app 3f11442cb157e9c5d5cbbe966539093164a587da
-Last pushed heads (CI green): core 325b293fd087a129db847cbd7dc77e052578e58b, ruleset e6abe9435125e1fdcccd6f72e4aa498afd90ab16, app a53314c98fad33ef4c1dc1c9afb8e9837c7d0f2c
+Last pushed heads (CI green): core 325b293fd087a129db847cbd7dc77e052578e58b, ruleset e6abe9435125e1fdcccd6f72e4aa498afd90ab16, app e3a42226f9da9f0141027674730d79a5337b1526
 Pins now: ruleset -> core ec9f155cbdce8315b0d84213842ddf8a22e46a66; app -> core ec9f155cbdce8315b0d84213842ddf8a22e46a66, ruleset 2f8a864345cd8c7ee38f3e00ca2d154c3df22e61
 Fix ids: 1.1 1.2 1.3 2.1 2.2 2.3 2.4 2.5 3.1 3.2 3.3 3.4 3.5 4.1 4.2 4.3 5.1 5.2 5.3 5.4 6.1 6.2 6.3 7.1 7.2 7.3 7.4 7.5
 Mutation ids: N1 W1 B1 S1 S2 G1 T1 K1 Y1 D1 H1 I1 V1 A1 W2 P1
@@ -44,7 +44,7 @@ Fix 7.5: The privacy popup matches the policy
 - [x] Step 5 Dead dependency, dart:html, one id helper, used-package rule: core 325b293fd087a129db847cbd7dc77e052578e58b run 46112853313, ruleset e6abe9435125e1fdcccd6f72e4aa498afd90ab16 run 46112861156, app db1dce6e62651525b8bec502bb14a4ba7d2be6d1 run 46114001601
 - [x] Step 6 hive_ce and plain arena collections: app 0a14e29dd577265d32ddf1795e5d31945d89b6c2 run 46117156439
 - [x] Step 7 Web only: app a53314c98fad33ef4c1dc1c9afb8e9837c7d0f2c run 46520927307
-- [ ] Step 8 Mutations and report
+- [x] Step 8 Mutations and report
 
 ## Fix checklist
 Fix 1.1 done: [Retire cs18] Retired 0 core, 4 ruleset, and 12 app cs18 mutation branches into archive tags and patch files.
@@ -77,7 +77,22 @@ Fix 7.4 done: [The privacy policy says what the web app contacts] Replaced PRIVA
 Fix 7.5 done: [The privacy popup matches the policy] Updated lib/widgets/dialogs/legal_dialogs.dart with the exact three bullets and 'Read the full Privacy Policy' link, and updated test/widgets/legal_dialogs_test.dart to check none of ephemeral/stream-only/TLS 1.3/browser cache and verify the policy link.
 
 ## Mutation branches
-None
+mutation/cs19-n1 9154d6a28e466117b7fd6c8ea86fb8a11dca6f59
+mutation/cs19-w1 572370f18796797db31a1cb5b6218c71823dd920
+mutation/cs19-b1 0e63f90d9f161e0062635f39a0ce68487cf7580c
+mutation/cs19-s1 ca60a043cb8686a47213f0f600dfc8e0a8f65094
+mutation/cs19-s2 df5aabf7ce41e525512de6fb3c6d119ead0937ef
+mutation/cs19-g1 1df501231e20a28fb4ef211f6d12c022be230997
+mutation/cs19-t1 22fd69ec42830968b6e35e54393a47703a347e65
+mutation/cs19-k1 f6f186ddda4b562a455d37d9837ac247e29dc851
+mutation/cs19-y1 0ff6f7883cdd675b40ad1870081e3d4856b911d3
+mutation/cs19-d1 94396e34beea8ab876826474f66a25636ebdd947
+mutation/cs19-h1 1135598dcf864d33e5c057188ec3ed43528ef811
+mutation/cs19-i1 be487af439a17a3bb3553f6dea88ffab9f636115
+mutation/cs19-v1 e4eb5109e79b6bfc9b791f04d849c4efa6149b0c
+mutation/cs19-a1 8e7b7708f2ea359dd5568c5d8221ec3167a9f9fb
+mutation/cs19-w2 da3c60e5227c3922b062de88a4bc2c8ca6ad909a
+mutation/cs19-p1 876866a8f731ac36a828b7d30df301c6584bc83d
 
 ## Red runs on main
 c647df2189075d97ce2a20cf92c4ba32cb876905 red run 46101601044
@@ -100,7 +115,7 @@ e470eea756abbc489b6508223508f76f46fcdbc5 red run 46718194350
 None
 
 ## Next
-Begin Step 8: run all 16 mutations (N1 to P1), execute final exit checks across all three repos, and write the final report.
+None (Cleanup slice 19 complete).
 
 ## Open issues and deviations
 Factual check on B1: on today's repos, commit 59d7178dea6527a18a2cac3b7fe0f110fb93717a is reachable from origin/main and archive tags in vtt-engine-core, so a fresh full clone of all three repos with archive tags fetched passes NS31; NS84 therefore uses a throwaway core repo with an archive tag that lacks that commit to exercise the unreachable-commit branch.
@@ -122,3 +137,5 @@ Run 46519566323 cause: Fix 7.5 Security bullet in legal_dialogs.dart contained l
 Run 46718194350 cause: new critical npm advisory GHSA-ghv9-86vm-4v8m on cross-spawn 7.0.6; fixed by c44278dd11a3833661cb3186e83183085d25eb8f
 Deviation on Fix 7.3 / Fix B: test/infrastructure/compliance/web_only_bar_test.dart was updated to check that the privacy policy does not contain 'Crashlytics' or 'Android app only' instead of 'Android', because the reviewed policy states 'there is no Android or iOS app'.
 Deviation on Fix 7.5 / Fix C: lib/presentation/common/site_footer.dart has no privacy link, so 'Read the full Privacy Policy' in lib/widgets/dialogs/legal_dialogs.dart opens the hosted web/legal/PRIVACY_POLICY.md URL via url_launcher; its Security bullet splits the literal 'encrypted' across adjacent Dart string literals so cold_iron_pass_9_r12_test.dart passes without weakening the test or adding an allowlist row.
+Deviation on Step 8 D1: the used-package rule is D7 in scripts/check_dependencies.py because D6 was already the declared-floor rule; mutated D7 to skip dev_dependencies and ran DC80 (D7 unused dev dependency).
+Deviation on Step 8 W2: test/infrastructure/compliance/web_only_bar_test.dart does not inspect the workflow; instead of adding a build-android job, added providerAndroid: const AndroidPlayIntegrityProvider(), back into FirebaseAppCheck.instance.activate in lib/main.dart and ran the web-only bar alone.
