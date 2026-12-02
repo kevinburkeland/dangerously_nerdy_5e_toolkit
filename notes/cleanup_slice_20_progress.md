@@ -1,8 +1,8 @@
 # Cleanup slice 20 progress notes
 Status: IN PROGRESS
 Start heads: core 325b293fd087a129db847cbd7dc77e052578e58b, ruleset e6abe9435125e1fdcccd6f72e4aa498afd90ab16, app 310438e6f9ae002522c5167dbab66eeaecbafe9d
-Last pushed heads (CI green): core 68c0f5c77e5eb47990296d7f99b2f7b70ec58e60, ruleset 6fc6746f65b327a55ea153ae6100d033d434ed61, app bc64f0959fc7b14e5603c282f8e855c4a4039184
-Pins now: ruleset -> core ec9f155cbdce8315b0d84213842ddf8a22e46a66; app -> core ec9f155cbdce8315b0d84213842ddf8a22e46a66, ruleset 6fc6746f65b327a55ea153ae6100d033d434ed61
+Last pushed heads (CI green): core 68c0f5c77e5eb47990296d7f99b2f7b70ec58e60, ruleset 1d2b36b81b290f7f1f038e1a80a05327e35343a5, app bc64f0959fc7b14e5603c282f8e855c4a4039184
+Pins now: ruleset -> core ec9f155cbdce8315b0d84213842ddf8a22e46a66; app -> core ec9f155cbdce8315b0d84213842ddf8a22e46a66, ruleset 1d2b36b81b290f7f1f038e1a80a05327e35343a5
 Fix ids: 1.1 1.2 1.3 2.1 2.2 2.3 2.4 3.1 3.2 3.3 4.1 4.2 5.1 5.2 5.3 6.1 6.2 6.3 6.4 7.1 7.2 7.3 7.4 8.1 8.2 8.3 8.4
 Mutation ids: N1 N2 N3 R1 K1 S1 C1 A1 G1 M1 D1 D2 B1 P1 E1 L1 L2 O1
 
@@ -40,7 +40,7 @@ Fix 8.4: Docs, generated maps and old paths in frozen files
 - [x] Step 2 A steady notes check and the popup wording: app f37acab3218ea1598be7fd9245933fb204827a32 run 46777543152
 - [x] Step 3 Record the character rules before the move: app 83ec47b19981bcf1c237fda6514925909617403d run 46783368436
 - [x] Step 4 Catalog lookups and SkillTraitResolver in the ruleset: ruleset 6fc6746f65b327a55ea153ae6100d033d434ed61 run 46975304177, app bc64f0959fc7b14e5603c282f8e855c4a4039184 run 46979896901
-- [ ] Step 5 Character creation and actions in the ruleset
+- [ ] Step 5 Character creation and actions in the ruleset: ruleset 1d2b36b81b290f7f1f038e1a80a05327e35343a5 run 46984694130
 - [ ] Step 6 One module and unknown facts stay unknown
 - [ ] Step 7 Folder move part 1
 - [ ] Step 8 Folder move part 2
@@ -59,6 +59,9 @@ Fix 3.2 done: [Trait and proficiency answers are recorded before the move] Recor
 Fix 3.3 done: [Character actions are recorded before the move] Recorded 300 leveled characters across all 6 action lists in test/fixtures/character_rules/character_actions.json with test/services/rules/character_actions_guard_test.dart
 Fix 4.1 done: [The catalog answers what the moving rules ask] Added typed views and lookups to Dnd5eCatalog in vtt-ruleset-dnd5e (dnd5e_catalog.dart), implemented them in AppDnd5eCatalog (dnd5e_ruleset_catalog.dart) with dnd5e_catalog_contract_test.dart, and added FakeDnd5eCatalog in the ruleset
 Fix 4.2 done: [SkillTraitResolver moves to the ruleset] Moved SkillTraitResolver to vtt-ruleset-dnd5e (skill_trait_resolver.dart) with getInnateSpeciesSpellsWithDiagnostics returning skipped malformed grants, deleted app skill_trait_resolver.dart, and logged skipped grants in CharacterFactory
+Fix 5.1 done: [One character creation path, in the ruleset] Moved Dnd5eCharacterFactory (single creation path) to vtt-ruleset-dnd5e (1d2b36b81b290f7f1f038e1a80a05327e35343a5), added app CharacterCreationRequest mapper, and deleted app character_factory.dart
+Fix 5.2 done: [Character actions resolve in the ruleset without the sheet controller] Moved CharacterActionsResolver (split under 1,500 lines) and action_economy_models.dart to vtt-ruleset-dnd5e without CharacterSheetController, and deleted app character_actions_resolver.dart
+Fix 5.3 done: [Moved rules stay moved] Added test/infrastructure/compliance/character_rules_ownership_bar_test.dart (failed on Step 4 lib/, passed after Step 5 move)
 
 ## Mutation branches
 None
@@ -73,12 +76,14 @@ ef10563b51ecef173d20e07651d53b99a8a72e79 red run 46782018075
 0114d89af3d092381a9beffa374f55aa604d4ce1 cancelled run 46981133452
 f0a808ff343312236a98f0c820e437d240b45768 red run 46981322754
 8c8a47f27b706b4a3da71ea9739b3da35649b643 red run 46982711347
+7c590691feb97cf9fc30c32d91f87e8721933306 cancelled run 46984152515
+0666f1719cd7477d6cf959b0313872c6ad769ad7 red run 46984174515
 
 ## Resets
 None
 
 ## Next
-Begin Step 5 by moving CharacterFactory (single creation path) and CharacterActionsResolver (split under 1,500 lines, without CharacterSheetController) to vtt-ruleset-dnd5e, adding the Fix 5.3 source bar, and deleting the old app files.
+Begin Step 6: collapse Dnd5e2014Module/Dnd5e2024Module into one Dnd5eRulesetModule, add ADR 0007-one-ruleset-module.md, and ensure unknown character/monster facts stay null.
 
 ## Open issues and deviations
 Run 46760589449 cause: npm audit reported newly published N2 vulnerabilities (tar, websocket-driver, ws) in firestore_rules_test; fixed by dfa15664cce57b815de0930f12d0039938b9a680
@@ -89,6 +94,11 @@ Run 46977234615 cause: codebase_map.md, big_file_ratchet_test.dart (1665 -> 1664
 Run 46978492944 cause: notes/cleanup_slice_20_progress.md did not yet disclose red 46977234615; fixed by 9a2f990e33a3169033120a8702d17599d79027b7
 Run 46981133452 cause: cancelled by push of f0a808ff343312236a98f0c820e437d240b45768; fixed by f0a808ff343312236a98f0c820e437d240b45768
 Run 46981322754 cause: notes/cleanup_slice_20_progress.md did not yet disclose cancelled 46981133452; fixed by 5df51dc86ad586db1d201239131fc3db627546a2
+Run 46982711347 cause: notes/cleanup_slice_20_progress.md named vtt-ruleset-dnd5e's skill_trait_resolver.dart with an app-relative path, failing DT2; fixed by 0666f1719cd7477d6cf959b0313872c6ad769ad7
+Run 46984152515 cause: cancelled by push of 0666f1719cd7477d6cf959b0313872c6ad769ad7; fixed by 0666f1719cd7477d6cf959b0313872c6ad769ad7
+Run 46984174515 cause: notes/cleanup_slice_20_progress.md did not yet disclose red 46982711347 cause line; fixed by a256ff94b39ef9fd1048250524d103b7d68908f2
+Run 46984152515 cause: cancelled by push of 0666f1719cd7477d6cf959b0313872c6ad769ad7; fixed by 0666f1719cd7477d6cf959b0313872c6ad769ad7
+Run 46984174515 cause: notes/cleanup_slice_20_progress.md did not yet disclose red 46982711347 cause line and cancelled 46984152515; fixed by a256ff94b39ef9fd1048250524d103b7d68908f2
 Added N4 override and dependency_exceptions.tsv row for tar 8.0.4 (beyond the four existing N4 rows) to eliminate the newly published high-severity tar N2 vulnerability (GHSA-25mm-r35j-6hgm) rather than leaving a vulnerable tar 7.x installed.
 Slice 19 failed attempts not disclosed there (HTTP 502 in the notes check): e3a42226f9da9f0141027674730d79a5337b1526 (46719730817 attempts 1-5), 310438e6f9ae002522c5167dbab66eeaecbafe9d (46729991391 attempt 1), e470eea756abbc489b6508223508f76f46fcdbc5 (46698934194 attempt 1).
 Pre-slice-20 notes files (including cleanup_slice_12_progress.md which had an undisclosed failed attempt on 2585841c44ebffc67edd723f152fff492a3679e0, id 44354222017) are exempted via is_frozen_for_failed_attempts alongside FROZEN_FAILED_ATTEMPTS_NOTES containing cleanup_slice_19_progress.md, matching the rule "This rule applies to cleanup_slice_20_progress.md and later notes files only."
