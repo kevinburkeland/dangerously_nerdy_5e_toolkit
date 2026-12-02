@@ -1,0 +1,1930 @@
+{
+  "2014_feat_grappler": {
+    "armor": [],
+    "tools": [],
+    "weapons": []
+  },
+  "2014_skills_acolyte_barbarian": {
+    "armor": [
+      "Light Armor",
+      "Medium Armor",
+      "Shields"
+    ],
+    "resolveSkills": {
+      "availableSkillPool": [
+        "acrobatics",
+        "animalHandling",
+        "deception",
+        "history",
+        "intimidation",
+        "investigation",
+        "medicine",
+        "nature",
+        "performance",
+        "persuasion",
+        "sleightOfHand"
+      ],
+      "collidingSkills": [
+        "perception",
+        "insight"
+      ],
+      "compensatoryPicksEarned": 2,
+      "grantedSkills": {
+        "arcana": "Compensatory Choice (RAW Fallback)",
+        "athletics": "Class: BARBARIAN",
+        "insight": "Background: Acolyte",
+        "perception": "Species: Bonus Skill Choice",
+        "religion": "Background: Acolyte",
+        "stealth": "Class: BARBARIAN",
+        "survival": "Compensatory Choice (RAW Fallback)"
+      },
+      "resolvedProficiencies": {
+        "arcana": "proficient",
+        "athletics": "proficient",
+        "insight": "proficient",
+        "perception": "proficient",
+        "religion": "proficient",
+        "stealth": "proficient",
+        "survival": "proficient"
+      }
+    },
+    "tools": [
+      "Brewer's Supplies",
+      "Calligrapher's Supplies"
+    ],
+    "weapons": [
+      "Martial Weapons",
+      "Simple Weapons"
+    ]
+  },
+  "2014_skills_acolyte_bard": {
+    "armor": [
+      "Light Armor"
+    ],
+    "resolveSkills": {
+      "availableSkillPool": [
+        "acrobatics",
+        "animalHandling",
+        "deception",
+        "history",
+        "intimidation",
+        "investigation",
+        "medicine",
+        "nature",
+        "performance",
+        "persuasion",
+        "sleightOfHand"
+      ],
+      "collidingSkills": [
+        "perception",
+        "insight"
+      ],
+      "compensatoryPicksEarned": 2,
+      "grantedSkills": {
+        "arcana": "Compensatory Choice (RAW Fallback)",
+        "athletics": "Class: BARD",
+        "insight": "Background: Acolyte",
+        "perception": "Species: Bonus Skill Choice",
+        "religion": "Background: Acolyte",
+        "stealth": "Class: BARD",
+        "survival": "Compensatory Choice (RAW Fallback)"
+      },
+      "resolvedProficiencies": {
+        "arcana": "proficient",
+        "athletics": "proficient",
+        "insight": "proficient",
+        "perception": "proficient",
+        "religion": "proficient",
+        "stealth": "proficient",
+        "survival": "proficient"
+      }
+    },
+    "tools": [
+      "Brewer's Supplies",
+      "Calligrapher's Supplies"
+    ],
+    "weapons": [
+      "Hand Crossbows",
+      "Longswords",
+      "Rapiers",
+      "Shortswords",
+      "Simple Weapons"
+    ]
+  },
+  "2014_skills_acolyte_cleric": {
+    "armor": [
+      "Light Armor",
+      "Medium Armor",
+      "Shields"
+    ],
+    "resolveSkills": {
+      "availableSkillPool": [
+        "acrobatics",
+        "animalHandling",
+        "deception",
+        "history",
+        "intimidation",
+        "investigation",
+        "medicine",
+        "nature",
+        "performance",
+        "persuasion",
+        "sleightOfHand"
+      ],
+      "collidingSkills": [
+        "perception",
+        "insight"
+      ],
+      "compensatoryPicksEarned": 2,
+      "grantedSkills": {
+        "arcana": "Compensatory Choice (RAW Fallback)",
+        "athletics": "Class: CLERIC",
+        "insight": "Background: Acolyte",
+        "perception": "Species: Bonus Skill Choice",
+        "religion": "Background: Acolyte",
+        "stealth": "Class: CLERIC",
+        "survival": "Compensatory Choice (RAW Fallback)"
+      },
+      "resolvedProficiencies": {
+        "arcana": "proficient",
+        "athletics": "proficient",
+        "insight": "proficient",
+        "perception": "proficient",
+        "religion": "proficient",
+        "stealth": "proficient",
+        "survival": "proficient"
+      }
+    },
+    "tools": [
+      "Brewer's Supplies",
+      "Calligrapher's Supplies"
+    ],
+    "weapons": [
+      "Simple Weapons"
+    ]
+  },
+  "2014_skills_acolyte_druid": {
+    "armor": [
+      "Light Armor",
+      "Medium Armor",
+      "Shields"
+    ],
+    "resolveSkills": {
+      "availableSkillPool": [
+        "acrobatics",
+        "animalHandling",
+        "deception",
+        "history",
+        "intimidation",
+        "investigation",
+        "medicine",
+        "nature",
+        "performance",
+        "persuasion",
+        "sleightOfHand"
+      ],
+      "collidingSkills": [
+        "perception",
+        "insight"
+      ],
+      "compensatoryPicksEarned": 2,
+      "grantedSkills": {
+        "arcana": "Compensatory Choice (RAW Fallback)",
+        "athletics": "Class: DRUID",
+        "insight": "Background: Acolyte",
+        "perception": "Species: Bonus Skill Choice",
+        "religion": "Background: Acolyte",
+        "stealth": "Class: DRUID",
+        "survival": "Compensatory Choice (RAW Fallback)"
+      },
+      "resolvedProficiencies": {
+        "arcana": "proficient",
+        "athletics": "proficient",
+        "insight": "proficient",
+        "perception": "proficient",
+        "religion": "proficient",
+        "stealth": "proficient",
+        "survival": "proficient"
+      }
+    },
+    "tools": [
+      "Brewer's Supplies",
+      "Herbalism Kit",
+      "Calligrapher's Supplies"
+    ],
+    "weapons": [
+      "Clubs",
+      "Daggers",
+      "Darts",
+      "Javelins",
+      "Maces",
+      "Quarterstaffs",
+      "Scimitars",
+      "Sickles",
+      "Slings",
+      "Spears"
+    ]
+  },
+  "2014_skills_acolyte_fighter": {
+    "armor": [
+      "Shields",
+      "All Armor"
+    ],
+    "resolveSkills": {
+      "availableSkillPool": [
+        "acrobatics",
+        "animalHandling",
+        "deception",
+        "history",
+        "intimidation",
+        "investigation",
+        "medicine",
+        "nature",
+        "performance",
+        "persuasion",
+        "sleightOfHand"
+      ],
+      "collidingSkills": [
+        "perception",
+        "insight"
+      ],
+      "compensatoryPicksEarned": 2,
+      "grantedSkills": {
+        "arcana": "Compensatory Choice (RAW Fallback)",
+        "athletics": "Class: FIGHTER",
+        "insight": "Background: Acolyte",
+        "perception": "Species: Bonus Skill Choice",
+        "religion": "Background: Acolyte",
+        "stealth": "Class: FIGHTER",
+        "survival": "Compensatory Choice (RAW Fallback)"
+      },
+      "resolvedProficiencies": {
+        "arcana": "proficient",
+        "athletics": "proficient",
+        "insight": "proficient",
+        "perception": "proficient",
+        "religion": "proficient",
+        "stealth": "proficient",
+        "survival": "proficient"
+      }
+    },
+    "tools": [
+      "Brewer's Supplies",
+      "Calligrapher's Supplies"
+    ],
+    "weapons": [
+      "Martial Weapons",
+      "Simple Weapons"
+    ]
+  },
+  "2014_skills_acolyte_monk": {
+    "armor": [],
+    "resolveSkills": {
+      "availableSkillPool": [
+        "acrobatics",
+        "animalHandling",
+        "deception",
+        "history",
+        "intimidation",
+        "investigation",
+        "medicine",
+        "nature",
+        "performance",
+        "persuasion",
+        "sleightOfHand"
+      ],
+      "collidingSkills": [
+        "perception",
+        "insight"
+      ],
+      "compensatoryPicksEarned": 2,
+      "grantedSkills": {
+        "arcana": "Compensatory Choice (RAW Fallback)",
+        "athletics": "Class: MONK",
+        "insight": "Background: Acolyte",
+        "perception": "Species: Bonus Skill Choice",
+        "religion": "Background: Acolyte",
+        "stealth": "Class: MONK",
+        "survival": "Compensatory Choice (RAW Fallback)"
+      },
+      "resolvedProficiencies": {
+        "arcana": "proficient",
+        "athletics": "proficient",
+        "insight": "proficient",
+        "perception": "proficient",
+        "religion": "proficient",
+        "stealth": "proficient",
+        "survival": "proficient"
+      }
+    },
+    "tools": [
+      "Brewer's Supplies",
+      "Calligrapher's Supplies"
+    ],
+    "weapons": [
+      "Shortswords",
+      "Simple Weapons"
+    ]
+  },
+  "2014_skills_acolyte_paladin": {
+    "armor": [
+      "Shields",
+      "All Armor"
+    ],
+    "resolveSkills": {
+      "availableSkillPool": [
+        "acrobatics",
+        "animalHandling",
+        "deception",
+        "history",
+        "intimidation",
+        "investigation",
+        "medicine",
+        "nature",
+        "performance",
+        "persuasion",
+        "sleightOfHand"
+      ],
+      "collidingSkills": [
+        "perception",
+        "insight"
+      ],
+      "compensatoryPicksEarned": 2,
+      "grantedSkills": {
+        "arcana": "Compensatory Choice (RAW Fallback)",
+        "athletics": "Class: PALADIN",
+        "insight": "Background: Acolyte",
+        "perception": "Species: Bonus Skill Choice",
+        "religion": "Background: Acolyte",
+        "stealth": "Class: PALADIN",
+        "survival": "Compensatory Choice (RAW Fallback)"
+      },
+      "resolvedProficiencies": {
+        "arcana": "proficient",
+        "athletics": "proficient",
+        "insight": "proficient",
+        "perception": "proficient",
+        "religion": "proficient",
+        "stealth": "proficient",
+        "survival": "proficient"
+      }
+    },
+    "tools": [
+      "Brewer's Supplies",
+      "Calligrapher's Supplies"
+    ],
+    "weapons": [
+      "Martial Weapons",
+      "Simple Weapons"
+    ]
+  },
+  "2014_skills_acolyte_ranger": {
+    "armor": [
+      "Light Armor",
+      "Medium Armor",
+      "Shields"
+    ],
+    "resolveSkills": {
+      "availableSkillPool": [
+        "acrobatics",
+        "animalHandling",
+        "deception",
+        "history",
+        "intimidation",
+        "investigation",
+        "medicine",
+        "nature",
+        "performance",
+        "persuasion",
+        "sleightOfHand"
+      ],
+      "collidingSkills": [
+        "perception",
+        "insight"
+      ],
+      "compensatoryPicksEarned": 2,
+      "grantedSkills": {
+        "arcana": "Compensatory Choice (RAW Fallback)",
+        "athletics": "Class: RANGER",
+        "insight": "Background: Acolyte",
+        "perception": "Species: Bonus Skill Choice",
+        "religion": "Background: Acolyte",
+        "stealth": "Class: RANGER",
+        "survival": "Compensatory Choice (RAW Fallback)"
+      },
+      "resolvedProficiencies": {
+        "arcana": "proficient",
+        "athletics": "proficient",
+        "insight": "proficient",
+        "perception": "proficient",
+        "religion": "proficient",
+        "stealth": "proficient",
+        "survival": "proficient"
+      }
+    },
+    "tools": [
+      "Brewer's Supplies",
+      "Calligrapher's Supplies"
+    ],
+    "weapons": [
+      "Martial Weapons",
+      "Simple Weapons"
+    ]
+  },
+  "2014_skills_acolyte_rogue": {
+    "armor": [
+      "Light Armor"
+    ],
+    "resolveSkills": {
+      "availableSkillPool": [
+        "acrobatics",
+        "animalHandling",
+        "deception",
+        "history",
+        "intimidation",
+        "investigation",
+        "medicine",
+        "nature",
+        "performance",
+        "persuasion",
+        "sleightOfHand"
+      ],
+      "collidingSkills": [
+        "perception",
+        "insight"
+      ],
+      "compensatoryPicksEarned": 2,
+      "grantedSkills": {
+        "arcana": "Compensatory Choice (RAW Fallback)",
+        "athletics": "Class: ROGUE",
+        "insight": "Background: Acolyte",
+        "perception": "Species: Bonus Skill Choice",
+        "religion": "Background: Acolyte",
+        "stealth": "Class: ROGUE",
+        "survival": "Compensatory Choice (RAW Fallback)"
+      },
+      "resolvedProficiencies": {
+        "arcana": "proficient",
+        "athletics": "proficient",
+        "insight": "proficient",
+        "perception": "proficient",
+        "religion": "proficient",
+        "stealth": "proficient",
+        "survival": "proficient"
+      }
+    },
+    "tools": [
+      "Brewer's Supplies",
+      "Thieves' Tools",
+      "Calligrapher's Supplies"
+    ],
+    "weapons": [
+      "Hand Crossbows",
+      "Longswords",
+      "Rapiers",
+      "Shortswords",
+      "Simple Weapons"
+    ]
+  },
+  "2014_skills_acolyte_sorcerer": {
+    "armor": [],
+    "resolveSkills": {
+      "availableSkillPool": [
+        "acrobatics",
+        "animalHandling",
+        "deception",
+        "history",
+        "intimidation",
+        "investigation",
+        "medicine",
+        "nature",
+        "performance",
+        "persuasion",
+        "sleightOfHand"
+      ],
+      "collidingSkills": [
+        "perception",
+        "insight"
+      ],
+      "compensatoryPicksEarned": 2,
+      "grantedSkills": {
+        "arcana": "Compensatory Choice (RAW Fallback)",
+        "athletics": "Class: SORCERER",
+        "insight": "Background: Acolyte",
+        "perception": "Species: Bonus Skill Choice",
+        "religion": "Background: Acolyte",
+        "stealth": "Class: SORCERER",
+        "survival": "Compensatory Choice (RAW Fallback)"
+      },
+      "resolvedProficiencies": {
+        "arcana": "proficient",
+        "athletics": "proficient",
+        "insight": "proficient",
+        "perception": "proficient",
+        "religion": "proficient",
+        "stealth": "proficient",
+        "survival": "proficient"
+      }
+    },
+    "tools": [
+      "Brewer's Supplies",
+      "Calligrapher's Supplies"
+    ],
+    "weapons": [
+      "Daggers",
+      "Darts",
+      "Light Crossbows",
+      "Quarterstaffs",
+      "Slings"
+    ]
+  },
+  "2014_skills_acolyte_warlock": {
+    "armor": [
+      "Light Armor"
+    ],
+    "resolveSkills": {
+      "availableSkillPool": [
+        "acrobatics",
+        "animalHandling",
+        "deception",
+        "history",
+        "intimidation",
+        "investigation",
+        "medicine",
+        "nature",
+        "performance",
+        "persuasion",
+        "sleightOfHand"
+      ],
+      "collidingSkills": [
+        "perception",
+        "insight"
+      ],
+      "compensatoryPicksEarned": 2,
+      "grantedSkills": {
+        "arcana": "Compensatory Choice (RAW Fallback)",
+        "athletics": "Class: WARLOCK",
+        "insight": "Background: Acolyte",
+        "perception": "Species: Bonus Skill Choice",
+        "religion": "Background: Acolyte",
+        "stealth": "Class: WARLOCK",
+        "survival": "Compensatory Choice (RAW Fallback)"
+      },
+      "resolvedProficiencies": {
+        "arcana": "proficient",
+        "athletics": "proficient",
+        "insight": "proficient",
+        "perception": "proficient",
+        "religion": "proficient",
+        "stealth": "proficient",
+        "survival": "proficient"
+      }
+    },
+    "tools": [
+      "Brewer's Supplies",
+      "Calligrapher's Supplies"
+    ],
+    "weapons": [
+      "Simple Weapons"
+    ]
+  },
+  "2014_skills_acolyte_wizard": {
+    "armor": [],
+    "resolveSkills": {
+      "availableSkillPool": [
+        "acrobatics",
+        "animalHandling",
+        "deception",
+        "history",
+        "intimidation",
+        "investigation",
+        "medicine",
+        "nature",
+        "performance",
+        "persuasion",
+        "sleightOfHand"
+      ],
+      "collidingSkills": [
+        "perception",
+        "insight"
+      ],
+      "compensatoryPicksEarned": 2,
+      "grantedSkills": {
+        "arcana": "Compensatory Choice (RAW Fallback)",
+        "athletics": "Class: WIZARD",
+        "insight": "Background: Acolyte",
+        "perception": "Species: Bonus Skill Choice",
+        "religion": "Background: Acolyte",
+        "stealth": "Class: WIZARD",
+        "survival": "Compensatory Choice (RAW Fallback)"
+      },
+      "resolvedProficiencies": {
+        "arcana": "proficient",
+        "athletics": "proficient",
+        "insight": "proficient",
+        "perception": "proficient",
+        "religion": "proficient",
+        "stealth": "proficient",
+        "survival": "proficient"
+      }
+    },
+    "tools": [
+      "Brewer's Supplies",
+      "Calligrapher's Supplies"
+    ],
+    "weapons": [
+      "Daggers",
+      "Darts",
+      "Light Crossbows",
+      "Quarterstaffs",
+      "Slings"
+    ]
+  },
+  "2014_sp_dragonborn": {
+    "armor": [],
+    "bonusSkillCount": 0,
+    "innateSpells": [],
+    "tools": [],
+    "traits": {
+      "baseSpeedFeet": 30,
+      "darkvisionFeet": 60,
+      "hpPerLevelBonus": 0,
+      "powerfulBuild": false
+    },
+    "weapons": []
+  },
+  "2014_sp_dwarf": {
+    "armor": [],
+    "bonusSkillCount": 0,
+    "innateSpells": [],
+    "tools": [],
+    "traits": {
+      "baseSpeedFeet": 30,
+      "darkvisionFeet": 60,
+      "hpPerLevelBonus": 0,
+      "powerfulBuild": false
+    },
+    "weapons": []
+  },
+  "2014_sp_elf": {
+    "armor": [],
+    "bonusSkillCount": 0,
+    "innateSpells": [],
+    "tools": [],
+    "traits": {
+      "baseSpeedFeet": 30,
+      "darkvisionFeet": 60,
+      "hpPerLevelBonus": 0,
+      "powerfulBuild": false
+    },
+    "weapons": []
+  },
+  "2014_sp_gnome": {
+    "armor": [],
+    "bonusSkillCount": 0,
+    "innateSpells": [],
+    "tools": [],
+    "traits": {
+      "baseSpeedFeet": 30,
+      "darkvisionFeet": 60,
+      "hpPerLevelBonus": 0,
+      "powerfulBuild": false
+    },
+    "weapons": []
+  },
+  "2014_sp_half-elf": {
+    "armor": [],
+    "bonusSkillCount": 2,
+    "innateSpells": [],
+    "tools": [],
+    "traits": {
+      "baseSpeedFeet": 30,
+      "darkvisionFeet": 60,
+      "hpPerLevelBonus": 0,
+      "powerfulBuild": false
+    },
+    "weapons": []
+  },
+  "2014_sp_half-orc": {
+    "armor": [],
+    "bonusSkillCount": 0,
+    "innateSpells": [],
+    "tools": [],
+    "traits": {
+      "baseSpeedFeet": 30,
+      "darkvisionFeet": 60,
+      "hpPerLevelBonus": 0,
+      "powerfulBuild": false
+    },
+    "weapons": []
+  },
+  "2014_sp_halfling": {
+    "armor": [],
+    "bonusSkillCount": 0,
+    "innateSpells": [],
+    "tools": [],
+    "traits": {
+      "baseSpeedFeet": 30,
+      "darkvisionFeet": 0,
+      "hpPerLevelBonus": 0,
+      "powerfulBuild": false
+    },
+    "weapons": []
+  },
+  "2014_sp_human": {
+    "armor": [],
+    "bonusSkillCount": 0,
+    "innateSpells": [],
+    "tools": [],
+    "traits": {
+      "baseSpeedFeet": 30,
+      "darkvisionFeet": 0,
+      "hpPerLevelBonus": 0,
+      "powerfulBuild": false
+    },
+    "weapons": []
+  },
+  "2014_sp_human-variant": {
+    "armor": [],
+    "bonusSkillCount": 1,
+    "innateSpells": [],
+    "tools": [],
+    "traits": {
+      "baseSpeedFeet": 30,
+      "darkvisionFeet": 0,
+      "hpPerLevelBonus": 0,
+      "powerfulBuild": false
+    },
+    "weapons": []
+  },
+  "2014_sp_tiefling": {
+    "armor": [],
+    "bonusSkillCount": 0,
+    "innateSpells": [
+      {
+        "castingAbility": "Charisma",
+        "chargesPerLongRest": 0,
+        "isCantrip": true,
+        "minCharacterLevel": 1,
+        "spellName": "Thaumaturgy",
+        "spellSlug": "thaumaturgy"
+      },
+      {
+        "castingAbility": "Charisma",
+        "chargesPerLongRest": 1,
+        "isCantrip": false,
+        "minCharacterLevel": 3,
+        "spellName": "Hellish Rebuke",
+        "spellSlug": "hellish-rebuke"
+      },
+      {
+        "castingAbility": "Charisma",
+        "chargesPerLongRest": 1,
+        "isCantrip": false,
+        "minCharacterLevel": 5,
+        "spellName": "Darkness",
+        "spellSlug": "darkness"
+      }
+    ],
+    "tools": [],
+    "traits": {
+      "baseSpeedFeet": 30,
+      "darkvisionFeet": 60,
+      "hpPerLevelBonus": 0,
+      "powerfulBuild": false
+    },
+    "weapons": []
+  },
+  "2014_sub_dwarf_hill-dwarf": {
+    "armor": [],
+    "innateSpells": [],
+    "tools": [],
+    "traits": {
+      "baseSpeedFeet": 30,
+      "darkvisionFeet": 60,
+      "hpPerLevelBonus": 1,
+      "powerfulBuild": false
+    },
+    "weapons": []
+  },
+  "2014_sub_dwarf_mountain-dwarf": {
+    "armor": [],
+    "innateSpells": [],
+    "tools": [],
+    "traits": {
+      "baseSpeedFeet": 30,
+      "darkvisionFeet": 60,
+      "hpPerLevelBonus": 0,
+      "powerfulBuild": false
+    },
+    "weapons": []
+  },
+  "2014_sub_elf_drow": {
+    "armor": [],
+    "innateSpells": [
+      {
+        "castingAbility": "Charisma",
+        "chargesPerLongRest": 0,
+        "isCantrip": true,
+        "minCharacterLevel": 1,
+        "spellName": "Dancing Lights",
+        "spellSlug": "dancing-lights"
+      },
+      {
+        "castingAbility": "Charisma",
+        "chargesPerLongRest": 1,
+        "isCantrip": false,
+        "minCharacterLevel": 3,
+        "spellName": "Faerie Fire",
+        "spellSlug": "faerie-fire"
+      },
+      {
+        "castingAbility": "Charisma",
+        "chargesPerLongRest": 1,
+        "isCantrip": false,
+        "minCharacterLevel": 5,
+        "spellName": "Darkness",
+        "spellSlug": "darkness"
+      }
+    ],
+    "tools": [],
+    "traits": {
+      "baseSpeedFeet": 30,
+      "darkvisionFeet": 120,
+      "hpPerLevelBonus": 0,
+      "powerfulBuild": false
+    },
+    "weapons": []
+  },
+  "2014_sub_elf_high-elf": {
+    "armor": [],
+    "innateSpells": [],
+    "tools": [],
+    "traits": {
+      "baseSpeedFeet": 30,
+      "darkvisionFeet": 60,
+      "hpPerLevelBonus": 0,
+      "powerfulBuild": false
+    },
+    "weapons": []
+  },
+  "2014_sub_elf_wood-elf": {
+    "armor": [],
+    "innateSpells": [],
+    "tools": [],
+    "traits": {
+      "baseSpeedFeet": 35,
+      "darkvisionFeet": 60,
+      "hpPerLevelBonus": 0,
+      "powerfulBuild": false
+    },
+    "weapons": []
+  },
+  "2014_sub_gnome_forest-gnome": {
+    "armor": [],
+    "innateSpells": [
+      {
+        "castingAbility": "Charisma",
+        "chargesPerLongRest": 0,
+        "isCantrip": true,
+        "minCharacterLevel": 1,
+        "spellName": "Minor Illusion",
+        "spellSlug": "minor-illusion"
+      }
+    ],
+    "tools": [],
+    "traits": {
+      "baseSpeedFeet": 30,
+      "darkvisionFeet": 60,
+      "hpPerLevelBonus": 0,
+      "powerfulBuild": false
+    },
+    "weapons": []
+  },
+  "2014_sub_gnome_rock-gnome": {
+    "armor": [],
+    "innateSpells": [],
+    "tools": [],
+    "traits": {
+      "baseSpeedFeet": 30,
+      "darkvisionFeet": 60,
+      "hpPerLevelBonus": 0,
+      "powerfulBuild": false
+    },
+    "weapons": []
+  },
+  "2014_sub_halfling_lightfoot-halfling": {
+    "armor": [],
+    "innateSpells": [],
+    "tools": [],
+    "traits": {
+      "baseSpeedFeet": 30,
+      "darkvisionFeet": 0,
+      "hpPerLevelBonus": 0,
+      "powerfulBuild": false
+    },
+    "weapons": []
+  },
+  "2014_sub_halfling_stout-halfling": {
+    "armor": [],
+    "innateSpells": [],
+    "tools": [],
+    "traits": {
+      "baseSpeedFeet": 30,
+      "darkvisionFeet": 0,
+      "hpPerLevelBonus": 0,
+      "powerfulBuild": false
+    },
+    "weapons": []
+  },
+  "2024_feat_grappler": {
+    "armor": [],
+    "tools": [],
+    "weapons": []
+  },
+  "2024_skills_acolyte_barbarian": {
+    "armor": [
+      "Light Armor",
+      "Medium Armor",
+      "Shields"
+    ],
+    "resolveSkills": {
+      "availableSkillPool": [
+        "acrobatics",
+        "animalHandling",
+        "deception",
+        "history",
+        "intimidation",
+        "investigation",
+        "medicine",
+        "nature",
+        "performance",
+        "persuasion",
+        "sleightOfHand"
+      ],
+      "collidingSkills": [
+        "perception",
+        "insight"
+      ],
+      "compensatoryPicksEarned": 2,
+      "grantedSkills": {
+        "arcana": "Compensatory Choice (RAW Fallback)",
+        "athletics": "Class: BARBARIAN",
+        "insight": "Background: Acolyte",
+        "perception": "Species: Bonus Skill Choice",
+        "religion": "Background: Acolyte",
+        "stealth": "Class: BARBARIAN",
+        "survival": "Compensatory Choice (RAW Fallback)"
+      },
+      "resolvedProficiencies": {
+        "arcana": "proficient",
+        "athletics": "proficient",
+        "insight": "proficient",
+        "perception": "proficient",
+        "religion": "proficient",
+        "stealth": "proficient",
+        "survival": "proficient"
+      }
+    },
+    "tools": [
+      "Brewer's Supplies",
+      "Calligrapher's Supplies"
+    ],
+    "weapons": [
+      "Martial Weapons",
+      "Simple Weapons"
+    ]
+  },
+  "2024_skills_acolyte_bard": {
+    "armor": [
+      "Light Armor"
+    ],
+    "resolveSkills": {
+      "availableSkillPool": [
+        "acrobatics",
+        "animalHandling",
+        "deception",
+        "history",
+        "intimidation",
+        "investigation",
+        "medicine",
+        "nature",
+        "performance",
+        "persuasion",
+        "sleightOfHand"
+      ],
+      "collidingSkills": [
+        "perception",
+        "insight"
+      ],
+      "compensatoryPicksEarned": 2,
+      "grantedSkills": {
+        "arcana": "Compensatory Choice (RAW Fallback)",
+        "athletics": "Class: BARD",
+        "insight": "Background: Acolyte",
+        "perception": "Species: Bonus Skill Choice",
+        "religion": "Background: Acolyte",
+        "stealth": "Class: BARD",
+        "survival": "Compensatory Choice (RAW Fallback)"
+      },
+      "resolvedProficiencies": {
+        "arcana": "proficient",
+        "athletics": "proficient",
+        "insight": "proficient",
+        "perception": "proficient",
+        "religion": "proficient",
+        "stealth": "proficient",
+        "survival": "proficient"
+      }
+    },
+    "tools": [
+      "Brewer's Supplies",
+      "Calligrapher's Supplies"
+    ],
+    "weapons": [
+      "Hand Crossbows",
+      "Longswords",
+      "Rapiers",
+      "Shortswords",
+      "Simple Weapons"
+    ]
+  },
+  "2024_skills_acolyte_cleric": {
+    "armor": [
+      "Light Armor",
+      "Medium Armor",
+      "Shields"
+    ],
+    "resolveSkills": {
+      "availableSkillPool": [
+        "acrobatics",
+        "animalHandling",
+        "deception",
+        "history",
+        "intimidation",
+        "investigation",
+        "medicine",
+        "nature",
+        "performance",
+        "persuasion",
+        "sleightOfHand"
+      ],
+      "collidingSkills": [
+        "perception",
+        "insight"
+      ],
+      "compensatoryPicksEarned": 2,
+      "grantedSkills": {
+        "arcana": "Compensatory Choice (RAW Fallback)",
+        "athletics": "Class: CLERIC",
+        "insight": "Background: Acolyte",
+        "perception": "Species: Bonus Skill Choice",
+        "religion": "Background: Acolyte",
+        "stealth": "Class: CLERIC",
+        "survival": "Compensatory Choice (RAW Fallback)"
+      },
+      "resolvedProficiencies": {
+        "arcana": "proficient",
+        "athletics": "proficient",
+        "insight": "proficient",
+        "perception": "proficient",
+        "religion": "proficient",
+        "stealth": "proficient",
+        "survival": "proficient"
+      }
+    },
+    "tools": [
+      "Brewer's Supplies",
+      "Calligrapher's Supplies"
+    ],
+    "weapons": [
+      "Simple Weapons"
+    ]
+  },
+  "2024_skills_acolyte_druid": {
+    "armor": [
+      "Light Armor",
+      "Medium Armor",
+      "Shields"
+    ],
+    "resolveSkills": {
+      "availableSkillPool": [
+        "acrobatics",
+        "animalHandling",
+        "deception",
+        "history",
+        "intimidation",
+        "investigation",
+        "medicine",
+        "nature",
+        "performance",
+        "persuasion",
+        "sleightOfHand"
+      ],
+      "collidingSkills": [
+        "perception",
+        "insight"
+      ],
+      "compensatoryPicksEarned": 2,
+      "grantedSkills": {
+        "arcana": "Compensatory Choice (RAW Fallback)",
+        "athletics": "Class: DRUID",
+        "insight": "Background: Acolyte",
+        "perception": "Species: Bonus Skill Choice",
+        "religion": "Background: Acolyte",
+        "stealth": "Class: DRUID",
+        "survival": "Compensatory Choice (RAW Fallback)"
+      },
+      "resolvedProficiencies": {
+        "arcana": "proficient",
+        "athletics": "proficient",
+        "insight": "proficient",
+        "perception": "proficient",
+        "religion": "proficient",
+        "stealth": "proficient",
+        "survival": "proficient"
+      }
+    },
+    "tools": [
+      "Brewer's Supplies",
+      "Herbalism Kit",
+      "Calligrapher's Supplies"
+    ],
+    "weapons": [
+      "Clubs",
+      "Daggers",
+      "Darts",
+      "Javelins",
+      "Maces",
+      "Quarterstaffs",
+      "Scimitars",
+      "Sickles",
+      "Slings",
+      "Spears"
+    ]
+  },
+  "2024_skills_acolyte_fighter": {
+    "armor": [
+      "Shields",
+      "All Armor"
+    ],
+    "resolveSkills": {
+      "availableSkillPool": [
+        "acrobatics",
+        "animalHandling",
+        "deception",
+        "history",
+        "intimidation",
+        "investigation",
+        "medicine",
+        "nature",
+        "performance",
+        "persuasion",
+        "sleightOfHand"
+      ],
+      "collidingSkills": [
+        "perception",
+        "insight"
+      ],
+      "compensatoryPicksEarned": 2,
+      "grantedSkills": {
+        "arcana": "Compensatory Choice (RAW Fallback)",
+        "athletics": "Class: FIGHTER",
+        "insight": "Background: Acolyte",
+        "perception": "Species: Bonus Skill Choice",
+        "religion": "Background: Acolyte",
+        "stealth": "Class: FIGHTER",
+        "survival": "Compensatory Choice (RAW Fallback)"
+      },
+      "resolvedProficiencies": {
+        "arcana": "proficient",
+        "athletics": "proficient",
+        "insight": "proficient",
+        "perception": "proficient",
+        "religion": "proficient",
+        "stealth": "proficient",
+        "survival": "proficient"
+      }
+    },
+    "tools": [
+      "Brewer's Supplies",
+      "Calligrapher's Supplies"
+    ],
+    "weapons": [
+      "Martial Weapons",
+      "Simple Weapons"
+    ]
+  },
+  "2024_skills_acolyte_monk": {
+    "armor": [],
+    "resolveSkills": {
+      "availableSkillPool": [
+        "acrobatics",
+        "animalHandling",
+        "deception",
+        "history",
+        "intimidation",
+        "investigation",
+        "medicine",
+        "nature",
+        "performance",
+        "persuasion",
+        "sleightOfHand"
+      ],
+      "collidingSkills": [
+        "perception",
+        "insight"
+      ],
+      "compensatoryPicksEarned": 2,
+      "grantedSkills": {
+        "arcana": "Compensatory Choice (RAW Fallback)",
+        "athletics": "Class: MONK",
+        "insight": "Background: Acolyte",
+        "perception": "Species: Bonus Skill Choice",
+        "religion": "Background: Acolyte",
+        "stealth": "Class: MONK",
+        "survival": "Compensatory Choice (RAW Fallback)"
+      },
+      "resolvedProficiencies": {
+        "arcana": "proficient",
+        "athletics": "proficient",
+        "insight": "proficient",
+        "perception": "proficient",
+        "religion": "proficient",
+        "stealth": "proficient",
+        "survival": "proficient"
+      }
+    },
+    "tools": [
+      "Brewer's Supplies",
+      "Calligrapher's Supplies"
+    ],
+    "weapons": [
+      "Shortswords",
+      "Simple Weapons"
+    ]
+  },
+  "2024_skills_acolyte_paladin": {
+    "armor": [
+      "Shields",
+      "All Armor"
+    ],
+    "resolveSkills": {
+      "availableSkillPool": [
+        "acrobatics",
+        "animalHandling",
+        "deception",
+        "history",
+        "intimidation",
+        "investigation",
+        "medicine",
+        "nature",
+        "performance",
+        "persuasion",
+        "sleightOfHand"
+      ],
+      "collidingSkills": [
+        "perception",
+        "insight"
+      ],
+      "compensatoryPicksEarned": 2,
+      "grantedSkills": {
+        "arcana": "Compensatory Choice (RAW Fallback)",
+        "athletics": "Class: PALADIN",
+        "insight": "Background: Acolyte",
+        "perception": "Species: Bonus Skill Choice",
+        "religion": "Background: Acolyte",
+        "stealth": "Class: PALADIN",
+        "survival": "Compensatory Choice (RAW Fallback)"
+      },
+      "resolvedProficiencies": {
+        "arcana": "proficient",
+        "athletics": "proficient",
+        "insight": "proficient",
+        "perception": "proficient",
+        "religion": "proficient",
+        "stealth": "proficient",
+        "survival": "proficient"
+      }
+    },
+    "tools": [
+      "Brewer's Supplies",
+      "Calligrapher's Supplies"
+    ],
+    "weapons": [
+      "Martial Weapons",
+      "Simple Weapons"
+    ]
+  },
+  "2024_skills_acolyte_ranger": {
+    "armor": [
+      "Light Armor",
+      "Medium Armor",
+      "Shields"
+    ],
+    "resolveSkills": {
+      "availableSkillPool": [
+        "acrobatics",
+        "animalHandling",
+        "deception",
+        "history",
+        "intimidation",
+        "investigation",
+        "medicine",
+        "nature",
+        "performance",
+        "persuasion",
+        "sleightOfHand"
+      ],
+      "collidingSkills": [
+        "perception",
+        "insight"
+      ],
+      "compensatoryPicksEarned": 2,
+      "grantedSkills": {
+        "arcana": "Compensatory Choice (RAW Fallback)",
+        "athletics": "Class: RANGER",
+        "insight": "Background: Acolyte",
+        "perception": "Species: Bonus Skill Choice",
+        "religion": "Background: Acolyte",
+        "stealth": "Class: RANGER",
+        "survival": "Compensatory Choice (RAW Fallback)"
+      },
+      "resolvedProficiencies": {
+        "arcana": "proficient",
+        "athletics": "proficient",
+        "insight": "proficient",
+        "perception": "proficient",
+        "religion": "proficient",
+        "stealth": "proficient",
+        "survival": "proficient"
+      }
+    },
+    "tools": [
+      "Brewer's Supplies",
+      "Calligrapher's Supplies"
+    ],
+    "weapons": [
+      "Martial Weapons",
+      "Simple Weapons"
+    ]
+  },
+  "2024_skills_acolyte_rogue": {
+    "armor": [
+      "Light Armor"
+    ],
+    "resolveSkills": {
+      "availableSkillPool": [
+        "acrobatics",
+        "animalHandling",
+        "deception",
+        "history",
+        "intimidation",
+        "investigation",
+        "medicine",
+        "nature",
+        "performance",
+        "persuasion",
+        "sleightOfHand"
+      ],
+      "collidingSkills": [
+        "perception",
+        "insight"
+      ],
+      "compensatoryPicksEarned": 2,
+      "grantedSkills": {
+        "arcana": "Compensatory Choice (RAW Fallback)",
+        "athletics": "Class: ROGUE",
+        "insight": "Background: Acolyte",
+        "perception": "Species: Bonus Skill Choice",
+        "religion": "Background: Acolyte",
+        "stealth": "Class: ROGUE",
+        "survival": "Compensatory Choice (RAW Fallback)"
+      },
+      "resolvedProficiencies": {
+        "arcana": "proficient",
+        "athletics": "proficient",
+        "insight": "proficient",
+        "perception": "proficient",
+        "religion": "proficient",
+        "stealth": "proficient",
+        "survival": "proficient"
+      }
+    },
+    "tools": [
+      "Brewer's Supplies",
+      "Thieves' Tools",
+      "Calligrapher's Supplies"
+    ],
+    "weapons": [
+      "Hand Crossbows",
+      "Longswords",
+      "Rapiers",
+      "Shortswords",
+      "Simple Weapons"
+    ]
+  },
+  "2024_skills_acolyte_sorcerer": {
+    "armor": [],
+    "resolveSkills": {
+      "availableSkillPool": [
+        "acrobatics",
+        "animalHandling",
+        "deception",
+        "history",
+        "intimidation",
+        "investigation",
+        "medicine",
+        "nature",
+        "performance",
+        "persuasion",
+        "sleightOfHand"
+      ],
+      "collidingSkills": [
+        "perception",
+        "insight"
+      ],
+      "compensatoryPicksEarned": 2,
+      "grantedSkills": {
+        "arcana": "Compensatory Choice (RAW Fallback)",
+        "athletics": "Class: SORCERER",
+        "insight": "Background: Acolyte",
+        "perception": "Species: Bonus Skill Choice",
+        "religion": "Background: Acolyte",
+        "stealth": "Class: SORCERER",
+        "survival": "Compensatory Choice (RAW Fallback)"
+      },
+      "resolvedProficiencies": {
+        "arcana": "proficient",
+        "athletics": "proficient",
+        "insight": "proficient",
+        "perception": "proficient",
+        "religion": "proficient",
+        "stealth": "proficient",
+        "survival": "proficient"
+      }
+    },
+    "tools": [
+      "Brewer's Supplies",
+      "Calligrapher's Supplies"
+    ],
+    "weapons": [
+      "Daggers",
+      "Darts",
+      "Light Crossbows",
+      "Quarterstaffs",
+      "Slings"
+    ]
+  },
+  "2024_skills_acolyte_warlock": {
+    "armor": [
+      "Light Armor"
+    ],
+    "resolveSkills": {
+      "availableSkillPool": [
+        "acrobatics",
+        "animalHandling",
+        "deception",
+        "history",
+        "intimidation",
+        "investigation",
+        "medicine",
+        "nature",
+        "performance",
+        "persuasion",
+        "sleightOfHand"
+      ],
+      "collidingSkills": [
+        "perception",
+        "insight"
+      ],
+      "compensatoryPicksEarned": 2,
+      "grantedSkills": {
+        "arcana": "Compensatory Choice (RAW Fallback)",
+        "athletics": "Class: WARLOCK",
+        "insight": "Background: Acolyte",
+        "perception": "Species: Bonus Skill Choice",
+        "religion": "Background: Acolyte",
+        "stealth": "Class: WARLOCK",
+        "survival": "Compensatory Choice (RAW Fallback)"
+      },
+      "resolvedProficiencies": {
+        "arcana": "proficient",
+        "athletics": "proficient",
+        "insight": "proficient",
+        "perception": "proficient",
+        "religion": "proficient",
+        "stealth": "proficient",
+        "survival": "proficient"
+      }
+    },
+    "tools": [
+      "Brewer's Supplies",
+      "Calligrapher's Supplies"
+    ],
+    "weapons": [
+      "Simple Weapons"
+    ]
+  },
+  "2024_skills_acolyte_wizard": {
+    "armor": [],
+    "resolveSkills": {
+      "availableSkillPool": [
+        "acrobatics",
+        "animalHandling",
+        "deception",
+        "history",
+        "intimidation",
+        "investigation",
+        "medicine",
+        "nature",
+        "performance",
+        "persuasion",
+        "sleightOfHand"
+      ],
+      "collidingSkills": [
+        "perception",
+        "insight"
+      ],
+      "compensatoryPicksEarned": 2,
+      "grantedSkills": {
+        "arcana": "Compensatory Choice (RAW Fallback)",
+        "athletics": "Class: WIZARD",
+        "insight": "Background: Acolyte",
+        "perception": "Species: Bonus Skill Choice",
+        "religion": "Background: Acolyte",
+        "stealth": "Class: WIZARD",
+        "survival": "Compensatory Choice (RAW Fallback)"
+      },
+      "resolvedProficiencies": {
+        "arcana": "proficient",
+        "athletics": "proficient",
+        "insight": "proficient",
+        "perception": "proficient",
+        "religion": "proficient",
+        "stealth": "proficient",
+        "survival": "proficient"
+      }
+    },
+    "tools": [
+      "Brewer's Supplies",
+      "Calligrapher's Supplies"
+    ],
+    "weapons": [
+      "Daggers",
+      "Darts",
+      "Light Crossbows",
+      "Quarterstaffs",
+      "Slings"
+    ]
+  },
+  "2024_sp_dragonborn": {
+    "armor": [],
+    "bonusSkillCount": 0,
+    "innateSpells": [],
+    "tools": [],
+    "traits": {
+      "baseSpeedFeet": 30,
+      "darkvisionFeet": 60,
+      "hpPerLevelBonus": 0,
+      "powerfulBuild": false
+    },
+    "weapons": []
+  },
+  "2024_sp_dwarf": {
+    "armor": [],
+    "bonusSkillCount": 0,
+    "innateSpells": [],
+    "tools": [],
+    "traits": {
+      "baseSpeedFeet": 30,
+      "darkvisionFeet": 60,
+      "hpPerLevelBonus": 1,
+      "powerfulBuild": false
+    },
+    "weapons": []
+  },
+  "2024_sp_elf": {
+    "armor": [],
+    "bonusSkillCount": 0,
+    "innateSpells": [],
+    "tools": [],
+    "traits": {
+      "baseSpeedFeet": 30,
+      "darkvisionFeet": 60,
+      "hpPerLevelBonus": 0,
+      "powerfulBuild": false
+    },
+    "weapons": []
+  },
+  "2024_sp_gnome": {
+    "armor": [],
+    "bonusSkillCount": 0,
+    "innateSpells": [],
+    "tools": [],
+    "traits": {
+      "baseSpeedFeet": 30,
+      "darkvisionFeet": 60,
+      "hpPerLevelBonus": 0,
+      "powerfulBuild": false
+    },
+    "weapons": []
+  },
+  "2024_sp_half-elf": {
+    "armor": [],
+    "bonusSkillCount": 2,
+    "innateSpells": [],
+    "tools": [],
+    "traits": {
+      "baseSpeedFeet": 30,
+      "darkvisionFeet": 60,
+      "hpPerLevelBonus": 0,
+      "powerfulBuild": false
+    },
+    "weapons": []
+  },
+  "2024_sp_half-orc": {
+    "armor": [],
+    "bonusSkillCount": 0,
+    "innateSpells": [],
+    "tools": [],
+    "traits": {
+      "baseSpeedFeet": 30,
+      "darkvisionFeet": 60,
+      "hpPerLevelBonus": 0,
+      "powerfulBuild": false
+    },
+    "weapons": []
+  },
+  "2024_sp_halfling": {
+    "armor": [],
+    "bonusSkillCount": 0,
+    "innateSpells": [],
+    "tools": [],
+    "traits": {
+      "baseSpeedFeet": 30,
+      "darkvisionFeet": 0,
+      "hpPerLevelBonus": 0,
+      "powerfulBuild": false
+    },
+    "weapons": []
+  },
+  "2024_sp_human": {
+    "armor": [],
+    "bonusSkillCount": 1,
+    "innateSpells": [],
+    "tools": [],
+    "traits": {
+      "baseSpeedFeet": 30,
+      "darkvisionFeet": 0,
+      "hpPerLevelBonus": 0,
+      "powerfulBuild": false
+    },
+    "weapons": []
+  },
+  "2024_sp_tiefling": {
+    "armor": [],
+    "bonusSkillCount": 0,
+    "innateSpells": [
+      {
+        "castingAbility": "Charisma",
+        "chargesPerLongRest": 0,
+        "isCantrip": true,
+        "minCharacterLevel": 1,
+        "spellName": "Thaumaturgy",
+        "spellSlug": "thaumaturgy"
+      },
+      {
+        "castingAbility": "Charisma",
+        "chargesPerLongRest": 1,
+        "isCantrip": false,
+        "minCharacterLevel": 3,
+        "spellName": "Hellish Rebuke",
+        "spellSlug": "hellish-rebuke"
+      },
+      {
+        "castingAbility": "Charisma",
+        "chargesPerLongRest": 1,
+        "isCantrip": false,
+        "minCharacterLevel": 5,
+        "spellName": "Darkness",
+        "spellSlug": "darkness"
+      }
+    ],
+    "tools": [],
+    "traits": {
+      "baseSpeedFeet": 30,
+      "darkvisionFeet": 60,
+      "hpPerLevelBonus": 0,
+      "powerfulBuild": false
+    },
+    "weapons": []
+  },
+  "2024_sub_dwarf_hill-dwarf": {
+    "armor": [],
+    "innateSpells": [],
+    "tools": [],
+    "traits": {
+      "baseSpeedFeet": 30,
+      "darkvisionFeet": 60,
+      "hpPerLevelBonus": 1,
+      "powerfulBuild": false
+    },
+    "weapons": []
+  },
+  "2024_sub_dwarf_mountain-dwarf": {
+    "armor": [],
+    "innateSpells": [],
+    "tools": [],
+    "traits": {
+      "baseSpeedFeet": 30,
+      "darkvisionFeet": 60,
+      "hpPerLevelBonus": 1,
+      "powerfulBuild": false
+    },
+    "weapons": []
+  },
+  "2024_sub_elf_drow": {
+    "armor": [],
+    "innateSpells": [
+      {
+        "castingAbility": "Charisma",
+        "chargesPerLongRest": 0,
+        "isCantrip": true,
+        "minCharacterLevel": 1,
+        "spellName": "Dancing Lights",
+        "spellSlug": "dancing-lights"
+      },
+      {
+        "castingAbility": "Charisma",
+        "chargesPerLongRest": 1,
+        "isCantrip": false,
+        "minCharacterLevel": 3,
+        "spellName": "Faerie Fire",
+        "spellSlug": "faerie-fire"
+      },
+      {
+        "castingAbility": "Charisma",
+        "chargesPerLongRest": 1,
+        "isCantrip": false,
+        "minCharacterLevel": 5,
+        "spellName": "Darkness",
+        "spellSlug": "darkness"
+      }
+    ],
+    "tools": [],
+    "traits": {
+      "baseSpeedFeet": 30,
+      "darkvisionFeet": 120,
+      "hpPerLevelBonus": 0,
+      "powerfulBuild": false
+    },
+    "weapons": []
+  },
+  "2024_sub_elf_high-elf": {
+    "armor": [],
+    "innateSpells": [],
+    "tools": [],
+    "traits": {
+      "baseSpeedFeet": 30,
+      "darkvisionFeet": 60,
+      "hpPerLevelBonus": 0,
+      "powerfulBuild": false
+    },
+    "weapons": []
+  },
+  "2024_sub_elf_wood-elf": {
+    "armor": [],
+    "innateSpells": [],
+    "tools": [],
+    "traits": {
+      "baseSpeedFeet": 35,
+      "darkvisionFeet": 60,
+      "hpPerLevelBonus": 0,
+      "powerfulBuild": false
+    },
+    "weapons": []
+  },
+  "2024_sub_gnome_forest-gnome": {
+    "armor": [],
+    "innateSpells": [
+      {
+        "castingAbility": "Charisma",
+        "chargesPerLongRest": 0,
+        "isCantrip": true,
+        "minCharacterLevel": 1,
+        "spellName": "Minor Illusion",
+        "spellSlug": "minor-illusion"
+      }
+    ],
+    "tools": [],
+    "traits": {
+      "baseSpeedFeet": 30,
+      "darkvisionFeet": 60,
+      "hpPerLevelBonus": 0,
+      "powerfulBuild": false
+    },
+    "weapons": []
+  },
+  "2024_sub_gnome_rock-gnome": {
+    "armor": [],
+    "innateSpells": [],
+    "tools": [],
+    "traits": {
+      "baseSpeedFeet": 30,
+      "darkvisionFeet": 60,
+      "hpPerLevelBonus": 0,
+      "powerfulBuild": false
+    },
+    "weapons": []
+  },
+  "2024_sub_halfling_lightfoot-halfling": {
+    "armor": [],
+    "innateSpells": [],
+    "tools": [],
+    "traits": {
+      "baseSpeedFeet": 30,
+      "darkvisionFeet": 0,
+      "hpPerLevelBonus": 0,
+      "powerfulBuild": false
+    },
+    "weapons": []
+  },
+  "2024_sub_halfling_stout-halfling": {
+    "armor": [],
+    "innateSpells": [],
+    "tools": [],
+    "traits": {
+      "baseSpeedFeet": 30,
+      "darkvisionFeet": 0,
+      "hpPerLevelBonus": 0,
+      "powerfulBuild": false
+    },
+    "weapons": []
+  },
+  "unknown_and_empty": {
+    "bonusSkillCount_unknown": 0,
+    "innate_malformed_grant": [],
+    "resolveSkills_empty": {
+      "availableSkillPool": [
+        "acrobatics",
+        "animalHandling",
+        "arcana",
+        "athletics",
+        "deception",
+        "history",
+        "insight",
+        "intimidation",
+        "investigation",
+        "medicine",
+        "nature",
+        "perception",
+        "performance",
+        "persuasion",
+        "religion",
+        "sleightOfHand",
+        "stealth",
+        "survival"
+      ],
+      "collidingSkills": [],
+      "compensatoryPicksEarned": 0,
+      "grantedSkills": {},
+      "resolvedProficiencies": {}
+    },
+    "resolveSkills_unknown": {
+      "availableSkillPool": [
+        "acrobatics",
+        "animalHandling",
+        "arcana",
+        "deception",
+        "history",
+        "insight",
+        "intimidation",
+        "investigation",
+        "medicine",
+        "nature",
+        "perception",
+        "performance",
+        "persuasion",
+        "religion",
+        "sleightOfHand",
+        "stealth",
+        "survival"
+      ],
+      "collidingSkills": [],
+      "compensatoryPicksEarned": 0,
+      "grantedSkills": {
+        "athletics": "Class: UNKNOWN-CLASS-XYZ"
+      },
+      "resolvedProficiencies": {
+        "athletics": "proficient"
+      }
+    },
+    "traits_unknown": {
+      "baseSpeedFeet": 30,
+      "darkvisionFeet": 0,
+      "hpPerLevelBonus": 0,
+      "powerfulBuild": false
+    }
+  }
+}
