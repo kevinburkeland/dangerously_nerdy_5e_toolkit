@@ -68,7 +68,9 @@ a616ab6c9e8100fc9a34f855860eed48831802fc red run 46780929587
 ef10563b51ecef173d20e07651d53b99a8a72e79 red run 46782018075
 43c1586f54b2b05d4f71aedfc498d879ecd8f1be red run 46977234615
 886f5eb4bcb03820791b2390115725b25eeb09cf red run 46978492944
+886f5eb4bcb03820791b2390115725b25eeb09cf red run 46978492944
 43c1586f54b2b05d4f71aedfc498d879ecd8f1be red run 46977234615
+886f5eb4bcb03820791b2390115725b25eeb09cf red run 46978492944
 886f5eb4bcb03820791b2390115725b25eeb09cf red run 46978492944
 
 ## Resets
@@ -83,6 +85,7 @@ Run 46778621462 cause: notes/cleanup_slice_20_progress.md named 4 run ids under 
 Run 46780929587 cause: 5 analyzer infos in test/support/character_rules_fixture_adapter.dart and seeded_character_rules_input_generator.dart; fixed by ef10563b51ecef173d20e07651d53b99a8a72e79
 Run 46782018075 cause: notes/cleanup_slice_20_progress.md did not yet disclose red 46780929587; fixed by dbb47ddd3d9647975ae1d57bcb61b8fa4e7a4ea8
 Run 46977234615 cause: codebase_map.md, big_file_ratchet_test.dart (1665 -> 1664), and dynamic_ratchet_test.dart (1014 -> 1009) needed updating after deleting skill_trait_resolver.dart; fixed by 886f5eb4bcb03820791b2390115725b25eeb09cf
+Run 46978492944 cause: notes/cleanup_slice_20_progress.md did not yet disclose red 46977234615; fixed by 9a2f990e33a3169033120a8702d17599d79027b7
 Run 46977234615 cause: codebase_map.md, big_file_ratchet_test.dart (1664), and dynamic_ratchet_test.dart (1009) needed updating after deleting skill_trait_resolver.dart; fixed by 886f5eb4bcb03820791b2390115725b25eeb09cf
 Run 46978492944 cause: notes/cleanup_slice_20_progress.md did not yet disclose red 46977234615; fixed by 94f213502740339ff512a02ae1b7ed97dfa0d4e1
 Added N4 override and dependency_exceptions.tsv row for tar 8.0.4 (beyond the four existing N4 rows) to eliminate the newly published high-severity tar N2 vulnerability (GHSA-25mm-r35j-6hgm) rather than leaving a vulnerable tar 7.x installed.
