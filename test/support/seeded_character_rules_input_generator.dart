@@ -338,7 +338,7 @@ class SeededCharacterRulesGenerator {
         ));
       }
       if (i % 4 == 0) {
-        startingEquipment.add(SeededEquipmentInput(
+        startingEquipment.add(const SeededEquipmentInput(
           slug: 'cloak-of-protection',
           name: 'Cloak of Protection',
           quantity: 1,
