@@ -5,7 +5,7 @@ import 'package:dangerously_nerdy_5e_toolkit/models/domain/character_models.dart
 import 'package:dangerously_nerdy_5e_toolkit/models/domain/character_draft.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/domain/core_types.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/domain/spell_monster_equipment.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/rules/character_factory.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/mappers/character_creation_request_mapper.dart';
 
 void main() {
   group('CharacterDraft Model & Validation Tests', () {
@@ -129,7 +129,7 @@ void main() {
       );
 
       expect(
-        () => CharacterFactory.buildFromDraft(incompleteDraft),
+        () => buildCharacterFromDraft(incompleteDraft),
         throwsA(isA<StateError>().having(
           (e) => e.message,
           'message',
@@ -194,7 +194,7 @@ void main() {
         ],
       );
 
-      final character = CharacterFactory.buildFromDraft(draft);
+      final character = buildCharacterFromDraft(draft);
 
       expect(character.name, equals('Valeros'));
       expect(character.rulesEdition, equals(DmRulesEdition.v2024));
@@ -290,7 +290,7 @@ void main() {
         ],
       );
 
-      final character = CharacterFactory.buildFromDraft(draft);
+      final character = buildCharacterFromDraft(draft);
 
       expect(character.cantrips.length, equals(3));
       expect(character.cantrips.map((c) => c.slug),

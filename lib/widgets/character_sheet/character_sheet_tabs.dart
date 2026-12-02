@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import '../../models/domain/action_economy_models.dart';
 import '../../presentation/character_sheet/combat_action_runner.dart';
 import '../../presentation/widgets/action_economy_ui_extensions.dart';
 import '../../models/party/campaign_membership.dart';
@@ -12,7 +11,6 @@ import '../../models/spellbook_data.dart';
 import '../../providers/character_sheet_controller.dart';
 import '../../screens/party_room_screen.dart';
 import '../../services/party/campaign_registry_service.dart';
-import '../../services/rules/character_actions_resolver.dart';
 import '../../services/rules/inventory_transaction_service.dart';
 import '../../theme/app_theme.dart';
 import '../../services/haptic_service.dart';
@@ -122,7 +120,6 @@ class _CharacterSheetTabsState extends State<CharacterSheetTabs>
     final resolved = CharacterActionsResolver.resolve(
       character: character,
       stats: stats,
-      controller: widget.controller,
     );
 
     List<CharacterCombatAction> displayActions;

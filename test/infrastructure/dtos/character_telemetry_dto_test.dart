@@ -6,7 +6,7 @@ import 'package:dangerously_nerdy_5e_toolkit/models/dm_screen_data.dart'
 import 'package:dangerously_nerdy_5e_toolkit/models/domain/character_draft.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/domain/character_models.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/domain/core_types.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/rules/character_factory.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/mappers/character_creation_request_mapper.dart';
 
 void main() {
   group('ClassLevelPointerDto', () {
@@ -171,7 +171,7 @@ void main() {
           SkillType.perception: SkillProficiencyLevel.proficient,
         };
 
-      var character = CharacterFactory.buildFromDraft(draft);
+      var character = buildCharacterFromDraft(draft);
 
       final equippedItem = InventoryItemInstance(
         instanceId: 'rapier-1',

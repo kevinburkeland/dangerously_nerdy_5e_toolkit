@@ -4,7 +4,7 @@ import 'package:dangerously_nerdy_5e_toolkit/models/dm_screen_data.dart'
 import 'package:dangerously_nerdy_5e_toolkit/models/domain/core_types.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/domain/character_models.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/domain/character_draft.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/rules/character_factory.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/mappers/character_creation_request_mapper.dart';
 import 'package:dangerously_nerdy_5e_toolkit/providers/character_builder_controller.dart';
 
 void main() {
@@ -87,7 +87,7 @@ void main() {
         () {
       final draft = CharacterDraft();
       expect(
-        () => CharacterFactory.buildFromDraft(draft),
+        () => buildCharacterFromDraft(draft),
         throwsA(
           isA<StateError>().having(
             (e) => e.message,
@@ -104,7 +104,7 @@ void main() {
         displayName: 'Elf',
       );
       expect(
-        () => CharacterFactory.buildFromDraft(draft),
+        () => buildCharacterFromDraft(draft),
         throwsA(
           isA<StateError>().having(
             (e) => e.message,
@@ -156,7 +156,7 @@ void main() {
           SkillType.history: SkillProficiencyLevel.proficient,
         };
 
-      final character = CharacterFactory.buildFromDraft(draft);
+      final character = buildCharacterFromDraft(draft);
 
       expect(character.name, equals('Gildor Inglorion'));
       expect(character.speciesRef.slug, equals('elf'));

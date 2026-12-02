@@ -5,12 +5,10 @@ import 'package:dangerously_nerdy_5e_toolkit/models/characters/srd_feats_library
 import 'package:dangerously_nerdy_5e_toolkit/models/characters/srd_species_library.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/dm_screen_data.dart'
     show DmRulesEdition;
-import 'package:dangerously_nerdy_5e_toolkit/models/domain/action_economy_models.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/domain/character_draft.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/spellbook_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/providers/character_sheet_controller.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/rules/character_actions_resolver.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/rules/character_factory.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/mappers/character_creation_request_mapper.dart';
 import 'package:vtt_engine_core/vtt_engine_core.dart';
 
 import 'seeded_character_rules_input_generator.dart';
@@ -216,7 +214,7 @@ CharacterDraft toIncompleteCharacterDraft(SeededIncompleteDraftInput input) {
 
 Map<String, Object?> buildCharacterMapFromDraftInput(SeededDraftInput input) {
   final draft = toCharacterDraft(input);
-  final ch = CharacterFactory.buildFromDraft(draft);
+  final ch = buildCharacterFromDraft(draft);
   return ch.toMap();
 }
 
@@ -248,13 +246,13 @@ Map<String, Object?> buildCharacterMapFromRequestInput(SeededDraftInput input) {
     startingSubclassRef: draft.startingSubclassRef,
     selectedFeatureOptions: draft.selectedFeatureOptions,
   );
-  return CharacterFactory.createLevel1Character(req).toMap();
+  return Dnd5eCharacterFactory.create(req).toMap();
 }
 
 String captureIncompleteDraftError(SeededIncompleteDraftInput input) {
   final draft = toIncompleteCharacterDraft(input);
   try {
-    CharacterFactory.buildFromDraft(draft);
+    buildCharacterFromDraft(draft);
     throw AssertionError('Expected StateError for ${input.id}');
   } on StateError catch (e) {
     return e.message;
@@ -301,7 +299,7 @@ Map<String, Object?> resolveActionsForCase(
   SeededActionCaseInput c,
   SeededDraftInput draftInput,
 ) {
-  var ch = CharacterFactory.buildFromDraft(toCharacterDraft(draftInput));
+  var ch = buildCharacterFromDraft(toCharacterDraft(draftInput));
   final savedThrows = ch.savingThrowProficiencies;
   if (savedThrows.isNotEmpty) {
     ch = ch.copyWith(savingThrowProficiencies: AttributeKeySet.from(const <AbilityType>{}));
@@ -430,7 +428,6 @@ Map<String, Object?> resolveActionsForCase(
   final resolved = CharacterActionsResolver.resolve(
     character: ch,
     stats: controller.stats,
-    controller: controller,
   );
   return {
     'allActions': resolved.allActions.map(serializeCombatAction).toList(),

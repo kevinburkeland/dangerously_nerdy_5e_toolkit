@@ -11,7 +11,6 @@ import '../models/characters/srd_species_library.dart';
 import '../models/characters/subclass_spells_library.dart';
 import '../models/party/party_purse.dart';
 import '../models/spellbook_data.dart';
-import '../services/rules/character_factory.dart';
 import '../services/rules/character_validation_engine.dart';
 
 /// State manager for 5e Character Builder attribute generation, consumable resource pools,
@@ -371,7 +370,7 @@ class CharacterBuilderController extends ChangeNotifier {
   Map<AbilityType, int> get manualScores => Map.unmodifiable(_manualScores);
 
   int get pointBuyCost =>
-      CharacterFactory.calculatePointBuyCost(_pointBuyScores);
+      Dnd5eCharacterFactory.calculatePointBuyCost(_pointBuyScores);
   int get pointBuyPointsRemaining => 27 - pointBuyCost;
 
   // --- Mode Switching ---
@@ -561,7 +560,7 @@ class CharacterBuilderController extends ChangeNotifier {
     final target = curScore + delta;
     if (target < 8 || target > 15) return;
     final updated = _adjustScoresRecord(_pointBuyScores, ability, delta);
-    final cost = CharacterFactory.calculatePointBuyCost(updated);
+    final cost = Dnd5eCharacterFactory.calculatePointBuyCost(updated);
     if (cost <= 27 || delta < 0) {
       _pointBuyScores = updated;
       _syncDraftScores();
@@ -611,7 +610,7 @@ class CharacterBuilderController extends ChangeNotifier {
             _assignedScores.length == 6 &&
             AbilityType.values.every((a) => _assignedScores.containsKey(a));
       case 'pointBuy':
-        final cost = CharacterFactory.calculatePointBuyCost(_pointBuyScores);
+        final cost = Dnd5eCharacterFactory.calculatePointBuyCost(_pointBuyScores);
         return cost <= 27 &&
             AbilityType.values.every((a) {
               final s = _pointBuyScores.getScore(a);

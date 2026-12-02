@@ -9,7 +9,7 @@ import 'package:dangerously_nerdy_5e_toolkit/models/domain/character_models.dart
 import 'package:dangerously_nerdy_5e_toolkit/models/domain/core_types.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/party/party_session_state.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/party/party_room_service.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/rules/character_factory.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/mappers/character_creation_request_mapper.dart';
 import 'package:vtt_engine_core/crdt/replica_id.dart';
 import 'package:vtt_engine_core/crdt/stateful_hlc_clock.dart';
 import 'package:vtt_engine_core/ports/i_campaign_repository.dart';
@@ -59,7 +59,7 @@ void main() {
           SkillType.investigation: SkillProficiencyLevel.proficient,
         };
 
-      var character = CharacterFactory.buildFromDraft(draft);
+      var character = buildCharacterFromDraft(draft);
 
       // Add heavy narrative text, long backstory, complex items, and large markdown blobs
       final longBackstory = 'A' * 5000;
@@ -271,7 +271,7 @@ void main() {
           charisma: 16,
         );
 
-      final character = CharacterFactory.buildFromDraft(draft);
+      final character = buildCharacterFromDraft(draft);
 
       await partyService.createCampaign(
         customRoomCode: 'PALADIN_ROOM',

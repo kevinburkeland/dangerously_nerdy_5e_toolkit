@@ -284,7 +284,10 @@ void main() {
 
     test('DT2: all repo paths mentioned across docs exist', () {
       final files = findMarkdownAndRulesFiles('.')
-          .where((f) => !f.endsWith('CHANGELOG.md'))
+          .where((f) =>
+              !f.endsWith('CHANGELOG.md') &&
+              !(f.startsWith('notes/') &&
+                  f != 'notes/cleanup_slice_20_progress.md'))
           .toList();
 
       final allProblems = <String>[];

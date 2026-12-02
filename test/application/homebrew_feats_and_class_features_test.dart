@@ -16,7 +16,6 @@ import 'package:dangerously_nerdy_5e_toolkit/models/domain/homebrew_extended_ent
 import 'package:dangerously_nerdy_5e_toolkit/providers/character_sheet_controller.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/acl/compendium_class_parser.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/acl/compendium_feat_parser.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/rules/character_actions_resolver.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/rules/character_evaluation_engine.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/dm_screen_data.dart';
@@ -304,16 +303,11 @@ void main() {
         resources: const CharacterResourcePool(),
       );
 
-      final controller = CharacterSheetController(
-        character: hero,
-        replicaId: ReplicaId('test_runner_replica'),
-      );
       final stats = CharacterEvaluationEngine.evaluate(hero);
 
       final resolvedWithCustom = CharacterActionsResolver.resolve(
         character: hero,
         stats: stats,
-        controller: controller,
       );
 
       // Helpful should be extracted as a Bonus Action!

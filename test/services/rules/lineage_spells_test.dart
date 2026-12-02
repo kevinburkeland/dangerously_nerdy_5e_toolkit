@@ -3,7 +3,7 @@ import 'package:dangerously_nerdy_5e_toolkit/models/dm_screen_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/domain/character_draft.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/characters/srd_species_library.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/acl/compendium_race_parser.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/rules/character_factory.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/mappers/character_creation_request_mapper.dart';
 
 void main() {
   group('Variant Lineage & Species Spells Tests', () {
@@ -166,7 +166,7 @@ void main() {
         ),
       );
 
-      final character = CharacterFactory.buildFromDraft(draft);
+      final character = buildCharacterFromDraft(draft);
 
       // Verify character.cantrips has mending
       final cantripSlugs = character.cantrips.map((c) => c.slug).toSet();

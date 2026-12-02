@@ -7,7 +7,7 @@ import 'package:dangerously_nerdy_5e_toolkit/models/dm_screen_data.dart'
 import 'package:dangerously_nerdy_5e_toolkit/models/domain/core_types.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/domain/character_draft.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/domain/character_models.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/rules/character_factory.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/mappers/character_creation_request_mapper.dart';
 
 void main() {
   group('Background Ingestion & Character Compilation Pipeline', () {
@@ -108,7 +108,7 @@ void main() {
         },
       );
 
-      final character = CharacterFactory.buildFromDraft(draft);
+      final character = buildCharacterFromDraft(draft);
 
       // 1. Skill Proficiencies: selected class skills + background skills
       expect(character.skillProficiencies[SkillType.survival],

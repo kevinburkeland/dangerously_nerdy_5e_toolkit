@@ -59,7 +59,7 @@ dangerously_nerdy_5e_toolkit/
 │   │   ├── party/                      # CampaignRegistryService, PartyRoomService
 │   │   ├── persistence/                # AppDatabaseService (Hive/IndexedDB), CharacterPersistenceService, HomebrewPersistenceService, AppBackupService
 │   │   ├── repository/                 # LayeredPriorityRepository (SRD / Homebrew / Campaign)
-│   │   └── rules/                      # Dnd5eRulesEngine, AcEngineAndInventory, CharacterActionsResolver, CharacterProgressionEngine,
+│   │   └── rules/                      # Dnd5eRulesEngine, AcEngineAndInventory, CharacterProgressionEngine,
 │   │                                   # CharacterReparseEngine, CharacterValidationEngine, SpellcastingRulesEngine
 │   ├── theme/                          # AppTheme: 9 fantasy accent palettes, OLED pitch black, domain UI extensions
 │   ├── utils/                          # SecureRandom, CryptoUtils, DiceFormatters, PWA helpers

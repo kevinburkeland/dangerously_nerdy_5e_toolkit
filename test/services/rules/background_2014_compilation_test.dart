@@ -6,7 +6,7 @@ import 'package:dangerously_nerdy_5e_toolkit/models/domain/character_draft.dart'
 import 'package:dangerously_nerdy_5e_toolkit/models/domain/core_types.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/characters/srd_backgrounds_library.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/domain/homebrew_extended_entities.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/rules/character_factory.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/mappers/character_creation_request_mapper.dart';
 
 void main() {
   group('2014 Background Skills, Features, and Equipment Compilation Suite',
@@ -86,7 +86,7 @@ void main() {
       expect(draft.bonusScores.wisdom, equals(1));
 
       // Compile into domain Character entity
-      final character = CharacterFactory.buildFromDraft(draft);
+      final character = buildCharacterFromDraft(draft);
 
       // 1. Skill Proficiencies: Selected class skill (Medicine) + Background skills (Insight, Religion)
       expect(character.skillProficiencies[SkillType.medicine],
@@ -173,7 +173,7 @@ void main() {
         },
       );
 
-      final character = CharacterFactory.buildFromDraft(draft);
+      final character = buildCharacterFromDraft(draft);
 
       // Skills: Class skill (Intimidation) + Arbitrary background skills (Athletics, Perception)
       expect(character.skillProficiencies[SkillType.intimidation],

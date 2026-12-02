@@ -392,7 +392,6 @@ dangerously_nerdy_5e_toolkit/
 │   │   └── rules/                  # 5e RAW rules, progression, AC, and combat engines
 │   │       ├── ac_engine_and_inventory.dart       # Armor class, shields, & unarmored defense
 │   │       ├── arena_combat_engine.dart           # Monster arena & Monte Carlo battle engine
-│   │       ├── character_actions_resolver.dart    # Action economy resolver (Action, BA, Reaction)
 │   │       ├── character_evaluation_engine.dart   # Passive perception, DC, & stat calculations
 │   │       ├── character_homebrew_validator.dart  # Missing homebrew asset validator
 │   │       ├── character_progression_engine.dart  # Level-up pipeline, hit dice, ASI, & feats

@@ -6,14 +6,11 @@ import 'package:dangerously_nerdy_5e_toolkit/models/domain/core_types.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/domain/feature_grant.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/domain/homebrew_extended_entities.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/acl/compendium_class_parser.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/rules/character_actions_resolver.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/rules/character_evaluation_engine.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/rules/character_reparse_engine.dart';
-import 'package:dangerously_nerdy_5e_toolkit/providers/character_sheet_controller.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/ingestion/compendium_json_ingestion_pipeline.dart';
-import 'package:vtt_engine_core/crdt/replica_id.dart';
 
-final _testReplica = ReplicaId('test_runner_replica');
 
 void main() {
   setUp(() {
@@ -254,15 +251,10 @@ void main() {
         resources: const CharacterResourcePool(currentHp: 10),
       );
 
-      final controller = CharacterSheetController(
-        character: character,
-        replicaId: _testReplica,
-      );
       final stats = CharacterEvaluationEngine.evaluate(character);
       final resolved = CharacterActionsResolver.resolve(
         character: character,
         stats: stats,
-        controller: controller,
       );
 
       final bonusActions =
@@ -497,15 +489,10 @@ void main() {
         resources: const CharacterResourcePool(currentHp: 40),
       );
 
-      final controller = CharacterSheetController(
-        character: charLevel6,
-        replicaId: _testReplica,
-      );
       final stats = CharacterEvaluationEngine.evaluate(charLevel6);
       final resolved = CharacterActionsResolver.resolve(
         character: charLevel6,
         stats: stats,
-        controller: controller,
       );
 
       final bonusActions = resolved.bonusActions;
@@ -618,15 +605,10 @@ void main() {
         resources: const CharacterResourcePool(currentHp: 16),
       );
 
-      final druidController = CharacterSheetController(
-        character: druidChar,
-        replicaId: _testReplica,
-      );
       final druidStats = CharacterEvaluationEngine.evaluate(druidChar);
       final druidResolved = CharacterActionsResolver.resolve(
         character: druidChar,
         stats: druidStats,
-        controller: druidController,
       );
 
       expect(
@@ -669,15 +651,10 @@ void main() {
         resources: const CharacterResourcePool(currentHp: 28),
       );
 
-      final paladinController = CharacterSheetController(
-        character: paladinChar,
-        replicaId: _testReplica,
-      );
       final paladinStats = CharacterEvaluationEngine.evaluate(paladinChar);
       final paladinResolved = CharacterActionsResolver.resolve(
         character: paladinChar,
         stats: paladinStats,
-        controller: paladinController,
       );
 
       expect(

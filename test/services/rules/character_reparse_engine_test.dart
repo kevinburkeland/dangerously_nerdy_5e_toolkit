@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/party/party_purse.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/rules/character_factory.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/rules/character_reparse_engine.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/characters/srd_feats_library.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/characters/srd_backgrounds_library.dart';
@@ -34,7 +33,7 @@ void main() {
         startingPurse: PartyPurse.empty(),
       );
 
-      final char = CharacterFactory.createLevel1Character(request);
+      final char = Dnd5eCharacterFactory.create(request);
       // Artificially wipe customProperties backgroundFeature
       final staleChar = char.copyWith(
         customProperties: {
@@ -156,7 +155,7 @@ void main() {
         startingPurse: PartyPurse.empty(),
       );
 
-      final char = CharacterFactory.createLevel1Character(request);
+      final char = Dnd5eCharacterFactory.create(request);
       // Artificially contaminate allowedSkills with all 18 skills
       final all18 = SkillType.values.map((s) => s.name).toList();
       final contaminated = char.copyWith(
@@ -201,7 +200,7 @@ void main() {
         startingPurse: PartyPurse.empty(),
       );
 
-      final char = CharacterFactory.createLevel1Character(request);
+      final char = Dnd5eCharacterFactory.create(request);
       const armorFeat = Feat(
         id: EntityId(slug: 'armor-training', ruleset: RulesetVersion.v2014),
         name: 'Armor Training',
@@ -259,7 +258,7 @@ void main() {
         startingPurse: PartyPurse.empty(),
       );
 
-      final char = CharacterFactory.createLevel1Character(request);
+      final char = Dnd5eCharacterFactory.create(request);
       // Empty cantrips
       final staleChar = char.copyWith(
         cantrips: [],
@@ -301,7 +300,7 @@ void main() {
         startingPurse: PartyPurse.empty(),
       );
 
-      final char = CharacterFactory.createLevel1Character(request);
+      final char = Dnd5eCharacterFactory.create(request);
       // Level 1 Barbarian: 12 + 2 = 14 HP.
       // Give stale character currentHp 99.
       final staleChar = char.copyWith(

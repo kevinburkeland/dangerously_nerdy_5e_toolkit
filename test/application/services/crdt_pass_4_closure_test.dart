@@ -1,4 +1,3 @@
-import 'package:dangerously_nerdy_5e_toolkit/services/rules/character_factory.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/party/campaign_membership.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/party/campaign_registry_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/persistence/character_persistence_service.dart';
@@ -22,7 +21,7 @@ import '../../test_doubles/hive_test_harness.dart';
 import '../../test_doubles/service_test_configurator.dart';
 
 Character _createTestHero(String slug, String name) {
-  return CharacterFactory.createLevel1Character(
+  return Dnd5eCharacterFactory.create(
     CharacterCreationRequest(
       characterName: name,
       ruleset: RulesetVersion.v2024,

@@ -3,12 +3,9 @@ import 'package:dangerously_nerdy_5e_toolkit/models/characters/srd_classes_libra
 import 'package:dangerously_nerdy_5e_toolkit/models/domain/character_models.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/domain/core_types.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/domain/homebrew_extended_entities.dart';
-import 'package:dangerously_nerdy_5e_toolkit/providers/character_sheet_controller.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/rules/character_actions_resolver.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/rules/character_evaluation_engine.dart';
-import 'package:vtt_engine_core/crdt/replica_id.dart';
 
-final _testReplica = ReplicaId('test_runner_replica');
 
 void main() {
   group('CharacterActionsResolver Class Features Translation', () {
@@ -37,12 +34,10 @@ void main() {
         resources: const CharacterResourcePool(),
       );
 
-      final controller = CharacterSheetController(replicaId: _testReplica, character: paladin2024);
       final stats = CharacterEvaluationEngine.evaluate(paladin2024);
       final resolved = CharacterActionsResolver.resolve(
         character: paladin2024,
         stats: stats,
-        controller: controller,
       );
 
       final actionNames = resolved.actions.map((a) => a.name).toList();
@@ -84,12 +79,10 @@ void main() {
         resources: const CharacterResourcePool(),
       );
 
-      final controller = CharacterSheetController(replicaId: _testReplica, character: clericLight);
       final stats = CharacterEvaluationEngine.evaluate(clericLight);
       final resolved = CharacterActionsResolver.resolve(
         character: clericLight,
         stats: stats,
-        controller: controller,
       );
 
       final actionNames = resolved.actions.map((a) => a.name).toList();
@@ -132,12 +125,10 @@ void main() {
         resources: const CharacterResourcePool(),
       );
 
-      final controller = CharacterSheetController(replicaId: _testReplica, character: moonDruid);
       final stats = CharacterEvaluationEngine.evaluate(moonDruid);
       final resolved = CharacterActionsResolver.resolve(
         character: moonDruid,
         stats: stats,
-        controller: controller,
       );
 
       final bonusActionNames =
@@ -175,12 +166,10 @@ void main() {
         resources: const CharacterResourcePool(),
       );
 
-      final controller = CharacterSheetController(replicaId: _testReplica, character: rogue5);
       final stats = CharacterEvaluationEngine.evaluate(rogue5);
       final resolved = CharacterActionsResolver.resolve(
         character: rogue5,
         stats: stats,
-        controller: controller,
       );
 
       final specialNames = resolved.specialActions.map((a) => a.name).toList();
@@ -223,12 +212,10 @@ void main() {
         resources: const CharacterResourcePool(),
       );
 
-      final controller = CharacterSheetController(replicaId: _testReplica, character: monk5);
       final stats = CharacterEvaluationEngine.evaluate(monk5);
       final resolved = CharacterActionsResolver.resolve(
         character: monk5,
         stats: stats,
-        controller: controller,
       );
 
       final reactionNames = resolved.reactions.map((a) => a.name).toList();
@@ -272,12 +259,10 @@ void main() {
         resources: const CharacterResourcePool(),
       );
 
-      final controller = CharacterSheetController(replicaId: _testReplica, character: wizardAbjurer);
       final stats = CharacterEvaluationEngine.evaluate(wizardAbjurer);
       final resolved = CharacterActionsResolver.resolve(
         character: wizardAbjurer,
         stats: stats,
-        controller: controller,
       );
 
       final actionNames = resolved.actions.map((a) => a.name).toList();
@@ -314,12 +299,10 @@ void main() {
         resources: const CharacterResourcePool(),
       );
 
-      final controller = CharacterSheetController(replicaId: _testReplica, character: fighterProtection);
       final stats = CharacterEvaluationEngine.evaluate(fighterProtection);
       final resolved = CharacterActionsResolver.resolve(
         character: fighterProtection,
         stats: stats,
-        controller: controller,
       );
 
       final reactionNames = resolved.reactions.map((a) => a.name).toList();
@@ -373,12 +356,10 @@ void main() {
         resources: const CharacterResourcePool(),
       );
 
-      final controller = CharacterSheetController(replicaId: _testReplica, character: warlock);
       final stats = CharacterEvaluationEngine.evaluate(warlock);
       final resolved = CharacterActionsResolver.resolve(
         character: warlock,
         stats: stats,
-        controller: controller,
       );
 
       final reactionNames = resolved.reactions.map((a) => a.name).toList();
@@ -435,12 +416,10 @@ As an action, emit a horrific aura that forces creatures within 30 feet to make 
         resources: const CharacterResourcePool(),
       );
 
-      final controller = CharacterSheetController(replicaId: _testReplica, character: characterLvl3);
       final stats = CharacterEvaluationEngine.evaluate(characterLvl3);
       final resolved = CharacterActionsResolver.resolve(
         character: characterLvl3,
         stats: stats,
-        controller: controller,
       );
 
       final actionNames = resolved.actions.map((a) => a.name).toList();
@@ -502,12 +481,10 @@ As an action, emit a horrific aura that forces creatures within 30 feet to make 
         resources: const CharacterResourcePool(),
       );
 
-      final controller = CharacterSheetController(replicaId: _testReplica, character: characterWarden);
       final stats = CharacterEvaluationEngine.evaluate(characterWarden);
       final resolved = CharacterActionsResolver.resolve(
         character: characterWarden,
         stats: stats,
-        controller: controller,
       );
 
       final reactionNames = resolved.reactions.map((a) => a.name).toList();
@@ -558,12 +535,10 @@ As an action, emit a horrific aura that forces creatures within 30 feet to make 
         resources: const CharacterResourcePool(),
       );
 
-      final controller = CharacterSheetController(replicaId: _testReplica, character: characterAdept);
       final stats = CharacterEvaluationEngine.evaluate(characterAdept);
       final resolved = CharacterActionsResolver.resolve(
         character: characterAdept,
         stats: stats,
-        controller: controller,
       );
 
       final bonusActionNames =
@@ -639,12 +614,10 @@ As an action, emit a horrific aura that forces creatures within 30 feet to make 
         resources: const CharacterResourcePool(),
       );
 
-      final controller = CharacterSheetController(replicaId: _testReplica, character: psionChar);
       final stats = CharacterEvaluationEngine.evaluate(psionChar);
       final resolved = CharacterActionsResolver.resolve(
         character: psionChar,
         stats: stats,
-        controller: controller,
       );
 
       final actionNames = resolved.actions.map((a) => a.name).toList();

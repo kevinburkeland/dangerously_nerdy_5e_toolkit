@@ -4,7 +4,7 @@ import 'package:dangerously_nerdy_5e_toolkit/models/characters/srd_species_libra
 import 'package:dangerously_nerdy_5e_toolkit/models/dm_screen_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/domain/character_draft.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/logging_service.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/rules/character_factory.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/mappers/character_creation_request_mapper.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/domain/homebrew_extended_entities.dart';
 
 class _RecordingLogSink implements LogSink {
@@ -265,7 +265,7 @@ void main() {
         baseScores: const AbilityScores.standardArray(),
       );
 
-      final character = CharacterFactory.buildFromDraft(draft);
+      final character = buildCharacterFromDraft(draft);
       expect(character.name, 'Malformed Grant Hero');
       expect(
         sink.nonFatalReasons,

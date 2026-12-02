@@ -10,8 +10,8 @@ import '../../../models/domain/core_types.dart';
 import '../../../models/domain/homebrew_extended_entities.dart';
 import '../../../providers/character_builder_controller.dart';
 import '../../../providers/settings_provider.dart';
+import '../../../infrastructure/mappers/character_creation_request_mapper.dart';
 import '../../../services/haptic_service.dart';
-import '../../../services/rules/character_factory.dart';
 import '../ability_score_step.dart';
 import '../background_step.dart';
 import '../steps/basics_step.dart';
@@ -287,7 +287,7 @@ class _GuidedBuilderTabState extends State<GuidedBuilderTab> {
       toolProficiencies: _allBuilderTools.toList(),
     );
 
-    final newChar = CharacterFactory.buildFromDraft(draft);
+    final newChar = buildCharacterFromDraft(draft);
     setState(() => _wizardStep = 0);
     widget.onCharacterCreated(newChar);
     ScaffoldMessenger.of(context).showSnackBar(

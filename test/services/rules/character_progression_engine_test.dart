@@ -3,7 +3,6 @@ import 'package:dangerously_nerdy_5e_toolkit/models/domain/core_types.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/domain/character_models.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/repository/layered_priority_repository.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/repository/reference_resolver.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/rules/character_factory.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/rules/character_progression_engine.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 
@@ -442,7 +441,7 @@ void main() {
         ],
       );
 
-      final wizard = CharacterFactory.createLevel1Character(wizardCreation);
+      final wizard = Dnd5eCharacterFactory.create(wizardCreation);
       expect(wizard.cantrips.length, equals(2));
       expect(wizard.spellsKnown.length, equals(2));
       expect(wizard.spellsPrepared.length, equals(2));

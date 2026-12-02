@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/dm_screen_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/domain/character_draft.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/rules/character_factory.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/mappers/character_creation_request_mapper.dart';
 
 void main() {
   group('Class Tool Proficiencies Tests', () {
@@ -107,7 +107,7 @@ void main() {
         toolProficiencies: ["Smith's Tools"],
       );
 
-      final character = CharacterFactory.buildFromDraft(draft);
+      final character = buildCharacterFromDraft(draft);
 
       expect(character.toolProficiencies, contains("Thieves' Tools"));
       expect(character.toolProficiencies, contains("Tinker's Tools"));

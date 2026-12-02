@@ -22,7 +22,7 @@ import 'package:dangerously_nerdy_5e_toolkit/models/dpr/dpr_models.dart';
 import 'package:dangerously_nerdy_5e_toolkit/providers/character_sheet_controller.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/ingestion/stat_block_acl_parser.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/persistence/homebrew_persistence_service.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/rules/character_actions_resolver.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/rules/character_evaluation_engine.dart';
 import 'package:dangerously_nerdy_5e_toolkit/widgets/monster_codex/monster_quick_roll_dialog.dart';
 import 'package:vtt_engine_core/crdt/replica_id.dart';
@@ -634,15 +634,10 @@ void main() {
               ],
             ),
           );
-          final controller = CharacterSheetController(
-            replicaId: _testReplica,
-            character: character,
-          );
           final stats = CharacterEvaluationEngine.evaluate(character);
           final res = CharacterActionsResolver.resolve(
             character: character,
             stats: stats,
-            controller: controller,
           );
           final action = res.actions
               .where((a) => a.name == 'Smite Power')

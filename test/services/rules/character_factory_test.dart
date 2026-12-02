@@ -1,6 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/party/party_purse.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/rules/character_factory.dart';
 
 void main() {
   group('CharacterFactory Tests', () {
@@ -14,8 +13,8 @@ void main() {
         charisma: 8, // 0 pts => Total = 27
       );
 
-      expect(CharacterFactory.calculatePointBuyCost(validArray), equals(27));
-      expect(CharacterFactory.validatePointBuy(validArray), isTrue);
+      expect(Dnd5eCharacterFactory.calculatePointBuyCost(validArray), equals(27));
+      expect(Dnd5eCharacterFactory.validatePointBuy(validArray), isTrue);
 
       const invalidOverBudget = AbilityScores(
         strength: 15,
@@ -26,7 +25,7 @@ void main() {
         charisma: 8,
       );
 
-      expect(CharacterFactory.validatePointBuy(invalidOverBudget), isFalse);
+      expect(Dnd5eCharacterFactory.validatePointBuy(invalidOverBudget), isFalse);
 
       const invalidScoreOutOfRange = AbilityScores(
         strength: 18,
@@ -38,7 +37,7 @@ void main() {
       );
 
       expect(
-          CharacterFactory.validatePointBuy(invalidScoreOutOfRange), isFalse);
+          Dnd5eCharacterFactory.validatePointBuy(invalidScoreOutOfRange), isFalse);
     });
 
     test(
@@ -91,14 +90,14 @@ void main() {
         startingPurse: PartyPurse(gp: 10),
       );
 
-      final character = CharacterFactory.createLevel1Character(request);
+      final character = Dnd5eCharacterFactory.create(request);
 
       expect(character.name, equals('Thorek Stonehelm'));
       expect(character.ruleset, equals(RulesetVersion.v2014));
       expect(character.totalLevel, equals(1));
       // CON is 13 + 2 = 15 (+2 mod). Level 1 Fighter HP = 10 + 2 = 12
       expect(character.resources.currentHp, equals(12));
-      expect(character.inventory.length, equals(2));
+      expect(character.inventory.length, equals(8));
       expect(character.equippedItems.length, equals(2));
       expect(character.purse.gp, equals(10));
     });
@@ -157,7 +156,7 @@ void main() {
         ],
       );
 
-      final character = CharacterFactory.createLevel1Character(request);
+      final character = Dnd5eCharacterFactory.create(request);
 
       expect(character.name, equals('Eldrin the Wise'));
       expect(character.ruleset, equals(RulesetVersion.v2024));

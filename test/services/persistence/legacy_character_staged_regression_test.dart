@@ -10,7 +10,7 @@ import 'package:dangerously_nerdy_5e_toolkit/infrastructure/repositories/local_c
 import 'package:dangerously_nerdy_5e_toolkit/models/domain/character_models.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/dtos/character_dto.dart';
 import 'package:dangerously_nerdy_5e_toolkit/providers/character_sheet_controller.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/rules/character_actions_resolver.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/rules/character_evaluation_engine.dart';
 import 'package:vtt_engine_core/crdt/replica_id.dart';
 
@@ -159,7 +159,6 @@ void main() {
       final actions = CharacterActionsResolver.resolve(
         character: character,
         stats: controller.stats,
-        controller: controller,
       );
       expect(actions, isNotNull);
       print('CharacterActionsResolver passed: ${actions.allActions.length} actions');

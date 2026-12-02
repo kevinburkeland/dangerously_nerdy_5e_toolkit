@@ -6,7 +6,6 @@ import 'package:dangerously_nerdy_5e_toolkit/models/dm_screen_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/providers/settings_provider.dart';
 import 'package:dangerously_nerdy_5e_toolkit/screens/character_builder_screen.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/persistence/character_persistence_service.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/rules/character_factory.dart';
 import 'package:dangerously_nerdy_5e_toolkit/widgets/dm_reference/rules_edition_toggle.dart';
 import '../test_doubles/hive_test_harness.dart';
 
@@ -17,7 +16,7 @@ Widget createTestApp() {
 }
 
 Character _createTestHero(String slug, String name) {
-  return CharacterFactory.createLevel1Character(
+  return Dnd5eCharacterFactory.create(
     CharacterCreationRequest(
       characterName: name,
       ruleset: RulesetVersion.v2024,
