@@ -1,8 +1,37 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:dangerously_nerdy_5e_toolkit/application/ports/log_sink.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/characters/srd_species_library.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/dm_screen_data.dart';
+import 'package:dangerously_nerdy_5e_toolkit/models/domain/character_draft.dart';
+import 'package:dangerously_nerdy_5e_toolkit/services/logging_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/services/rules/character_factory.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/domain/homebrew_extended_entities.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/rules/skill_trait_resolver.dart';
+
+class _RecordingLogSink implements LogSink {
+  final List<String> nonFatalReasons = [];
+
+  @override
+  void info(String sanitizedMessage) {}
+
+  @override
+  void warning(String sanitizedMessage, [Object? error]) {}
+
+  @override
+  void nonFatal(
+    Object? exception,
+    StackTrace? stackTrace, {
+    required String sanitizedReason,
+  }) {
+    nonFatalReasons.add(sanitizedReason);
+  }
+
+  @override
+  void fatal(
+    Object? exception,
+    StackTrace stackTrace, {
+    required String sanitizedReason,
+  }) {}
+}
 
 void main() {
   group('SkillTraitResolver RAW Tests', () {
@@ -197,6 +226,51 @@ void main() {
 
       // Cleanup
       SrdSpeciesLibrary.removeCustomSubrace('mystic-elf');
+    });
+
+    test('CharacterFactory logs malformed subraceRef grant once via LoggingService', () {
+      final previousSink = LoggingService.installedSink;
+      final sink = _RecordingLogSink();
+      LoggingService.installSink(sink);
+      addTearDown(() => LoggingService.installSink(previousSink));
+
+      final draft = CharacterDraft(
+        characterName: 'Malformed Grant Hero',
+        rulesEdition: DmRulesEdition.v2024,
+        speciesRef: const EntityReference<DomainEntity>.empty(
+          refType: EntityType.species,
+          slug: 'elf',
+          displayName: 'Elf',
+        ),
+        subraceRef: EntityReference<DomainEntity>(
+          refType: EntityType.species,
+          slug: 'high-elf',
+          displayName: 'High Elf',
+          customProperties: const {
+            'grants': [
+              {'type': 'bonusSpell', 'payload': 'not-a-map'},
+            ],
+          },
+        ),
+        startingClassRef: const EntityReference<DomainEntity>.empty(
+          refType: EntityType.classDefinition,
+          slug: 'fighter',
+          displayName: 'Fighter',
+        ),
+        backgroundRef: const EntityReference<DomainEntity>.empty(
+          refType: EntityType.background,
+          slug: 'acolyte',
+          displayName: 'Acolyte',
+        ),
+        baseScores: const AbilityScores.standardArray(),
+      );
+
+      final character = CharacterFactory.buildFromDraft(draft);
+      expect(character.name, 'Malformed Grant Hero');
+      expect(
+        sink.nonFatalReasons,
+        ['Failed to deserialize subraceRef feature grant'],
+      );
     });
   });
 }

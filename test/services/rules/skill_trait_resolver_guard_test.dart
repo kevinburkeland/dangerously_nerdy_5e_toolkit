@@ -90,3 +90,4 @@ void main() {
     _expectValueEqual('skill_trait_resolver', normalizedActual, expected);
   });
 }
+

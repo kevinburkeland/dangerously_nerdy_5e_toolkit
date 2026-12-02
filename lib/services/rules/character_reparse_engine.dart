@@ -9,7 +9,7 @@ import '../../models/characters/srd_backgrounds_library.dart';
 import '../../models/characters/srd_feats_library.dart';
 import '../../models/dm_screen_data.dart' show DmRulesEdition;
 import 'character_progression_engine.dart';
-import 'skill_trait_resolver.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 
 /// Pure rules engine that reparses, refreshes, and heals existing [Character] sheets
 /// against the latest compendiums, homebrew registries, and 5e RAW rulesets.

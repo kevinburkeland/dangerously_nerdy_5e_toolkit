@@ -22,7 +22,6 @@ import '../services/repository/reference_resolver.dart';
 import '../services/rules/character_homebrew_validator.dart';
 import '../services/rules/character_reparse_engine.dart';
 import '../services/rules/inventory_transaction_service.dart';
-import '../services/rules/skill_trait_resolver.dart';
 import '../services/logging_service.dart';
 
 /// State controller for managing an active Character sheet, handling live stat recalculation,

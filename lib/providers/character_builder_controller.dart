@@ -13,7 +13,6 @@ import '../models/party/party_purse.dart';
 import '../models/spellbook_data.dart';
 import '../services/rules/character_factory.dart';
 import '../services/rules/character_validation_engine.dart';
-import '../services/rules/skill_trait_resolver.dart';
 
 /// State manager for 5e Character Builder attribute generation, consumable resource pools,
 /// progression validation, skill overlap refunds, and character draft state.

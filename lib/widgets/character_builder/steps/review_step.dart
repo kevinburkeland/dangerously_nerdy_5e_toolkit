@@ -7,7 +7,7 @@ import '../../../models/domain/homebrew_extended_entities.dart';
 import '../../../models/dm_screen_data.dart' show DmRulesEdition;
 import '../../../models/spellbook_data.dart';
 import '../../../services/haptic_service.dart';
-import '../../../services/rules/skill_trait_resolver.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 
 class BuilderReviewStep extends StatelessWidget {
   final Race? curSpecies;

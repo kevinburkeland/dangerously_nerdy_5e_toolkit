@@ -18,7 +18,7 @@ import 'package:dangerously_nerdy_5e_toolkit/services/acl/compendium_class_parse
 import 'package:dangerously_nerdy_5e_toolkit/services/acl/compendium_feat_parser.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/rules/character_actions_resolver.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/rules/character_evaluation_engine.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/rules/skill_trait_resolver.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/dm_screen_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/dtos/homebrew_entity_dto.dart';
 import '../test_doubles/hive_test_harness.dart';

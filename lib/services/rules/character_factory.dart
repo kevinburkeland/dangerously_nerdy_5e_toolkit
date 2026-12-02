@@ -3,7 +3,7 @@ import '../../models/domain/character_draft.dart';
 import '../../models/party/party_purse.dart';
 import '../../models/dm_screen_data.dart' show DmRulesEdition;
 import '../../models/characters/srd_backgrounds_library.dart';
-import 'skill_trait_resolver.dart';
+import '../logging_service.dart';
 export '../../models/domain/character_models.dart'
     show StartingEquipmentItemRequest;
 
@@ -328,7 +328,8 @@ class CharacterFactory {
         List<EntityReference<Spell>>.from(draft.spellsKnown);
 
     if (draft.speciesRef != null) {
-      final innateSpells = SkillTraitResolver.getInnateSpeciesSpells(
+      final innateResult =
+          SkillTraitResolver.getInnateSpeciesSpellsWithDiagnostics(
         speciesSlug: draft.speciesRef!.slug,
         subraceSlug: draft.subraceRef?.slug,
         totalCharacterLevel: 1,
@@ -336,7 +337,14 @@ class CharacterFactory {
         subraceRef: draft.subraceRef,
         customProperties: draft.speciesRef?.customProperties,
       );
-      for (final isp in innateSpells) {
+      for (final skipped in innateResult.skippedGrants) {
+        LoggingService().logNonFatal(
+          StateError(skipped.error),
+          StackTrace.current,
+          reason: 'Failed to deserialize subraceRef feature grant',
+        );
+      }
+      for (final isp in innateResult.spells) {
         if (isp.isCantrip) {
           if (!compiledCantrips.any((c) => c.slug == isp.spellRef.slug)) {
             compiledCantrips.add(isp.spellRef);

@@ -7,7 +7,7 @@ import '../../services/dice_room_service.dart';
 import '../../services/haptic_service.dart';
 import '../../theme/app_theme.dart';
 import '../../domain/opaque_id.dart';
-import '../../services/rules/skill_trait_resolver.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 
 /// Interactive Languages Known and Tool Proficiencies section with live dice rolling,
 /// ability modifier recommendation badges, and management dialogs.

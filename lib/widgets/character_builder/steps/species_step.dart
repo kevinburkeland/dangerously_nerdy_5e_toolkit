@@ -8,7 +8,7 @@ import '../../../models/characters/srd_species_library.dart';
 import '../../../models/domain/homebrew_extended_entities.dart';
 import '../../../providers/character_builder_controller.dart';
 import '../../../services/haptic_service.dart';
-import '../../../services/rules/skill_trait_resolver.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../../common/formatted_markdown_text.dart';
 import '../../glyphs/dnd_glyph.dart';
 import '../background_step.dart';
