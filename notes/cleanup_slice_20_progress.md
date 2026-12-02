@@ -62,6 +62,7 @@ None
 fb3e033ede6cadf34f4117f359fb26d4b1733af0 red run 46760589449
 e1d4e5953e3c5761aa8d8179a5b747eab24cdf13 red run 46778621462
 a616ab6c9e8100fc9a34f855860eed48831802fc red run 46780929587
+ef10563b51ecef173d20e07651d53b99a8a72e79 red run 46782018075
 
 ## Resets
 None
@@ -73,6 +74,7 @@ Begin Step 3 by writing the seeded input generator, recording the character crea
 Run 46760589449 cause: npm audit reported newly published N2 vulnerabilities (tar, websocket-driver, ws) in firestore_rules_test; fixed by dfa15664cce57b815de0930f12d0039938b9a680
 Run 46778621462 cause: notes/cleanup_slice_20_progress.md named 4 run ids under Open issues and deviations without their head SHAs; fixed by bc044f565ae8c4d4dc528ddfc0ad74ac37515535
 Run 46780929587 cause: 5 analyzer infos in test/support/character_rules_fixture_adapter.dart and seeded_character_rules_input_generator.dart; fixed by ef10563b51ecef173d20e07651d53b99a8a72e79
+Run 46782018075 cause: notes/cleanup_slice_20_progress.md did not yet disclose red 46780929587; fixed by dbb47ddd3d9647975ae1d57bcb61b8fa4e7a4ea8
 Added N4 override and dependency_exceptions.tsv row for tar 8.0.4 (beyond the four existing N4 rows) to eliminate the newly published high-severity tar N2 vulnerability (GHSA-25mm-r35j-6hgm) rather than leaving a vulnerable tar 7.x installed.
 Slice 19 failed attempts not disclosed there (HTTP 502 in the notes check): e3a42226f9da9f0141027674730d79a5337b1526 (46719730817 attempts 1-5), 310438e6f9ae002522c5167dbab66eeaecbafe9d (46729991391 attempt 1), e470eea756abbc489b6508223508f76f46fcdbc5 (46698934194 attempt 1).
 Pre-slice-20 notes files (including cleanup_slice_12_progress.md which had an undisclosed failed attempt on 2585841c44ebffc67edd723f152fff492a3679e0, id 44354222017) are exempted via is_frozen_for_failed_attempts alongside FROZEN_FAILED_ATTEMPTS_NOTES containing cleanup_slice_19_progress.md, matching the rule "This rule applies to cleanup_slice_20_progress.md and later notes files only."
