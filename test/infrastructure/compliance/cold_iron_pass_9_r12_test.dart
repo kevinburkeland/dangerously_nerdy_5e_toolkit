@@ -3,6 +3,7 @@ library;
 
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
+import '../../support/dart_string_literal_reader.dart';
 
 /// Scans the given content for any occurrence of banned phrases.
 List<String> scanForBannedPhrases(String content, {required String filePath}) {
@@ -19,6 +20,7 @@ List<String> scanForBannedPhrases(String content, {required String filePath}) {
   ];
 
   final violations = <String>[];
+  final seenLinePhrase = <String>{};
   final lines = content.split('\n');
 
   for (int i = 0; i < lines.length; i++) {
@@ -26,7 +28,23 @@ List<String> scanForBannedPhrases(String content, {required String filePath}) {
     final lowerLine = line.toLowerCase();
     for (final phrase in bannedPhrases) {
       if (lowerLine.contains(phrase.toLowerCase())) {
+        seenLinePhrase.add('${i + 1}:$phrase');
         violations.add('$filePath:${i + 1} contains banned phrase "$phrase": "$line"');
+      }
+    }
+  }
+
+  if (filePath.endsWith('.dart')) {
+    final literals = extractDartStringLiterals(content, filePath: filePath);
+    for (final lit in literals) {
+      final lowerVal = lit.value.toLowerCase();
+      for (final phrase in bannedPhrases) {
+        if (lowerVal.contains(phrase.toLowerCase()) &&
+            !seenLinePhrase.contains('${lit.lineNumber}:$phrase')) {
+          violations.add(
+            '$filePath:${lit.lineNumber} contains banned phrase "$phrase" in joined string literal: "${lit.value}"',
+          );
+        }
       }
     }
   }
@@ -160,6 +178,29 @@ Line 10: Strict Content Security Policy configured.
       expect(trustSection, contains('SHA-256'));
       expect(trustSection, contains('not authorised'));
       expect(trustSection, contains('App Check'));
+    });
+
+    test('control: scanForBannedPhrases joins adjacent string literals in Dart files', () {
+      const sameLine = "final a = 'data is encryp' 'ted in transit.';\n";
+      final v1 = scanForBannedPhrases(sameLine, filePath: 'sample.dart');
+      expect(v1, hasLength(1));
+      expect(v1.first, contains('sample.dart:1'));
+      expect(v1.first, contains('encrypted'));
+
+      const acrossLines =
+          "final a = 'ok';\nfinal b = 'data is encryp'\n    'ted in transit.';\n";
+      final v2 = scanForBannedPhrases(acrossLines, filePath: 'sample2.dart');
+      expect(v2, hasLength(1));
+      expect(v2.first, contains('sample2.dart:2'));
+      expect(v2.first, contains('encrypted'));
+
+      const inComment = "// 'data is encryp' 'ted in transit.'\n";
+      final v3 = scanForBannedPhrases(inComment, filePath: 'comment.dart');
+      expect(v3, isEmpty);
+
+      const listElements = "const xs = ['data is encryp', 'ted in transit.'];\n";
+      final v4 = scanForBannedPhrases(listElements, filePath: 'list.dart');
+      expect(v4, isEmpty);
     });
   });
 }

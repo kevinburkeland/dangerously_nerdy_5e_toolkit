@@ -54,6 +54,11 @@ void main() {
     expect(find.textContaining('TLS 1.3'), findsNothing);
     expect(find.textContaining('browser cache'), findsNothing);
     expect(find.textContaining('not deleted automatically'), findsOneWidget);
+    expect(
+      find.textContaining(
+          '• Security: data sent to and from the room database uses HTTPS.'),
+      findsOneWidget,
+    );
     expect(find.text('Read the full Privacy Policy'), findsOneWidget);
     expect(find.text('Contact: kevin@burke.land'), findsOneWidget);
 

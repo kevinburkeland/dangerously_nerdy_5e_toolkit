@@ -4,6 +4,7 @@ One line per slice, newest first. Each line: date, slice name, what changed for 
 Work before Map slice 1.1 (hardening passes 0 to 12) is in the git history.
 
 ## 2026-12-01
+- Cleanup slice 20: Step 2 gate check_notes_shas.py job lookups on workflow scope job, add 5xx/timeout retries and failed-attempt disclosure (NS89-NS100), join adjacent Dart string literals in banned-phrase scan, and update privacy popup Security bullet (Fixes 2.1-2.4).
 - Cleanup slice 20: Step 1 retire 15 cs19 mutation branches, review four N4 npm exception rows (glob 14.0.7, tar 8.0.4 override, ws/websocket-driver lockfile update), and upgrade android_file_picker (2.2.2) and material_ui (1.12.0) for 14-day dependency look-ahead (Fixes 1.1-1.3).
 
 ## 2026-11-27
