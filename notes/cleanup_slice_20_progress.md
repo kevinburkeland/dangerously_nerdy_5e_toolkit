@@ -70,6 +70,7 @@ a616ab6c9e8100fc9a34f855860eed48831802fc red run 46780929587
 ef10563b51ecef173d20e07651d53b99a8a72e79 red run 46782018075
 43c1586f54b2b05d4f71aedfc498d879ecd8f1be red run 46977234615
 886f5eb4bcb03820791b2390115725b25eeb09cf red run 46978492944
+0114d89af3d092381a9beffa374f55aa604d4ce1 cancelled run 46981133452
 
 ## Resets
 None
@@ -84,6 +85,7 @@ Run 46780929587 cause: 5 analyzer infos in test/support/character_rules_fixture_
 Run 46782018075 cause: notes/cleanup_slice_20_progress.md did not yet disclose red 46780929587; fixed by dbb47ddd3d9647975ae1d57bcb61b8fa4e7a4ea8
 Run 46977234615 cause: codebase_map.md, big_file_ratchet_test.dart (1665 -> 1664), and dynamic_ratchet_test.dart (1014 -> 1009) needed updating after deleting skill_trait_resolver.dart; fixed by 886f5eb4bcb03820791b2390115725b25eeb09cf
 Run 46978492944 cause: notes/cleanup_slice_20_progress.md did not yet disclose red 46977234615; fixed by 9a2f990e33a3169033120a8702d17599d79027b7
+Run 46981133452 cause: cancelled by push of f0a808ff343312236a98f0c820e437d240b45768; fixed by f0a808ff343312236a98f0c820e437d240b45768
 Added N4 override and dependency_exceptions.tsv row for tar 8.0.4 (beyond the four existing N4 rows) to eliminate the newly published high-severity tar N2 vulnerability (GHSA-25mm-r35j-6hgm) rather than leaving a vulnerable tar 7.x installed.
 Slice 19 failed attempts not disclosed there (HTTP 502 in the notes check): e3a42226f9da9f0141027674730d79a5337b1526 (46719730817 attempts 1-5), 310438e6f9ae002522c5167dbab66eeaecbafe9d (46729991391 attempt 1), e470eea756abbc489b6508223508f76f46fcdbc5 (46698934194 attempt 1).
 Pre-slice-20 notes files (including cleanup_slice_12_progress.md which had an undisclosed failed attempt on 2585841c44ebffc67edd723f152fff492a3679e0, id 44354222017) are exempted via is_frozen_for_failed_attempts alongside FROZEN_FAILED_ATTEMPTS_NOTES containing cleanup_slice_19_progress.md, matching the rule "This rule applies to cleanup_slice_20_progress.md and later notes files only."
