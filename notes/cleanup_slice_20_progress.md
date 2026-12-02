@@ -58,7 +58,7 @@ Fix 3.1 done: [Character creation is recorded before the move] Recorded 320 seed
 Fix 3.2 done: [Trait and proficiency answers are recorded before the move] Recorded all 7 SkillTraitResolver static methods across both editions in test/fixtures/character_rules/skill_trait_resolver.json with test/services/rules/skill_trait_resolver_guard_test.dart
 Fix 3.3 done: [Character actions are recorded before the move] Recorded 300 leveled characters across all 6 action lists in test/fixtures/character_rules/character_actions.json with test/services/rules/character_actions_guard_test.dart
 Fix 4.1 done: [The catalog answers what the moving rules ask] Added typed views and lookups to Dnd5eCatalog in vtt-ruleset-dnd5e (dnd5e_catalog.dart), implemented them in AppDnd5eCatalog (dnd5e_ruleset_catalog.dart) with dnd5e_catalog_contract_test.dart, and added FakeDnd5eCatalog in the ruleset
-Fix 4.2 done: [SkillTraitResolver moves to the ruleset] Moved SkillTraitResolver to vtt-ruleset-dnd5e lib/src/character_rules/skill_trait_resolver.dart with getInnateSpeciesSpellsWithDiagnostics returning skipped malformed grants, deleted app skill_trait_resolver.dart, and logged skipped grants in CharacterFactory
+Fix 4.2 done: [SkillTraitResolver moves to the ruleset] Moved SkillTraitResolver to vtt-ruleset-dnd5e (skill_trait_resolver.dart) with getInnateSpeciesSpellsWithDiagnostics returning skipped malformed grants, deleted app skill_trait_resolver.dart, and logged skipped grants in CharacterFactory
 
 ## Mutation branches
 None
@@ -72,6 +72,7 @@ ef10563b51ecef173d20e07651d53b99a8a72e79 red run 46782018075
 886f5eb4bcb03820791b2390115725b25eeb09cf red run 46978492944
 0114d89af3d092381a9beffa374f55aa604d4ce1 cancelled run 46981133452
 f0a808ff343312236a98f0c820e437d240b45768 red run 46981322754
+8c8a47f27b706b4a3da71ea9739b3da35649b643 red run 46982711347
 
 ## Resets
 None
@@ -88,7 +89,7 @@ Run 46977234615 cause: codebase_map.md, big_file_ratchet_test.dart (1665 -> 1664
 Run 46978492944 cause: notes/cleanup_slice_20_progress.md did not yet disclose red 46977234615; fixed by 9a2f990e33a3169033120a8702d17599d79027b7
 Run 46981133452 cause: cancelled by push of f0a808ff343312236a98f0c820e437d240b45768; fixed by f0a808ff343312236a98f0c820e437d240b45768
 Run 46981322754 cause: notes/cleanup_slice_20_progress.md did not yet disclose cancelled 46981133452; fixed by 5df51dc86ad586db1d201239131fc3db627546a2
-Run 46981322754 cause: notes/cleanup_slice_20_progress.md did not yet disclose cancelled 46981133452; fixed by 5df51dc86ad586db1d201239131fc3db627546a2
+Run 46982711347 cause: notes/cleanup_slice_20_progress.md named vtt-ruleset-dnd5e's skill_trait_resolver.dart with an app-relative path, failing DT2; fixed by bc64f0959fc7b14e5603c282f8e855c4a4039184
 Added N4 override and dependency_exceptions.tsv row for tar 8.0.4 (beyond the four existing N4 rows) to eliminate the newly published high-severity tar N2 vulnerability (GHSA-25mm-r35j-6hgm) rather than leaving a vulnerable tar 7.x installed.
 Slice 19 failed attempts not disclosed there (HTTP 502 in the notes check): e3a42226f9da9f0141027674730d79a5337b1526 (46719730817 attempts 1-5), 310438e6f9ae002522c5167dbab66eeaecbafe9d (46729991391 attempt 1), e470eea756abbc489b6508223508f76f46fcdbc5 (46698934194 attempt 1).
 Pre-slice-20 notes files (including cleanup_slice_12_progress.md which had an undisclosed failed attempt on 2585841c44ebffc67edd723f152fff492a3679e0, id 44354222017) are exempted via is_frozen_for_failed_attempts alongside FROZEN_FAILED_ATTEMPTS_NOTES containing cleanup_slice_19_progress.md, matching the rule "This rule applies to cleanup_slice_20_progress.md and later notes files only."
