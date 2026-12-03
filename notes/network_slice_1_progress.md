@@ -1,7 +1,7 @@
 # Network slice 1 progress notes
 Status: IN PROGRESS
 Start heads: core 68c0f5c77e5eb47990296d7f99b2f7b70ec58e60, ruleset a8888fcf8b7100a29d24aa4d8b62ee8be670fab2, app 0d97a16c387c59ab484d2dcb07a36a679ea92232
-Last pushed heads (CI green): core b410cdf3c846beffbe5a30d2879aa0501ea8c44b, ruleset e0da6b2265588ca318a279c41d9af8b141b71639, app 67e95b1c63fb12ca1e15b05af8a4ef957b056452
+Last pushed heads (CI green): core b410cdf3c846beffbe5a30d2879aa0501ea8c44b, ruleset e0da6b2265588ca318a279c41d9af8b141b71639, app e80699253def355df55b91ae04b85f1d8a13b657
 Pins now: ruleset -> core ec9f155cbdce8315b0d84213842ddf8a22e46a66; app -> core ec9f155cbdce8315b0d84213842ddf8a22e46a66, ruleset a8888fcf8b7100a29d24aa4d8b62ee8be670fab2
 Fix ids: 1.1 1.2 2.1 2.2 2.3 3.1 3.2 3.3 4.1 4.2 4.3 5.1 5.2 6.1 6.2 6.3 6.4 6.5 6.6 6.7 7.1 7.2 7.3 7.4 8.1 8.2
 Mutation ids: RK1 RS1 RC1 RA1 RM1 RD2 RB1 RL1 RL2 RE1 RN1 RN2 RN3 A1 A2 L1 X1 X2 W1 W2 W3 W4 W5 W6 W7 W8
@@ -37,7 +37,7 @@ Fix 8.2: The docs say how the transport works now
 ## Steps
 - [x] Step 1 Retire and look-ahead: core e97629cadd53244dd45e26dc6e6b086a8725c7b1 run 47220186396, ruleset 0696f50a566a13aa77a3fffd3d52bce8aacec234 run 47220190114, app de57827e7d927e412ebc24d647618f1489a16f75 run 47220767450
 - [x] Step 2 Fixture commit check and restored inputs: core b410cdf3c846beffbe5a30d2879aa0501ea8c44b run 47223249678, ruleset e0da6b2265588ca318a279c41d9af8b141b71639 run 47223259033, app 67e95b1c63fb12ca1e15b05af8a4ef957b056452 run 47225951269
-- [ ] Step 3 Unknown ability scores in the arena
+- [x] Step 3 Unknown ability scores in the arena: app e80699253def355df55b91ae04b85f1d8a13b657 run 47228749249
 - [ ] Step 4 Required languages and speed
 - [ ] Step 5 Mutation output checker
 - [ ] Step 6 The router
@@ -51,6 +51,9 @@ Fix 1.2 done: [A look-ahead run of the dependency check] Ran 14-day dependency l
 Fix 2.1 done: [A fixture commit check in all three repos] Added byte-identical scripts/check_fixture_commits.py and scripts/test_check_fixture_commits.sh (FC1-FC12), fixture_change_allowlist.tsv, and CI workflow verification steps in all three repos.
 Fix 2.2 done: [Stored user-data inputs go back to their original bytes] Restored all five stored-format input files from 310438e6f9ae002522c5167dbab66eeaecbafe9d and rebuilt test/fixtures/stored_formats/expected_loaded_monsters.json from current loader output after Kevin approved Option 1, under an allowlisted Fixture change (Fix 2.2) commit.
 Fix 2.3 done: [The slice 20 expected-file changes get a per-field check] Ran per-field diff comparing test/fixtures/stored_formats/expected_loaded_monsters.json against 310438e6f9ae002522c5167dbab66eeaecbafe9d; initial head had out-of-scope F-16 changes from slice 20 regeneration, and after rebuilding from the restored 310438e inputs only in-scope slice 20 ability score, speed, senses, languages, and derived saving throw changes remain.
+Fix 3.1 done: [An unknown ability score is never read as a number] Made getAbilityScore, getAbilityModifier, getAbilitySavingThrowBonus, and getSavingThrowBonus nullable in lib/domain/models/arena/arena_combatant.dart and updated all arena resolver callers so unknown scores never invent numbers or trigger drain death.
+Fix 3.2 done: [The arena refuses a monster with an unknown ability score] Extended validateArenaCombatantsChallengeRatings in lib/application/rules/arena/arena_challenge_rating_validator.dart to refuse any unknown ability score naming the monster and every missing score, backed by test/application/rules/arena_unknown_ability_scores_test.dart and a screen test in test/presentation/screens/arena_simulator_screen_test.dart.
+Fix 3.3 done: [The source bar bans any literal after ?? on a fact] Extended test/infrastructure/compliance/no_null_monster_fact_defaults_bar_test.dart to ban any numeric, string, or collection literal after ?? on facts and arena ability getters with new controls and live bar verification.
 
 ## Mutation branches
 None
@@ -62,7 +65,7 @@ None
 None
 
 ## Next
-Begin Step 3 by fixing unknown ability score handling in the arena, adding the pre-match refusal law and screen test, and extending the null monster fact defaults source bar.
+Begin Step 4 by adding the seeded character deserialization law and making languages and baseSpeedFeet required in the ruleset, then re-pinning and updating all callers and restoring the three fixtures in the app.
 
 ## Open issues and deviations
 Fix 2.2 and Fix 2.3 deviation (approved by Kevin 2026-12-03): Restoring the four backup/export stored-format inputs from 310438e6f9ae002522c5167dbab66eeaecbafe9d initially failed against the slice 20 regenerated expected file, and the Fix 2.3 per-field diff found out-of-scope F-16 changes in the exported and backed-up section. Stopped and reported; Kevin approved Option 1: "Keep all 5 stored-format inputs at their 310438e bytes. Do not run generate_step4_monster_fixtures.dart in a way that writes any input file. Rebuild expected_loaded_monsters.json from what the current loader produces for the restored inputs. Don't edit it by hand. Rerun the Fix 2.3 per-field script, comparing the new expected file with 310438e." Added the approved allowlist row for test/fixtures/stored_formats/expected_loaded_monsters.json in its own commit before the Fix 2.2 fixture-change commit, and verified zero out-of-scope differences remain.
