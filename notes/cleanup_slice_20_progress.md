@@ -68,6 +68,8 @@ Fix 6.3 done: [A stat block's missing scores, speed, senses and languages stay u
 Fix 6.4 done: [The named fixture changes for unknown facts] Updated ruleset character_map_goldens.json and app skill_trait_resolver.json for unknown facts and one ruleset module
 Fix 7.1 done: [A move script and a pure-move check] Added move_folders.py, check_pure_move.py, test_folder_move.py, and folder_move_map.tsv, plus a CI step in .github/workflows/release.yml
 Fix 7.2 done: [The re-export shims go] Added source bar no_reexport_shims_bar_test.dart (failed on 15 shims), rewrote callers to canonical packages, and deleted all 15 re-export shims
+Fix 7.3 done: [Move theme, providers, screens and widgets into presentation] Moved theme, providers, screens, and widgets into lib/presentation/ via move_folders.py (one commit per group), each verified by flutter analyze and check_pure_move.py
+Fix 7.4 done: [Move models and utils into domain] Moved models and utils into lib/domain/ via move_folders.py (one commit per group), verified by check_pure_move.py, layer_import_table_test.dart, domain_purity_test.dart, legacy_load_law_test.dart, docs_truth_test.dart, check_strict_analysis.sh, and build_web.sh
 
 ## Mutation branches
 None
@@ -92,7 +94,7 @@ a3670513223b056be213d3983cb665e5ad3f27b8 red run 46986078149
 None
 
 ## Next
-Move theme, providers, screens, widgets, models, and utils into presentation and domain (Fixes 7.3-7.4).
+Split services into application and infrastructure, move test folders, rename cold_iron_* tests, collapse the layer import table to 4 layers, and update living docs (Step 8).
 
 ## Open issues and deviations
 Run 46760589449 cause: npm audit reported newly published N2 vulnerabilities (tar, websocket-driver, ws) in firestore_rules_test; fixed by dfa15664cce57b815de0930f12d0039938b9a680
