@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'package:meta/meta.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import 'package:vtt_engine_core/simulation/combat_rider.dart';
-import '../../services/ingestion/stat_block_acl_parser.dart';
+import '../ingestion/stat_block_acl_parser.dart';
 import '../mappers/homebrew_ingestor.dart';
 
 /// Data Transfer Object for [Spell], isolating full document serialization,

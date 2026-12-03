@@ -5,7 +5,7 @@ import 'package:dangerously_nerdy_5e_toolkit/infrastructure/acl/compendium_item_
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/acl/compendium_monster_parser.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/acl/compendium_spell_parser.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/acl/entry_node_transformer.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/ingestion/compendium_json_ingestion_pipeline.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/ingestion/compendium_json_ingestion_pipeline.dart';
 
 void main() {
   group('Compendium ACL Hardening & Boot Sequence Verification', () {

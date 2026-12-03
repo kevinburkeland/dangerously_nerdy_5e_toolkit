@@ -6,7 +6,7 @@ import 'package:dangerously_nerdy_5e_toolkit/domain/models/domain/homebrew_exten
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/spellbook_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/acl/compendium_class_parser.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/acl/entry_node_transformer.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/ingestion/compendium_json_ingestion_pipeline.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/ingestion/compendium_json_ingestion_pipeline.dart';
 
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/domain/homebrew_bundle.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/acl/compendium_spell_parser.dart';

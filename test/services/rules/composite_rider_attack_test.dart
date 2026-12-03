@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:vtt_engine_core/simulation/precomputed_attack.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/arena/arena_combatant.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/ingestion/stat_block_acl_parser.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/ingestion/stat_block_acl_parser.dart';
 
 void main() {
   const testStatBlock = MonsterStatBlock(

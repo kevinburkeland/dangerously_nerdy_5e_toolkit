@@ -6,7 +6,7 @@ import 'package:dangerously_nerdy_5e_toolkit/domain/models/characters/srd_specie
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/magic_items/magic_item_library.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/providers/character_sheet_controller.dart';
 import 'package:vtt_engine_core/crdt/replica_id.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/ingestion/compendium_json_ingestion_pipeline.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/ingestion/compendium_json_ingestion_pipeline.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/common/formatted_markdown_text.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/races/race_card.dart';
 

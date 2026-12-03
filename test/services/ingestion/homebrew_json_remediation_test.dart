@@ -9,7 +9,7 @@ import 'package:dangerously_nerdy_5e_toolkit/infrastructure/acl/compendium_race_
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/characters/subclass_spells_library.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/spellbook_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/acl/compendium_spell_parser.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/ingestion/compendium_json_ingestion_pipeline.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/ingestion/compendium_json_ingestion_pipeline.dart';
 
 void main() {
   group('Homebrew JSON Remediation & Pipeline Enhancement Tests', () {

@@ -4,7 +4,7 @@ import 'package:dangerously_nerdy_5e_toolkit/domain/models/characters/srd_classe
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/domain/homebrew_extended_entities.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/importers/community_compendium_adapters.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/ingestion/compendium_json_ingestion_pipeline.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/ingestion/compendium_json_ingestion_pipeline.dart';
 import 'package:dangerously_nerdy_5e_toolkit/application/repository/layered_priority_repository.dart';
 import 'package:dangerously_nerdy_5e_toolkit/application/repository/reference_resolver.dart';
 

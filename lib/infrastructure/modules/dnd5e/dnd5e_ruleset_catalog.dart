@@ -11,7 +11,7 @@ import 'package:dangerously_nerdy_5e_toolkit/domain/models/magic_items/magic_ite
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/monster_codex_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/characters/subclass_spells_library.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/spellbook_data.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/ingestion/stat_block_acl_parser.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/ingestion/stat_block_acl_parser.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/acl/compendium_pipe_parser.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/animated_object.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/modules/dnd5e/dnd_5e_animated_object_adapter.dart';

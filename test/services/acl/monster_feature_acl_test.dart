@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/arena/monster_combat_profile.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/acl/compendium_generic_entry_parser.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/ingestion/stat_block_acl_parser.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/ingestion/stat_block_acl_parser.dart';
 
 void main() {
   group('Monster Feature ACL Parser & Discrepancy Resolution Tests', () {

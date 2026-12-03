@@ -1,6 +1,6 @@
 import 'dart:ui';
 import 'package:material_ui/material_ui.dart';
-import '../../../services/ingestion/compendium_json_ingestion_pipeline.dart';
+import '../../../infrastructure/ingestion/compendium_json_ingestion_pipeline.dart';
 
 /// A lightweight, robust, native Flutter widget for rendering markdown-formatted
 /// text commonly found in D&D 5e traits, features, feats, and lore descriptions.

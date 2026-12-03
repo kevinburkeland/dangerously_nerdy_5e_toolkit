@@ -4,7 +4,7 @@ import 'package:dangerously_nerdy_5e_toolkit/domain/models/arena/arena_action_re
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/arena/arena_combatant.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/monster_codex_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/arena/arena_simulation_models.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/ingestion/stat_block_acl_parser.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/ingestion/stat_block_acl_parser.dart';
 import 'package:dangerously_nerdy_5e_toolkit/application/rules/arena_combat_engine.dart';
 
 /// Predictable pseudo-random generator for deterministic testing.
