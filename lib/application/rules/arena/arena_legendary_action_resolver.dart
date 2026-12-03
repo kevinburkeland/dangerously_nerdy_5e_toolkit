@@ -57,8 +57,9 @@ class ArenaLegendaryActionResolver {
         legendary.attacksMade++;
 
         for (final enemy in livingEnemies) {
-          final d20 = ctx.rollDie(20);
           final saveBonus = enemy.getSavingThrowBonus('con', edition);
+          if (saveBonus == null) continue;
+          final d20 = ctx.rollDie(20);
           final totalSave = d20 + saveBonus;
           final dc = legendary.spellSaveDc > 10 ? legendary.spellSaveDc : 18;
           final saveRes = ctx.evaluateSaveWithLegendaryResistance(
@@ -158,22 +159,24 @@ class ArenaLegendaryActionResolver {
               legendary.kills++;
             } else {
               // Con save vs paralysis
-              final saveD20 = ctx.rollDie(20);
               final conBonus = target.getSavingThrowBonus('con', edition);
-              final saveTotal = saveD20 + conBonus;
-              final dc =
-                  legendary.spellSaveDc > 10 ? legendary.spellSaveDc : 18;
-              final saveRes = ctx.evaluateSaveWithLegendaryResistance(
-                  defender: target, saveRoll: saveTotal, saveDc: dc);
-              if (!saveRes.saved) {
-                target.applyCondition(
-                    ArenaCondition.paralyzed, ctx.rollDie, edition,
-                    durationRounds: 10, source: 'Paralyzing Touch');
-                paralyzeMsg =
-                    ' — FAILED Con Save ($saveTotal vs DC $dc) and is PARALYZED!';
-              } else {
-                paralyzeMsg =
-                    ' — Saved against paralysis ($saveTotal vs DC $dc)${saveRes.summaryNote}.';
+              if (conBonus != null) {
+                final saveD20 = ctx.rollDie(20);
+                final saveTotal = saveD20 + conBonus;
+                final dc =
+                    legendary.spellSaveDc > 10 ? legendary.spellSaveDc : 18;
+                final saveRes = ctx.evaluateSaveWithLegendaryResistance(
+                    defender: target, saveRoll: saveTotal, saveDc: dc);
+                if (!saveRes.saved) {
+                  target.applyCondition(
+                      ArenaCondition.paralyzed, ctx.rollDie, edition,
+                      durationRounds: 10, source: 'Paralyzing Touch');
+                  paralyzeMsg =
+                      ' — FAILED Con Save ($saveTotal vs DC $dc) and is PARALYZED!';
+                } else {
+                  paralyzeMsg =
+                      ' — Saved against paralysis ($saveTotal vs DC $dc)${saveRes.summaryNote}.';
+                }
               }
             }
           }

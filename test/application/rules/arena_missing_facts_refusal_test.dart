@@ -27,6 +27,14 @@ Monster _makeIncompleteMonster({
     challengeRating: challengeRating,
     actionsMarkdown:
         '**Slam.** Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 8 (1d8 + 4) bludgeoning damage.',
+    customProperties: const {
+      'str': 10,
+      'dex': 10,
+      'con': 10,
+      'int': 10,
+      'wis': 10,
+      'cha': 10,
+    },
   );
 }
 

@@ -109,9 +109,14 @@ final _kNullMonsterFactDefaultPattern = RegExp(
   r'\b(?:'
   r'(?:[A-Za-z_]\w*\??\.(?:sizeDisplay|typeDisplay|crDisplay|hitDice|armorClass|hitPoints|hitDieFormula|challengeRating|monsterType|challengeRatingValue|crValue|alignment|strScore|dexScore|conScore|intScore|wisScore|chaScore|strMod|dexMod|conMod|intMod|wisMod|chaMod|senses|languages|baseSpeedFeet|speedFeet))'
   r'|(?:(?:monster|sb|statBlock|statBlock2014|statBlock2024|sourceStatBlock|init|entry)\??\.(?:size|type|ac|hp|maxHp|speed))'
-  r')\s*\?\?\s*(-?\d+(?:\.\d+)?|'
-  r"'(?:[^'\\]|\\.)*'"
-  r'|"(?:[^"\\]|\\.)*")',
+  r'|(?:(?:[A-Za-z_]\w*\??\.)?(?:getAbilityScoreOrNull|getAbilityScore|getAbilityModifier|getAbilitySavingThrowBonus|getSavingThrowBonus)\s*\([^)]*\))'
+  r')\s*\?\?\s*('
+  r'-?\d+(?:\.\d+)?'
+  r"|'(?:[^'\\]|\\.)*'"
+  r'|"(?:[^"\\]|\\.)*"'
+  r'|(?:const\s+)?(?:<[^>]*>\s*)?\[[^\]]*\]'
+  r'|(?:const\s+)?(?:<[^>]*>\s*)?\{[^}]*\}'
+  r')',
   multiLine: true,
 );
 
@@ -167,6 +172,31 @@ void main() {
             "final s = sb.strScore ?? 10;\nfinal sp = sb.speed ?? '30 ft.';\nfinal se = sb.senses ?? 'passive Perception 10';\nfinal lg = sb.languages ?? 'Common';\nfinal cs = ch.baseSpeedFeet ?? 30;\n",
       });
       expect(step6Bad, hasLength(5));
+    });
+
+    test('Fix 3.3 controls: arena getters, zero/collection literals fail; count/comment/display-dash pass', () {
+      final bad = scanNullMonsterFactDefaultViolations({
+        'lib/sample_fix33.dart':
+            'final a = getAbilityScoreOrNull(AbilityType.strength) ?? 0;\n'
+            'final b = statBlock.strScore ?? 0;\n'
+            'final c = character.baseSpeedFeet ?? 0;\n'
+            'final d = character.languages ?? const [];\n',
+      });
+      expect(bad, hasLength(4));
+      expect(bad[0], contains('lib/sample_fix33.dart:1'));
+      expect(bad[1], contains('lib/sample_fix33.dart:2'));
+      expect(bad[2], contains('lib/sample_fix33.dart:3'));
+      expect(bad[3], contains('lib/sample_fix33.dart:4'));
+
+      final ok = scanNullMonsterFactDefaultViolations({
+        'lib/sample_fix33_ok.dart':
+            'final drain = drainedAbilityScores[key] ?? 0;\n'
+            '// final x = getAbilityScoreOrNull(AbilityType.strength) ?? 0;\n'
+            '/* statBlock.strScore ?? 0 */\n',
+        'lib/presentation/widgets/monster_codex/monster_card.dart':
+            "final label = sb.speed ?? '—';\n",
+      });
+      expect(ok, isEmpty);
     });
 
     test('real bar: lib/ contains zero null-to-literal monster fact defaults', () {

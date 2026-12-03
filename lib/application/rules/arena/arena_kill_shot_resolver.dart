@@ -66,11 +66,12 @@ class ArenaKillShotResolver {
       if (lowHpFoes.isNotEmpty) {
         lowHpFoes.sort((a, b) => a.currentHp.compareTo(b.currentHp));
         final target = lowHpFoes.first;
+        final saveBonus = target.getSavingThrowBonus('dex', edition);
+        if (saveBonus == null) return null;
         final slotLvl = ctx.deductHighestSlot(attacker, 6)!;
 
         attacker.attacksMade++;
         final d20 = ctx.rollDie(20);
-        final saveBonus = target.getSavingThrowBonus('dex', edition);
         final totalSave = d20 + saveBonus;
         final saveRes = ctx.evaluateSaveWithLegendaryResistance(
             defender: target,
@@ -153,11 +154,12 @@ class ArenaKillShotResolver {
       if (lowHpFoes.isNotEmpty) {
         lowHpFoes.sort((a, b) => a.currentHp.compareTo(b.currentHp));
         final target = lowHpFoes.first;
+        final saveBonus = target.getSavingThrowBonus('con', edition);
+        if (saveBonus == null) return null;
         final slotLvl = ctx.deductHighestSlot(attacker, 7)!;
 
         attacker.attacksMade++;
         final d20 = ctx.rollDie(20);
-        final saveBonus = target.getSavingThrowBonus('con', edition);
         final totalSave = d20 + saveBonus;
         final saveRes = ctx.evaluateSaveWithLegendaryResistance(
             defender: target,
@@ -229,11 +231,12 @@ class ArenaKillShotResolver {
       if (lowHpFoes.isNotEmpty) {
         lowHpFoes.sort((a, b) => a.currentHp.compareTo(b.currentHp));
         final target = lowHpFoes.first;
+        final saveBonus = target.getSavingThrowBonus('con', edition);
+        if (saveBonus == null) return null;
         final slotLvl = ctx.deductHighestSlot(attacker, 4)!;
 
         attacker.attacksMade++;
         final d20 = ctx.rollDie(20);
-        final saveBonus = target.getSavingThrowBonus('con', edition);
         final totalSave = d20 + saveBonus;
         final saveRes = ctx.evaluateSaveWithLegendaryResistance(
             defender: target,

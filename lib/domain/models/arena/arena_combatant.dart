@@ -608,8 +608,11 @@ class ArenaCombatant {
       return (broken: false, saveRoll: 0, dc: 0, lostSpellId: null);
     }
     final dc = math.max(10, (damageDealt / 2).floor());
-    final d20 = d20Roller(20);
     final conBonus = getSavingThrowBonus('con', edition);
+    if (conBonus == null) {
+      return (broken: false, saveRoll: 0, dc: dc, lostSpellId: null);
+    }
+    final d20 = d20Roller(20);
     final totalSave = d20 + conBonus;
     if (totalSave < dc) {
       final lost = activeConcentrationSpellId;
@@ -711,16 +714,18 @@ class ArenaCombatant {
     return base - drain;
   }
 
-  /// Returns effective ability score accounting for any attribute drains.
-  int getAbilityScore(AbilityType ability,
+  /// Returns effective ability score accounting for any attribute drains,
+  /// or `null` when the stat block score is unknown.
+  int? getAbilityScore(AbilityType ability,
       [DmRulesEdition edition = DmRulesEdition.v2024]) {
-    return getAbilityScoreOrNull(ability, edition) ?? 0;
+    return getAbilityScoreOrNull(ability, edition);
   }
 
-  /// Returns effective ability modifier accounting for any attribute drains.
-  int getAbilityModifier(AbilityType ability,
+  /// Returns effective ability modifier accounting for any attribute drains,
+  /// or `null` when the stat block score is unknown.
+  int? getAbilityModifier(AbilityType ability,
       [DmRulesEdition edition = DmRulesEdition.v2024]) {
-    return getAbilityScore(ability, edition).dndModifier;
+    return getAbilityScore(ability, edition)?.dndModifier;
   }
 
   /// Calculates effective melee attack bonus scaled by strength drain.
@@ -729,6 +734,7 @@ class ArenaCombatant {
     final baseMod = sb.strMod;
     if (baseMod == null) return sb.attackBonus;
     final currentMod = getAbilityModifier(AbilityType.strength, edition);
+    if (currentMod == null) return sb.attackBonus;
     final modDelta = currentMod - baseMod;
     return sb.attackBonus + modDelta;
   }
@@ -737,6 +743,7 @@ class ArenaCombatant {
 
   /// Applies attribute drain to the specified ability.
   /// If [deathAtZero] is true and effective score drops <= 0, triggers immediate death.
+  /// When the base score is unknown, records the drain without a death check.
   void applyAttributeDrain(AbilityType ability, int drain,
       {bool deathAtZero = true}) {
     if (drain <= 0) return;
@@ -747,7 +754,8 @@ class ArenaCombatant {
       key: currentDrain + drain,
     });
 
-    if (deathAtZero && getAbilityScore(ability) <= 0) {
+    final effectiveScore = getAbilityScore(ability);
+    if (deathAtZero && effectiveScore != null && effectiveScore <= 0) {
       hitPoints = hitPoints.copyWith(currentHp: 0);
     }
   }
@@ -788,18 +796,23 @@ class ArenaCombatant {
             : null;
         if (requiresSave && saveDc != null && saveAbility != null) {
           final saveBonus = getAbilitySavingThrowBonus(saveAbility, edition);
-          final roll = random.nextInt(20) + 1 + saveBonus;
-          if (roll < saveDc) {
-            applyActiveCondition(ActiveCondition(condition: condition),
-                edition: edition);
-            conditions.add(condition);
-            final actionVerb =
-                condition == ArenaCondition.prone ? 'fell' : 'became';
+          if (saveBonus == null) {
             logs.add(
-                '$displayName failed DC $saveDc ${saveAbility.shortName.toUpperCase()} save ($roll) and $actionVerb ${condition.label}!');
+                '$displayName has unknown ${saveAbility.shortName.toUpperCase()} score; save skipped.');
           } else {
-            logs.add(
-                '$displayName succeeded on DC $saveDc ${saveAbility.shortName.toUpperCase()} save ($roll) against ${condition.label}.');
+            final roll = random.nextInt(20) + 1 + saveBonus;
+            if (roll < saveDc) {
+              applyActiveCondition(ActiveCondition(condition: condition),
+                  edition: edition);
+              conditions.add(condition);
+              final actionVerb =
+                  condition == ArenaCondition.prone ? 'fell' : 'became';
+              logs.add(
+                  '$displayName failed DC $saveDc ${saveAbility.shortName.toUpperCase()} save ($roll) and $actionVerb ${condition.label}!');
+            } else {
+              logs.add(
+                  '$displayName succeeded on DC $saveDc ${saveAbility.shortName.toUpperCase()} save ($roll) against ${condition.label}.');
+            }
           }
         } else {
           applyActiveCondition(ActiveCondition(condition: condition),
@@ -822,7 +835,8 @@ class ArenaCombatant {
         applyAttributeDrain(targetAbility, drain, deathAtZero: deathAtZero);
         logs.add(
             '$displayName had ${targetAbility.shortName.toUpperCase()} drained by $drain!');
-        if (getAbilityScore(targetAbility) <= 0) {
+        final effectiveTargetScore = getAbilityScore(targetAbility);
+        if (effectiveTargetScore != null && effectiveTargetScore <= 0) {
           logs.add(
               "$displayName's ${targetAbility.shortName.toUpperCase()} was reduced to 0! $displayName dies instantly!");
         }
@@ -889,9 +903,10 @@ class ArenaCombatant {
     );
   }
 
-  /// Calculates saving throw modifier for a given [AbilityType].
+  /// Calculates saving throw modifier for a given [AbilityType], or `null`
+  /// when the ability score and explicit saving throw bonus are unknown.
   /// Uses pre-calculated bonuses and dynamically scales with attribute drain.
-  int getAbilitySavingThrowBonus(AbilityType ability,
+  int? getAbilitySavingThrowBonus(AbilityType ability,
       [DmRulesEdition edition = DmRulesEdition.v2024]) {
     final key = ability.shortName.toLowerCase();
     final sb = getStatBlock(edition);
@@ -904,19 +919,22 @@ class ArenaCombatant {
       AbilityType.charisma => sb.chaMod,
     };
     final currentMod = getAbilityModifier(ability, edition);
-    final modDelta = baseMod == null ? 0 : currentMod - baseMod;
+    final modDelta =
+        (baseMod == null || currentMod == null) ? 0 : currentMod - baseMod;
 
     final cached = savingThrowBonuses[key];
     if (cached != null) return cached + modDelta;
     final profileBonus =
         monster.getCombatProfile(edition).savingThrowBonuses[key];
     if (profileBonus != null) return profileBonus + modDelta;
-    return (baseMod ?? 0) + modDelta;
+    if (baseMod == null) return null;
+    return baseMod + modDelta;
   }
 
-  /// Calculates saving throw modifier for a given ability (e.g. 'dex', 'str', 'con', 'wis', 'int', 'cha').
+  /// Calculates saving throw modifier for a given ability (e.g. 'dex', 'str', 'con', 'wis', 'int', 'cha'),
+  /// or `null` when unknown.
   /// Uses pre-parsed bonuses to eliminate regex evaluations during Monte Carlo simulation.
-  int getSavingThrowBonus(String ability,
+  int? getSavingThrowBonus(String ability,
       [DmRulesEdition edition = DmRulesEdition.v2024]) {
     return getAbilitySavingThrowBonus(
         AbilityType.fromLooseString(ability), edition);

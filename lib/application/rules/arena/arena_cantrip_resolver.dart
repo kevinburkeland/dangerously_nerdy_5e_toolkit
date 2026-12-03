@@ -268,9 +268,10 @@ class ArenaCantripResolver {
 
     // 5. Sacred Flame (spell_sacred_flame)
     if (attacker.hasSpell('spell_sacred_flame')) {
+      final saveBonus = target.getSavingThrowBonus('dex', edition);
+      if (saveBonus == null) return null;
       attacker.attacksMade++;
       final d20 = ctx.rollDie(20);
-      final saveBonus = target.getSavingThrowBonus('dex', edition);
       final totalSave = d20 + saveBonus;
       final saveRes = ctx.evaluateSaveWithLegendaryResistance(
           defender: target, saveRoll: totalSave, saveDc: attacker.spellSaveDc);

@@ -238,6 +238,7 @@ class ArenaAoeSpellResolver {
         for (final defender in caughtTargets) {
           final saveBonus =
               defender.getSavingThrowBonus(candidate.saveAbility, edition);
+          if (saveBonus == null) continue;
           final d20 = ctx.rollDie(20);
           final totalSave = d20 + saveBonus;
           final saveRes = ctx.evaluateSaveWithLegendaryResistance(
@@ -340,11 +341,12 @@ class ArenaAoeSpellResolver {
       livingEnemies.sort((a, b) =>
           compareMonstersByCr(a.monster, b.monster, ascending: false));
       final target = livingEnemies.first;
+      final saveBonus = target.getSavingThrowBonus('wis', edition);
+      if (saveBonus == null) return null;
       final slotLvl = ctx.deductHighestSlot(attacker, 5)!;
       attacker.activeConcentrationSpellId = 'spell_hold_monster';
 
       final d20 = ctx.rollDie(20);
-      final saveBonus = target.getSavingThrowBonus('wis', edition);
       final totalSave = d20 + saveBonus;
       final saveRes = ctx.evaluateSaveWithLegendaryResistance(
           defender: target, saveRoll: totalSave, saveDc: attacker.spellSaveDc);
@@ -400,11 +402,12 @@ class ArenaAoeSpellResolver {
       livingEnemies.sort((a, b) =>
           compareMonstersByCr(a.monster, b.monster, ascending: false));
       final target = livingEnemies.first;
+      final saveBonus = target.getSavingThrowBonus('cha', edition);
+      if (saveBonus == null) return null;
       final slotLvl = ctx.deductHighestSlot(attacker, 4)!;
       attacker.activeConcentrationSpellId = 'spell_banishment';
 
       final d20 = ctx.rollDie(20);
-      final saveBonus = target.getSavingThrowBonus('cha', edition);
       final totalSave = d20 + saveBonus;
       final saveRes = ctx.evaluateSaveWithLegendaryResistance(
           defender: target, saveRoll: totalSave, saveDc: attacker.spellSaveDc);
@@ -451,8 +454,9 @@ class ArenaAoeSpellResolver {
       final events = <ArenaAttackEvent>[];
 
       for (final enemy in livingEnemies.take(6)) {
-        final d20 = ctx.rollDie(20);
         final saveBonus = enemy.getSavingThrowBonus('wis', edition);
+        if (saveBonus == null) continue;
+        final d20 = ctx.rollDie(20);
         final totalSave = d20 + saveBonus;
         final saveRes = ctx.evaluateSaveWithLegendaryResistance(
             defender: enemy, saveRoll: totalSave, saveDc: attacker.spellSaveDc);
@@ -504,8 +508,9 @@ class ArenaAoeSpellResolver {
       final events = <ArenaAttackEvent>[];
 
       for (final enemy in livingEnemies.take(4)) {
-        final d20 = ctx.rollDie(20);
         final saveBonus = enemy.getSavingThrowBonus('dex', edition);
+        if (saveBonus == null) continue;
+        final d20 = ctx.rollDie(20);
         final totalSave = d20 + saveBonus;
         final saveRes = ctx.evaluateSaveWithLegendaryResistance(
             defender: enemy, saveRoll: totalSave, saveDc: attacker.spellSaveDc);

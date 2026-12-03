@@ -1,14 +1,19 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/app_settings.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/arena/arena_combatant.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/dm_screen_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/providers/settings_provider.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/arena_simulator_screen.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/theme/app_theme.dart';
 
 void main() {
-  Widget buildTestableScreen(
-      {SettingsProvider? settingsProvider, DmRulesEdition? initialEdition}) {
+  Widget buildTestableScreen({
+    SettingsProvider? settingsProvider,
+    DmRulesEdition? initialEdition,
+    List<ArenaCombatant>? initialTeamA,
+    List<ArenaCombatant>? initialTeamB,
+  }) {
     final provider = settingsProvider ??
         SettingsProvider(
           initialSettings: const AppSettings(
@@ -24,7 +29,11 @@ void main() {
           brightness: Brightness.dark,
           accent: FantasyAccent.paladinGold,
         ),
-        home: ArenaSimulatorScreen(initialEdition: initialEdition),
+        home: ArenaSimulatorScreen(
+          initialEdition: initialEdition,
+          initialTeamA: initialTeamA,
+          initialTeamB: initialTeamB,
+        ),
       ),
     );
   }
@@ -299,6 +308,114 @@ void main() {
 
       // Team Crimson is restored
       expect(find.text('No monsters in Team Crimson'), findsNothing);
+    });
+
+    testWidgets(
+        'Fix 3.2: refuses starting battle with monster missing ability scores and shows refusal message',
+        (tester) async {
+      tester.view.physicalSize = const Size(1200, 900);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      const unknownSb = MonsterStatBlock(
+        id: 'shard_beetle',
+        name: 'Shard Beetle',
+        sizeDisplay: 'Medium',
+        typeDisplay: 'Beast',
+        alignment: 'unaligned',
+        ac: 12,
+        maxHp: 20,
+        hitDice: '3d8+6',
+        speed: '30 ft.',
+        strScore: null,
+        dexScore: null,
+        conScore: 12,
+        intScore: 6,
+        wisScore: 10,
+        chaScore: 8,
+        crDisplay: '1',
+        attackBonus: 4,
+        damageDiceCount: 1,
+        damageDiceSides: 6,
+        damageBonus: 2,
+        damageType: 'slashing',
+      );
+      const validSb = MonsterStatBlock(
+        id: 'iron_hound',
+        name: 'Iron Hound',
+        sizeDisplay: 'Medium',
+        typeDisplay: 'Beast',
+        alignment: 'unaligned',
+        ac: 13,
+        maxHp: 22,
+        hitDice: '3d8+8',
+        speed: '30 ft.',
+        strScore: 14,
+        dexScore: 12,
+        conScore: 12,
+        intScore: 6,
+        wisScore: 10,
+        chaScore: 8,
+        crDisplay: '1',
+        attackBonus: 4,
+        damageDiceCount: 1,
+        damageDiceSides: 6,
+        damageBonus: 2,
+        damageType: 'piercing',
+      );
+
+      final teamA = [
+        ArenaCombatant(
+          id: 'a-1',
+          monster: const Monster(
+            id: EntityId(
+                slug: 'shard_beetle', ruleset: RulesetVersion.homebrew),
+            name: 'Shard Beetle',
+            actionsMarkdown: '',
+            statBlock2014: unknownSb,
+            statBlock2024: unknownSb,
+          ),
+          team: ArenaTeam.teamA,
+          displayName: 'Shard Beetle',
+          maxHp: 20,
+          currentHp: 20,
+          ac: 12,
+          initiativeBonus: 0,
+        ),
+      ];
+      final teamB = [
+        ArenaCombatant(
+          id: 'b-1',
+          monster: const Monster(
+            id: EntityId(slug: 'iron_hound', ruleset: RulesetVersion.homebrew),
+            name: 'Iron Hound',
+            actionsMarkdown: '',
+            statBlock2014: validSb,
+            statBlock2024: validSb,
+          ),
+          team: ArenaTeam.teamB,
+          displayName: 'Iron Hound',
+          maxHp: 22,
+          currentHp: 22,
+          ac: 13,
+          initiativeBonus: 1,
+        ),
+      ];
+
+      await tester.pumpWidget(
+        buildTestableScreen(initialTeamA: teamA, initialTeamB: teamB),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.text('Start Battle'));
+      await tester.pumpAndSettle();
+
+      // Refusal message names monster and unknown scores; no match started.
+      expect(find.textContaining('Shard Beetle'), findsWidgets);
+      expect(find.textContaining('unknown STR, DEX'), findsOneWidget);
+      expect(find.text('Pause'), findsNothing);
+      expect(find.text('Start Battle'), findsOneWidget);
     });
   });
 }

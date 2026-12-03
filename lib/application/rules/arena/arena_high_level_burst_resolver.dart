@@ -19,11 +19,12 @@ class ArenaHighLevelBurstResolver {
     // 1. Finger of Death (spell_finger_of_death, Level 7)
     if (attacker.hasSpell('spell_finger_of_death') &&
         ctx.hasSlotFor(attacker, 7)) {
+      final saveBonus = target.getSavingThrowBonus('con', edition);
+      if (saveBonus == null) return null;
       final slotLvl = ctx.deductHighestSlot(attacker, 7)!;
       attacker.attacksMade++;
 
       final d20 = ctx.rollDie(20);
-      final saveBonus = target.getSavingThrowBonus('con', edition);
       final totalSave = d20 + saveBonus;
       final saveRes = ctx.evaluateSaveWithLegendaryResistance(
           defender: target, saveRoll: totalSave, saveDc: attacker.spellSaveDc);
@@ -88,11 +89,12 @@ class ArenaHighLevelBurstResolver {
 
     // 2. Harm (spell_harm, Level 6)
     if (attacker.hasSpell('spell_harm') && ctx.hasSlotFor(attacker, 6)) {
+      final saveBonus = target.getSavingThrowBonus('con', edition);
+      if (saveBonus == null) return null;
       final slotLvl = ctx.deductHighestSlot(attacker, 6)!;
       attacker.attacksMade++;
 
       final d20 = ctx.rollDie(20);
-      final saveBonus = target.getSavingThrowBonus('con', edition);
       final totalSave = d20 + saveBonus;
       final saveRes = ctx.evaluateSaveWithLegendaryResistance(
           defender: target, saveRoll: totalSave, saveDc: attacker.spellSaveDc);
@@ -157,11 +159,12 @@ class ArenaHighLevelBurstResolver {
 
     // 3. Disintegrate (spell_disintegrate, Level 6)
     if (attacker.hasSpell('spell_disintegrate') && ctx.hasSlotFor(attacker, 6)) {
+      final saveBonus = target.getSavingThrowBonus('dex', edition);
+      if (saveBonus == null) return null;
       final slotLvl = ctx.deductHighestSlot(attacker, 6)!;
       attacker.attacksMade++;
 
       final d20 = ctx.rollDie(20);
-      final saveBonus = target.getSavingThrowBonus('dex', edition);
       final totalSave = d20 + saveBonus;
       final saveRes = ctx.evaluateSaveWithLegendaryResistance(
           defender: target, saveRoll: totalSave, saveDc: attacker.spellSaveDc);
@@ -230,11 +233,12 @@ class ArenaHighLevelBurstResolver {
 
     // 4. Blight (spell_blight, Level 4)
     if (attacker.hasSpell('spell_blight') && ctx.hasSlotFor(attacker, 4)) {
+      final saveBonus = target.getSavingThrowBonus('con', edition);
+      if (saveBonus == null) return null;
       final slotLvl = ctx.deductHighestSlot(attacker, 4)!;
       attacker.attacksMade++;
 
       final d20 = ctx.rollDie(20);
-      final saveBonus = target.getSavingThrowBonus('con', edition);
       final totalSave = d20 + saveBonus;
       final saveRes = ctx.evaluateSaveWithLegendaryResistance(
           defender: target, saveRoll: totalSave, saveDc: attacker.spellSaveDc);

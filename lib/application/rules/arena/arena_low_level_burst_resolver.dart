@@ -385,11 +385,13 @@ class ArenaLowLevelBurstResolver {
                   ? 'fire'
                   : (isLightning ? 'lightning' : 'thunder')));
 
+      final saveBonus = target.getSavingThrowBonus(saveAbility, edition);
+      if (saveBonus == null) return null;
+
       final slotLvl = ctx.deductHighestSlot(attacker, minLvl)!;
       attacker.attacksMade++;
 
       final d20 = ctx.rollDie(20);
-      final saveBonus = target.getSavingThrowBonus(saveAbility, edition);
       final totalSave = d20 + saveBonus;
       final saveRes = ctx.evaluateSaveWithLegendaryResistance(
           defender: target, saveRoll: totalSave, saveDc: attacker.spellSaveDc);

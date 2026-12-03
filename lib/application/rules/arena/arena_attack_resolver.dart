@@ -166,6 +166,7 @@ class ArenaAttackResolver {
 
     for (final defender in caughtDefenders) {
       final saveBonus = defender.getSavingThrowBonus(saveAbility, edition);
+      if (saveBonus == null) continue;
       final d20 = ctx.rollDie(20);
       final totalSave = d20 + saveBonus;
       final saveRes = ctx.evaluateSaveWithLegendaryResistance(

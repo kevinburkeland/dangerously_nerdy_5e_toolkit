@@ -50,6 +50,17 @@ void validateArenaCombatantsChallengeRatings(
     if (sb.crDisplay == null || sb.crDisplay!.trim().isEmpty) {
       missing.add('challenge rating');
     }
+    final unknownScores = <String>[
+      if (sb.strScore == null) 'STR',
+      if (sb.dexScore == null) 'DEX',
+      if (sb.conScore == null) 'CON',
+      if (sb.intScore == null) 'INT',
+      if (sb.wisScore == null) 'WIS',
+      if (sb.chaScore == null) 'CHA',
+    ];
+    if (unknownScores.isNotEmpty) {
+      missing.add('unknown ${unknownScores.join(', ')}');
+    }
     if (missing.isNotEmpty) {
       throw InvalidArenaChallengeRatingException(
         combatantName: combatant.displayName,
