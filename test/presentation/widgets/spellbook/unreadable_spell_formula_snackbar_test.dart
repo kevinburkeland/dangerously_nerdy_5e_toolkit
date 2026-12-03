@@ -8,7 +8,7 @@ import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/spellbook/spel
 import 'package:vtt_engine_core/crdt/replica_id.dart';
 import 'package:vtt_engine_core/ports/i_character_repository.dart';
 
-import '../../test_doubles/service_test_configurator.dart';
+import '../../../test_doubles/service_test_configurator.dart';
 
 final _widgetReplica = ReplicaId('unreadable_formula_widget_replica');
 

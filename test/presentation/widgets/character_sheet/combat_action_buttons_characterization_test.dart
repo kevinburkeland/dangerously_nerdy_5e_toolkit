@@ -7,8 +7,8 @@ import 'package:dangerously_nerdy_5e_toolkit/infrastructure/services/dice_room_s
 import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/character_sheet/character_sheet_tabs.dart';
 import 'package:vtt_engine_core/crdt/replica_id.dart';
 
-import '../../test_doubles/hive_test_harness.dart';
-import '../../test_doubles/service_test_configurator.dart';
+import '../../../test_doubles/hive_test_harness.dart';
+import '../../../test_doubles/service_test_configurator.dart';
 
 final _testReplica = ReplicaId('test_runner_replica');
 

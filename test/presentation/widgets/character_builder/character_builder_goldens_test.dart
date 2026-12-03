@@ -1,9 +1,9 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
-import '../../support/builder_golden_harness.dart';
-import '../../support/step6_normalizer.dart';
-import '../../test_doubles/hive_test_harness.dart';
+import '../../../support/builder_golden_harness.dart';
+import '../../../support/step6_normalizer.dart';
+import '../../../test_doubles/hive_test_harness.dart';
 
 const _fixturePath = 'test/fixtures/builder_goldens/builder_goldens.json';
 

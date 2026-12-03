@@ -5,7 +5,7 @@ import 'package:vtt_engine_core/models/room_roll.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/spell_session.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/services/dice_room_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/dialogs/batch_attack_dialog.dart';
-import '../test_doubles/service_test_configurator.dart';
+import '../../test_doubles/service_test_configurator.dart';
 
 void main() {
   setUp(() {

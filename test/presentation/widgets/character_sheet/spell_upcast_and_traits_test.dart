@@ -10,7 +10,7 @@ import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/character_shee
 import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/character_sheet/abilities_and_traits_tab.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/services/dice_room_service.dart';
 import 'package:vtt_engine_core/crdt/replica_id.dart';
-import '../../test_doubles/service_test_configurator.dart';
+import '../../../test_doubles/service_test_configurator.dart';
 
 final _testReplica = ReplicaId('test_runner_replica');
 

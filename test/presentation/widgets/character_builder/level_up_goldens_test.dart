@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
-import '../../support/level_up_golden_harness.dart';
-import '../../support/step6_normalizer.dart';
+import '../../../support/level_up_golden_harness.dart';
+import '../../../support/step6_normalizer.dart';
 
 const _fixturePath = 'test/fixtures/level_up_goldens/level_up_goldens.json';
 

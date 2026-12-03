@@ -10,7 +10,7 @@ import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/character_shee
 import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/character_sheet/modify_ability_scores_dialog.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/di/injection_container.dart';
 import 'package:vtt_engine_core/crdt/replica_id.dart';
-import '../../test_doubles/hive_test_harness.dart';
+import '../../../test_doubles/hive_test_harness.dart';
 
 final _testReplica = ReplicaId('test_runner_replica');
 

@@ -32,12 +32,12 @@ import 'package:vtt_engine_core/ports/i_character_repository.dart';
 import 'package:vtt_engine_core/ports/i_network_time_port.dart';
 import 'package:vtt_engine_core/ports/i_p2p_transport_port.dart';
 
-import '../../support/characterization_error_guard.dart';
-import '../../test_doubles/fake_blob_network.dart';
-import '../../test_doubles/fake_blob_store.dart';
-import '../../test_doubles/fake_room_document_port.dart';
-import '../../test_doubles/hive_test_harness.dart';
-import '../../test_doubles/service_test_configurator.dart';
+import '../../../support/characterization_error_guard.dart';
+import '../../../test_doubles/fake_blob_network.dart';
+import '../../../test_doubles/fake_blob_store.dart';
+import '../../../test_doubles/fake_room_document_port.dart';
+import '../../../test_doubles/hive_test_harness.dart';
+import '../../../test_doubles/service_test_configurator.dart';
 
 class _CharTransport implements IP2pTransportPort {
   final StreamController<String> _incoming = StreamController<String>.broadcast();

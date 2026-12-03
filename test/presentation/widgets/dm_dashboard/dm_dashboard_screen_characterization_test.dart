@@ -17,8 +17,8 @@ import 'package:vtt_engine_core/models/party_purse.dart';
 import 'package:vtt_engine_core/ports/i_campaign_repository.dart';
 import 'package:vtt_engine_core/ports/i_character_repository.dart';
 
-import '../../support/characterization_error_guard.dart';
-import '../../test_doubles/hive_test_harness.dart';
+import '../../../support/characterization_error_guard.dart';
+import '../../../test_doubles/hive_test_harness.dart';
 
 Widget _buildTestApp({String? initialCampaignId}) {
   return MaterialApp(

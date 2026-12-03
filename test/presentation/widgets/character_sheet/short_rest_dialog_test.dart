@@ -5,7 +5,7 @@ import 'package:dangerously_nerdy_5e_toolkit/presentation/providers/character_sh
 import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/character_sheet/character_vitals_hud.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/character_sheet/short_rest_dialog.dart';
 import 'package:vtt_engine_core/crdt/replica_id.dart';
-import '../../test_doubles/hive_test_harness.dart';
+import '../../../test_doubles/hive_test_harness.dart';
 
 final _testReplica = ReplicaId('test_runner_replica');
 
