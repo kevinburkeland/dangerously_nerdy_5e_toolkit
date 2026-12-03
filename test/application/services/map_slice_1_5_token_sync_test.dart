@@ -9,7 +9,7 @@ import 'package:dangerously_nerdy_5e_toolkit/infrastructure/dtos/campaign_profil
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/persistence/campaign_profile_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/persistence/dm_backup_service.dart';
 import '../../test_doubles/hive_test_harness.dart';
-import 'cold_iron_pass_11_sync_liveness_test.dart';
+import 'sync_liveness_test.dart';
 
 String _tokId(int n) => 'tok_${n.toRadixString(16).padLeft(32, '0')}';
 const _dummyMapSha = '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef';
