@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'importers/community_compendium_importer_service.dart';
+import '../infrastructure/importers/community_compendium_importer_service.dart';
 import 'logging_service.dart';
 import 'minion_session_service.dart';
 import 'persistence/app_backup_service.dart';

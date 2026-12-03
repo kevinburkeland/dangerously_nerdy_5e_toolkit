@@ -1,6 +1,6 @@
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../../domain/models/domain/homebrew_extended_entities.dart';
-import '../../infrastructure/acl/compendium_class_parser.dart';
+import '../acl/compendium_class_parser.dart';
 import 'compendium_tag_parser.dart';
 
 /// Adapters to transform community compendium raw JSON maps into strongly-typed domain entities.

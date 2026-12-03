@@ -11,7 +11,7 @@ import 'package:dangerously_nerdy_5e_toolkit/domain/models/app_settings.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/dm_screen_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/monster_codex_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/acl/compendium_monster_parser.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/importers/community_compendium_adapters.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/importers/community_compendium_adapters.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/persistence/app_backup_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/persistence/app_database_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/persistence/dm_backup_service.dart';

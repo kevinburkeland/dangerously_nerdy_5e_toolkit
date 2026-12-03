@@ -11,7 +11,7 @@ import 'package:dangerously_nerdy_5e_toolkit/domain/models/domain/homebrew_bundl
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/domain/homebrew_extended_entities.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/acl/homebrew_merge_resolver.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/fluff/entity_fluff_service.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/importers/community_compendium_importer_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/importers/community_compendium_importer_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/persistence/app_backup_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/persistence/dm_backup_service.dart';
 import 'package:vtt_engine_core/crdt/replica_id.dart';

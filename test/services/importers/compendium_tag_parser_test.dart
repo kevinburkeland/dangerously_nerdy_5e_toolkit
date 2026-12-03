@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/importers/compendium_tag_parser.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/importers/compendium_tag_parser.dart';
 
 void main() {
   group('CompendiumTagParser', () {

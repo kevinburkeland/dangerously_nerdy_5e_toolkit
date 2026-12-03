@@ -8,7 +8,7 @@ import '../../../infrastructure/acl/compendium_generic_entry_parser.dart';
 import '../../../infrastructure/acl/compendium_race_parser.dart';
 import '../../../infrastructure/acl/srd_equivalence_index.dart';
 import '../../../infrastructure/fluff/entity_fluff_service.dart';
-import '../../importers/community_compendium_adapters.dart';
+import '../../../infrastructure/importers/community_compendium_adapters.dart';
 import '../../ingestion/compendium_json_ingestion_pipeline.dart';
 
 /// Typed callback signature for persisting a batch of custom entities with
