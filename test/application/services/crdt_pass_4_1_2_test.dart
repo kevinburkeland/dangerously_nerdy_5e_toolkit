@@ -620,6 +620,8 @@ void main() {
         await controller.loadData(initialCampaignId: initialProfile.id);
 
         final testChar = Character(
+          languages: const [],
+          baseSpeedFeet: null,
           id: const EntityId(slug: 'paladin-1', ruleset: RulesetVersion.v2024),
           name: 'Sir Gareth',
           speciesRef: const EntityReference.empty(slug: 'human', refType: EntityType.species, displayName: 'Human'),
@@ -649,6 +651,8 @@ void main() {
         );
 
         final testChar = Character(
+          languages: const [],
+          baseSpeedFeet: null,
           id: const EntityId(slug: 'paladin-1', ruleset: RulesetVersion.v2024),
           name: 'Sir Gareth',
           speciesRef: const EntityReference.empty(slug: 'human', refType: EntityType.species, displayName: 'Human'),

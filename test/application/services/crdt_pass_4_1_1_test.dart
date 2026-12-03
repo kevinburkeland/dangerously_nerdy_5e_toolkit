@@ -107,6 +107,8 @@ class _MockNetworkTimePort implements INetworkTimePort {
 
 Character _createTestChar(String slug, String name) {
   return Character(
+    languages: const [],
+    baseSpeedFeet: null,
     id: EntityId(slug: slug, ruleset: RulesetVersion.v2024),
     name: name,
     speciesRef: const EntityReference.empty(

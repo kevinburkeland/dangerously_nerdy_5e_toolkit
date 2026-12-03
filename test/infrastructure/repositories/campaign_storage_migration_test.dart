@@ -111,6 +111,8 @@ void main() {
 
     test('Step 2: Embedded legacy characters saved to character service and profile re-saved without them', () async {
       final hero = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'aragorn-strider', ruleset: RulesetVersion.v2024),
         name: 'Aragorn Strider',
         speciesRef: const EntityReference.empty(slug: 'human', refType: EntityType.species, displayName: 'Human'),

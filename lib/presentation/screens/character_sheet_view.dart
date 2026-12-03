@@ -69,6 +69,8 @@ class _CharacterSheetViewState extends State<CharacterSheetView> {
       active = Character(
         id: const EntityId(slug: 'hero-default', ruleset: RulesetVersion.v2024),
         name: 'Adventurer',
+        languages: const ['Common'],
+        baseSpeedFeet: 30,
         speciesRef: const EntityReference<DomainEntity>.empty(
           refType: EntityType.species,
           slug: 'human',

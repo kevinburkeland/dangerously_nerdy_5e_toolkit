@@ -25,6 +25,8 @@ void main() {
 
   Character createTestRogueLvl3() {
     return Character(
+      languages: const [],
+      baseSpeedFeet: null,
       id: const EntityId(slug: 'rogue-hero', ruleset: RulesetVersion.v2014),
       name: 'Rogue Hero',
       speciesRef: const EntityReference.empty(

@@ -163,6 +163,8 @@ void main() {
       SrdFeatsLibrary.addCustomFeat(testFeat);
 
       final char = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'test-hero', ruleset: RulesetVersion.v2014),
         name: 'Test Hero',
         speciesRef: const EntityReference.empty(
@@ -273,6 +275,8 @@ void main() {
       SrdClassesLibrary.addCustomClass(customClass);
 
       final hero = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'expert-hero', ruleset: RulesetVersion.v2014),
         name: 'Expert Hero',
         speciesRef: const EntityReference.empty(

@@ -139,6 +139,8 @@ void main() {
       );
 
       final character = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'hero', ruleset: RulesetVersion.v2024),
         name: 'Hero',
         speciesRef: const EntityReference<DomainEntity>.empty(

@@ -16,6 +16,8 @@ void main() {
     test('Single-class progression (Fighter 1 -> 2 -> 3 Champion -> 4 ASI)',
         () {
       var fighter = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'warrior', ruleset: RulesetVersion.v2024),
         name: 'Warrior',
         speciesRef: const EntityReference.empty(
@@ -117,6 +119,8 @@ void main() {
         () {
       // Wizard with base CON 12 (+1 mod)
       var wizard = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'mage', ruleset: RulesetVersion.v2024),
         name: 'Mage',
         speciesRef: const EntityReference.empty(
@@ -203,6 +207,8 @@ void main() {
     test('Multiclass Progression & Slot Pooling (Paladin 2 / Sorcerer 3)', () {
       // Paladin 2 base
       var paladin = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'gish', ruleset: RulesetVersion.v2024),
         name: 'Holy Sorcerer',
         speciesRef: const EntityReference.empty(
@@ -284,6 +290,8 @@ void main() {
     test('Warlock Pact Magic slots are pooled correctly with standard slots',
         () {
       final warlockSorcerer = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'coffelock', ruleset: RulesetVersion.v2024),
         name: 'Coffeelock',
         speciesRef: const EntityReference.empty(
@@ -346,6 +354,8 @@ void main() {
 
     test('Multiclass validation rejects if attribute score is below 13', () {
       final weakMage = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'weak_mage', ruleset: RulesetVersion.v2024),
         name: 'Weak Mage',
         speciesRef: const EntityReference.empty(
@@ -396,6 +406,8 @@ void main() {
         'Level 1 Character creation populates starting spell slots for spellcasters',
         () {
       const wizardCreation = CharacterCreationRequest(
+        languages: [],
+        baseSpeedFeet: null,
         characterName: 'Archmage Eldrin',
         speciesRef: EntityReference.empty(
             refType: EntityType.species, slug: 'human', displayName: 'Human'),
@@ -480,6 +492,7 @@ void main() {
         'applyLevelUp merges newToolProficiencies and newLanguages without duplicates',
         () {
       final initialCharacter = Character(
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'rogue-hero', ruleset: RulesetVersion.v2024),
         name: 'Shadow',
         speciesRef: const EntityReference.empty(

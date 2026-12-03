@@ -68,6 +68,8 @@ class _CharTimePort implements INetworkTimePort {
 
 Character _makeHero(String id, String name) {
   return Character(
+    languages: const [],
+    baseSpeedFeet: null,
     id: EntityId(slug: id, ruleset: RulesetVersion.v2024),
     name: name,
     speciesRef: const EntityReference.empty(

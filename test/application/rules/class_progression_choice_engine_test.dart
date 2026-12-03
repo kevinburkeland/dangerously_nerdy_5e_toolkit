@@ -339,6 +339,8 @@ void main() {
         baseLayer.registerEntity(leatherArmor);
 
         final characterWithoutArmor = Character(
+          languages: const [],
+          baseSpeedFeet: null,
           id: const EntityId(slug: 'fighter-hero', ruleset: RulesetVersion.v2024),
           name: 'Fighter Hero',
           speciesRef: const EntityReference.empty(
@@ -398,6 +400,8 @@ void main() {
       test('Draconic Sorcerer subclass grants base AC 13 + DEX when unarmored',
           () {
         final sorcerer = Character(
+          languages: const [],
+          baseSpeedFeet: null,
           id: const EntityId(slug: 'draconic-sorc', ruleset: RulesetVersion.v2024),
           name: 'Dragon Sorcerer',
           speciesRef: const EntityReference.empty(
@@ -438,6 +442,8 @@ void main() {
           'LevelUpRequest preserves and aggregates selectedFeatureOptions across level ups',
           () {
         final baseFighter = Character(
+          languages: const [],
+          baseSpeedFeet: null,
           id: const EntityId(slug: 'fighter-prog', ruleset: RulesetVersion.v2024),
           name: 'Fighter Progression',
           speciesRef: const EntityReference.empty(

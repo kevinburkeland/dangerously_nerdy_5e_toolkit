@@ -31,6 +31,8 @@ void main() {
     final harness = HiveTestHarness();
 
     final testCharacter1 = Character(
+      languages: const [],
+      baseSpeedFeet: null,
       id: const EntityId(slug: 'hero_valeros', ruleset: RulesetVersion.v2024),
       name: 'Valeros the Fighter',
       speciesRef: const EntityReference.empty(
@@ -45,6 +47,8 @@ void main() {
     );
 
     final testCharacter2 = Character(
+      languages: const [],
+      baseSpeedFeet: null,
       id: const EntityId(slug: 'hero_seward', ruleset: RulesetVersion.v2024),
       name: 'Dr. Seward',
       speciesRef: const EntityReference.empty(

@@ -12,6 +12,8 @@ void main() {
         'reparses 2014 Acolyte and populates missing backgroundFeature and description',
         () {
       const request = CharacterCreationRequest(
+        languages: [],
+        baseSpeedFeet: null,
         characterName: 'Faithful Cleric',
         ruleset: RulesetVersion.v2014,
         speciesRef: EntityReference.empty(
@@ -75,6 +77,8 @@ void main() {
           SrdBackgroundsLibrary.removeCustomBackground('homebrew-inquisitor'));
 
       final char = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'inquisitor-test', ruleset: RulesetVersion.v2014),
         name: 'Inquisitor Vane',
         rulesEdition: DmRulesEdition.v2014,
@@ -134,6 +138,8 @@ void main() {
     test('heals contaminated 18-skill allowedSkills list to true class skills',
         () {
       const request = CharacterCreationRequest(
+        languages: [],
+        baseSpeedFeet: null,
         characterName: 'Wizard Scholar',
         ruleset: RulesetVersion.v2014,
         speciesRef: EntityReference.empty(
@@ -179,6 +185,8 @@ void main() {
 
     test('re-resolves armor and weapon proficiencies granted by feats', () {
       const request = CharacterCreationRequest(
+        languages: [],
+        baseSpeedFeet: null,
         characterName: 'Armored Mage',
         ruleset: RulesetVersion.v2014,
         speciesRef: EntityReference.empty(
@@ -237,6 +245,8 @@ void main() {
 
     test('merges innate species cantrips and spells into spellsKnown', () {
       const request = CharacterCreationRequest(
+        languages: [],
+        baseSpeedFeet: null,
         characterName: 'Tiefling Rogue',
         ruleset: RulesetVersion.v2014,
         speciesRef: EntityReference.empty(
@@ -272,6 +282,8 @@ void main() {
 
     test('recomputes maxHp and clamps currentHp when out of bounds', () {
       const request = CharacterCreationRequest(
+        languages: [],
+        baseSpeedFeet: null,
         characterName: 'Sturdy Barbarian',
         ruleset: RulesetVersion.v2014,
         speciesRef: EntityReference.empty(

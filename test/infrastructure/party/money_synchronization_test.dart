@@ -36,6 +36,8 @@ Widget _buildTestApp({required Widget home}) {
 Character _createHeroWithPurse(
     {required String id, required String name, required PartyPurse purse}) {
   return Character(
+    languages: const [],
+    baseSpeedFeet: null,
     id: EntityId(slug: id, ruleset: RulesetVersion.v2024),
     name: name,
     speciesRef: const EntityReference.empty(

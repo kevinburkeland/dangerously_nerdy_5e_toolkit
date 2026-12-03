@@ -94,6 +94,8 @@ void main() {
         () {
       // Character with 18 DEX (+4 mod) wearing Breastplate (bare instance, no customProperties)
       final character = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'hero-ranger', ruleset: RulesetVersion.v2024),
         name: 'Ranger',
         speciesRef: const EntityReference<DomainEntity>.empty(
@@ -150,6 +152,8 @@ void main() {
       final breastplatePlus1 = SrdEquipmentLibrary.allEquipmentItems
           .firstWhere((i) => i.name == 'Breastplate +1');
       final character = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'hero-cleric', ruleset: RulesetVersion.v2024),
         name: 'Cleric',
         speciesRef: const EntityReference<DomainEntity>.empty(

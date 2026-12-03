@@ -29,6 +29,8 @@ void main() {
 
   setUp(() {
     testCharacter = Character(
+      languages: const [],
+      baseSpeedFeet: null,
       id: const EntityId(slug: 'solomon-test', ruleset: RulesetVersion.v2024),
       name: 'Solomon Kane',
       speciesRef: const EntityReference<DomainEntity>.empty(

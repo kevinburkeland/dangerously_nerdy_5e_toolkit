@@ -88,6 +88,8 @@ class _InMemoryCampaignRepo implements ICampaignRepository {
 
 Character _createHero(String slug, String name, {int gp = 0}) {
   return Character(
+    languages: const [],
+    baseSpeedFeet: null,
     id: EntityId(slug: slug, ruleset: RulesetVersion.v2024),
     name: name,
     purse: PartyPurse(gp: gp),

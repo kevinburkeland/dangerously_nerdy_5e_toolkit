@@ -43,6 +43,8 @@ void main() {
 
       // 1. Create a legacy campaign with an embedded character map
       final hero = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'strider-ranger', ruleset: RulesetVersion.v2024),
         name: 'Strider',
         speciesRef: const EntityReference.empty(

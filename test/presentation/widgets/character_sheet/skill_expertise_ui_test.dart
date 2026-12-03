@@ -14,6 +14,8 @@ Character _createTestWarlock({
   Map<SkillType, SkillProficiencyLevel> skillProficiencies = const {},
 }) {
   return Character(
+    languages: const [],
+    baseSpeedFeet: null,
     id: const EntityId(
         slug: 'warlock-test-char', ruleset: RulesetVersion.v2014),
     name: 'Eldritch Envoy',

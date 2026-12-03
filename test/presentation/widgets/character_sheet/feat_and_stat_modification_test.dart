@@ -26,6 +26,8 @@ void main() {
       await harness.setUpInMemory();
       await initServiceLocator();
       baseCharacter = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'hero-bob', ruleset: RulesetVersion.v2024),
         name: 'Bob the Hero',
         speciesRef: const EntityReference.empty(

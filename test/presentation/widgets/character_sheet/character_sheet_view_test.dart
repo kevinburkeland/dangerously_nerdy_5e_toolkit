@@ -21,6 +21,8 @@ void main() {
       await harness.setUpInMemory();
 
       baseCharacter = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'hero-test', ruleset: RulesetVersion.v2024),
         name: 'Valerius',
         speciesRef: const EntityReference<DomainEntity>.empty(

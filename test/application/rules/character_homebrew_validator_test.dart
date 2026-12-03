@@ -15,6 +15,8 @@ void main() {
     setUp(() {
       baseSrdCharacter = Dnd5eCharacterFactory.create(
         const CharacterCreationRequest(
+          languages: [],
+          baseSpeedFeet: null,
           characterName: 'Thorek Standard',
           speciesRef: EntityReference.empty(
             refType: EntityType.species,

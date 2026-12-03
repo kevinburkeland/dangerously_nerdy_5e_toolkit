@@ -91,6 +91,8 @@ void main() {
         'Equipping Plate Armor +3 calculates AC 21 and does NOT generate a weapon attack profile',
         () {
       final baseCharacter = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'test-knight', ruleset: RulesetVersion.v2024),
         name: 'Sir Galahad',
         speciesRef: const EntityReference<DomainEntity>.empty(
@@ -156,6 +158,8 @@ void main() {
         'Plate Armor +3 without explicit customProperties still resolves standard armor base AC 18 and +3 bonus',
         () {
       final baseCharacter = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'test-knight-2', ruleset: RulesetVersion.v2024),
         name: 'Sir Lancelot',
         speciesRef: const EntityReference<DomainEntity>.empty(
@@ -211,6 +215,8 @@ void main() {
         'CharacterSheetController.toggleEquipItem equips Plate Armor +3 into EquipmentSlot.armor',
         () async {
       final baseCharacter = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'controller-knight', ruleset: RulesetVersion.v2024),
         name: 'Dame Brienne',
         speciesRef: const EntityReference<DomainEntity>.empty(

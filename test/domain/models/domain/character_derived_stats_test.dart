@@ -19,6 +19,8 @@ Character _createTestCharacter({
   Map<String, dynamic> customProperties = const {},
 }) {
   return Character(
+    languages: const [],
+    baseSpeedFeet: null,
     id: const EntityId(slug: 'test-char', ruleset: RulesetVersion.v2014),
     name: 'Test Character',
     speciesRef: const EntityReference<DomainEntity>.empty(

@@ -224,6 +224,7 @@ Map<String, Object?> buildCharacterMapFromRequestInput(SeededDraftInput input) {
       ? RulesetVersion.v2014
       : RulesetVersion.v2024;
   final req = CharacterCreationRequest(
+    baseSpeedFeet: null,
     characterName: draft.characterName!,
     ruleset: ruleset,
     speciesRef: draft.speciesRef!,

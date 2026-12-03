@@ -29,6 +29,8 @@ import '../../test_doubles/service_test_configurator.dart';
 final _testReplica = ReplicaId('test_runner_replica');
 
 final _baseCharacter = Character(
+  languages: const [],
+  baseSpeedFeet: null,
   id: const EntityId(slug: 'char-test', ruleset: RulesetVersion.v2024),
   name: 'Test Hero',
   speciesRef: const EntityReference.empty(

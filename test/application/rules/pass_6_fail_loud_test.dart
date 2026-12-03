@@ -16,6 +16,8 @@ void main() {
   group('Pass 6: Fail-Loud Collaborator Invariant Tests', () {
     test('1. Class lookup through CharacterEvaluationEngine.evaluate throws StateError', () {
       final hero = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'hero-1', ruleset: RulesetVersion.v2024),
         name: 'Hero',
         speciesRef: const EntityReference<DomainEntity>.empty(
@@ -49,6 +51,8 @@ void main() {
 
     test('2. Spell slots through MulticlassSlotMatrix throws StateError', () {
       final hero = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'hero-2', ruleset: RulesetVersion.v2024),
         name: 'Hero',
         speciesRef: const EntityReference<DomainEntity>.empty(
@@ -82,6 +86,8 @@ void main() {
 
     test('3. Feat lookup through CharacterEvaluationEngine.evaluate throws StateError', () {
       final hero = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'hero-3', ruleset: RulesetVersion.v2024),
         name: 'Hero',
         speciesRef: const EntityReference<DomainEntity>.empty(
@@ -109,6 +115,8 @@ void main() {
 
     test('4. Magic item lookup through CharacterEvaluationEngine.evaluate throws StateError', () {
       final hero = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'hero-4', ruleset: RulesetVersion.v2024),
         name: 'Hero',
         speciesRef: const EntityReference<DomainEntity>.empty(
@@ -158,6 +166,8 @@ void main() {
 
     test('6. Spell level resolution via Character.cantrips throws StateError', () {
       final hero = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'hero-6', ruleset: RulesetVersion.v2024),
         name: 'Hero',
         speciesRef: const EntityReference<DomainEntity>.empty(

@@ -131,6 +131,8 @@ class _LawPartyRoomService extends PartyRoomService {
 
 Character _makeLawCharacter(int index) {
   return Character(
+    languages: const [],
+    baseSpeedFeet: null,
     id: EntityId(slug: 'law-char-$index', ruleset: RulesetVersion.v2024),
     name: 'Hero $index',
     speciesRef: const EntityReference<DomainEntity>.empty(

@@ -159,6 +159,8 @@ void main() {
       addTearDown(() => SrdFeatsLibrary.removeCustomFeat('alert'));
 
       final char = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'fighter-hero', ruleset: RulesetVersion.v2014),
         name: 'Fighter Hero',
         speciesRef: const EntityReference.empty(
@@ -249,6 +251,8 @@ void main() {
       addTearDown(tester.view.resetDevicePixelRatio);
 
       final wizardChar = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'wizard-hero', ruleset: RulesetVersion.v2024),
         name: 'Wizard Hero',
         speciesRef: const EntityReference.empty(

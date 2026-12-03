@@ -34,6 +34,7 @@ void main() {
             currentHp: 45,
             maxHp: 52,
             armorClass: 18,
+            speed: 30,
             passivePerception: 14,
             spellSlots: const {'1': 2},
             deathSaveSuccesses: 0,

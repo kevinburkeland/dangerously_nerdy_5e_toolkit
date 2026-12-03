@@ -78,6 +78,8 @@ void main() {
       mockPersistence = _MockPersistenceService();
 
       level1Wizard = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'gandalf', ruleset: RulesetVersion.v2024),
         name: 'Gandalf',
         speciesRef: const EntityReference.empty(

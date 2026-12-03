@@ -67,6 +67,8 @@ void main() {
     configureTestDiceRoomService();
     fakeRepo = _FakeRepo();
     baseCharacter = Character(
+      languages: const [],
+      baseSpeedFeet: null,
       id: const EntityId(slug: 'hero-caster', ruleset: RulesetVersion.v2024),
       name: 'Eldritch Scholar',
       speciesRef: const EntityReference.empty(

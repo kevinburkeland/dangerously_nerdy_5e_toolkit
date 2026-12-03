@@ -158,6 +158,8 @@ void main() {
       );
 
       testChar = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'fighter_bob', ruleset: RulesetVersion.v2024),
         name: 'Bob the Fighter',
         speciesRef: const EntityReference<DomainEntity>.empty(

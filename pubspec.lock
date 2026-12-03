@@ -823,8 +823,8 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      ref: a8888fcf8b7100a29d24aa4d8b62ee8be670fab2
-      resolved-ref: a8888fcf8b7100a29d24aa4d8b62ee8be670fab2
+      ref: "044a6989977f3a626ad4de5bc9c0c9dd453c16c8"
+      resolved-ref: "044a6989977f3a626ad4de5bc9c0c9dd453c16c8"
       url: "https://github.com/kevinburkeland/vtt-ruleset-dnd5e.git"
     source: git
     version: "1.0.0"

@@ -24,6 +24,8 @@ void main() {
 
       // 3. Verify character evaluation executes through external ruleset engine
       final character = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'composition-test-hero', ruleset: RulesetVersion.v2024),
         name: 'Sir Galahad',
         speciesRef: const EntityReference.empty(

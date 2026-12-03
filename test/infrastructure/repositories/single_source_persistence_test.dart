@@ -75,6 +75,8 @@ void main() {
   });
 
   final testHero = Character(
+    languages: const [],
+    baseSpeedFeet: null,
     id: const EntityId(slug: 'char_test_hero', ruleset: RulesetVersion.v2024),
     name: 'Thorek Ironbreaker',
     speciesRef: const EntityReference.empty(
@@ -91,6 +93,8 @@ void main() {
   );
 
   final legacyHero = Character(
+    languages: const [],
+    baseSpeedFeet: null,
     id: const EntityId(slug: 'legacy_wizard', ruleset: RulesetVersion.v2024),
     name: 'Alden the Grey',
     speciesRef: const EntityReference.empty(

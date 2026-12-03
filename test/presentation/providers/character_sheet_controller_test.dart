@@ -73,6 +73,8 @@ void main() {
     configureTestCampaignProfileService();
     configureTestDiceRoomService();
     testCharacter = Character(
+      languages: const [],
+      baseSpeedFeet: null,
       id: const EntityId(slug: 'hero-test', ruleset: RulesetVersion.v2024),
       name: 'Valeros',
       speciesRef: const EntityReference<DomainEntity>.empty(
@@ -403,6 +405,8 @@ void main() {
         'Multiclass Hit Die Recovery Test: greedy allocation to highest die face',
         () async {
       final multiclassChar = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'multi-hero', ruleset: RulesetVersion.v2024),
         name: 'MultiHero',
         speciesRef: const EntityReference<DomainEntity>.empty(
@@ -480,6 +484,8 @@ void main() {
         () async {
       // Base CON 10 with level 1 base max HP 10, boosted to evaluated max HP 25 via Tough feat and level progression
       final buffedChar = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'dynamic-hp-hero', ruleset: RulesetVersion.v2024),
         name: 'BuffedHero',
         speciesRef: const EntityReference<DomainEntity>.empty(

@@ -12,6 +12,8 @@ void main() {
   final harness = HiveTestHarness();
 
   final heroA = Character(
+    languages: const [],
+    baseSpeedFeet: null,
     id: const EntityId(slug: 'valen', ruleset: RulesetVersion.v2024),
     name: 'Valen',
     speciesRef: const EntityReference<DomainEntity>.empty(

@@ -48,6 +48,8 @@ void main() {
       );
 
       warlockWithAgonizing = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'warlock-agonizing', ruleset: RulesetVersion.v2024),
         name: 'Malakor',
         speciesRef: const EntityReference<DomainEntity>.empty(
@@ -93,6 +95,8 @@ void main() {
       );
 
       warlockWithoutAgonizing = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'warlock-plain', ruleset: RulesetVersion.v2024),
         name: 'Novice Warlock',
         speciesRef: const EntityReference<DomainEntity>.empty(
@@ -201,6 +205,8 @@ void main() {
       );
 
       warlock = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'warlock-hero', ruleset: RulesetVersion.v2024),
         name: 'Malakor',
         speciesRef: const EntityReference<DomainEntity>.empty(

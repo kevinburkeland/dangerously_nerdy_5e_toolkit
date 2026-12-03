@@ -62,6 +62,8 @@ void main() {
 
         // 2. Level-up wizard path at level 4 -> 5: offers 3rd-level spells
         final lvl4Hero = Character(
+          languages: const [],
+          baseSpeedFeet: null,
           id: const EntityId(
             slug: 'hb-chrono-hero',
             ruleset: RulesetVersion.v2024,

@@ -263,6 +263,8 @@ void main() {
 
       // Create a Level 1 Warlock leveling up to Level 2 without Eldritch Blast
       final character = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'test-warlock', ruleset: RulesetVersion.v2014),
         name: 'Test Warlock',
         speciesRef: const EntityReference.empty(

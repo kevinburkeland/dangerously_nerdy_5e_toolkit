@@ -212,6 +212,8 @@ void main() {
 
     Character createBaseRogueLevel3() {
       return Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'shadow-rogue', ruleset: RulesetVersion.v2024),
         name: 'Shadow',
         speciesRef: const EntityReference.empty(

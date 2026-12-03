@@ -32,6 +32,8 @@ Future<CampaignProfile> _seedPopulatedCampaign() async {
   final charRepo = sl<ICharacterRepository>();
 
   final hero = Character(
+    languages: const [],
+    baseSpeedFeet: null,
     id: const EntityId(slug: 'char_dm_hero_1', ruleset: RulesetVersion.v2024),
     name: 'Aldric Stonehelm',
     speciesRef: const EntityReference.empty(
@@ -269,6 +271,8 @@ void main() {
       final replica = sl<ReplicaId>();
 
       final hero1 = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'char_rich_1', ruleset: RulesetVersion.v2024),
         name: 'Aldric Stonehelm',
         speciesRef: const EntityReference.empty(
@@ -286,6 +290,8 @@ void main() {
         purse: const PartyPurse.empty().modifyCoin('gp', 40, replicaId: replica),
       );
       final hero2 = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'char_rich_2', ruleset: RulesetVersion.v2024),
         name: 'Lyra Swiftwind',
         speciesRef: const EntityReference.empty(
@@ -297,6 +303,8 @@ void main() {
         purse: const PartyPurse.empty().modifyCoin('gp', 15, replicaId: replica),
       );
       final hero3 = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'char_rich_3', ruleset: RulesetVersion.v2024),
         name: 'Thorn Oakenshield',
         speciesRef: const EntityReference.empty(

@@ -999,6 +999,8 @@ void main() {
 
       // A character links to the campaign
       final dummyChar = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'test-link-char', ruleset: RulesetVersion.v2024),
         name: 'Dain Ironfoot',
         speciesRef: const EntityReference.empty(

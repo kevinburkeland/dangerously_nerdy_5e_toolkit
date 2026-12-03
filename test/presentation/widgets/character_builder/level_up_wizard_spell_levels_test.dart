@@ -15,6 +15,8 @@ void main() {
 
       // Level 2 Wizard leveling to Level 3 (unlocks 2nd-level spells)
       final wizard = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'wizard-lvl-2', ruleset: RulesetVersion.v2024),
         name: 'Arcane Apprentice',
         speciesRef: const EntityReference.empty(
@@ -115,6 +117,8 @@ void main() {
       addTearDown(() => tester.view.resetPhysicalSize());
 
       final wizard = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'wizard-lvl-2', ruleset: RulesetVersion.v2024),
         name: 'Arcane Apprentice',
         speciesRef: const EntityReference.empty(
@@ -214,6 +218,8 @@ void main() {
       addTearDown(() => tester.view.resetPhysicalSize());
 
       final warlock = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'warlock-test-swap', ruleset: RulesetVersion.v2024),
         name: 'Warlock Swapper',
         speciesRef: const EntityReference.empty(

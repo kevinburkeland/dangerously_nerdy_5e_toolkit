@@ -74,6 +74,8 @@ Widget _buildTestApp({required Widget home}) {
 Character _createSampleHero(
     {required String id, required String name, int currentHp = 25}) {
   return Character(
+    languages: const [],
+    baseSpeedFeet: null,
     id: EntityId(slug: id, ruleset: RulesetVersion.v2024),
     name: name,
     speciesRef: const EntityReference.empty(

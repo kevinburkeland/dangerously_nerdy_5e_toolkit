@@ -103,6 +103,8 @@ void main() {
         'Constitution increase from 14 (+2) to 16 (+3) retroactively scales all Hit Dice',
         () {
       final fighter = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'fighter_hero', ruleset: RulesetVersion.v2024),
         name: 'Valeros',
         speciesRef: const EntityReference.empty(
@@ -178,6 +180,8 @@ void main() {
       final resolver = ReferenceResolver(repo);
 
       final wizard = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'fragile_wizard', ruleset: RulesetVersion.v2024),
         name: 'Kaelen',
         speciesRef: const EntityReference.empty(
@@ -227,6 +231,8 @@ void main() {
 
     test('Tough feat correctly adds 2 HP per total level', () {
       final hero = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'tough_barb', ruleset: RulesetVersion.v2024),
         name: 'Conan',
         speciesRef: const EntityReference.empty(
@@ -319,6 +325,7 @@ void main() {
         'CharacterStatCalculator applies 2024 exhaustion penalties to speed and attack/skill rolls',
         () {
       final character = Character(
+        languages: const [],
         id: const EntityId(slug: 'exhausted_rogue', ruleset: RulesetVersion.v2024),
         name: 'Shadow',
         speciesRef: const EntityReference.empty(
@@ -381,6 +388,8 @@ void main() {
       const s2024 = Ruleset2024Strategy();
 
       final fighterChar = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'f1', ruleset: RulesetVersion.v2024),
         name: 'Knight',
         speciesRef: const EntityReference.empty(
@@ -424,6 +433,8 @@ void main() {
           false);
 
       final wizardChar = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'w1', ruleset: RulesetVersion.v2024),
         name: 'Mage',
         speciesRef: const EntityReference.empty(
@@ -491,6 +502,8 @@ void main() {
         'Character serialization toMap and fromMap preserves rulesEdition and custom properties',
         () {
       final original = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'schema_test_char', ruleset: RulesetVersion.v2024),
         name: 'Archmage Eldrin',
         speciesRef: const EntityReference.empty(
@@ -556,6 +569,8 @@ void main() {
         'CharacterSheetController manages ruleset switching, HP modification, and debounced saving',
         () async {
       final char = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'controller_test', ruleset: RulesetVersion.v2014),
         name: 'Grom',
         speciesRef: const EntityReference.empty(

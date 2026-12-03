@@ -110,6 +110,8 @@ void main() {
       );
 
       final fighter = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'fighter-5', ruleset: RulesetVersion.v2024),
         name: 'Fighter Hero',
         speciesRef: const EntityReference.empty(
@@ -269,6 +271,8 @@ void main() {
       );
 
       final bard = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'bard-5', ruleset: RulesetVersion.v2024),
         name: 'Bard Hero',
         speciesRef: const EntityReference.empty(
@@ -376,6 +380,8 @@ void main() {
       );
 
       final warlock = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'warlock-5', ruleset: RulesetVersion.v2024),
         name: 'Warlock Hero',
         speciesRef: const EntityReference.empty(

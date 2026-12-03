@@ -14,6 +14,8 @@ void main() {
       List<InventoryItemInstance> items = const [],
     }) {
       return Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'test-char', ruleset: RulesetVersion.v2024),
         name: 'Test Character',
         speciesRef: EntityReference<DomainEntity>.empty(

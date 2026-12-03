@@ -151,6 +151,8 @@ void main() {
     test('CharacterSheetController adds and removes inventory items seamlessly',
         () async {
       final initialChar = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'test-adventurer', ruleset: RulesetVersion.v2024),
         name: 'Test Adventurer',
         speciesRef: const EntityReference.empty(

@@ -304,6 +304,8 @@ Future<void> showDmAddPartyMemberDialog({
                                               slug: 'hero_$now',
                                               ruleset: RulesetVersion.v2024),
                                           name: name,
+                                          languages: const ['Common'],
+                                          baseSpeedFeet: 30,
                                           speciesRef: const EntityReference.empty(
                                               slug: 'human',
                                               refType: EntityType.species,

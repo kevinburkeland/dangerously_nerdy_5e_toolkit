@@ -13,6 +13,8 @@ void main() {
         () {
       // 1. Level 1 Warlock
       var warlock = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'warlock_test', ruleset: RulesetVersion.v2014),
         name: 'Warlock Test',
         speciesRef: const EntityReference.empty(
@@ -129,6 +131,8 @@ void main() {
         'Untraining a spell previously learned at level up (stored in allocatedSpells) removes it from allocatedSpells',
         () {
       var warlock = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'warlock_test_2', ruleset: RulesetVersion.v2014),
         name: 'Warlock Test 2',
         speciesRef: const EntityReference.empty(
@@ -288,6 +292,8 @@ void main() {
 
       // Character at Level 3 Warlock with 4 spells known and 2 cantrips
       final lvl3Warlock = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'warlock_hud_test', ruleset: RulesetVersion.v2014),
         name: 'Warlock HUD Test',
         speciesRef: const EntityReference.empty(
@@ -391,6 +397,8 @@ void main() {
         () async {
       final mockPersistence = _MockAuditPersistence();
       final testChar = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'warlock_sheet_test', ruleset: RulesetVersion.v2014),
         name: 'Warlock Sheet Test',
         speciesRef: const EntityReference.empty(

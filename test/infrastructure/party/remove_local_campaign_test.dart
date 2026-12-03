@@ -182,6 +182,8 @@ void main() {
 
     // One saved character
     final testChar = Character(
+      languages: const [],
+      baseSpeedFeet: null,
       id: const EntityId(slug: 'hero_r1', ruleset: RulesetVersion.v2024),
       name: 'Hero R1',
       speciesRef: const EntityReference.empty(

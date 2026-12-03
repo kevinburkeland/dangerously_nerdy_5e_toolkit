@@ -158,6 +158,8 @@ void main() {
       SrdClassesLibrary.addCustomSubclass(customSub);
 
       final character = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(
             slug: 'my-custom-warlock', ruleset: RulesetVersion.v2014),
         name: 'Generic Custom Warlock',
@@ -215,6 +217,8 @@ void main() {
       SrdClassesLibrary.addCustomSubclass(customSub);
 
       final character = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'my-custom-warlock', ruleset: RulesetVersion.v2014),
         name: 'Generic Custom Warlock',
         speciesRef: const EntityReference.empty(
@@ -322,6 +326,8 @@ void main() {
 
       // A legacy or un-hydrated character with no customProperties on subclassRef
       final unhydratedChar = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'legacy-warlock', ruleset: RulesetVersion.v2014),
         name: 'Legacy Warlock',
         speciesRef: const EntityReference.empty(
@@ -453,6 +459,8 @@ void main() {
       SrdClassesLibrary.addCustomSubclass(stubSub);
 
       final charLevel6 = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'mariner-warlock-6', ruleset: RulesetVersion.v2014),
         name: 'Mariner Warlock',
         speciesRef: const EntityReference.empty(
@@ -569,6 +577,8 @@ void main() {
 
       // Verify druid character gets the bonus action
       final druidChar = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'blight-druid-2', ruleset: RulesetVersion.v2014),
         name: 'Blight Druid',
         speciesRef: const EntityReference.empty(
@@ -615,6 +625,8 @@ void main() {
 
       // Verify paladin character gets the reaction
       final paladinChar = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'justice-paladin-3', ruleset: RulesetVersion.v2014),
         name: 'Justice Paladin',
         speciesRef: const EntityReference.empty(

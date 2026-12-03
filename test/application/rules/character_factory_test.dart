@@ -48,6 +48,8 @@ void main() {
         'creates 2014 ruleset Level 1 Fighter with Racial ASI and starting equipment',
         () {
       final request = CharacterCreationRequest(
+        languages: const [],
+        baseSpeedFeet: null,
         characterName: 'Thorek Stonehelm',
         ruleset: RulesetVersion.v2014,
         speciesRef: const EntityReference.empty(
@@ -110,6 +112,8 @@ void main() {
         'creates 2024 ruleset Level 1 Wizard with Origin Feat and Background ASI',
         () {
       const request = CharacterCreationRequest(
+        languages: [],
+        baseSpeedFeet: null,
         characterName: 'Eldrin the Wise',
         ruleset: RulesetVersion.v2024,
         speciesRef: EntityReference.empty(

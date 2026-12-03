@@ -23,6 +23,8 @@ import '../../test_doubles/service_test_configurator.dart';
 Character _createTestHero(String slug, String name) {
   return Dnd5eCharacterFactory.create(
     CharacterCreationRequest(
+      languages: const [],
+      baseSpeedFeet: null,
       characterName: name,
       ruleset: RulesetVersion.v2024,
       speciesRef: const EntityReference.empty(

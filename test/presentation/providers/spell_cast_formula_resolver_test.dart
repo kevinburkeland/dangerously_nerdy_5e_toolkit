@@ -7,6 +7,8 @@ EvaluatedCharacterStats _clericStats({
   int wisdom = 16,
 }) {
   final character = Character(
+    languages: const [],
+    baseSpeedFeet: null,
     id: EntityId(
       slug: 'cleric-resolver-test',
       ruleset: edition == RulesetEdition.v2024

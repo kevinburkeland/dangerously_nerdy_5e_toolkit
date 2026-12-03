@@ -96,6 +96,8 @@ Character buildDeterministicCharacterForLevelUp(LevelUpGoldenSpec spec) {
   return Character(
     id: EntityId(slug: 'lvlup_${spec.caseKey}', ruleset: spec.ruleset),
     name: 'Hero ${spec.caseKey}',
+    languages: const ['Common'],
+    baseSpeedFeet: 30,
     speciesRef: const EntityReference<DomainEntity>.empty(
       refType: EntityType.species,
       slug: 'human',

@@ -14,6 +14,8 @@ void main() {
 
     setUp(() {
       testFighter = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'hero-1', ruleset: RulesetVersion.v2024),
         name: 'Galahad',
         speciesRef: const EntityReference.empty(

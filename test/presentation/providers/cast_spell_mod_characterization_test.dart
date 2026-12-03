@@ -46,6 +46,8 @@ class _MemoryRepo implements ICharacterRepository<Character> {
 }
 
 Character _makeClericWis16(RulesetEdition edition) => Character(
+      languages: const [],
+      baseSpeedFeet: null,
       id: EntityId(
         slug: 'cleric-wis16',
         ruleset: edition == RulesetEdition.v2024
@@ -84,6 +86,8 @@ Character _makeClericWis16(RulesetEdition edition) => Character(
     );
 
 Character _makeNonCaster(RulesetEdition edition) => Character(
+      languages: const [],
+      baseSpeedFeet: null,
       id: EntityId(
         slug: 'fighter-noncaster',
         ruleset: edition == RulesetEdition.v2024

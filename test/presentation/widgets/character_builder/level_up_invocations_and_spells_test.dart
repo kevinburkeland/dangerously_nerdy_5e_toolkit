@@ -35,6 +35,8 @@ void main() {
       addTearDown(() => tester.view.resetPhysicalSize());
 
       final character = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'test-warlock', ruleset: RulesetVersion.v2024),
         name: 'Warlock Hero',
         speciesRef: const EntityReference.empty(
@@ -153,6 +155,8 @@ void main() {
       addTearDown(() => tester.view.resetPhysicalSize());
 
       final character = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'test-fiend-warlock', ruleset: RulesetVersion.v2024),
         name: 'Fiend Warlock',
         speciesRef: const EntityReference.empty(
@@ -224,6 +228,8 @@ void main() {
       addTearDown(() => tester.view.resetPhysicalSize());
 
       final barbarian = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'test-barbarian', ruleset: RulesetVersion.v2024),
         name: 'Barbarian',
         speciesRef: const EntityReference.empty(
@@ -287,6 +293,8 @@ void main() {
       addTearDown(() => tester.view.resetPhysicalSize());
 
       final bard = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'test-bard', ruleset: RulesetVersion.v2024),
         name: 'Elven Minstrel',
         speciesRef: const EntityReference.empty(
@@ -361,6 +369,8 @@ void main() {
       addTearDown(() => tester.view.resetPhysicalSize());
 
       final warlock = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'test-warlock-10', ruleset: RulesetVersion.v2024),
         name: 'High Warlock',
         speciesRef: const EntityReference.empty(
@@ -440,6 +450,8 @@ void main() {
       );
 
       final warlock = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(
             slug: 'test-warlock-10-arcanum', ruleset: RulesetVersion.v2024),
         name: 'Arcanum Warlock',
@@ -600,6 +612,8 @@ void main() {
       addTearDown(() => tester.view.resetPhysicalSize());
 
       final cleric = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'test-cleric', ruleset: RulesetVersion.v2024),
         name: 'Life Cleric',
         speciesRef: const EntityReference.empty(
@@ -671,6 +685,8 @@ void main() {
       addTearDown(() => tester.view.resetPhysicalSize());
 
       final warlock2014 = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'test-warlock-2014', ruleset: RulesetVersion.v2014),
         name: 'Classic Warlock',
         speciesRef: const EntityReference.empty(
@@ -739,6 +755,8 @@ void main() {
       addTearDown(() => tester.view.resetPhysicalSize());
 
       final paladin2014 = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'test-paladin-2014', ruleset: RulesetVersion.v2014),
         name: 'Classic Paladin',
         speciesRef: const EntityReference.empty(
@@ -820,6 +838,8 @@ void main() {
       addTearDown(() => tester.view.resetPhysicalSize());
 
       final wizard = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'test-wizard', ruleset: RulesetVersion.v2024),
         name: 'Wizard Scholar',
         speciesRef: const EntityReference.empty(
@@ -938,6 +958,8 @@ void main() {
       addTearDown(() => tester.view.resetPhysicalSize());
 
       final warlock = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'test-warlock-swap', ruleset: RulesetVersion.v2024),
         name: 'Warlock Swapper',
         speciesRef: const EntityReference.empty(

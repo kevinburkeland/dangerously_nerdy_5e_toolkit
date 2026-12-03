@@ -18,6 +18,8 @@ void main() {
       DmRulesEdition edition = DmRulesEdition.v2014,
     }) {
       return Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(
             slug: 'barbarian-hero', ruleset: RulesetVersion.v2014),
         name: 'Conan',
@@ -112,6 +114,8 @@ void main() {
       );
 
       final character = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'elf-wizard', ruleset: RulesetVersion.v2014),
         name: 'Elaris',
         speciesRef: const EntityReference<DomainEntity>.empty(
@@ -172,6 +176,8 @@ void main() {
         'Phase 3: Historical ledger (manualHpRolls) preserves exact rolls across character modifications',
         () {
       var char = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'fighter-hero', ruleset: RulesetVersion.v2014),
         name: 'Arthur',
         speciesRef: const EntityReference<DomainEntity>.empty(
@@ -229,6 +235,8 @@ void main() {
         () {
       // 1 Paladin / 1 Sorcerer in 2014 vs 2024
       final multiclassChar2014 = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'palsorc-2014', ruleset: RulesetVersion.v2014),
         name: 'Gish 2014',
         speciesRef: const EntityReference<DomainEntity>.empty(
@@ -308,6 +316,8 @@ void main() {
         'Phase 5: Deep immutability enforces unmodifiable collections and value equality',
         () {
       final initialChar = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'hero-1', ruleset: RulesetVersion.v2014),
         name: 'Hero',
         speciesRef: const EntityReference<DomainEntity>.empty(

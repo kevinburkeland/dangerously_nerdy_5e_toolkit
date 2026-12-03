@@ -13,6 +13,8 @@ void main() {
       for (final spell in allSrdSpells) {
         // Construct character holding a level-less reference to this spell
         final char = Character(
+          languages: const [],
+          baseSpeedFeet: null,
           id: EntityId(slug: 's1-${spell.id}', ruleset: RulesetVersion.v2024),
           name: 'Law Test Caster',
           speciesRef: const EntityReference<DomainEntity>.empty(

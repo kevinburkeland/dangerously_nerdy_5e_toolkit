@@ -11,6 +11,8 @@ void main() {
       'SkillsSavesMatrix renders all 6 saves, 18 skills, and allows Advantage toggling',
       (tester) async {
     final character = Character(
+      languages: const [],
+      baseSpeedFeet: null,
       id: const EntityId(slug: 'hero-test', ruleset: RulesetVersion.v2024),
       name: 'Rogue Scout',
       speciesRef: const EntityReference<DomainEntity>.empty(

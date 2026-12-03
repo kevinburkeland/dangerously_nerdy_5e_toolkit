@@ -8,6 +8,8 @@ void main() {
   group('Fix 8.5 Law Test: Party Telemetry AC Comes From Rules', () {
     test('DEX 18 unarmored rogue telemetry AC is 14, not 10', () {
       final rogue = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'dex-18-rogue', ruleset: RulesetVersion.v2024),
         name: 'Dex 18 Rogue',
         speciesRef: const EntityReference<DomainEntity>.empty(
@@ -99,6 +101,8 @@ void main() {
         }
 
         final c = Character(
+          languages: const [],
+          baseSpeedFeet: null,
           id: EntityId(
             slug: 'party-ac-$i',
             ruleset: edition == RulesetEdition.v2024

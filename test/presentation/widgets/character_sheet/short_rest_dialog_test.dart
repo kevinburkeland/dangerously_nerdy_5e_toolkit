@@ -18,6 +18,8 @@ void main() {
     setUp(() async {
       await harness.setUpInMemory();
       baseCharacter = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'fighter-short-rest', ruleset: RulesetVersion.v2024),
         name: 'Gareth',
         speciesRef: const EntityReference<DomainEntity>.empty(

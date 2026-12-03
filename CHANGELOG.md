@@ -4,6 +4,7 @@ One line per slice, newest first. Each line: date, slice name, what changed for 
 Work before Map slice 1.1 (hardening passes 0 to 12) is in the git history.
 
 ## 2026-12-03
+- Network slice 1: Step 4 re-pin vtt_ruleset_dnd5e (044a698), pass explicit languages and baseSpeedFeet at all lib/ and test/ Character callers, and restore level_up_goldens.json and lobby_hosted.json from 310438e (Fixes 4.1-4.3).
 - Network slice 1: Step 3 make arena ability score/modifier/save getters nullable with zero invented defaults, refuse monsters with unknown ability scores in validateArenaCombatantsChallengeRatings with 200-seed law and screen test, and extend no_null_monster_fact_defaults_bar_test.dart to ban any literal or collection after ?? on facts and arena getters (Fixes 3.1-3.3).
 - Network slice 1: Step 2 add fixture_change_allowlist.tsv rows for Fixes 2.2 and 4.3, restore stored-format inputs from 310438e, rebuild expected_loaded_monsters.json from current loader output, and verify zero out-of-scope per-field diffs (Fixes 2.2, 2.3).
 - Network slice 1: Step 2 add scripts/check_fixture_commits.py, FC1-FC12 self-tests, fixture_change_allowlist.tsv, and CI verification (Fix 2.1).

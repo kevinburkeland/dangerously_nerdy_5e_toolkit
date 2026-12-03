@@ -47,6 +47,8 @@ void main() {
       // Already selected: Armor of Shadows and Fiendish Vigor at Level 2.
       // Already known spells: Eldritch Blast (cantrip), Hex (level 1), Hellish Rebuke (level 1).
       final character = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'test-warlock', ruleset: RulesetVersion.v2014),
         name: 'Test Warlock',
         speciesRef: const EntityReference.empty(

@@ -47,6 +47,8 @@ class _FakeRepo implements ICharacterRepository<Character> {
 }
 
 Character _makeCaster() => Character(
+      languages: const [],
+      baseSpeedFeet: null,
       id: const EntityId(slug: 'widget-caster', ruleset: RulesetVersion.v2024),
       name: 'Widget Caster',
       speciesRef: const EntityReference.empty(
@@ -192,6 +194,8 @@ void main() {
   });
 
   Character makeNonCaster() => Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'widget-fighter', ruleset: RulesetVersion.v2024),
         name: 'Widget Fighter',
         speciesRef: const EntityReference.empty(

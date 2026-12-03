@@ -10,6 +10,8 @@ void main() {
 
     setUp(() {
       testCharacter = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'alden_custom', ruleset: RulesetVersion.v2024),
         name: 'Alden the Homebrewed',
         speciesRef: const EntityReference.empty(

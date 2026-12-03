@@ -46,6 +46,8 @@ class _MemoryRepo implements ICharacterRepository<Character> {
 }
 
 Character _makeCaster() => Character(
+      languages: const [],
+      baseSpeedFeet: null,
       id: const EntityId(slug: 'law-caster', ruleset: RulesetVersion.v2024),
       name: 'Law Caster',
       speciesRef: const EntityReference.empty(

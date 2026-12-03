@@ -32,6 +32,8 @@ void main() {
 
       // Create a character with allocated mystic-spark
       final character = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'char-123', ruleset: RulesetVersion.homebrew),
         name: 'Sparky',
         speciesRef: const EntityReference<Race>.empty(

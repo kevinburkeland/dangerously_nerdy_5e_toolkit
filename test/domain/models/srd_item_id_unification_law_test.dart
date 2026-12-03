@@ -230,6 +230,8 @@ void main() {
       );
 
       final legacyChar = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'char-legacy-hyphen', ruleset: RulesetVersion.v2024),
         name: 'Legacy Hyphen Holder',
         speciesRef: const EntityReference<DomainEntity>.empty(

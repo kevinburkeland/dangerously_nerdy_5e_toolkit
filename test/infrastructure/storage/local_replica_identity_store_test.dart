@@ -97,6 +97,8 @@ void main() {
       expect(dmController.combatEncounterService.localNodeId, equals(expectedNodeId));
 
       final testChar = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'hero1', ruleset: RulesetVersion.v2024),
         name: 'Hero',
         speciesRef: const EntityReference.empty(
@@ -336,6 +338,8 @@ void main() {
       expect(sl.isRegistered<ReplicaId>(), isFalse);
 
       final testChar = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'hero1', ruleset: RulesetVersion.v2024),
         name: 'Hero',
         speciesRef: const EntityReference.empty(
@@ -473,6 +477,8 @@ void main() {
 
       // InventoryTransactionService
       final testChar = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'hero_inv_1', ruleset: RulesetVersion.v2024),
         name: 'Hero Inv',
         speciesRef: const EntityReference.empty(
@@ -585,6 +591,8 @@ void main() {
         '16. InventoryTransactionService currency transfers require ReplicaId in both directions',
         () {
       final testChar = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'hero_both_dir', ruleset: RulesetVersion.v2024),
         name: 'Hero',
         speciesRef: const EntityReference.empty(

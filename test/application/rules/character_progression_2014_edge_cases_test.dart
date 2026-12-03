@@ -88,6 +88,8 @@ void main() {
         'Single-class half-caster (Paladin/Ranger) 2014 spell slot tables grant Level 2 slots at class level 5',
         () {
       final paladinChar = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'holy-warrior', ruleset: RulesetVersion.v2014),
         name: 'Holy Warrior',
         speciesRef: const EntityReference.empty(
@@ -122,6 +124,8 @@ void main() {
         'Single-class 1/3-caster (Eldritch Knight) grants 3 1st slots at L4 and 2nd slots at L7',
         () {
       final ekCharLevel4 = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'arcane-fighter', ruleset: RulesetVersion.v2014),
         name: 'Arcane Fighter',
         speciesRef: const EntityReference.empty(
@@ -185,6 +189,8 @@ void main() {
 
       // Hill Dwarf Draconic Sorcerer Level 5
       final character = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'dwarf-sorcerer', ruleset: RulesetVersion.v2014),
         name: 'Dwarf Sorcerer',
         speciesRef: const EntityReference.empty(
@@ -228,6 +234,8 @@ void main() {
         () {
       // Character with base 19 Strength and a generic magical item setting effective Strength to 21
       final character = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'mighty-hero', ruleset: RulesetVersion.v2014),
         name: 'Mighty Hero',
         speciesRef: const EntityReference.empty(
@@ -277,6 +285,8 @@ void main() {
         'Inherent ability score maximum dynamically expands for Level 20 Barbarian capstone and custom treatises',
         () {
       final barbarian20 = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'primal-warrior', ruleset: RulesetVersion.v2014),
         name: 'Primal Warrior',
         speciesRef: const EntityReference.empty(
@@ -325,6 +335,8 @@ void main() {
 
       // Started as Monk 1, multiclassed into Barbarian 1
       final monkFirst = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'monk-barb', ruleset: RulesetVersion.v2014),
         name: 'Monk Barbarian',
         speciesRef: const EntityReference.empty(

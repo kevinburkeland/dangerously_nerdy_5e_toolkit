@@ -31,6 +31,8 @@ void main() {
       );
 
       return Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'warlock-hero', ruleset: RulesetVersion.v2014),
         name: 'Warlock Hero',
         speciesRef: const EntityReference.empty(

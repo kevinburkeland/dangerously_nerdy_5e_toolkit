@@ -87,6 +87,8 @@ void main() {
         () async {
       // 1. Seed Character database with top-level characters
       final hero1 = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'hero_valen', ruleset: RulesetVersion.v2024),
         name: 'Valen',
         speciesRef: const EntityReference.empty(
@@ -96,6 +98,8 @@ void main() {
         resources: const CharacterResourcePool(currentHp: 50),
       );
       final hero2 = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'hero_sylas', ruleset: RulesetVersion.v2024),
         name: 'Sylas',
         speciesRef: const EntityReference.empty(
@@ -137,6 +141,8 @@ void main() {
         'modifyCharacterHp updates Character in persistence without re-saving CampaignProfile',
         () async {
       final hero = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'hero_dain', ruleset: RulesetVersion.v2024),
         name: 'Dain',
         speciesRef: const EntityReference.empty(
@@ -188,6 +194,8 @@ void main() {
         'toggleSpellSlot mutates spell slots in Character without touching CampaignProfile',
         () async {
       final wizard = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'hero_alden', ruleset: RulesetVersion.v2024),
         name: 'Alden',
         speciesRef: const EntityReference.empty(

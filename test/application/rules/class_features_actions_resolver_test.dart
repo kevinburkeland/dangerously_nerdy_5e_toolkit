@@ -10,6 +10,8 @@ void main() {
         'Paladin level 3 features translate to Actions and Bonus/Special actions',
         () {
       final paladin2024 = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'pally-test', ruleset: RulesetVersion.v2024),
         name: 'Sir Arthur',
         speciesRef: const EntityReference.empty(
@@ -51,6 +53,8 @@ void main() {
         'Cleric level 2 Light Domain translates Turn Undead, Radiance of Dawn, and Warding Flare',
         () {
       final clericLight = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'cleric-light', ruleset: RulesetVersion.v2024),
         name: 'Sister Dawn',
         speciesRef: const EntityReference.empty(
@@ -97,6 +101,8 @@ void main() {
     test('Druid Moon Druid gets Combat Wild Shape as Bonus Action and healing',
         () {
       final moonDruid = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'druid-moon', ruleset: RulesetVersion.v2024),
         name: 'Ursoc',
         speciesRef: const EntityReference.empty(
@@ -142,6 +148,8 @@ void main() {
         'Rogue Level 5 translates Sneak Attack, Cunning Action, Steady Aim, and Uncanny Dodge',
         () {
       final rogue5 = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'rogue-5', ruleset: RulesetVersion.v2024),
         name: 'Vax',
         speciesRef: const EntityReference.empty(
@@ -188,6 +196,8 @@ void main() {
         'Monk Level 5 translates Deflect Missiles to Reactions and Stunning Strike to Special',
         () {
       final monk5 = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'monk-5', ruleset: RulesetVersion.v2024),
         name: 'Oogway',
         speciesRef: const EntityReference.empty(
@@ -231,6 +241,8 @@ void main() {
         'Wizard Level 2 translates Arcane Recovery (Action) and Arcane Ward (Special)',
         () {
       final wizardAbjurer = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'wiz-abjurer', ruleset: RulesetVersion.v2024),
         name: 'Arcanist',
         speciesRef: const EntityReference.empty(
@@ -272,6 +284,8 @@ void main() {
     test('Fighting Style: Protection and Interception translate to Reactions',
         () {
       final fighterProtection = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'fighter-prot', ruleset: RulesetVersion.v2024),
         name: 'Shield Master',
         speciesRef: const EntityReference.empty(
@@ -310,6 +324,8 @@ void main() {
         'Warlock level 11 with Moderately Armored feat does NOT receive Fighting Style: Protection reaction',
         () {
       final warlock = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'warlock-test', ruleset: RulesetVersion.v2014),
         name: 'Eldritch Scholar',
         speciesRef: const EntityReference.empty(
@@ -392,6 +408,8 @@ As an action, emit a horrific aura that forces creatures within 30 feet to make 
       // Should have: Dread Presence (Action, Lvl 1), Blood Surge (Bonus Action, Lvl 3)
       // Should NOT have: Unholy Retribution (Lvl 7 gated)
       final characterLvl3 = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'blood-knight-3', ruleset: RulesetVersion.v2024),
         name: 'Vampiric Champion',
         speciesRef: const EntityReference.empty(
@@ -453,6 +471,8 @@ As an action, emit a horrific aura that forces creatures within 30 feet to make 
       SrdClassesLibrary.addCustomSubclass(customSubclass);
 
       final characterWarden = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'fighter-warden', ruleset: RulesetVersion.v2024),
         name: 'Warden Fighter',
         speciesRef: const EntityReference.empty(
@@ -511,6 +531,8 @@ As an action, emit a horrific aura that forces creatures within 30 feet to make 
       SrdClassesLibrary.addCustomClass(customClass);
 
       final characterAdept = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'force-adept-char', ruleset: RulesetVersion.v2024),
         name: 'Kineticist',
         speciesRef: const EntityReference.empty(
@@ -590,6 +612,8 @@ As an action, emit a horrific aura that forces creatures within 30 feet to make 
       // Thought Shield (Reaction, Lvl 2): YES
       // Psionic Leap (Bonus Action, Lvl 6): NO (gated)
       final psionChar = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'psion-char', ruleset: RulesetVersion.v2024),
         name: 'Mindbender',
         speciesRef: const EntityReference.empty(

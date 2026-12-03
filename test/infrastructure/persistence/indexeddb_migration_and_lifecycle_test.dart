@@ -43,6 +43,8 @@ void main() {
         'CharacterPersistenceService migrates legacy SharedPreferences and persists to database',
         () async {
       final legacyChar = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'legacy-hero', ruleset: RulesetVersion.v2024),
         name: 'Legacy Hero',
         speciesRef: const EntityReference.empty(
@@ -70,6 +72,8 @@ void main() {
 
       // Save a new character
       final newChar = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'new-mage', ruleset: RulesetVersion.v2024),
         name: 'New Mage',
         speciesRef: const EntityReference.empty(

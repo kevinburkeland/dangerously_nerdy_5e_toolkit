@@ -19,6 +19,8 @@ import '../../test_doubles/hive_test_harness.dart';
 Character _createTestHero(String slug, String name) {
   return Dnd5eCharacterFactory.create(
     CharacterCreationRequest(
+      languages: const [],
+      baseSpeedFeet: null,
       characterName: name,
       ruleset: RulesetVersion.v2024,
       speciesRef: const EntityReference.empty(

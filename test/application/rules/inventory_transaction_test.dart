@@ -11,6 +11,8 @@ void main() {
 
     setUp(() {
       baseCharacter = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'warrior', ruleset: RulesetVersion.v2024),
         name: 'Warrior',
         speciesRef: const EntityReference.empty(

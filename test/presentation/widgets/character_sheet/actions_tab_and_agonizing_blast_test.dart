@@ -33,6 +33,8 @@ void main() {
       );
 
       final warlock = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(
             slug: 'warlock-agonizing-rod', ruleset: RulesetVersion.v2024),
         name: 'Warlock Master',
@@ -169,6 +171,8 @@ void main() {
       );
 
       final rogueWarlock = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'rogue-warlock', ruleset: RulesetVersion.v2024),
         name: 'Shadow Caster',
         speciesRef: const EntityReference.empty(
@@ -268,6 +272,8 @@ void main() {
       });
 
       final warlock = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'warlock-test', ruleset: RulesetVersion.v2024),
         name: 'Action Hero',
         speciesRef: const EntityReference.empty(

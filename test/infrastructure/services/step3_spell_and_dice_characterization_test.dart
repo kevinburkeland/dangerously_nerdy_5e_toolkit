@@ -55,6 +55,8 @@ class _InMemoryRepo implements ICharacterRepository<Character> {
 }
 
 Character _makeCaster() => Character(
+      languages: const [],
+      baseSpeedFeet: null,
       id: const EntityId(slug: 'step3-caster', ruleset: RulesetVersion.v2024),
       name: 'Step3 Caster',
       speciesRef: const EntityReference.empty(

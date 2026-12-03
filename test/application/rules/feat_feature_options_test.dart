@@ -16,6 +16,8 @@ Character _createTestChar({
   AbilityScores baseScores = const AbilityScores(),
 }) {
   return Character(
+    languages: const [],
+    baseSpeedFeet: null,
     id: EntityId(slug: slug, ruleset: RulesetVersion.v2014),
     name: name,
     speciesRef: const EntityReference<DomainEntity>.empty(

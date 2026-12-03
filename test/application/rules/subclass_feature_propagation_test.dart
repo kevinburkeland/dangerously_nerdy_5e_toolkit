@@ -200,6 +200,8 @@ void main() {
       SrdClassesLibrary.addCustomSubclass(customSub);
 
       final character = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'test-fighter', ruleset: RulesetVersion.homebrew),
         name: 'Test Fighter',
         speciesRef: const EntityReference.empty(
@@ -344,6 +346,8 @@ As an action, you unleash spatial distortion dealing 2d8 force damage to all nea
       SrdClassesLibrary.addCustomSubclass(customSub);
 
       final character = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'test-char', ruleset: RulesetVersion.homebrew),
         name: 'Void Warrior',
         speciesRef: const EntityReference.empty(
@@ -419,6 +423,8 @@ As an action, you unleash spatial distortion dealing 2d8 force damage to all nea
       SrdClassesLibrary.addCustomSubclass(customSub);
 
       final character = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(
             slug: 'test-astral-char', ruleset: RulesetVersion.homebrew),
         name: 'Astral Sentinel',
@@ -524,6 +530,8 @@ As an action, you unleash spatial distortion dealing 2d8 force damage to all nea
       SrdClassesLibrary.addCustomSubclass(customSub);
 
       final character = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(
             slug: 'test-solar-char', ruleset: RulesetVersion.homebrew),
         name: 'Solar Champion',

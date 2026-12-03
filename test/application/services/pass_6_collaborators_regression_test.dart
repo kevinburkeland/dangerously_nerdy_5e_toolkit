@@ -274,6 +274,8 @@ void main() {
 
     test('S1: Character holding level-less spell reference resolves level via catalog immediately', () {
       final s1Char = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 's1-char', ruleset: RulesetVersion.v2024),
         name: 'S1 Char',
         speciesRef: const EntityReference<DomainEntity>.empty(
@@ -299,6 +301,8 @@ void main() {
     test('H1: Telemetry and evaluation engine agree on Tough fighter max HP', () {
       for (final tough in [false, true]) {
         final h1Char = Character(
+          languages: const [],
+          baseSpeedFeet: null,
           id: EntityId(slug: 'h1-$tough', ruleset: RulesetVersion.v2024),
           name: 'Fighter',
           speciesRef: const EntityReference<DomainEntity>.empty(
@@ -346,6 +350,8 @@ void main() {
 
     test('H3: MulticlassSlotMatrix computes slots via installed catalog findClass', () {
       final character = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'test-char', ruleset: RulesetVersion.v2024),
         name: 'Custom Caster',
         speciesRef: const EntityReference<DomainEntity>.empty(

@@ -12,6 +12,7 @@ void main() {
 
     setUp(() {
       testCharacter = Character(
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'rogue-tester', ruleset: RulesetVersion.v2024),
         name: 'Shadowfoot',
         speciesRef: const EntityReference<DomainEntity>.empty(

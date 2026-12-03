@@ -52,6 +52,8 @@ Character _makeCleric({
   int wisdomScore = 16,
 }) =>
     Character(
+      languages: const [],
+      baseSpeedFeet: null,
       id: EntityId(
         slug: 'cleric-law',
         ruleset: edition == RulesetEdition.v2024
@@ -90,6 +92,8 @@ Character _makeCleric({
     );
 
 Character _makeFighterNonCaster(RulesetEdition edition) => Character(
+      languages: const [],
+      baseSpeedFeet: null,
       id: EntityId(
         slug: 'fighter-law',
         ruleset: edition == RulesetEdition.v2024
@@ -562,6 +566,8 @@ void main() {
       () async {
         // Wizard (INT 18 -> +4) / Cleric (WIS 14 -> +2)
         final multi = Character(
+          languages: const [],
+          baseSpeedFeet: null,
           id: const EntityId(slug: 'wiz-cleric', ruleset: RulesetVersion.v2024),
           name: 'Wizard Cleric',
           rulesEdition: RulesetEdition.v2024,

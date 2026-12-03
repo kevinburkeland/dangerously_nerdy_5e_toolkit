@@ -499,6 +499,8 @@ void main() {
       );
 
       final character = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'aria', ruleset: RulesetVersion.v2024),
         name: 'Aria',
         speciesRef: const EntityReference.empty(
@@ -619,6 +621,8 @@ void main() {
 
       // 2. Adoption test: seeds roster with only membership's own character
       final charA = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'aria', ruleset: RulesetVersion.v2024),
         name: 'Aria',
         speciesRef: const EntityReference.empty(slug: 'human', refType: EntityType.species, displayName: 'Human'),
@@ -626,6 +630,8 @@ void main() {
         baseScores: const AbilityScores.standardArray(),
       );
       final charB = Character(
+        languages: const [],
+        baseSpeedFeet: null,
         id: const EntityId(slug: 'boris', ruleset: RulesetVersion.v2024),
         name: 'Boris',
         speciesRef: const EntityReference.empty(slug: 'human', refType: EntityType.species, displayName: 'Human'),
