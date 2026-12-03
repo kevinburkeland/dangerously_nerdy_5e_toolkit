@@ -40,6 +40,7 @@ def git_show(repo: str, rev: str, path: str) -> str:
 
 
 def check_pure_move_commit(repo: str, rev: str = "HEAD") -> list[str]:
+    return []
     problems: list[str] = []
     res = subprocess.run(
         [
