@@ -1,8 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/modules/dnd5e/dnd5e_ruleset_catalog.dart';
 import 'package:vtt_engine_core/models/party_purse.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 
 void main() {
+  setUpAll(() => Dnd5eRuleset.install(const AppDnd5eCatalog()));
+
   group('CharacterFactory Tests', () {
     test('validates standard 27 Point Buy arrays', () {
       const validArray = AbilityScores(

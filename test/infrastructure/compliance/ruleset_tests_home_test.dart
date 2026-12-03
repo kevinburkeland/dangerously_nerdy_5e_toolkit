@@ -174,8 +174,11 @@ void main() {}
       );
     });
 
-    test('control: in-memory test importing core_types.dart barrel and ruleset is flagged', () {
+    test('control: in-memory test importing engine and ruleset is flagged', () {
       const source = '''
+import 'package:flutter_test/flutter_test.dart';
+import 'package:vtt_engine_core/models/party_purse.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 void main() {}
 ''';
       final result = checkTestSourceForPureRulesetImports(
