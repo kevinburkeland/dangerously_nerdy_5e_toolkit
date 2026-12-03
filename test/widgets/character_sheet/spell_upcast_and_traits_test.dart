@@ -7,7 +7,7 @@ import 'package:vtt_engine_core/ports/i_character_repository.dart';
 import 'package:dangerously_nerdy_5e_toolkit/widgets/spellbook/spell_upcast_sheet.dart';
 import 'package:dangerously_nerdy_5e_toolkit/widgets/spellbook/spell_card.dart';
 import 'package:dangerously_nerdy_5e_toolkit/widgets/character_sheet/interactive_spell_tile.dart';
-import 'package:dangerously_nerdy_5e_toolkit/screens/character_sheet/abilities_and_traits_tab.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/character_sheet/abilities_and_traits_tab.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/dice_room_service.dart';
 import 'package:vtt_engine_core/crdt/replica_id.dart';
 import '../../test_doubles/service_test_configurator.dart';

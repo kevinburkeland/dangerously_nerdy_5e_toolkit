@@ -4,7 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:dangerously_nerdy_5e_toolkit/widgets/glyphs/glyph_tokens.dart';
 import 'package:dangerously_nerdy_5e_toolkit/widgets/glyphs/glyph_geometry.dart';
 import 'package:dangerously_nerdy_5e_toolkit/widgets/glyphs/dnd_glyph.dart';
-import 'package:dangerously_nerdy_5e_toolkit/screens/glyph_showcase_screen.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/glyph_showcase_screen.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/srd_summons/srd_summons_library.dart';
 
 void main() {

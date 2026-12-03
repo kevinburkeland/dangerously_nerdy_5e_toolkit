@@ -1,7 +1,7 @@
 import 'package:dangerously_nerdy_5e_toolkit/presentation/theme/domain_ui_extensions.dart';
 import 'package:material_ui/material_ui.dart';
 import '../../models/dm_screen_data.dart';
-import '../../screens/table_index_screen.dart';
+import '../../presentation/screens/table_index_screen.dart';
 import '../../services/haptic_service.dart';
 import '../common/edition_diff_badge.dart';
 import '../common/formatted_markdown_text.dart';

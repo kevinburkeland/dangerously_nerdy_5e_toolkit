@@ -1,25 +1,25 @@
 import 'package:dangerously_nerdy_5e_toolkit/presentation/theme/domain_ui_extensions.dart';
 import 'dart:async';
 import 'package:material_ui/material_ui.dart';
-import '../models/arena/arena_action_result.dart';
-import '../models/arena/arena_combatant.dart';
-import '../models/arena/arena_preset_matchups.dart';
-import '../models/arena/arena_simulation_models.dart';
-import '../presentation/visual/visual_ui.dart';
-import '../models/dm_screen_data.dart';
-import '../models/monster_codex_data.dart';
-import '../presentation/providers/settings_provider.dart';
-import '../services/haptic_service.dart';
-import '../services/persistence/homebrew_persistence_service.dart';
-import '../services/rules/arena/arena_challenge_rating_validator.dart';
-import '../services/rules/arena_combat_engine.dart';
-import '../widgets/arena/arena_clash_stage.dart';
-import '../widgets/arena/arena_combat_log_view.dart';
-import '../widgets/arena/arena_combatant_card.dart';
-import '../widgets/arena/arena_monster_picker_sheet.dart';
-import '../widgets/arena/arena_monte_carlo_dialog.dart';
-import '../widgets/dm_reference/rules_edition_toggle.dart';
-import '../widgets/fx/critical_effect_overlay.dart';
+import '../../models/arena/arena_action_result.dart';
+import '../../models/arena/arena_combatant.dart';
+import '../../models/arena/arena_preset_matchups.dart';
+import '../../models/arena/arena_simulation_models.dart';
+import '../visual/visual_ui.dart';
+import '../../models/dm_screen_data.dart';
+import '../../models/monster_codex_data.dart';
+import '../providers/settings_provider.dart';
+import '../../services/haptic_service.dart';
+import '../../services/persistence/homebrew_persistence_service.dart';
+import '../../services/rules/arena/arena_challenge_rating_validator.dart';
+import '../../services/rules/arena_combat_engine.dart';
+import '../../widgets/arena/arena_clash_stage.dart';
+import '../../widgets/arena/arena_combat_log_view.dart';
+import '../../widgets/arena/arena_combatant_card.dart';
+import '../../widgets/arena/arena_monster_picker_sheet.dart';
+import '../../widgets/arena/arena_monte_carlo_dialog.dart';
+import '../../widgets/dm_reference/rules_edition_toggle.dart';
+import '../../widgets/fx/critical_effect_overlay.dart';
 
 /// Monster Fighting Arena Screen under Tools for Nerds.
 class ArenaSimulatorScreen extends StatefulWidget {

@@ -10,7 +10,7 @@ import 'infrastructure/di/injection_container.dart';
 import 'models/app_settings.dart' hide ThemeMode;
 import 'presentation/visual/visual_ui.dart';
 import 'presentation/providers/settings_provider.dart';
-import 'screens/landing_screen.dart';
+import 'presentation/screens/landing_screen.dart';
 import 'services/app_services.dart';
 import 'services/logging_service.dart';
 import 'services/party/campaign_registry_service.dart';

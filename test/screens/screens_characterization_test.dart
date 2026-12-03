@@ -18,8 +18,8 @@ import 'package:dangerously_nerdy_5e_toolkit/models/party/party_room_lobby.dart'
 import 'package:dangerously_nerdy_5e_toolkit/models/party/party_session_state.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/homebrew/homebrew_expert_options_view.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/room_connection_badge.dart';
-import 'package:dangerously_nerdy_5e_toolkit/screens/landing_screen.dart';
-import 'package:dangerously_nerdy_5e_toolkit/screens/party_room_screen.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/landing_screen.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/party_room_screen.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/dice_room_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/party/party_room_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/widgets/room_banner_widget.dart';

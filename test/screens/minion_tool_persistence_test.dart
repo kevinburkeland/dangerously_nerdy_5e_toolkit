@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:dangerously_nerdy_5e_toolkit/screens/landing_screen.dart';
-import 'package:dangerously_nerdy_5e_toolkit/screens/minion_tool_screen.dart';
-import 'package:dangerously_nerdy_5e_toolkit/screens/dice_roller_screen.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/landing_screen.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/minion_tool_screen.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/dice_roller_screen.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/minion_session_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/party/party_room_service.dart';
 

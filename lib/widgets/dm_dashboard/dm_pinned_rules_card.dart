@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:vtt_engine_core/models/campaign_profile.dart';
 import '../../models/dm_screen_data.dart';
 import '../../presentation/providers/dm_dashboard_controller.dart';
-import '../../screens/rules_compendium_screen.dart';
+import '../../presentation/screens/rules_compendium_screen.dart';
 import '../../services/haptic_service.dart';
 import '../dm_reference/dm_interactive_tools.dart';
 import '../dm_reference/dm_rule_card.dart';

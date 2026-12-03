@@ -1,19 +1,19 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
-import '../models/domain/homebrew_extended_entities.dart';
-import '../models/domain/homebrew_other_category.dart';
-import '../services/haptic_service.dart';
-import '../services/persistence/homebrew_persistence_service.dart';
-import '../widgets/homebrew/equipment_builder_dialog.dart';
-import '../widgets/homebrew/homebrew_bulk_deleter_dialog.dart';
-import '../widgets/homebrew/homebrew_export_dialog.dart';
-import '../widgets/homebrew/homebrew_import_preview_dialog.dart';
-import '../widgets/homebrew/homebrew_refresher_dialog.dart';
-import '../presentation/screens/homebrew/homebrew_expert_options_view.dart';
-import '../widgets/homebrew/monster_builder_dialog.dart';
-import '../widgets/homebrew/spell_builder_dialog.dart';
-import '../widgets/common/formatted_markdown_text.dart';
-import '../presentation/screens/homebrew/homebrew_workbench_screen.dart';
+import '../../models/domain/homebrew_extended_entities.dart';
+import '../../models/domain/homebrew_other_category.dart';
+import '../../services/haptic_service.dart';
+import '../../services/persistence/homebrew_persistence_service.dart';
+import '../../widgets/homebrew/equipment_builder_dialog.dart';
+import '../../widgets/homebrew/homebrew_bulk_deleter_dialog.dart';
+import '../../widgets/homebrew/homebrew_export_dialog.dart';
+import '../../widgets/homebrew/homebrew_import_preview_dialog.dart';
+import '../../widgets/homebrew/homebrew_refresher_dialog.dart';
+import 'homebrew/homebrew_expert_options_view.dart';
+import '../../widgets/homebrew/monster_builder_dialog.dart';
+import '../../widgets/homebrew/spell_builder_dialog.dart';
+import '../../widgets/common/formatted_markdown_text.dart';
+import 'homebrew/homebrew_workbench_screen.dart';
 
 /// Comprehensive Homebrew Studio screen allowing users to create, edit, import, re-parse, and manage
 /// custom spells, monsters, magic items, classes, subclasses, races, feats, backgrounds, and rules.

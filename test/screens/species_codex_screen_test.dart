@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/providers/settings_provider.dart';
-import 'package:dangerously_nerdy_5e_toolkit/screens/species_codex_screen.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/species_codex_screen.dart';
 import 'package:dangerously_nerdy_5e_toolkit/widgets/races/race_card.dart';
 import 'package:dangerously_nerdy_5e_toolkit/widgets/races/race_detail_dialog.dart';
 

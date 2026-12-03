@@ -6,7 +6,7 @@ import 'package:dangerously_nerdy_5e_toolkit/widgets/arena/arena_combatant_token
 import 'package:dangerously_nerdy_5e_toolkit/widgets/arena/arena_condition_chip.dart';
 import 'package:dangerously_nerdy_5e_toolkit/widgets/arena/arena_condition_toggle_dialog.dart';
 import 'package:dangerously_nerdy_5e_toolkit/widgets/arena/arena_combatant_card.dart';
-import 'package:dangerously_nerdy_5e_toolkit/screens/landing_screen.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/landing_screen.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/party/party_room_service.dart';
 
 class _FakePartyRoomService extends Fake implements PartyRoomService {

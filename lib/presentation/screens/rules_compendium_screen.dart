@@ -1,16 +1,16 @@
 import 'package:dangerously_nerdy_5e_toolkit/presentation/theme/domain_ui_extensions.dart';
 import 'package:material_ui/material_ui.dart';
-import '../models/dm_screen_data.dart';
-import '../presentation/providers/settings_provider.dart';
-import '../services/a11y_service.dart';
-import '../services/haptic_service.dart';
-import '../utils/secure_random.dart';
-import '../widgets/common/empty_state_card.dart';
-import '../widgets/common/responsive_card_grid.dart';
-import '../widgets/dm_reference/dm_rule_card.dart';
-import '../widgets/dm_reference/dm_rule_comparison_dialog.dart';
-import '../widgets/dm_reference/rules_edition_toggle.dart';
-import '../widgets/room_banner_widget.dart';
+import '../../models/dm_screen_data.dart';
+import '../providers/settings_provider.dart';
+import '../../services/a11y_service.dart';
+import '../../services/haptic_service.dart';
+import '../../utils/secure_random.dart';
+import '../../widgets/common/empty_state_card.dart';
+import '../../widgets/common/responsive_card_grid.dart';
+import '../../widgets/dm_reference/dm_rule_card.dart';
+import '../../widgets/dm_reference/dm_rule_comparison_dialog.dart';
+import '../../widgets/dm_reference/rules_edition_toggle.dart';
+import '../../widgets/room_banner_widget.dart';
 import 'table_index_screen.dart';
 
 /// High-speed SRD 5.1 (2014) & SRD 5.2.1 (2024) Rules Compendium Screen.

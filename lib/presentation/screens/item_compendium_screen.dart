@@ -1,19 +1,19 @@
 import 'package:material_ui/material_ui.dart';
-import '../models/magic_items/magic_item_library.dart';
-import '../presentation/codex/codex.dart';
-import '../presentation/visual/visual_ui.dart';
-import '../presentation/providers/settings_provider.dart';
-import '../services/haptic_service.dart';
-import '../services/persistence/homebrew_persistence_service.dart';
-import '../widgets/common/compendium_search_header.dart';
-import '../widgets/common/empty_state_card.dart';
-import '../widgets/common/responsive_card_grid.dart';
-import '../widgets/dm_reference/rules_edition_toggle.dart';
-import '../widgets/item_compendium/item_card.dart';
-import '../widgets/item_compendium/item_comparison_dialog.dart';
-import '../widgets/item_compendium/item_detail_dialog.dart';
-import '../widgets/item_compendium/item_filter_sheet.dart';
-import '../widgets/room_banner_widget.dart';
+import '../../models/magic_items/magic_item_library.dart';
+import '../codex/codex.dart';
+import '../visual/visual_ui.dart';
+import '../providers/settings_provider.dart';
+import '../../services/haptic_service.dart';
+import '../../services/persistence/homebrew_persistence_service.dart';
+import '../../widgets/common/compendium_search_header.dart';
+import '../../widgets/common/empty_state_card.dart';
+import '../../widgets/common/responsive_card_grid.dart';
+import '../../widgets/dm_reference/rules_edition_toggle.dart';
+import '../../widgets/item_compendium/item_card.dart';
+import '../../widgets/item_compendium/item_comparison_dialog.dart';
+import '../../widgets/item_compendium/item_detail_dialog.dart';
+import '../../widgets/item_compendium/item_filter_sheet.dart';
+import '../../widgets/room_banner_widget.dart';
 
 enum ItemCompendiumViewMode {
   allItems('All Items', Icons.auto_fix_high),

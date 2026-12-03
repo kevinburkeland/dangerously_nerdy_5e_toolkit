@@ -22,7 +22,7 @@ bool _isDisplayPlaceholderAllowed(String path, String literal) {
   final isEmptyFormText = literal == "''" || literal == '""';
   if (isEmDash) {
     if (path.startsWith('lib/widgets/') ||
-        path.startsWith('lib/screens/') ||
+        path.startsWith('lib/presentation/screens/') ||
         path.startsWith('lib/presentation/') ||
         kAllowedDisplayPlaceholderFiles.containsKey(path)) {
       return true;

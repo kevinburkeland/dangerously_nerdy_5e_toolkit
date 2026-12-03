@@ -1,18 +1,18 @@
 import 'package:material_ui/material_ui.dart' hide ThemeMode;
-import '../models/app_settings.dart';
-import '../presentation/visual/visual_ui.dart';
-import '../presentation/providers/settings_provider.dart';
-import '../screens/homebrew_studio_screen.dart';
-import '../services/haptic_service.dart';
-import '../services/persistence/app_backup_service.dart';
-import '../widgets/dm_reference/rules_edition_toggle.dart';
-import '../widgets/fx/critical_effect_overlay.dart';
-import '../widgets/homebrew/homebrew_bulk_deleter_dialog.dart';
-import '../widgets/homebrew/homebrew_export_dialog.dart';
-import '../widgets/homebrew/homebrew_import_preview_dialog.dart';
-import '../widgets/homebrew/homebrew_refresher_dialog.dart';
-import '../widgets/interactive/pressable_card.dart';
-import '../widgets/meters/animated_resource_meter.dart';
+import '../../models/app_settings.dart';
+import '../visual/visual_ui.dart';
+import '../providers/settings_provider.dart';
+import 'homebrew_studio_screen.dart';
+import '../../services/haptic_service.dart';
+import '../../services/persistence/app_backup_service.dart';
+import '../../widgets/dm_reference/rules_edition_toggle.dart';
+import '../../widgets/fx/critical_effect_overlay.dart';
+import '../../widgets/homebrew/homebrew_bulk_deleter_dialog.dart';
+import '../../widgets/homebrew/homebrew_export_dialog.dart';
+import '../../widgets/homebrew/homebrew_import_preview_dialog.dart';
+import '../../widgets/homebrew/homebrew_refresher_dialog.dart';
+import '../../widgets/interactive/pressable_card.dart';
+import '../../widgets/meters/animated_resource_meter.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});

@@ -1,14 +1,14 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
-import '../presentation/providers/character_sheet_controller.dart';
-import '../infrastructure/di/injection_container.dart';
+import '../providers/character_sheet_controller.dart';
+import '../../infrastructure/di/injection_container.dart';
 import 'package:vtt_engine_core/crdt/replica_id.dart';
-import '../services/persistence/character_persistence_service.dart';
-import '../services/persistence/homebrew_persistence_service.dart';
-import '../widgets/character_sheet/character_header_banner.dart';
-import '../widgets/character_sheet/character_vitals_hud.dart';
-import '../widgets/character_sheet/ability_scores_ribbon.dart';
-import '../widgets/character_sheet/character_sheet_tabs.dart';
+import '../../services/persistence/character_persistence_service.dart';
+import '../../services/persistence/homebrew_persistence_service.dart';
+import '../../widgets/character_sheet/character_header_banner.dart';
+import '../../widgets/character_sheet/character_vitals_hud.dart';
+import '../../widgets/character_sheet/ability_scores_ribbon.dart';
+import '../../widgets/character_sheet/character_sheet_tabs.dart';
 
 /// Modernized, responsive, 4-pane Character Sheet View adhering to 5e rules evaluation.
 class CharacterSheetView extends StatefulWidget {

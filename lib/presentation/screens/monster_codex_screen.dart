@@ -1,22 +1,22 @@
 import 'package:material_ui/material_ui.dart';
-import '../models/dm_screen_data.dart';
-import '../models/monster_codex_data.dart';
-import '../presentation/codex/codex.dart';
-import '../presentation/providers/settings_provider.dart';
-import '../services/a11y_service.dart';
-import '../services/haptic_service.dart';
-import '../services/persistence/homebrew_persistence_service.dart';
-import '../widgets/common/compendium_search_header.dart';
-import '../widgets/common/empty_state_card.dart';
-import '../widgets/common/responsive_card_grid.dart';
-import '../widgets/dialogs/creature_stat_block_dialog.dart';
-import '../widgets/dm_reference/rules_edition_toggle.dart';
-import '../widgets/glyphs/glyph_tokens.dart';
-import '../widgets/monster_codex/monster_card.dart';
-import '../widgets/monster_codex/monster_comparison_dialog.dart';
-import '../widgets/monster_codex/monster_filter_sheet.dart';
-import '../widgets/monster_codex/monster_quick_roll_dialog.dart';
-import '../widgets/room_banner_widget.dart';
+import '../../models/dm_screen_data.dart';
+import '../../models/monster_codex_data.dart';
+import '../codex/codex.dart';
+import '../providers/settings_provider.dart';
+import '../../services/a11y_service.dart';
+import '../../services/haptic_service.dart';
+import '../../services/persistence/homebrew_persistence_service.dart';
+import '../../widgets/common/compendium_search_header.dart';
+import '../../widgets/common/empty_state_card.dart';
+import '../../widgets/common/responsive_card_grid.dart';
+import '../../widgets/dialogs/creature_stat_block_dialog.dart';
+import '../../widgets/dm_reference/rules_edition_toggle.dart';
+import '../../widgets/glyphs/glyph_tokens.dart';
+import '../../widgets/monster_codex/monster_card.dart';
+import '../../widgets/monster_codex/monster_comparison_dialog.dart';
+import '../../widgets/monster_codex/monster_filter_sheet.dart';
+import '../../widgets/monster_codex/monster_quick_roll_dialog.dart';
+import '../../widgets/room_banner_widget.dart';
 
 enum MonsterCodexViewMode {
   allMonsters('All Monsters', Icons.pets),

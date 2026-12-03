@@ -652,7 +652,7 @@ void main() {
 
       // 5. lib/screens/a.dart importing ../models/b.dart -> not flagged
       final v5 = evaluateFileLayerImports(
-        'lib/screens/a.dart',
+        'lib/presentation/screens/a.dart',
         "import '../models/b.dart';\n",
       );
       expect(v5, isEmpty);

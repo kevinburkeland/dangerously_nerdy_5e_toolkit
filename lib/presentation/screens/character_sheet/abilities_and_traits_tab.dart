@@ -1,17 +1,17 @@
 import 'package:material_ui/material_ui.dart';
-import '../../models/characters/srd_backgrounds_library.dart';
-import '../../models/characters/srd_classes_library.dart';
-import '../../models/characters/srd_feats_library.dart';
-import '../../models/characters/srd_species_library.dart';
-import '../../models/dm_screen_data.dart' show DmRulesEdition;
+import '../../../models/characters/srd_backgrounds_library.dart';
+import '../../../models/characters/srd_classes_library.dart';
+import '../../../models/characters/srd_feats_library.dart';
+import '../../../models/characters/srd_species_library.dart';
+import '../../../models/dm_screen_data.dart' show DmRulesEdition;
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart' show RulesetVersion;
-import '../../models/domain/homebrew_extended_entities.dart' show FeatureOption;
-import '../../presentation/providers/character_sheet_controller.dart';
-import '../../services/haptic_service.dart';
-import '../../widgets/character_sheet/add_feat_dialog.dart';
-import '../../widgets/common/formatted_markdown_text.dart';
-import '../../widgets/glyphs/dnd_glyph.dart';
-import '../../widgets/glyphs/glyph_tokens.dart';
+import '../../../models/domain/homebrew_extended_entities.dart' show FeatureOption;
+import '../../providers/character_sheet_controller.dart';
+import '../../../services/haptic_service.dart';
+import '../../../widgets/character_sheet/add_feat_dialog.dart';
+import '../../../widgets/common/formatted_markdown_text.dart';
+import '../../../widgets/glyphs/dnd_glyph.dart';
+import '../../../widgets/glyphs/glyph_tokens.dart';
 
 @immutable
 class _FeatureDefinition {
