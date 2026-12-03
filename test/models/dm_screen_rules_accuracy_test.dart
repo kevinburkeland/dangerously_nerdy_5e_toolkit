@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/dm_screen_data.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/dm_screen_data.dart';
 
 void main() {
   group('5e Rules Accuracy & 2014 vs 2024 Diffs', () {

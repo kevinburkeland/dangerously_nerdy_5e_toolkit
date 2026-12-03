@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../domain/opaque_id.dart';
-import '../../models/custom_preset.dart';
-import '../../models/dice_roll.dart';
+import '../../domain/models/custom_preset.dart';
+import '../../domain/models/dice_roll.dart';
 import 'package:vtt_engine_core/models/room_roll.dart';
 import '../providers/settings_provider.dart';
 import '../../services/a11y_service.dart';

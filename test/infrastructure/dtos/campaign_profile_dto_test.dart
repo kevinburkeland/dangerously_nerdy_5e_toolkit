@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/animated_object.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/animated_object.dart';
 import 'package:vtt_engine_core/models/campaign_profile.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/dtos/campaign_profile_dto.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/dm_screen_data.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/domain/session_graph_models.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/dm_screen_data.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/domain/session_graph_models.dart';
 
 void main() {
   group('CampaignProfileDto Round-Trip & Migration Tests', () {

@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:vtt_engine_core/vtt_engine_core.dart';
-import '../../infrastructure/dtos/character_telemetry_dto.dart';
+import '../../../infrastructure/dtos/character_telemetry_dto.dart';
 
 /// Root campaign room document state stored at /rooms/{roomCode}
 class PartySessionState {

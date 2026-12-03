@@ -1,6 +1,6 @@
-import 'package:dangerously_nerdy_5e_toolkit/models/characters/srd_equipment_library.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/magic_items/magic_item_library.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/spellbook_data.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/characters/srd_equipment_library.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/magic_items/magic_item_library.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/spellbook_data.dart';
 
 dynamic _jsonSafe(dynamic v) {
   if (v is Enum) return v.name;

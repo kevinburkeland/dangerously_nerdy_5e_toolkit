@@ -1,9 +1,9 @@
 import 'package:vtt_engine_core/homebrew/models/homebrew_entity.dart';
 
-import '../../../models/characters/srd_species_library.dart';
-import '../../../models/characters/srd_classes_library.dart';
-import '../../../models/dm_screen_data.dart';
-import '../../../models/domain/homebrew_extended_entities.dart';
+import '../../../domain/models/characters/srd_species_library.dart';
+import '../../../domain/models/characters/srd_classes_library.dart';
+import '../../../domain/models/dm_screen_data.dart';
+import '../../../domain/models/domain/homebrew_extended_entities.dart';
 import '../../acl/compendium_generic_entry_parser.dart';
 import '../../acl/compendium_race_parser.dart';
 import '../../acl/srd_equivalence_index.dart';

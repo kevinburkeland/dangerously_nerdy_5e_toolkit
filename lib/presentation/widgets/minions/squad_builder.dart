@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import '../../../models/animated_object.dart';
-import '../../../models/monster_codex_data.dart';
-import '../../../models/spell_session.dart';
-import '../../../models/srd_summons/srd_summons_library.dart';
+import '../../../domain/models/animated_object.dart';
+import '../../../domain/models/monster_codex_data.dart';
+import '../../../domain/models/spell_session.dart';
+import '../../../domain/models/srd_summons/srd_summons_library.dart';
 import '../../visual/minion_stat_block_ui.dart';
 import '../../../services/a11y_service.dart';
 import '../../theme/app_theme.dart';

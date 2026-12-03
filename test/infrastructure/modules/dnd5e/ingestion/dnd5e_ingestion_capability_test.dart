@@ -4,7 +4,7 @@ import 'package:dangerously_nerdy_5e_toolkit/domain/ingestion/models/candidate_i
 import 'package:dangerously_nerdy_5e_toolkit/domain/ingestion/models/ingestion_candidate.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/ingestion/services/ingestion_workbench_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/modules/dnd5e/ingestion/dnd5e_ingestion_capability.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/dm_screen_data.dart' show DmRulesEdition;
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/dm_screen_data.dart' show DmRulesEdition;
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 
 void main() {

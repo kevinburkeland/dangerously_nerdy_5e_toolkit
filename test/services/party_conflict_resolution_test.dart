@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/party/party_loot_item.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/party/party_loot_item.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/party/party_room_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/party/campaign_registry_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/dice_room_service.dart';

@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:vtt_engine_core/crdt/replica_id.dart';
 import '../../infrastructure/di/injection_container.dart';
-import '../../models/dm_screen_data.dart' show DmRulesEdition;
+import '../../domain/models/dm_screen_data.dart' show DmRulesEdition;
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../providers/character_sheet_controller.dart';
 import '../providers/settings_provider.dart';

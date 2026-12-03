@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-import '../../models/dpr/dpr_models.dart';
+import '../../domain/models/dpr/dpr_models.dart';
 import 'dpr_calculator_engine.dart';
 
 export 'dpr_calculator_engine.dart';

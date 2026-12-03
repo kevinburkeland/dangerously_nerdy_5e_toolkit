@@ -2,14 +2,14 @@ import 'dart:convert';
 
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../../../models/characters/srd_backgrounds_library.dart';
-import '../../../models/characters/srd_classes_library.dart';
-import '../../../models/characters/srd_feats_library.dart';
-import '../../../models/characters/srd_species_library.dart';
-import '../../../models/domain/homebrew_extended_entities.dart';
-import '../../../models/domain/homebrew_other_category.dart';
-import '../../../models/monster_codex_data.dart';
-import '../../../models/spellbook_data.dart';
+import '../../../domain/models/characters/srd_backgrounds_library.dart';
+import '../../../domain/models/characters/srd_classes_library.dart';
+import '../../../domain/models/characters/srd_feats_library.dart';
+import '../../../domain/models/characters/srd_species_library.dart';
+import '../../../domain/models/domain/homebrew_extended_entities.dart';
+import '../../../domain/models/domain/homebrew_other_category.dart';
+import '../../../domain/models/monster_codex_data.dart';
+import '../../../domain/models/spellbook_data.dart';
 import '../../acl/srd_equivalence_index.dart';
 import '../app_database_service.dart';
 import 'homebrew_category_store.dart';

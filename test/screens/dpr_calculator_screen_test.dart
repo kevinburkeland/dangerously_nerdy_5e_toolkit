@@ -2,8 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/dpr_calculator_screen.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/theme/app_theme.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/app_settings.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/dm_screen_data.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/app_settings.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/dm_screen_data.dart';
 
 void main() {
   Widget buildTestableScreen({DmRulesEdition edition = DmRulesEdition.v2024}) {

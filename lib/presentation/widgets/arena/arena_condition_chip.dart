@@ -1,6 +1,6 @@
 import 'package:dangerously_nerdy_5e_toolkit/presentation/theme/domain_ui_extensions.dart';
 import 'package:material_ui/material_ui.dart';
-import '../../../models/arena/arena_condition.dart';
+import '../../../domain/models/arena/arena_condition.dart';
 
 /// Interactive micro-chip for an [ActiveCondition] on fighter tokens and combatant cards.
 class ArenaConditionChip extends StatelessWidget {

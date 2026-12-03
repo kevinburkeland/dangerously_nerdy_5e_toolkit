@@ -3,7 +3,7 @@ import 'domain/minion_instance.dart';
 
 export 'package:vtt_engine_core/models/generic_tabletop_primitives.dart';
 export 'domain/minion_instance.dart';
-export '../infrastructure/dtos/animated_object_dto.dart';
+export '../../infrastructure/dtos/animated_object_dto.dart';
 
 /// Compatibility aliases preserving backward compatibility for existing callers
 /// while the domain layer adopts generic tabletop [MinionInstance] primitives.

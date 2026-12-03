@@ -1,6 +1,6 @@
 import 'dart:math';
-import '../../models/tables/rollable_table.dart';
-import '../../models/tables/srd_loot_tables.dart';
+import '../../domain/models/tables/rollable_table.dart';
+import '../../domain/models/tables/srd_loot_tables.dart';
 
 /// Supported Challenge Rating (CR) tiers for loot and treasure hoards.
 enum TreasureTier {

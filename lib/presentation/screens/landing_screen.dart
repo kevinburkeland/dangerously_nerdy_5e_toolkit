@@ -1,11 +1,11 @@
 import '../widgets/summon_preset_glyph_extension.dart';
 import 'package:material_ui/material_ui.dart';
-import '../../models/dm_screen_data.dart';
+import '../../domain/models/dm_screen_data.dart';
 import '../common/landing_tool_item.dart';
-import '../../models/party/campaign_membership.dart';
-import '../../models/spellbook_data.dart';
+import '../../domain/models/party/campaign_membership.dart';
+import '../../domain/models/spellbook_data.dart';
 import '../providers/settings_provider.dart';
-import '../../models/srd_summons/srd_summons_library.dart';
+import '../../domain/models/srd_summons/srd_summons_library.dart';
 import '../../services/haptic_service.dart';
 import '../../services/party/campaign_registry_service.dart';
 import '../../services/party/party_room_service.dart';

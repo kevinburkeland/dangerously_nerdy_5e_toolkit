@@ -1,7 +1,7 @@
-import '../../../models/dm_screen_data.dart';
-import '../../../models/domain/homebrew_extended_entities.dart';
-import '../../../models/domain/homebrew_other_category.dart';
-import '../../../models/tables/rollable_table.dart';
+import '../../../domain/models/dm_screen_data.dart';
+import '../../../domain/models/domain/homebrew_extended_entities.dart';
+import '../../../domain/models/domain/homebrew_other_category.dart';
+import '../../../domain/models/tables/rollable_table.dart';
 import '../../ingestion/compendium_json_ingestion_pipeline.dart';
 
 /// Pure mappers converting [HomebrewCompendiumEntry] into [RollableTable] and

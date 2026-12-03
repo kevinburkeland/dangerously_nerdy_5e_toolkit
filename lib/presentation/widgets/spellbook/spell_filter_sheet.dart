@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import '../../../models/spellbook_data.dart';
+import '../../../domain/models/spellbook_data.dart';
 import '../../visual/visual_ui.dart';
 import '../../../services/haptic_service.dart';
 

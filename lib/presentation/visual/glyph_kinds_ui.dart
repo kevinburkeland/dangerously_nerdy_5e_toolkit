@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'visual_ui.dart';
 
-export '../../models/visual/glyph_kinds.dart';
+export '../../domain/models/visual/glyph_kinds.dart';
 export 'visual_ui.dart';
 
 /// Presentation extension on [SpellSchool] restoring Flutter UI types.

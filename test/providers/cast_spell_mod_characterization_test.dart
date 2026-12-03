@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/dm_screen_data.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/spellbook_data.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/dm_screen_data.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/spellbook_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/providers/character_sheet_controller.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/dice_room_service.dart';
 import 'package:vtt_engine_core/crdt/replica_id.dart';

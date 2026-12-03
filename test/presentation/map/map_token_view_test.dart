@@ -9,7 +9,7 @@ import 'package:dangerously_nerdy_5e_toolkit/application/map/active_map_controll
 import 'package:dangerously_nerdy_5e_toolkit/application/map/grid_geometry.dart';
 import 'package:dangerously_nerdy_5e_toolkit/application/map/map_grid_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/application/map/map_token_service.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/domain/minion_instance.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/domain/minion_instance.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/map/map_token_layer.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/map/map_token_panel.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/map/map_view.dart';

@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart' as flutter;
 import 'package:material_ui/material_ui.dart' show Color;
 
-import '../../models/app_settings.dart';
+import '../../domain/models/app_settings.dart';
 import 'visual_ui.dart';
 
 extension FantasyAccentVisualUiExtension on FantasyAccent {

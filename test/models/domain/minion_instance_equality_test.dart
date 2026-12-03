@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vtt_engine_core/vtt_engine_core.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/domain/minion_instance.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/domain/session_graph_models.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/domain/minion_instance.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/domain/session_graph_models.dart';
 
 void main() {
   group('Pass 2.3 Section A: MinionInstance Value Semantics & Equality', () {

@@ -8,9 +8,9 @@ import 'package:dangerously_nerdy_5e_toolkit/domain/ingestion/models/ingestion_f
 import 'package:dangerously_nerdy_5e_toolkit/domain/ingestion/models/source_span.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/dtos/spell_dto.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/modules/dnd5e/ingestion/dnd5e_ingestion_capability.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/dm_screen_data.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/magic_items/magic_item_library.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/spellbook_data.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/dm_screen_data.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/magic_items/magic_item_library.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/spellbook_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/acl/compendium_item_parser.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/acl/compendium_spell_parser.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/importers/community_compendium_adapters.dart';

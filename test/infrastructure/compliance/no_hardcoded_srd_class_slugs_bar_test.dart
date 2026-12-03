@@ -1,6 +1,6 @@
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/characters/srd_classes_library.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/characters/srd_classes_library.dart';
 
 /// Strips `//` line comments and `/* ... */` block comments from Dart source
 /// while preserving string literals and newlines for line-number reporting.

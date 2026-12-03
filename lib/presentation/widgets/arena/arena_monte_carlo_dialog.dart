@@ -1,8 +1,8 @@
 import 'package:dangerously_nerdy_5e_toolkit/presentation/theme/domain_ui_extensions.dart';
 import 'package:material_ui/material_ui.dart';
-import '../../../models/arena/arena_combatant.dart';
-import '../../../models/arena/arena_simulation_models.dart';
-import '../../../models/dm_screen_data.dart';
+import '../../../domain/models/arena/arena_combatant.dart';
+import '../../../domain/models/arena/arena_simulation_models.dart';
+import '../../../domain/models/dm_screen_data.dart';
 import '../../../services/rules/arena_combat_engine.dart';
 
 /// Modal dialog showing Monte Carlo probability outcomes and statistical breakdown.

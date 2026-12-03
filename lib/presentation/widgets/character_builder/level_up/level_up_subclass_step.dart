@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import '../../../../models/characters/srd_classes_library.dart';
+import '../../../../domain/models/characters/srd_classes_library.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../../../../services/haptic_service.dart';
 import '../../../theme/app_theme.dart';

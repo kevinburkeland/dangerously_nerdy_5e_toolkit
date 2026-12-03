@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import '../../models/characters/srd_feats_library.dart';
-import '../../models/dm_screen_data.dart';
-import '../../models/domain/homebrew_extended_entities.dart';
+import '../../domain/models/characters/srd_feats_library.dart';
+import '../../domain/models/dm_screen_data.dart';
+import '../../domain/models/domain/homebrew_extended_entities.dart';
 import '../codex/codex.dart';
 import '../providers/settings_provider.dart';
 import '../../services/haptic_service.dart';

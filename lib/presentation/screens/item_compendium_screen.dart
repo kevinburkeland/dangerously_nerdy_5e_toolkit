@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import '../../models/magic_items/magic_item_library.dart';
+import '../../domain/models/magic_items/magic_item_library.dart';
 import '../codex/codex.dart';
 import '../visual/visual_ui.dart';
 import '../providers/settings_provider.dart';

@@ -1,5 +1,5 @@
 import '../../infrastructure/mappers/homebrew_ingestor.dart';
-import '../../models/spellbook_data.dart';
+import '../../domain/models/spellbook_data.dart';
 import 'entry_tag_transformer.dart';
 
 /// Anti-Corruption Layer (ACL) dedicated transformer for Community Compendium and Homebrew Spells.

@@ -2,11 +2,11 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/dtos/character_telemetry_dto.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/dm_screen_data.dart'
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/dm_screen_data.dart'
     show DmRulesEdition;
-import 'package:dangerously_nerdy_5e_toolkit/models/domain/character_draft.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/domain/character_draft.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/party/party_session_state.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/party/party_session_state.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/party/party_room_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/mappers/character_creation_request_mapper.dart';
 import 'package:vtt_engine_core/crdt/replica_id.dart';

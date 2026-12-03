@@ -5,7 +5,7 @@ import 'package:crypto/crypto.dart';
 import 'package:dangerously_nerdy_5e_toolkit/application/blob/blob_store_port.dart';
 import 'package:dangerously_nerdy_5e_toolkit/application/blob/blob_transfer_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/application/map/active_map_controller.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/domain/minion_instance.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/domain/minion_instance.dart';
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vtt_engine_core/vtt_engine_core.dart';

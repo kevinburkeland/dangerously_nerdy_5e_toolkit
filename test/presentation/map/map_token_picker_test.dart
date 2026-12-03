@@ -8,7 +8,7 @@ import 'package:dangerously_nerdy_5e_toolkit/application/blob/blob_transfer_serv
 import 'package:dangerously_nerdy_5e_toolkit/application/map/active_map_controller.dart';
 import 'package:dangerously_nerdy_5e_toolkit/application/map/map_grid_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/application/map/map_token_service.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/domain/minion_instance.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/domain/minion_instance.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/map/map_view.dart';
 
 import '../../test_doubles/delayed_emit_campaign_repository.dart';

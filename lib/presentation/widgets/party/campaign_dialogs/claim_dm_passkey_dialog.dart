@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import '../../../../models/party/campaign_membership.dart';
+import '../../../../domain/models/party/campaign_membership.dart';
 import '../../../../services/haptic_service.dart';
 import '../../../../services/party/party_room_service.dart';
 import '../../../../utils/crypto_utils.dart';

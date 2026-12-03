@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/tables/rollable_table.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/tables/srd_loot_tables.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/tables/srd_tables_library.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/tables/rollable_table.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/tables/srd_loot_tables.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/tables/srd_tables_library.dart';
 
 void main() {
   group('SrdTablesLibrary & RollableTable Tests', () {

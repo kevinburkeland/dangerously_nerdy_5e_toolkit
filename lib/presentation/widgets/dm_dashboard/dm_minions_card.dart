@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../models/animated_object.dart';
+import '../../../domain/models/animated_object.dart';
 import '../../providers/dm_dashboard_controller.dart';
 import '../../theme/domain_ui_extensions.dart';
 

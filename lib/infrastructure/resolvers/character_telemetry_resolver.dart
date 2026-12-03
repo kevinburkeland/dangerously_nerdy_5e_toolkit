@@ -1,10 +1,10 @@
 import 'package:flutter/foundation.dart';
-import '../../models/characters/srd_backgrounds_library.dart';
-import '../../models/characters/srd_classes_library.dart';
-import '../../models/characters/srd_equipment_library.dart';
-import '../../models/characters/srd_feats_library.dart';
-import '../../models/characters/srd_species_library.dart';
-import '../../models/magic_items/magic_item_library.dart';
+import '../../domain/models/characters/srd_backgrounds_library.dart';
+import '../../domain/models/characters/srd_classes_library.dart';
+import '../../domain/models/characters/srd_equipment_library.dart';
+import '../../domain/models/characters/srd_feats_library.dart';
+import '../../domain/models/characters/srd_species_library.dart';
+import '../../domain/models/magic_items/magic_item_library.dart';
 import '../../services/persistence/homebrew_persistence_service.dart';
 import '../dtos/character_telemetry_dto.dart';
 

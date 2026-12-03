@@ -7,7 +7,7 @@ import 'package:dangerously_nerdy_5e_toolkit/domain/ingestion/models/ingestion_c
 import 'package:dangerously_nerdy_5e_toolkit/domain/ingestion/models/ingestion_field.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/ingestion/models/source_span.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/modules/dnd5e/ingestion/dnd5e_ingestion_capability.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/monster_codex_data.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/monster_codex_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/acl/compendium_monster_parser.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/importers/community_compendium_adapters.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/homebrew/monster_builder_dialog.dart';

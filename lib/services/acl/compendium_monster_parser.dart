@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
-import '../../models/monster_codex_data.dart';
+import '../../domain/models/monster_codex_data.dart';
 import 'entry_tag_transformer.dart';
 
 /// Anti-Corruption Layer (ACL) dedicated transformer for Community Compendium and Homebrew Monsters/NPCs.

@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:vtt_engine_core/models/campaign_profile.dart';
-import '../../models/dm_screen_data.dart';
-import '../../models/domain/session_graph_models.dart';
+import '../../domain/models/dm_screen_data.dart';
+import '../../domain/models/domain/session_graph_models.dart';
 import '../providers/dm_dashboard_controller.dart';
 import '../providers/settings_provider.dart';
 import '../../services/app_services.dart';

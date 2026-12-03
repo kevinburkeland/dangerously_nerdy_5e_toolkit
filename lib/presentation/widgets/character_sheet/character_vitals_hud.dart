@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import '../../../models/arena/arena_condition.dart';
-import '../../../models/dm_screen_data.dart';
+import '../../../domain/models/arena/arena_condition.dart';
+import '../../../domain/models/dm_screen_data.dart';
 import '../../providers/character_sheet_controller.dart';
 import '../../../services/haptic_service.dart';
 import '../../theme/app_theme.dart';

@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import '../../models/dm_screen_data.dart';
-import '../../models/arena/arena_combatant.dart';
-import '../../models/animated_object.dart';
+import '../../domain/models/dm_screen_data.dart';
+import '../../domain/models/arena/arena_combatant.dart';
+import '../../domain/models/animated_object.dart';
 
 /// Presentation-layer UI extensions for pure domain models.
 /// Keeps pure Dart models free of Flutter UI framework imports (IconData, Color, BuildContext).

@@ -1,10 +1,10 @@
 import 'dart:math';
 
-import '../../../models/arena/arena_action_result.dart';
-import '../../../models/arena/arena_combatant.dart';
-import '../../../models/arena/arena_simulation_models.dart';
-import '../../../models/dm_screen_data.dart';
-import '../../../models/spellbook_data.dart';
+import '../../../domain/models/arena/arena_action_result.dart';
+import '../../../domain/models/arena/arena_combatant.dart';
+import '../../../domain/models/arena/arena_simulation_models.dart';
+import '../../../domain/models/dm_screen_data.dart';
+import '../../../domain/models/spellbook_data.dart';
 import 'arena_aoe_spell_resolver.dart';
 import 'arena_cantrip_resolver.dart';
 import 'arena_combat_context.dart';

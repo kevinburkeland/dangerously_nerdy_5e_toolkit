@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/arena/monster_combat_profile.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/dm_screen_data.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/monster_codex_data.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/arena/monster_combat_profile.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/dm_screen_data.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/monster_codex_data.dart';
 
 void _expectProfilesEqualFieldByField(
   MonsterCombatProfile actual,

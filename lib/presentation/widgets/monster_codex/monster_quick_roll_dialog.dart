@@ -1,8 +1,8 @@
 import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
-import '../../../models/monster_codex_data.dart';
-import '../../../models/srd_summons/minion_stat_block.dart';
+import '../../../domain/models/monster_codex_data.dart';
+import '../../../domain/models/srd_summons/minion_stat_block.dart';
 import '../../../services/a11y_service.dart';
 import '../../../services/haptic_service.dart';
 import '../glyphs/dnd_glyph.dart';

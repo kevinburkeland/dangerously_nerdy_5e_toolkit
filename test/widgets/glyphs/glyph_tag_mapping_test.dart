@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/monster_codex_data.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/spellbook_data.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/srd_summons/minion_stat_block.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/magic_items/magic_item_library.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/monster_codex_data.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/spellbook_data.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/srd_summons/minion_stat_block.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/magic_items/magic_item_library.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/glyphs/dnd_glyph.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/glyphs/glyph_tokens.dart';
 

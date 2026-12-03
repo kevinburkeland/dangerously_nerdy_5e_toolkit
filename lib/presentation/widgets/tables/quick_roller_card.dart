@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import '../../../models/tables/rollable_table.dart';
-import '../../../models/tables/srd_dm_tables.dart';
-import '../../../models/tables/srd_loot_tables.dart';
-import '../../../models/tables/srd_magic_tables.dart';
+import '../../../domain/models/tables/rollable_table.dart';
+import '../../../domain/models/tables/srd_dm_tables.dart';
+import '../../../domain/models/tables/srd_loot_tables.dart';
+import '../../../domain/models/tables/srd_magic_tables.dart';
 import '../../../services/haptic_service.dart';
 
 /// Quick-roller visual widgets for instant high-frequency DM table rolls.

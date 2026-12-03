@@ -16,7 +16,7 @@ import '../../test_doubles/hive_test_harness.dart';
 import 'package:vtt_engine_core/models/party_purse.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import 'package:dangerously_nerdy_5e_toolkit/application/services/combat_encounter_service.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/party/campaign_membership.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/party/campaign_membership.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/party/campaign_registry_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/persistence/campaign_profile_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/application/services/room_sync_orchestrator.dart';
@@ -34,7 +34,7 @@ import '../../test_doubles/fake_room_document_port.dart';
 import '../../test_doubles/service_test_configurator.dart';
 import 'package:vtt_engine_core/models/campaign_profile.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/mappers/room_sync_payload_mapper.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/domain/minion_instance.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/domain/minion_instance.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

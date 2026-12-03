@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
-import '../../../models/spellbook_data.dart' show SpellUi;
+import '../../../domain/models/spellbook_data.dart' show SpellUi;
 import '../../providers/character_sheet_controller.dart';
 import '../../../services/a11y_service.dart';
 import '../../../services/haptic_service.dart';

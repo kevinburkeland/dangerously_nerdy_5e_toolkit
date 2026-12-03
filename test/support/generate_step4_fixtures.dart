@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
-import 'package:dangerously_nerdy_5e_toolkit/models/app_settings.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/magic_items/magic_item_library.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/spellbook_data.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/app_settings.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/magic_items/magic_item_library.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/spellbook_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/persistence/app_backup_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/persistence/app_database_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/persistence/dm_backup_service.dart';

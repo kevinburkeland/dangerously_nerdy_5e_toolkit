@@ -1,7 +1,7 @@
-import '../../models/dm_screen_data.dart' show DmRulesEdition;
+import '../../domain/models/dm_screen_data.dart' show DmRulesEdition;
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
-import '../../models/spellbook_data.dart' show SpellUi;
-import '../../models/spellbook_data.dart'
+import '../../domain/models/spellbook_data.dart' show SpellUi;
+import '../../domain/models/spellbook_data.dart'
     show SpellScalingFormula, SpellbookLibrary;
 
 /// Parsed result of a spell damage or scaling formula field.

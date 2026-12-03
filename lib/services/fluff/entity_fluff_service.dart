@@ -1,5 +1,5 @@
-import '../../models/domain/entity_fluff.dart';
-export '../../models/domain/entity_fluff.dart';
+import '../../domain/models/domain/entity_fluff.dart';
+export '../../domain/models/domain/entity_fluff.dart';
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';

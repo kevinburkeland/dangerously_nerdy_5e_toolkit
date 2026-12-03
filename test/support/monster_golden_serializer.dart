@@ -1,8 +1,8 @@
-import 'package:dangerously_nerdy_5e_toolkit/models/arena/monster_combat_profile.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/dm_screen_data.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/dpr/dpr_models.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/monster_codex_data.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/srd_summons/srd_summons_library.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/arena/monster_combat_profile.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/dm_screen_data.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/dpr/dpr_models.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/monster_codex_data.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/srd_summons/srd_summons_library.dart';
 
 dynamic _jsonSafe(dynamic v) {
   if (v is Enum) return v.name;

@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/characters/srd_feats_library.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/domain/homebrew_extended_entities.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/characters/srd_feats_library.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/domain/homebrew_extended_entities.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/providers/character_sheet_controller.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/character_sheet/skills_saves_matrix.dart';
 import 'package:vtt_engine_core/crdt/replica_id.dart';

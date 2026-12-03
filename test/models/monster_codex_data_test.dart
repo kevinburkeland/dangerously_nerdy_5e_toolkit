@@ -1,8 +1,8 @@
-import 'package:dangerously_nerdy_5e_toolkit/models/dpr/dpr_models.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/monster_codex/srd_monster_cr_bands.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/dpr/dpr_models.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/monster_codex/srd_monster_cr_bands.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/monster_codex/srd_monster_lists.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/monster_codex_data.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/monster_codex/srd_monster_lists.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/monster_codex_data.dart';
 
 void main() {
   setUp(() {

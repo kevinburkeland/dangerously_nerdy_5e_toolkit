@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import '../../../models/animated_object.dart';
+import '../../../domain/models/animated_object.dart';
 import '../../../services/haptic_service.dart';
 import '../../theme/app_theme.dart';
-import '../../../models/srd_summons/minion_stat_block.dart';
+import '../../../domain/models/srd_summons/minion_stat_block.dart';
 import '../dialogs/creature_stat_block_dialog.dart';
 import '../dialogs/set_object_hp_dialog.dart';
 import '../dialogs/value_input_dialog.dart';

@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../infrastructure/repositories/local_character_repository.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
-import '../../../models/magic_items/magic_item_data.dart';
+import '../../../domain/models/magic_items/magic_item_data.dart';
 import '../../visual/visual_ui.dart';
 import '../../providers/settings_provider.dart';
 import '../../../services/fluff/entity_fluff_service.dart';

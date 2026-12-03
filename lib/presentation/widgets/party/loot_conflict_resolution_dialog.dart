@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import '../../../models/party/party_loot_item.dart';
+import '../../../domain/models/party/party_loot_item.dart';
 import '../../../services/haptic_service.dart';
 import '../../../services/party/party_room_service.dart';
 

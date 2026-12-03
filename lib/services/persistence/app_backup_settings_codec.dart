@@ -1,5 +1,5 @@
-import '../../models/app_settings.dart';
-import '../../models/dm_screen_data.dart';
+import '../../domain/models/app_settings.dart';
+import '../../domain/models/dm_screen_data.dart';
 
 /// Supported types of settings values handled by backup codec.
 enum AppBackupSettingsFieldKind {

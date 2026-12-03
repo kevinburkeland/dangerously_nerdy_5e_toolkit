@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/dm_screen_data.dart'
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/dm_screen_data.dart'
     show DmRulesEdition;
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/characters/srd_classes_library.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/characters/srd_classes_library.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/repository/layered_priority_repository.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/repository/reference_resolver.dart';
 

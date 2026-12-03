@@ -1,13 +1,13 @@
 import 'package:material_ui/material_ui.dart';
 import '../../character_sheet/combat_action_runner.dart';
 import '../action_economy_ui_extensions.dart';
-import '../../../models/party/campaign_membership.dart';
+import '../../../domain/models/party/campaign_membership.dart';
 import '../../../domain/opaque_id.dart';
 import 'package:vtt_engine_core/models/party_purse.dart';
-import '../../../models/party/party_session_state.dart';
+import '../../../domain/models/party/party_session_state.dart';
 import '../../../services/party/party_room_service.dart';
-import '../../../models/magic_items/magic_item_library.dart';
-import '../../../models/spellbook_data.dart';
+import '../../../domain/models/magic_items/magic_item_library.dart';
+import '../../../domain/models/spellbook_data.dart';
 import '../../providers/character_sheet_controller.dart';
 import '../../screens/party_room_screen.dart';
 import '../../../services/party/campaign_registry_service.dart';

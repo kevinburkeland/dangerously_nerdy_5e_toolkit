@@ -1,5 +1,5 @@
-import 'package:dangerously_nerdy_5e_toolkit/models/animated_object.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/srd_summons/spells/animate_objects_preset.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/animated_object.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/srd_summons/spells/animate_objects_preset.dart';
 
 /// Concrete D&D 5e Ruleset Adapter supplying standard Animate Objects baseline metrics.
 class Dnd5eAnimatedObjectAdapter {

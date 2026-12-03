@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/animated_object.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/animated_object.dart';
 import 'package:vtt_engine_core/models/room_roll.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/spell_session.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/spell_session.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/dice_room_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/dialogs/batch_attack_dialog.dart';
 import '../test_doubles/service_test_configurator.dart';

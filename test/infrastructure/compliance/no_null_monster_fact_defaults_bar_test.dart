@@ -7,9 +7,9 @@ import 'package:flutter_test/flutter_test.dart';
 /// Replacing a missing fact with any numeric or game-fact string literal
 /// (e.g. `?? 10`, `?? 'Medium'`, `?? '1'`) is ALWAYS forbidden everywhere.
 const Map<String, String> kAllowedDisplayPlaceholderFiles = {
-  'lib/models/srd_summons/minion_stat_block.dart':
+  'lib/domain/models/srd_summons/minion_stat_block.dart':
       'Canonical MonsterStatBlockDisplayExt formatting helpers returning em-dash display placeholders',
-  'lib/models/dpr/dpr_models.dart':
+  'lib/domain/models/dpr/dpr_models.dart':
       'DprCombatantProfile description line formatting using em-dash display placeholders',
   'lib/services/rules/arena/arena_challenge_rating_validator.dart':
       'Pre-match refusal exception message formatting for missing CR text using em-dash placeholder',

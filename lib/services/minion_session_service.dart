@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../models/animated_object.dart';
-import '../models/spell_session.dart';
-import '../models/srd_summons/srd_summons_library.dart';
+import '../domain/models/animated_object.dart';
+import '../domain/models/spell_session.dart';
+import '../domain/models/srd_summons/srd_summons_library.dart';
 import 'logging_service.dart';
 import 'persistence/debounced_storage_service.dart';
 

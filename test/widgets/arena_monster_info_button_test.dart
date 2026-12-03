@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/arena/arena_combatant.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/arena/arena_simulation_models.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/dm_screen_data.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/monster_codex_data.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/arena/arena_combatant.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/arena/arena_simulation_models.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/dm_screen_data.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/monster_codex_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/arena/arena_clash_stage.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/arena/arena_combatant_card.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/arena/arena_monster_picker_sheet.dart';

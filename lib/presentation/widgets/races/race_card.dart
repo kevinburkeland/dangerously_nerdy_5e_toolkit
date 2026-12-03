@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import '../../../models/dm_screen_data.dart';
-import '../../../models/domain/homebrew_extended_entities.dart';
+import '../../../domain/models/dm_screen_data.dart';
+import '../../../domain/models/domain/homebrew_extended_entities.dart';
 import '../../providers/settings_provider.dart';
 import '../../../services/haptic_service.dart';
 import '../common/edition_diff_badge.dart';

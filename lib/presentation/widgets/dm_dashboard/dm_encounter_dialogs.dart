@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../models/animated_object.dart';
+import '../../../domain/models/animated_object.dart';
 import 'package:vtt_engine_core/models/campaign_profile.dart';
-import '../../../models/dm_screen_data.dart';
-import '../../../models/domain/session_graph_models.dart';
+import '../../../domain/models/dm_screen_data.dart';
+import '../../../domain/models/domain/session_graph_models.dart';
 import '../../providers/dm_dashboard_controller.dart';
 import '../../../services/persistence/character_persistence_service.dart';
 import '../../theme/domain_ui_extensions.dart';

@@ -1,7 +1,7 @@
 import 'package:vtt_engine_core/models/campaign_profile.dart';
 import 'package:vtt_engine_core/models/value_objects/map_token.dart';
 
-import '../../models/domain/minion_instance.dart';
+import '../../domain/models/domain/minion_instance.dart';
 import 'map_token_rules.dart';
 
 final class MapTokenCandidate {

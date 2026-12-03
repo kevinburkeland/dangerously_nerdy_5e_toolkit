@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import '../../../models/magic_items/magic_item_library.dart';
-import '../../../models/party/campaign_membership.dart';
-import '../../../models/party/party_loot_item.dart';
+import '../../../domain/models/magic_items/magic_item_library.dart';
+import '../../../domain/models/party/campaign_membership.dart';
+import '../../../domain/models/party/party_loot_item.dart';
 import 'package:vtt_engine_core/models/party_purse.dart';
-import '../../../models/tables/rollable_table.dart';
+import '../../../domain/models/tables/rollable_table.dart';
 import '../../providers/settings_provider.dart';
 import '../../../services/haptic_service.dart';
 import '../../../services/party/campaign_registry_service.dart';

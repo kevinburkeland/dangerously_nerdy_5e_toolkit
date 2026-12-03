@@ -7,8 +7,8 @@ import 'package:dangerously_nerdy_5e_toolkit/infrastructure/adapters/p2p/firebas
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/adapters/p2p/signaling_message.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/dtos/character_telemetry_dto.dart';
 import 'package:vtt_engine_core/models/party_event.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/party/party_loot_item.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/party/party_room_lobby.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/party/party_loot_item.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/party/party_room_lobby.dart';
 import 'package:vtt_engine_core/models/room_roll.dart';
 
 void main() {

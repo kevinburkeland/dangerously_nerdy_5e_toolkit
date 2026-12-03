@@ -1,9 +1,9 @@
 import 'package:vtt_engine_core/rules/i_combat_resolver.dart';
-import '../../../models/arena/arena_action_result.dart';
-import '../../../models/arena/arena_combatant.dart';
-import '../../../models/arena/arena_simulation_models.dart';
-import '../../../models/dm_screen_data.dart';
-import '../../../models/dpr/dpr_models.dart';
+import '../../../domain/models/arena/arena_action_result.dart';
+import '../../../domain/models/arena/arena_combatant.dart';
+import '../../../domain/models/arena/arena_simulation_models.dart';
+import '../../../domain/models/dm_screen_data.dart';
+import '../../../domain/models/dpr/dpr_models.dart';
 import 'arena_attack_resolver.dart';
 import 'arena_cantrip_resolver.dart';
 import 'arena_combat_context.dart';

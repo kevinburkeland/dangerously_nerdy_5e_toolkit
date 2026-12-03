@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/srd_summons/srd_summons_library.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/srd_summons/srd_summons_library.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/minion_session_service.dart';
 
 void main() {

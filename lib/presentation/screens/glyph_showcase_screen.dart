@@ -1,9 +1,9 @@
 import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import '../../models/dm_screen_data.dart';
-import '../../models/glyph_gallery_data.dart';
-import '../../models/srd_summons/srd_summons_library.dart';
+import '../../domain/models/dm_screen_data.dart';
+import '../../domain/models/glyph_gallery_data.dart';
+import '../../domain/models/srd_summons/srd_summons_library.dart';
 import '../providers/settings_provider.dart';
 import '../../services/haptic_service.dart';
 import '../widgets/dm_reference/rules_edition_toggle.dart';

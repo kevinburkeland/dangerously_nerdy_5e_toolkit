@@ -13,9 +13,9 @@ import 'package:dangerously_nerdy_5e_toolkit/application/services/room_document_
 import 'package:dangerously_nerdy_5e_toolkit/application/services/room_sync_orchestrator.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/di/injection_container.dart';
 import 'package:vtt_engine_core/models/party_event.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/party/party_loot_item.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/party/party_room_lobby.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/party/party_session_state.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/party/party_loot_item.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/party/party_room_lobby.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/party/party_session_state.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/homebrew/homebrew_expert_options_view.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/room_connection_badge.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/landing_screen.dart';

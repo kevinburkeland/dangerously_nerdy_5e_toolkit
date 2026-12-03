@@ -1,11 +1,11 @@
 import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
-import '../../../../models/characters/srd_classes_library.dart';
-import '../../../../models/characters/srd_feats_library.dart';
-import '../../../../models/characters/subclass_spells_library.dart';
-import '../../../../models/dm_screen_data.dart';
-import '../../../../models/domain/homebrew_extended_entities.dart';
-import '../../../../models/spellbook_data.dart';
+import '../../../../domain/models/characters/srd_classes_library.dart';
+import '../../../../domain/models/characters/srd_feats_library.dart';
+import '../../../../domain/models/characters/subclass_spells_library.dart';
+import '../../../../domain/models/dm_screen_data.dart';
+import '../../../../domain/models/domain/homebrew_extended_entities.dart';
+import '../../../../domain/models/spellbook_data.dart';
 
 class LevelUpWizardController extends ChangeNotifier {
   final Character character;

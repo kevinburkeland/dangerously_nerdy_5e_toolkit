@@ -3,8 +3,8 @@ import 'package:vtt_engine_core/crdt/crdt_or_set.dart';
 import 'package:vtt_engine_core/crdt/hybrid_logical_clock.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import 'package:vtt_engine_core/models/loot_models.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/domain/minion_instance.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/domain/session_graph_models.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/domain/minion_instance.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/domain/session_graph_models.dart';
 
 void main() {
   group('Pass 2.2 Task 1: MinionInstance customProperties Deep Immutability', () {

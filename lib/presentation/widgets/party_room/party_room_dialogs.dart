@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../models/party/campaign_membership.dart';
+import '../../../domain/models/party/campaign_membership.dart';
 import '../../../services/party/party_room_service.dart';
 
 Future<void> showConfirmLeaveCampaignDialog({

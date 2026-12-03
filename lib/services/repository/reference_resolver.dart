@@ -1,5 +1,5 @@
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
-import '../../models/characters/srd_equipment_library.dart';
+import '../../domain/models/characters/srd_equipment_library.dart';
 import 'layered_priority_repository.dart';
 
 /// Dynamic Reference Resolver that walks the active priority repository stack.

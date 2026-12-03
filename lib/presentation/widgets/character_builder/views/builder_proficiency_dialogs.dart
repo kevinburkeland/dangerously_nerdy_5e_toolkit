@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import '../../../../models/characters/srd_proficiencies_library.dart';
+import '../../../../domain/models/characters/srd_proficiencies_library.dart';
 
 void showBuilderAddLanguageDialog(
   BuildContext context, {

@@ -1,13 +1,13 @@
 import 'dart:async';
 import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
-import '../../models/dice_roll.dart';
+import '../../domain/models/dice_roll.dart';
 import '../../domain/opaque_id.dart';
-import '../../models/dm_screen_data.dart' show DmRulesEdition;
+import '../../domain/models/dm_screen_data.dart' show DmRulesEdition;
 import 'spell_cast_formula_resolver.dart';
-import '../../models/characters/srd_feats_library.dart';
-import '../../models/domain/homebrew_extended_entities.dart';
-import '../../models/party/campaign_membership.dart';
+import '../../domain/models/characters/srd_feats_library.dart';
+import '../../domain/models/domain/homebrew_extended_entities.dart';
+import '../../domain/models/party/campaign_membership.dart';
 import 'package:vtt_engine_core/models/party_purse.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import 'package:vtt_engine_core/models/room_roll.dart';

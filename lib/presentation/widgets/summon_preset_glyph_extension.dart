@@ -1,6 +1,6 @@
 import 'package:flutter/widgets.dart';
-import '../../models/srd_summons/minion_stat_block.dart';
-import '../../models/srd_summons/summon_preset.dart';
+import '../../domain/models/srd_summons/minion_stat_block.dart';
+import '../../domain/models/srd_summons/summon_preset.dart';
 import 'glyphs/dnd_glyph.dart';
 
 extension SummonPresetGlyphUiExtension on SummonPreset {

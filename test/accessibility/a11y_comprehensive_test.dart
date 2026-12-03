@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/domain/minion_instance.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/dice_roll.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/spell_session.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/srd_summons/srd_summons_library.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/domain/minion_instance.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/dice_roll.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/spell_session.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/srd_summons/srd_summons_library.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/a11y_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/batch_attack/batch_attack_results_card.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/dialogs/creature_stat_block_dialog.dart';

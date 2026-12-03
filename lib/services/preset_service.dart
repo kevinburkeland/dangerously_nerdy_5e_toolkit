@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../models/custom_preset.dart';
-import '../models/dice_roll.dart';
+import '../domain/models/custom_preset.dart';
+import '../domain/models/dice_roll.dart';
 import 'logging_service.dart';
 
 /// Diagnostic result from a JSON preset import operation

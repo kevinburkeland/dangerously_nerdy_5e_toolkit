@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/characters/srd_backgrounds_library.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/characters/srd_classes_library.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/characters/srd_feats_library.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/characters/srd_species_library.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/characters/srd_backgrounds_library.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/characters/srd_classes_library.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/characters/srd_feats_library.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/characters/srd_species_library.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/domain/homebrew_extended_entities.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/domain/homebrew_extended_entities.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/character_builder_screen.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/character_builder/steps/builder_step_order.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/character_sheet/character_header_banner.dart';

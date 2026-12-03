@@ -11,7 +11,7 @@ import '../../infrastructure/repositories/campaign_storage_migration.dart';
 import '../../application/blob/blob_store_port.dart';
 import '../party/campaign_registry_service.dart';
 import 'character_persistence_service.dart';
-import '../../models/dm_screen_data.dart';
+import '../../domain/models/dm_screen_data.dart';
 import 'package:vtt_engine_core/models/party_event.dart';
 
 /// Thrown when a campaign profile is deleted from the repository but its associated

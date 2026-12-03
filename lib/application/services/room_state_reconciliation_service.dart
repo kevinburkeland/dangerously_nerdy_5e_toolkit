@@ -9,7 +9,7 @@ import 'package:vtt_engine_core/models/party_purse.dart';
 import 'package:vtt_engine_core/utils/aggregate_join_utils.dart';
 import '../../infrastructure/dtos/campaign_edition_codec.dart';
 import 'package:vtt_engine_core/models/loot_models.dart';
-import '../../models/domain/session_graph_models.dart';
+import '../../domain/models/domain/session_graph_models.dart';
 import 'package:vtt_engine_core/models/party_event.dart';
 
 /// Application service orchestrating CRDT state reconciliation, tombstone retention/causal safety policies,

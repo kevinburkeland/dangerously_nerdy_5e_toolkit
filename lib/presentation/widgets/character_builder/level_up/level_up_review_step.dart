@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
-import '../../../../models/characters/srd_feats_library.dart';
-import '../../../../models/dm_screen_data.dart';
-import '../../../../models/domain/homebrew_extended_entities.dart';
-import '../../../../models/spellbook_data.dart';
+import '../../../../domain/models/characters/srd_feats_library.dart';
+import '../../../../domain/models/dm_screen_data.dart';
+import '../../../../domain/models/domain/homebrew_extended_entities.dart';
+import '../../../../domain/models/spellbook_data.dart';
 import '../../../theme/app_theme.dart';
 import 'level_up_proficiency_dialogs.dart';
 import 'level_up_wizard_controller.dart';

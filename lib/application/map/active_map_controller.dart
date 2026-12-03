@@ -4,7 +4,7 @@ import 'dart:typed_data';
 import 'package:meta/meta.dart';
 import 'package:vtt_engine_core/vtt_engine_core.dart';
 
-import '../../models/domain/minion_instance.dart';
+import '../../domain/models/domain/minion_instance.dart';
 import '../blob/blob_channel_port.dart';
 import '../blob/blob_store_port.dart';
 import '../blob/blob_transfer_service.dart';

@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/magic_items/magic_item_library.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/tables/srd_tables_library.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/magic_items/magic_item_library.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/tables/srd_tables_library.dart';
 
 bool _labelMatchesItemName(String label, EquipmentItem item) {
   final validNames = <String>{

@@ -1,10 +1,10 @@
-import '../../models/characters/srd_backgrounds_library.dart';
-import '../../models/characters/srd_classes_library.dart';
-import '../../models/characters/srd_equipment_library.dart';
-import '../../models/characters/srd_feats_library.dart';
-import '../../models/characters/srd_species_library.dart';
-import '../../models/magic_items/magic_item_library.dart';
-import '../../models/spellbook_data.dart';
+import '../../domain/models/characters/srd_backgrounds_library.dart';
+import '../../domain/models/characters/srd_classes_library.dart';
+import '../../domain/models/characters/srd_equipment_library.dart';
+import '../../domain/models/characters/srd_feats_library.dart';
+import '../../domain/models/characters/srd_species_library.dart';
+import '../../domain/models/magic_items/magic_item_library.dart';
+import '../../domain/models/spellbook_data.dart';
 
 /// The category/type of homebrew entity.
 enum HomebrewEntityType {

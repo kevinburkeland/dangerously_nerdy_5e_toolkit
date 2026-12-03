@@ -1,6 +1,6 @@
 import 'package:dangerously_nerdy_5e_toolkit/presentation/theme/domain_ui_extensions.dart';
 import 'package:material_ui/material_ui.dart';
-import '../../../models/arena/arena_action_result.dart';
+import '../../../domain/models/arena/arena_action_result.dart';
 
 /// Scrollable and filterable combat log feed detailing each turn and attack event.
 class ArenaCombatLogView extends StatefulWidget {

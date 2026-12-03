@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/characters/srd_classes_library.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/characters/srd_classes_library.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/acl/homebrew_merge_resolver.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/ingestion/compendium_json_ingestion_pipeline.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/persistence/homebrew_persistence_service.dart';

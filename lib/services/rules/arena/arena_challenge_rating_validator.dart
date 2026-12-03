@@ -1,5 +1,5 @@
-import '../../../models/arena/arena_combatant.dart';
-import '../../../models/dm_screen_data.dart';
+import '../../../domain/models/arena/arena_combatant.dart';
+import '../../../domain/models/dm_screen_data.dart';
 
 /// Thrown before an arena match or Monte Carlo run begins when a combatant is
 /// missing required combat facts (armor class, hit points, challenge rating) or

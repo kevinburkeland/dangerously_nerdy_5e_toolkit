@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../../models/dpr/dpr_models.dart';
-import '../../models/dpr/dpr_serialization.dart';
+import '../../domain/models/dpr/dpr_models.dart';
+import '../../domain/models/dpr/dpr_serialization.dart';
 import '../logging_service.dart';
 import 'debounced_storage_service.dart';
 

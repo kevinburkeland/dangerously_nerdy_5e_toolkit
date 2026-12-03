@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../models/dm_screen_data.dart';
+import '../../../domain/models/dm_screen_data.dart';
 import '../../providers/dm_dashboard_controller.dart';
 
 /// Session scratchpad notes and shared party purse card for the DM Dashboard.

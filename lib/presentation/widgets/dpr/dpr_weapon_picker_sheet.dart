@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import '../../../models/dpr/dpr_models.dart';
+import '../../../domain/models/dpr/dpr_models.dart';
 
 /// Modal bottom sheet for selecting standard weapons, cantrips, and magic items for DPR profiles.
 class DprWeaponPickerSheet extends StatefulWidget {

@@ -1,5 +1,5 @@
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
-import '../../models/domain/homebrew_extended_entities.dart';
+import '../../domain/models/domain/homebrew_extended_entities.dart';
 
 /// Result of transforming polymorphic compendium entries.
 class ParsedEntryResult {

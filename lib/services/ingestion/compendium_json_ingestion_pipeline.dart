@@ -1,8 +1,8 @@
 import 'dart:convert';
 import 'package:meta/meta.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
-import '../../models/domain/homebrew_bundle.dart';
-import '../../models/domain/homebrew_extended_entities.dart';
+import '../../domain/models/domain/homebrew_bundle.dart';
+import '../../domain/models/domain/homebrew_extended_entities.dart';
 import '../acl/compendium_background_parser.dart';
 import '../acl/compendium_class_parser.dart';
 import '../acl/compendium_feat_parser.dart';
@@ -14,7 +14,7 @@ import '../acl/compendium_spell_parser.dart';
 import '../acl/entry_tag_transformer.dart';
 import '../fluff/entity_fluff_service.dart';
 import '../../infrastructure/mappers/homebrew_ingestor.dart';
-import '../../models/characters/srd_classes_library.dart';
+import '../../domain/models/characters/srd_classes_library.dart';
 
 /// Diagnostic summary of a JSON compendium ingestion operation.
 class IngestionBatchResult {

@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import '../../../models/monster_codex_data.dart';
+import '../../../domain/models/monster_codex_data.dart';
 import '../../../services/haptic_service.dart';
 import '../glyphs/glyph_tokens.dart';
 import '../common/filter_bottom_sheet_frame.dart';

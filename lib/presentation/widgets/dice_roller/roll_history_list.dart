@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import '../../../models/dice_roll.dart';
+import '../../../domain/models/dice_roll.dart';
 import 'package:vtt_engine_core/models/room_roll.dart';
 import '../../../services/dice_room_service.dart';
 import '../../theme/app_theme.dart';

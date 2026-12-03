@@ -1,6 +1,6 @@
 import 'package:meta/meta.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/domain/homebrew_extended_entities.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/domain/homebrew_extended_entities.dart';
 
 /// Comprehensive SRD 5.1 (2014) and SRD 5.2.1 (2024) Feat Library.
 @immutable

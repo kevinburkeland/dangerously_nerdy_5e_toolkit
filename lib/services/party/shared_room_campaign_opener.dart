@@ -1,7 +1,7 @@
 import 'package:vtt_engine_core/models/campaign_profile.dart';
 import 'package:vtt_engine_core/ports/i_campaign_repository.dart';
 import '../../application/services/room_document_port.dart';
-import '../../models/party/party_room_lobby.dart';
+import '../../domain/models/party/party_room_lobby.dart';
 import 'party_room_service.dart';
 
 /// Opens a campaign profile for a shared room code only when the room is a

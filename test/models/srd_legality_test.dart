@@ -3,18 +3,18 @@ library;
 
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/characters/srd_backgrounds_library.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/characters/srd_classes_library.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/characters/srd_equipment_library.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/characters/srd_feats_library.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/characters/srd_species_library.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/characters/subclass_spells_library.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/dm_screen_data.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/magic_items/magic_item_library.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/monster_codex_data.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/spellbook_data.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/srd_summons/srd_summons_library.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/tables/srd_loot_tables.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/characters/srd_backgrounds_library.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/characters/srd_classes_library.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/characters/srd_equipment_library.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/characters/srd_feats_library.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/characters/srd_species_library.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/characters/subclass_spells_library.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/dm_screen_data.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/magic_items/magic_item_library.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/monster_codex_data.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/spellbook_data.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/srd_summons/srd_summons_library.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/tables/srd_loot_tables.dart';
 
 void main() {
   group('SRD & Open Gaming License / CC-BY-4.0 Legality Audit', () {

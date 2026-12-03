@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../visual/glyph_kinds_ui.dart';
 
 export 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart' show SpellSchool;
-export '../../../models/visual/glyph_kinds.dart';
+export '../../../domain/models/visual/glyph_kinds.dart';
 export '../../visual/app_settings_ui.dart';
 export '../../visual/arena_simulation_ui.dart';
 export '../../visual/glyph_kinds_ui.dart';

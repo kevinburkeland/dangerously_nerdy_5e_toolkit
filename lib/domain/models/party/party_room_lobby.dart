@@ -1,5 +1,5 @@
 import 'package:meta/meta.dart';
-import '../../infrastructure/dtos/character_telemetry_dto.dart';
+import '../../../infrastructure/dtos/character_telemetry_dto.dart';
 import 'package:vtt_engine_core/utils/deep_immutable.dart';
 
 /// Pure Firestore lobby record representing the room document at `/rooms/{roomCode}`.

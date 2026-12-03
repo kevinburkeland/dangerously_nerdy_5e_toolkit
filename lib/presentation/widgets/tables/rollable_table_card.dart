@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import '../../../models/tables/rollable_table.dart';
+import '../../../domain/models/tables/rollable_table.dart';
 import '../../visual/visual_ui.dart';
 import '../../../services/haptic_service.dart';
 

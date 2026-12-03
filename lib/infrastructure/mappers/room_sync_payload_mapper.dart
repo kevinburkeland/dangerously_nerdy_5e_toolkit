@@ -4,7 +4,7 @@ import 'package:vtt_engine_core/models/campaign_profile.dart';
 import 'package:vtt_engine_core/models/party_purse.dart';
 import 'package:vtt_engine_core/ports/i_room_sync_payload_port.dart';
 import 'package:vtt_engine_core/rules/ruleset_edition.dart';
-import '../../models/domain/session_graph_models.dart';
+import '../../domain/models/domain/session_graph_models.dart';
 import 'package:vtt_engine_core/models/room_roll.dart';
 import '../../utils/crypto_utils.dart';
 import '../dtos/campaign_profile_dto.dart';

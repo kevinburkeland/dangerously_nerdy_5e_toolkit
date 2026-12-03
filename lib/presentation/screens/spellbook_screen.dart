@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import '../../models/dm_screen_data.dart';
-import '../../models/spellbook_data.dart';
+import '../../domain/models/dm_screen_data.dart';
+import '../../domain/models/spellbook_data.dart';
 import '../codex/codex.dart';
 import '../visual/visual_ui.dart';
 import '../providers/settings_provider.dart';

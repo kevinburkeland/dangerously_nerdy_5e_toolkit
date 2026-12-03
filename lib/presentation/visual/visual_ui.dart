@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../models/visual/app_icon.dart';
-import '../../models/visual/argb.dart';
+import '../../domain/models/visual/app_icon.dart';
+import '../../domain/models/visual/argb.dart';
 
 export 'app_settings_ui.dart';
 export 'arena_simulation_ui.dart';

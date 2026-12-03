@@ -1,6 +1,6 @@
 import 'package:dangerously_nerdy_5e_toolkit/presentation/theme/domain_ui_extensions.dart';
 import 'package:material_ui/material_ui.dart';
-import '../../../models/spell_session.dart';
+import '../../../domain/models/spell_session.dart';
 
 class BatchAttackResultsCard extends StatelessWidget {
   final BatchAttackSummary summary;

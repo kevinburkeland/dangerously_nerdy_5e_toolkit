@@ -1,6 +1,6 @@
-import '../../models/characters/srd_classes_library.dart';
+import '../../domain/models/characters/srd_classes_library.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
-import '../../models/domain/homebrew_extended_entities.dart';
+import '../../domain/models/domain/homebrew_extended_entities.dart';
 import '../logging_service.dart';
 import 'entry_node_transformer.dart';
 

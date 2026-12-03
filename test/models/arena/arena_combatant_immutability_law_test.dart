@@ -1,5 +1,5 @@
-import 'package:dangerously_nerdy_5e_toolkit/models/arena/arena_combatant.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/dm_screen_data.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/arena/arena_combatant.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/dm_screen_data.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 Monster _makeTestMonster() {

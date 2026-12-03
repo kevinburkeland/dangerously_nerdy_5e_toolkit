@@ -1,16 +1,16 @@
 import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
-import '../../models/dm_screen_data.dart' show DmRulesEdition;
-import '../../models/domain/character_draft.dart';
-import '../../models/domain/homebrew_extended_entities.dart';
-import '../../models/characters/srd_backgrounds_library.dart';
-import '../../models/characters/srd_classes_library.dart';
-import '../../models/characters/srd_equipment_library.dart';
-import '../../models/characters/srd_feats_library.dart';
-import '../../models/characters/srd_species_library.dart';
-import '../../models/characters/subclass_spells_library.dart';
+import '../../domain/models/dm_screen_data.dart' show DmRulesEdition;
+import '../../domain/models/domain/character_draft.dart';
+import '../../domain/models/domain/homebrew_extended_entities.dart';
+import '../../domain/models/characters/srd_backgrounds_library.dart';
+import '../../domain/models/characters/srd_classes_library.dart';
+import '../../domain/models/characters/srd_equipment_library.dart';
+import '../../domain/models/characters/srd_feats_library.dart';
+import '../../domain/models/characters/srd_species_library.dart';
+import '../../domain/models/characters/subclass_spells_library.dart';
 import 'package:vtt_engine_core/models/party_purse.dart';
-import '../../models/spellbook_data.dart';
+import '../../domain/models/spellbook_data.dart';
 import '../../services/rules/character_validation_engine.dart';
 
 /// State manager for 5e Character Builder attribute generation, consumable resource pools,

@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/dpr/dpr_models.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/dpr/dpr_serialization.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/dpr/dpr_models.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/dpr/dpr_serialization.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/persistence/dpr_persistence_service.dart';
 
 void main() {

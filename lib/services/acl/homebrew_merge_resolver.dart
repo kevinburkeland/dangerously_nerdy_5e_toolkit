@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
-import '../../models/domain/homebrew_bundle.dart';
-import '../../models/domain/homebrew_extended_entities.dart';
+import '../../domain/models/domain/homebrew_bundle.dart';
+import '../../domain/models/domain/homebrew_extended_entities.dart';
 import 'srd_equivalence_index.dart';
 
 /// Disposition category for an incoming entity during bundle analysis.

@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
-import '../../../models/app_settings.dart';
-import '../../../models/dpr/dpr_models.dart';
+import '../../../domain/models/app_settings.dart';
+import '../../../domain/models/dpr/dpr_models.dart';
 import '../../../services/haptic_service.dart';
 import '../../theme/app_theme.dart';
 

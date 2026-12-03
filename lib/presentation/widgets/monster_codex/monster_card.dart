@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import '../../../models/dm_screen_data.dart';
-import '../../../models/monster_codex_data.dart';
-import '../../../models/srd_summons/minion_stat_block.dart';
+import '../../../domain/models/dm_screen_data.dart';
+import '../../../domain/models/monster_codex_data.dart';
+import '../../../domain/models/srd_summons/minion_stat_block.dart';
 import '../../../utils/dice_formatters.dart';
 import '../common/edition_diff_badge.dart';
 import '../glyphs/dnd_glyph.dart';

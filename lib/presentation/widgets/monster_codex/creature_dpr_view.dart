@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
-import '../../../models/dpr/dpr_models.dart';
-import '../../../models/srd_summons/minion_stat_block.dart';
+import '../../../domain/models/dpr/dpr_models.dart';
+import '../../../domain/models/srd_summons/minion_stat_block.dart';
 import '../../visual/minion_stat_block_ui.dart';
 import '../../../services/haptic_service.dart';
 import '../../../services/rules/dpr_calculator_engine.dart';

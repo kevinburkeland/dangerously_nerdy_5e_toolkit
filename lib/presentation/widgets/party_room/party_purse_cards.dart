@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 
 import 'package:vtt_engine_core/models/party_purse.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
-import '../../../models/party/party_session_state.dart';
+import '../../../domain/models/party/party_session_state.dart';
 import '../../theme/app_theme.dart';
 import '../party/campaign_dialogs.dart';
 

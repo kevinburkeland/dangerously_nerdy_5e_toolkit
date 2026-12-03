@@ -7,7 +7,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'firebase_options.dart';
 import 'infrastructure/di/injection_container.dart';
-import 'models/app_settings.dart' hide ThemeMode;
+import 'domain/models/app_settings.dart' hide ThemeMode;
 import 'presentation/visual/visual_ui.dart';
 import 'presentation/providers/settings_provider.dart';
 import 'presentation/screens/landing_screen.dart';

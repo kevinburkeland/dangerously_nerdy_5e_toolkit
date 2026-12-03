@@ -4,21 +4,21 @@ import 'dart:io';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:dangerously_nerdy_5e_toolkit/models/app_settings.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/arena/arena_simulation_models.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/characters/srd_equipment_library.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/dm_screen_data.dart'
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/app_settings.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/arena/arena_simulation_models.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/characters/srd_equipment_library.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/dm_screen_data.dart'
     show DmRulesEdition;
-import 'package:dangerously_nerdy_5e_toolkit/models/glyph_gallery_data.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/magic_items/magic_item_data.dart'
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/glyph_gallery_data.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/magic_items/magic_item_data.dart'
     show CurrencyCoinType, EquipmentItemUi;
-import 'package:dangerously_nerdy_5e_toolkit/models/magic_items/magic_item_library.dart'
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/magic_items/magic_item_library.dart'
     show MagicItemLibrary;
-import 'package:dangerously_nerdy_5e_toolkit/models/monster_codex_data.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/spellbook_data.dart'
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/monster_codex_data.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/spellbook_data.dart'
     show SpellClass;
-import 'package:dangerously_nerdy_5e_toolkit/models/srd_summons/srd_summons_library.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/tables/rollable_table.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/srd_summons/srd_summons_library.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/tables/rollable_table.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/glyphs/glyph_tokens.dart';
 
 String _formatColor(Color color) {

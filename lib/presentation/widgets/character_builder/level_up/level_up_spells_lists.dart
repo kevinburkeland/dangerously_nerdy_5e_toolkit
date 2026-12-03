@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import '../../../../models/dm_screen_data.dart';
-import '../../../../models/spellbook_data.dart';
+import '../../../../domain/models/dm_screen_data.dart';
+import '../../../../domain/models/spellbook_data.dart';
 import '../../../../services/haptic_service.dart';
 import '../../../theme/app_theme.dart';
 import '../../glyphs/dnd_glyph.dart';

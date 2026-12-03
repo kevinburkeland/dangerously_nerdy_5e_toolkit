@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
-import '../../models/spell_session.dart';
-import '../../models/srd_summons/srd_summons_library.dart';
+import '../../domain/models/spell_session.dart';
+import '../../domain/models/srd_summons/srd_summons_library.dart';
 import '../../services/haptic_service.dart';
 import '../../services/minion_session_service.dart';
 import '../../services/persistence/homebrew_persistence_service.dart';

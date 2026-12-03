@@ -2,7 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:vtt_engine_core/models/campaign_profile.dart';
-import '../../../models/dm_screen_data.dart';
+import '../../../domain/models/dm_screen_data.dart';
 import '../../../services/app_services.dart';
 import '../../../services/haptic_service.dart';
 import '../../providers/dm_dashboard_controller.dart';

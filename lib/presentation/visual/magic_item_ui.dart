@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../models/magic_items/magic_item_data.dart';
+import '../../domain/models/magic_items/magic_item_data.dart';
 import 'visual_ui.dart';
 
 extension EquipmentItemVisualUiExtension on EquipmentItem {

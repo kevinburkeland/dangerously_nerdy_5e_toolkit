@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import '../../../../models/characters/srd_proficiencies_library.dart';
+import '../../../../domain/models/characters/srd_proficiencies_library.dart';
 import 'level_up_wizard_controller.dart';
 
   void showLevelUpAddLanguageDialog(BuildContext context, LevelUpWizardController controller) {

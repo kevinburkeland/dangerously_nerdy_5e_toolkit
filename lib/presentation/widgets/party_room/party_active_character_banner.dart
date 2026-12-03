@@ -1,10 +1,10 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../../infrastructure/dtos/character_telemetry_dto.dart';
-import '../../../models/party/campaign_membership.dart';
+import '../../../domain/models/party/campaign_membership.dart';
 import 'package:vtt_engine_core/models/party_purse.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
-import '../../../models/party/party_session_state.dart';
+import '../../../domain/models/party/party_session_state.dart';
 import '../../screens/character_sheet_view.dart';
 import '../../../services/logging_service.dart';
 import '../../../services/persistence/character_persistence_service.dart';

@@ -1,7 +1,7 @@
-import '../../../models/arena/arena_action_result.dart';
-import '../../../models/arena/arena_combatant.dart';
-import '../../../models/arena/arena_simulation_models.dart';
-import '../../../models/dm_screen_data.dart';
+import '../../../domain/models/arena/arena_action_result.dart';
+import '../../../domain/models/arena/arena_combatant.dart';
+import '../../../domain/models/arena/arena_simulation_models.dart';
+import '../../../domain/models/dm_screen_data.dart';
 import 'arena_combat_context.dart';
 
 /// Resolves Priority 1 guaranteed kill-shot spells in the arena AI.

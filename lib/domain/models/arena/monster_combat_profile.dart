@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import 'package:vtt_engine_core/simulation/precomputed_attack.dart';
-import '../../services/ingestion/stat_block_acl_parser.dart';
+import '../../../services/ingestion/stat_block_acl_parser.dart';
 
 /// Pre-calculated, strongly typed combat profile for monster simulation.
 /// Decouples text corpus regex parsing from runtime entity instantiation in Arena loops.

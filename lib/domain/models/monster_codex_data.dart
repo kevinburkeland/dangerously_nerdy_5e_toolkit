@@ -9,7 +9,7 @@ import 'monster_codex/bestiary/bestiary_cr_two_to_four.dart';
 import 'monster_codex/srd_monster_2024_diffs.dart';
 import 'monster_codex/srd_monster_cr_bands.dart';
 import 'visual/app_icon.dart';
-import '../services/rules/dpr_calculator_engine.dart';
+import '../../services/rules/dpr_calculator_engine.dart';
 
 export 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart'
     show CreatureAction, CreatureTrait, EntityId, Monster, MonsterStatBlock, RulesetVersion, SummonCategory;

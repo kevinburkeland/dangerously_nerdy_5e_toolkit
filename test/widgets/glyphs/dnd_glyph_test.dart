@@ -5,7 +5,7 @@ import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/glyphs/glyph_t
 import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/glyphs/glyph_geometry.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/glyphs/dnd_glyph.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/glyph_showcase_screen.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/srd_summons/srd_summons_library.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/srd_summons/srd_summons_library.dart';
 
 void main() {
   group('D&D Glyph System Tests', () {

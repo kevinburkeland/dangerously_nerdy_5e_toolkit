@@ -1,8 +1,8 @@
-import '../../../../models/characters/srd_backgrounds_library.dart';
-import '../../../../models/characters/srd_classes_library.dart';
-import '../../../../models/characters/srd_equipment_library.dart';
-import '../../../../models/characters/srd_feats_library.dart';
-import '../../../../models/characters/srd_species_library.dart';
+import '../../../../domain/models/characters/srd_backgrounds_library.dart';
+import '../../../../domain/models/characters/srd_classes_library.dart';
+import '../../../../domain/models/characters/srd_equipment_library.dart';
+import '../../../../domain/models/characters/srd_feats_library.dart';
+import '../../../../domain/models/characters/srd_species_library.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../../../../services/repository/layered_priority_repository.dart';
 

@@ -222,31 +222,31 @@ const Map<String, AllowlistEntry> kLayerViolationAllowlist = {
     kinds: {'application -> services'},
     reason: 'application uses old services (later locator/folder slice)',
   ),
-  'lib/models/animated_object.dart': AllowlistEntry(
+  'lib/domain/models/animated_object.dart': AllowlistEntry(
     kinds: {'models -> infrastructure'},
     reason: 'compatibility re-export (folder-layout slice)',
   ),
-  'lib/models/arena/monster_combat_profile.dart': AllowlistEntry(
+  'lib/domain/models/arena/monster_combat_profile.dart': AllowlistEntry(
     kinds: {'models -> services'},
     reason: 'ACL stat block boundary parsing in factory constructor',
   ),
-  'lib/models/characters/srd_classes_library.dart': AllowlistEntry(
+  'lib/domain/models/characters/srd_classes_library.dart': AllowlistEntry(
     kinds: {'models -> services'},
     reason: 'AST entry node transformation for subclass feature markdown',
   ),
-  'lib/models/dm_screen_data.dart': AllowlistEntry(
+  'lib/domain/models/dm_screen_data.dart': AllowlistEntry(
     kinds: {'models -> infrastructure'},
     reason: 'compatibility re-export (folder-layout slice)',
   ),
-  'lib/models/monster_codex_data.dart': AllowlistEntry(
+  'lib/domain/models/monster_codex_data.dart': AllowlistEntry(
     kinds: {'models -> services'},
     reason: 'baseline DPR calculation method on Monster domain model and UI data',
   ),
-  'lib/models/party/party_room_lobby.dart': AllowlistEntry(
+  'lib/domain/models/party/party_room_lobby.dart': AllowlistEntry(
     kinds: {'models -> infrastructure'},
     reason: 'compatibility re-export (folder-layout slice)',
   ),
-  'lib/models/party/party_session_state.dart': AllowlistEntry(
+  'lib/domain/models/party/party_session_state.dart': AllowlistEntry(
     kinds: {'models -> infrastructure'},
     reason: 'compatibility re-export (folder-layout slice)',
   ),
@@ -591,46 +591,46 @@ void main() {
     test('In-memory controls verify edge rules, Flutter rules, conditional imports, staleness, and doc table sync', () {
       // 1. lib/models/x.dart importing ../screens/y.dart -> models -> screens
       final v1 = evaluateFileLayerImports(
-        'lib/models/x.dart',
+        'lib/domain/models/x.dart',
         "import '../screens/y.dart';\n",
       );
-      expect(v1.map((v) => v.formatted), equals(['lib/models/x.dart:1: models -> screens']));
+      expect(v1.map((v) => v.formatted), equals(['lib/domain/models/x.dart:1: models -> screens']));
 
       // 2. lib/models/x.dart importing package:.../widgets/z.dart -> models -> widgets
       final v2 = evaluateFileLayerImports(
-        'lib/models/x.dart',
+        'lib/domain/models/x.dart',
         "import 'package:dangerously_nerdy_5e_toolkit/widgets/z.dart';\n",
       );
-      expect(v2.map((v) => v.formatted), equals(['lib/models/x.dart:1: models -> widgets']));
+      expect(v2.map((v) => v.formatted), equals(['lib/domain/models/x.dart:1: models -> widgets']));
 
       // 3. lib/models/x.dart importing package:flutter/foundation.dart -> flutter
       final v3 = evaluateFileLayerImports(
-        'lib/models/x.dart',
+        'lib/domain/models/x.dart',
         "import 'package:flutter/foundation.dart';\n",
       );
       expect(
         v3.map((v) => v.formatted),
-        equals(['lib/models/x.dart:1: flutter (package:flutter/foundation.dart)']),
+        equals(['lib/domain/models/x.dart:1: flutter (package:flutter/foundation.dart)']),
       );
 
       // 3b. lib/models/y.dart importing package:material_ui/material_ui.dart -> flutter
       final v3b = evaluateFileLayerImports(
-        'lib/models/y.dart',
+        'lib/domain/models/y.dart',
         "import 'package:material_ui/material_ui.dart';\n",
       );
       expect(
         v3b.map((v) => v.formatted),
-        equals(['lib/models/y.dart:1: flutter (package:material_ui/material_ui.dart)']),
+        equals(['lib/domain/models/y.dart:1: flutter (package:material_ui/material_ui.dart)']),
       );
 
       // 3c. lib/models/x.dart importing package:shared_preferences/shared_preferences.dart -> unallowed package
       final v3c = evaluateFileLayerImports(
-        'lib/models/x.dart',
+        'lib/domain/models/x.dart',
         "import 'package:shared_preferences/shared_preferences.dart';\n",
       );
       expect(
         v3c.map((v) => v.formatted),
-        equals(['lib/models/x.dart:1: unallowed package shared_preferences (package:shared_preferences/shared_preferences.dart)']),
+        equals(['lib/domain/models/x.dart:1: unallowed package shared_preferences (package:shared_preferences/shared_preferences.dart)']),
       );
 
       // 3d. lib/application/x.dart importing package:path_provider/path_provider.dart -> unallowed package
@@ -645,10 +645,10 @@ void main() {
 
       // 4. Conditional import whose second branch reaches screens -> flagged
       final v4 = evaluateFileLayerImports(
-        'lib/models/x.dart',
+        'lib/domain/models/x.dart',
         "import 'a_stub.dart' if (dart.library.html) '../screens/web_screen.dart';\n",
       );
-      expect(v4.map((v) => v.formatted), equals(['lib/models/x.dart:1: models -> screens']));
+      expect(v4.map((v) => v.formatted), equals(['lib/domain/models/x.dart:1: models -> screens']));
 
       // 5. lib/screens/a.dart importing ../models/b.dart -> not flagged
       final v5 = evaluateFileLayerImports(
@@ -659,9 +659,9 @@ void main() {
 
       // 6. Allowlist entry for a file with no violation fails as stale
       final staleProblems = checkFilesAgainstAllowlist(
-        {'lib/models/clean.dart': "import 'other_model.dart';\n"},
+        {'lib/domain/models/clean.dart': "import 'other_model.dart';\n"},
         {
-          'lib/models/clean.dart': const AllowlistEntry(
+          'lib/domain/models/clean.dart': const AllowlistEntry(
             kinds: {'models -> widgets'},
             reason: 'UI data in models (Cleanup slice 10.1)',
           ),
@@ -806,7 +806,7 @@ class Foo {}
       for (final d in controlDirectives) {
         for (final uri in d.uris) {
           if (isFlutterBoundUri(uri)) {
-            controlDetections.add('lib/models/synthetic.dart:${d.lineNumber}: ${d.statement}');
+            controlDetections.add('lib/domain/models/synthetic.dart:${d.lineNumber}: ${d.statement}');
           }
         }
       }

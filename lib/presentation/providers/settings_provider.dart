@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart' hide ThemeMode;
 import 'package:shared_preferences/shared_preferences.dart';
-import '../../models/app_settings.dart';
-import '../../models/dm_screen_data.dart';
+import '../../domain/models/app_settings.dart';
+import '../../domain/models/dm_screen_data.dart';
 import '../../services/logging_service.dart';
 
 class SettingsProvider extends ChangeNotifier {

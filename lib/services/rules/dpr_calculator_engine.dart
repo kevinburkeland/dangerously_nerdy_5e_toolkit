@@ -1,6 +1,6 @@
 import 'dart:math' as math;
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
-import '../../models/dpr/dpr_models.dart';
+import '../../domain/models/dpr/dpr_models.dart';
 
 /// Pure 5e probabilistic mathematical calculation engine for DPR, Accuracy, and Break-Even Analysis.
 class DprCalculatorEngine {

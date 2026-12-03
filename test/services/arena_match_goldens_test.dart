@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/arena/arena_preset_matchups.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/arena/arena_simulation_models.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/dm_screen_data.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/arena/arena_preset_matchups.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/arena/arena_simulation_models.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/dm_screen_data.dart';
 
 import '../support/arena_goldens_codec.dart';
 

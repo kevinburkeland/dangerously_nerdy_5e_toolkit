@@ -1,5 +1,5 @@
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
-import '../../models/domain/homebrew_extended_entities.dart';
+import '../../domain/models/domain/homebrew_extended_entities.dart';
 import '../acl/compendium_class_parser.dart';
 import 'compendium_tag_parser.dart';
 

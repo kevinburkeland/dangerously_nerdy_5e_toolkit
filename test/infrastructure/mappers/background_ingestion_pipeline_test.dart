@@ -2,10 +2,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:vtt_engine_core/homebrew/value_objects/ruleset_version.dart'
     as domain_rules;
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/mappers/homebrew_ingestor.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/dm_screen_data.dart'
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/dm_screen_data.dart'
     show DmRulesEdition;
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/domain/character_draft.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/domain/character_draft.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/mappers/character_creation_request_mapper.dart';
 
 void main() {

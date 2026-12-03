@@ -1,5 +1,5 @@
-import 'package:dangerously_nerdy_5e_toolkit/models/monster_codex_data.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/srd_summons/srd_summons_library.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/monster_codex_data.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/models/srd_summons/srd_summons_library.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Animate Objects constructs have fixed HP in SRD 5.1/5.2.1 with no hit dice

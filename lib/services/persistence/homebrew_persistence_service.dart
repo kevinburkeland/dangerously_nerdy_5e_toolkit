@@ -2,17 +2,17 @@ import 'dart:convert';
 
 import 'package:vtt_engine_core/homebrew/models/homebrew_entity.dart';
 
-import '../../models/characters/srd_backgrounds_library.dart';
-import '../../models/characters/srd_classes_library.dart';
-import '../../models/characters/srd_feats_library.dart';
-import '../../models/characters/srd_species_library.dart';
-import '../../models/dm_screen_data.dart';
-import '../../models/domain/homebrew_bundle.dart';
-import '../../models/domain/homebrew_extended_entities.dart';
-import '../../models/domain/homebrew_other_category.dart';
-import '../../models/magic_items/magic_item_library.dart';
-import '../../models/monster_codex_data.dart';
-import '../../models/tables/rollable_table.dart';
+import '../../domain/models/characters/srd_backgrounds_library.dart';
+import '../../domain/models/characters/srd_classes_library.dart';
+import '../../domain/models/characters/srd_feats_library.dart';
+import '../../domain/models/characters/srd_species_library.dart';
+import '../../domain/models/dm_screen_data.dart';
+import '../../domain/models/domain/homebrew_bundle.dart';
+import '../../domain/models/domain/homebrew_extended_entities.dart';
+import '../../domain/models/domain/homebrew_other_category.dart';
+import '../../domain/models/magic_items/magic_item_library.dart';
+import '../../domain/models/monster_codex_data.dart';
+import '../../domain/models/tables/rollable_table.dart';
 import '../acl/homebrew_merge_resolver.dart';
 import '../fluff/entity_fluff_service.dart';
 import '../repository/layered_priority_repository.dart';

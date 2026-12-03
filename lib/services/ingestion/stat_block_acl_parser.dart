@@ -1,6 +1,6 @@
 import 'dart:math' as math;
-import '../../models/arena/arena_condition.dart';
-import '../../models/spellbook_data.dart';
+import '../../domain/models/arena/arena_condition.dart';
+import '../../domain/models/spellbook_data.dart';
 import 'package:vtt_engine_core/simulation/precomputed_attack.dart';
 
 /// Anti-Corruption Layer (ACL) Boundary Parser.
