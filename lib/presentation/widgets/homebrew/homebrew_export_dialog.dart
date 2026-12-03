@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
-import '../../../services/io/compendium_file_picker_service.dart';
+import '../../../infrastructure/io/compendium_file_picker_service.dart';
 import '../../../services/persistence/homebrew_persistence_service.dart';
 import '../dialogs/app_dialog_frame.dart';
 
