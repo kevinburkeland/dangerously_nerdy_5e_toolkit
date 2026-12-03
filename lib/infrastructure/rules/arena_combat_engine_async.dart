@@ -5,9 +5,9 @@ import 'package:flutter/foundation.dart';
 import '../../domain/models/arena/arena_combatant.dart';
 import '../../domain/models/arena/arena_simulation_models.dart';
 import '../../domain/models/dm_screen_data.dart';
-import 'arena/arena_challenge_rating_validator.dart';
-import 'arena/arena_combat_context.dart';
-import 'arena/arena_simulation_runner.dart';
+import '../../services/rules/arena/arena_challenge_rating_validator.dart';
+import '../../services/rules/arena/arena_combat_context.dart';
+import '../../services/rules/arena/arena_simulation_runner.dart';
 
 ArenaMonteCarloResult _isolateMonteCarloRunner(
   _ArenaMonteCarloPayload payload,

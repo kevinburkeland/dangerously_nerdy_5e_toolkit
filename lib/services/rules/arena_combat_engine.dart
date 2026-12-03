@@ -10,7 +10,7 @@ import 'arena/arena_cantrip_resolver.dart';
 import 'arena/arena_combat_context.dart';
 import 'arena/arena_legendary_action_resolver.dart';
 import 'arena/arena_simulation_runner.dart';
-import 'arena_combat_engine_async.dart';
+import '../../infrastructure/rules/arena_combat_engine_async.dart';
 
 export 'arena/arena_challenge_rating_validator.dart'
     show InvalidArenaChallengeRatingException;

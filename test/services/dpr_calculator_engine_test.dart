@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/dpr/dpr_models.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/dpr/dpr_serialization.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/rules/dpr_calculator_async.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/rules/dpr_calculator_async.dart';
 
 void main() {
   group('DprCalculatorEngine Math & Probabilities', () {

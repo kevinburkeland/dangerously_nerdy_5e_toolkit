@@ -1,9 +1,9 @@
 import 'package:flutter/foundation.dart';
 
 import '../../domain/models/dpr/dpr_models.dart';
-import 'dpr_calculator_engine.dart';
+import '../../services/rules/dpr_calculator_engine.dart';
 
-export 'dpr_calculator_engine.dart';
+export '../../services/rules/dpr_calculator_engine.dart';
 
 DprCurveData _isolateCurveRunner(_DprCurvePayload payload) {
   return DprCalculatorEngine.generateCurve(

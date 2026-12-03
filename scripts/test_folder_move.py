@@ -79,3 +79,4 @@ def test_pure_move_and_non_pure_detection() -> None:
 if __name__ == "__main__":
     test_pure_move_and_non_pure_detection()
     print("test_folder_move.py: ALL PASSED")
+
