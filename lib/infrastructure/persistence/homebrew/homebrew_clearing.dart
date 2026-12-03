@@ -10,7 +10,7 @@ import '../../../domain/models/domain/homebrew_extended_entities.dart';
 import '../../../domain/models/domain/homebrew_other_category.dart';
 import '../../../domain/models/monster_codex_data.dart';
 import '../../../domain/models/spellbook_data.dart';
-import '../../../infrastructure/acl/srd_equivalence_index.dart';
+import '../../acl/srd_equivalence_index.dart';
 import '../app_database_service.dart';
 import 'homebrew_category_store.dart';
 import 'homebrew_library_sync.dart';

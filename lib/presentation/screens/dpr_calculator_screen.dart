@@ -5,7 +5,7 @@ import '../../domain/models/dpr/dpr_models.dart';
 import '../providers/settings_provider.dart';
 import '../../services/app_services.dart';
 import '../../services/haptic_service.dart';
-import '../../services/persistence/dpr_persistence_service.dart';
+import '../../infrastructure/persistence/dpr_persistence_service.dart';
 import '../../infrastructure/rules/dpr_calculator_async.dart';
 import '../widgets/dm_reference/rules_edition_toggle.dart';
 import '../widgets/dpr/dpr_chart_widget.dart';

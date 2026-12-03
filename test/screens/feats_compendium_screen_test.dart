@@ -7,7 +7,7 @@ import 'package:dangerously_nerdy_5e_toolkit/presentation/providers/settings_pro
 import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/feats_compendium_screen.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/feats/feat_card.dart';
 
-import 'package:dangerously_nerdy_5e_toolkit/services/persistence/homebrew_persistence_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/persistence/homebrew_persistence_service.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

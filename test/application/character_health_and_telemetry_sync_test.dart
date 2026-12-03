@@ -10,7 +10,7 @@ import 'package:dangerously_nerdy_5e_toolkit/domain/models/party/campaign_member
 import 'package:dangerously_nerdy_5e_toolkit/presentation/providers/character_sheet_controller.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/party/campaign_registry_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/party/party_room_service.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/persistence/character_persistence_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/persistence/character_persistence_service.dart';
 import 'package:vtt_engine_core/ports/i_campaign_repository.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/di/injection_container.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/repositories/local_campaign_repository.dart';

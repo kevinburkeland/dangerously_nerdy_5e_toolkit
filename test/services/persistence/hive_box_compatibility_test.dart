@@ -1,6 +1,6 @@
 import 'dart:io';
 
-import 'package:dangerously_nerdy_5e_toolkit/services/persistence/app_database_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/persistence/app_database_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce_flutter/hive_ce_flutter.dart';
 

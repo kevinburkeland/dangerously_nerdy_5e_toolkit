@@ -5,9 +5,9 @@ import 'package:dangerously_nerdy_5e_toolkit/domain/models/dm_screen_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/providers/settings_provider.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/app_services.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/logging_service.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/persistence/app_backup_service.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/persistence/debounced_storage_service.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/persistence/storage_migration_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/persistence/app_backup_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/persistence/debounced_storage_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/persistence/storage_migration_service.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

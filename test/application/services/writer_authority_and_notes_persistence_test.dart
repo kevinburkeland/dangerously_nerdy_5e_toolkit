@@ -14,7 +14,7 @@ import 'package:dangerously_nerdy_5e_toolkit/infrastructure/repositories/local_c
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/repositories/local_character_repository.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/animated_object.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/providers/dm_dashboard_controller.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/persistence/character_persistence_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/persistence/character_persistence_service.dart';
 
 import '../../test_doubles/hive_test_harness.dart';
 

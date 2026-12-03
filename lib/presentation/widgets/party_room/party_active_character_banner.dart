@@ -7,7 +7,7 @@ import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../../../domain/models/party/party_session_state.dart';
 import '../../screens/character_sheet_view.dart';
 import '../../../services/logging_service.dart';
-import '../../../services/persistence/character_persistence_service.dart';
+import '../../../infrastructure/persistence/character_persistence_service.dart';
 import '../../../services/dice_room_service.dart';
 import '../../../infrastructure/party/party_room_service.dart';
 import '../../theme/app_theme.dart';

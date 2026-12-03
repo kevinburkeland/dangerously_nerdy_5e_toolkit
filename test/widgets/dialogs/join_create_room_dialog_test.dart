@@ -16,7 +16,7 @@ import 'package:dangerously_nerdy_5e_toolkit/domain/models/party/campaign_member
 import 'package:dangerously_nerdy_5e_toolkit/services/dice_room_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/party/campaign_registry_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/party/party_room_service.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/persistence/campaign_profile_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/persistence/campaign_profile_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/dialogs/join_create_room_dialog.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/room_banner_widget.dart';
 import '../../test_doubles/fake_room_document_port.dart';

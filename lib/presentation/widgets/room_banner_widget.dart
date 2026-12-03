@@ -12,7 +12,7 @@ import '../../services/dice_room_service.dart';
 import '../../infrastructure/party/campaign_registry_service.dart';
 import '../../infrastructure/party/party_room_service.dart';
 import '../../infrastructure/party/shared_room_campaign_opener.dart';
-import '../../services/persistence/campaign_profile_service.dart';
+import '../../infrastructure/persistence/campaign_profile_service.dart';
 import '../../services/logging_service.dart';
 import '../theme/app_theme.dart';
 import '../../domain/opaque_id.dart';

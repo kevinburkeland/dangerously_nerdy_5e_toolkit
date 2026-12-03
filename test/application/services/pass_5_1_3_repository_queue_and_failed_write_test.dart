@@ -13,8 +13,8 @@ import 'package:dangerously_nerdy_5e_toolkit/application/services/room_state_rec
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/repositories/local_campaign_repository.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/repositories/local_character_repository.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/dtos/campaign_profile_dto.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/persistence/app_database_service.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/persistence/dm_backup_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/persistence/app_database_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/persistence/dm_backup_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/application/services/clock_sync_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/di/injection_container.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/mappers/room_sync_payload_mapper.dart';

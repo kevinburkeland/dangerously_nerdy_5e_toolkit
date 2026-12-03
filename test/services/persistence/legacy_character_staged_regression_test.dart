@@ -5,7 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/character_sheet_view.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/character_builder_screen.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/persistence/character_persistence_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/persistence/character_persistence_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/repositories/local_character_repository.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/dtos/character_dto.dart';
@@ -13,7 +13,7 @@ import 'package:dangerously_nerdy_5e_toolkit/presentation/providers/character_sh
 import 'package:vtt_engine_core/crdt/replica_id.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/persistence/app_database_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/persistence/app_database_service.dart';
 
 import '../../test_doubles/hive_test_harness.dart';
 

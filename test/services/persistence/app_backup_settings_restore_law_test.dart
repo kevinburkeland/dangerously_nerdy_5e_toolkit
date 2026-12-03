@@ -3,9 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/app_settings.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/providers/settings_provider.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/persistence/app_backup_service.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/persistence/debounced_storage_service.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/persistence/homebrew_persistence_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/persistence/app_backup_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/persistence/debounced_storage_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/persistence/homebrew_persistence_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/preset_service.dart';
 import 'app_backup_settings_test_support.dart';
 

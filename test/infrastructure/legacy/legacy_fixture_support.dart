@@ -13,7 +13,7 @@ import 'package:dangerously_nerdy_5e_toolkit/presentation/providers/settings_pro
 import 'package:dangerously_nerdy_5e_toolkit/services/app_services.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/logging_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/party/campaign_registry_service.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/persistence/app_database_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/persistence/app_database_service.dart';
 import 'legacy_inventory.dart';
 
 /// Representation of a known loss where legacy data fails to load or loses a fact.

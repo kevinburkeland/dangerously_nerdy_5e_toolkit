@@ -4,7 +4,7 @@ import 'package:dangerously_nerdy_5e_toolkit/domain/models/characters/srd_classe
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/domain/homebrew_extended_entities.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/acl/homebrew_merge_resolver.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/ingestion/compendium_json_ingestion_pipeline.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/persistence/homebrew_persistence_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/persistence/homebrew_persistence_service.dart';
 
 void main() {
   group('Warlock 2nd Level Invocations & Homebrew Ingestion Tests', () {

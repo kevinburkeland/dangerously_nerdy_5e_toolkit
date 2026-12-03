@@ -9,7 +9,7 @@ import '../../services/logging_service.dart';
 import '../../services/haptic_service.dart';
 import '../../domain/utils/secure_random.dart';
 import '../widgets/dm_reference/rules_edition_toggle.dart';
-import '../../services/persistence/campaign_profile_service.dart';
+import '../../infrastructure/persistence/campaign_profile_service.dart';
 import 'character_sheet_view.dart';
 import '../widgets/room_connection_badge.dart';
 import '../widgets/party/campaign_dialogs.dart';

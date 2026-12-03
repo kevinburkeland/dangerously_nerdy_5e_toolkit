@@ -5,7 +5,7 @@ import 'package:vtt_engine_core/models/campaign_profile.dart';
 import '../../../domain/models/dm_screen_data.dart';
 import '../../../domain/models/domain/session_graph_models.dart';
 import '../../providers/dm_dashboard_controller.dart';
-import '../../../services/persistence/character_persistence_service.dart';
+import '../../../infrastructure/persistence/character_persistence_service.dart';
 import '../../theme/domain_ui_extensions.dart';
 
 Future<void> showDmAddCombatantDialog({

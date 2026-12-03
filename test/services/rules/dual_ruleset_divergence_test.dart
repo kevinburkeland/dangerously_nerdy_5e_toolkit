@@ -4,7 +4,7 @@ import 'package:dangerously_nerdy_5e_toolkit/application/repository/layered_prio
 import 'package:dangerously_nerdy_5e_toolkit/application/repository/reference_resolver.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/providers/character_sheet_controller.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/persistence/debounced_storage_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/persistence/debounced_storage_service.dart';
 import 'package:vtt_engine_core/crdt/replica_id.dart';
 
 void main() {

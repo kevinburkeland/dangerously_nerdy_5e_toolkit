@@ -3,7 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vtt_engine_core/vtt_engine_core.dart';
 import '../../services/app_services.dart';
 import '../../services/logging_service.dart';
-import '../../services/persistence/app_database_service.dart';
+import '../persistence/app_database_service.dart';
 import '../dtos/campaign_profile_dto.dart';
 
 /// Infrastructure-level cache holding raw unparsed JSON payloads

@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/persistence/app_backup_settings_codec.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/persistence/app_backup_settings_codec.dart';
 import 'app_backup_settings_test_support.dart';
 
 /// Named exclusion constant for [AppSettings] fields that are intentionally not backed up.

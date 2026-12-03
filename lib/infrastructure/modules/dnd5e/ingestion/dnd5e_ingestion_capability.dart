@@ -13,7 +13,7 @@ import '../../../../domain/ingestion/models/source_span.dart';
 import '../../../../domain/models/dm_screen_data.dart' show DmRulesEdition;
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../../../../domain/models/domain/homebrew_extended_entities.dart';
-import '../../../../services/persistence/homebrew_persistence_service.dart';
+import '../../../persistence/homebrew_persistence_service.dart';
 import 'dnd5e_background_descriptor.dart';
 import 'dnd5e_background_field_extractor.dart';
 import 'dnd5e_class_descriptor.dart';

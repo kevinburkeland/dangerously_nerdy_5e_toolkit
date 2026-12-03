@@ -8,7 +8,7 @@ import 'package:dangerously_nerdy_5e_toolkit/domain/models/magic_items/magic_ite
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/monster_codex_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/spellbook_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/fluff/entity_fluff_service.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/persistence/homebrew_persistence_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/persistence/homebrew_persistence_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/application/repository/layered_priority_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';

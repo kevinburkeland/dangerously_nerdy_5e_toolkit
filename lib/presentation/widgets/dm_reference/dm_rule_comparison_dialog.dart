@@ -4,7 +4,7 @@ import '../../../services/haptic_service.dart';
 import '../../theme/app_theme.dart';
 import '../common/diff_highlight_banner.dart';
 import '../common/formatted_markdown_text.dart';
-import '../../../services/persistence/homebrew_persistence_service.dart';
+import '../../../infrastructure/persistence/homebrew_persistence_service.dart';
 
 /// Interactive modal comparing 2014 RAW rules vs 2024 Revised rules side-by-side.
 class DmRuleComparisonDialog extends StatefulWidget {

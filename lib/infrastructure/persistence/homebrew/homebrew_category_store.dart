@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import '../../logging_service.dart';
+import '../../../services/logging_service.dart';
 import 'homebrew_raw_payload_store.dart';
 
 /// Generic typed persistence store for one category of homebrew entities.

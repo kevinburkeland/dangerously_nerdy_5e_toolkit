@@ -10,7 +10,7 @@ import '../../domain/models/dm_screen_data.dart';
 import '../../domain/models/monster_codex_data.dart';
 import '../providers/settings_provider.dart';
 import '../../services/haptic_service.dart';
-import '../../services/persistence/homebrew_persistence_service.dart';
+import '../../infrastructure/persistence/homebrew_persistence_service.dart';
 import '../../application/rules/arena/arena_challenge_rating_validator.dart';
 import '../../application/rules/arena_combat_engine.dart';
 import '../widgets/arena/arena_clash_stage.dart';

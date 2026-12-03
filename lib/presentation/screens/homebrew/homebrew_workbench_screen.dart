@@ -6,7 +6,7 @@ import '../../../domain/ingestion/models/ingestion_section.dart';
 import '../../../domain/ingestion/services/ingestion_workbench_service.dart';
 import '../../../infrastructure/modules/dnd5e/ingestion/dnd5e_ingestion_capability.dart';
 import '../../../services/haptic_service.dart';
-import '../../../services/persistence/homebrew_persistence_service.dart';
+import '../../../infrastructure/persistence/homebrew_persistence_service.dart';
 import 'widgets/candidate_card.dart';
 import 'widgets/field_editor_tile.dart';
 import 'widgets/unrecognized_source_view.dart';

@@ -3,7 +3,7 @@ import '../../domain/models/spell_session.dart';
 import '../../domain/models/srd_summons/srd_summons_library.dart';
 import '../../services/haptic_service.dart';
 import '../../services/minion_session_service.dart';
-import '../../services/persistence/homebrew_persistence_service.dart';
+import '../../infrastructure/persistence/homebrew_persistence_service.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../../domain/utils/secure_random.dart';
 import '../widgets/minions/active_session_header.dart';

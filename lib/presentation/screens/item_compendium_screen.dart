@@ -4,7 +4,7 @@ import '../codex/codex.dart';
 import '../visual/visual_ui.dart';
 import '../providers/settings_provider.dart';
 import '../../services/haptic_service.dart';
-import '../../services/persistence/homebrew_persistence_service.dart';
+import '../../infrastructure/persistence/homebrew_persistence_service.dart';
 import '../widgets/common/compendium_search_header.dart';
 import '../widgets/common/empty_state_card.dart';
 import '../widgets/common/responsive_card_grid.dart';

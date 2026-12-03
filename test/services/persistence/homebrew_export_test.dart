@@ -6,7 +6,7 @@ import 'package:dangerously_nerdy_5e_toolkit/domain/models/characters/srd_feats_
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/characters/srd_species_library.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/domain/homebrew_extended_entities.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/persistence/homebrew_persistence_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/persistence/homebrew_persistence_service.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

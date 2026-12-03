@@ -19,7 +19,7 @@ import 'package:dangerously_nerdy_5e_toolkit/domain/models/domain/session_graph_
 import 'package:vtt_engine_core/models/party_purse.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/providers/dm_dashboard_controller.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/app_services.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/persistence/app_database_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/persistence/app_database_service.dart';
 import 'room_sync_orchestrator_test.dart' as h;
 
 class _DelayRecordingDatabaseService extends AppDatabaseService {

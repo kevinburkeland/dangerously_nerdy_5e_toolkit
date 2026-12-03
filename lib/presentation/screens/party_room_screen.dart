@@ -10,7 +10,7 @@ import '../../services/haptic_service.dart';
 import '../../infrastructure/party/campaign_registry_service.dart';
 import '../../infrastructure/party/party_room_service.dart';
 import '../../services/logging_service.dart';
-import '../../services/persistence/character_persistence_service.dart';
+import '../../infrastructure/persistence/character_persistence_service.dart';
 import 'dice_roller_screen.dart';
 import '../theme/app_theme.dart';
 import '../widgets/party/campaign_dialogs.dart';

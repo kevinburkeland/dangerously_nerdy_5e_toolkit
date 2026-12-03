@@ -8,7 +8,7 @@ import 'package:dangerously_nerdy_5e_toolkit/domain/models/monster_codex_data.da
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/srd_summons/srd_summons_library.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/providers/settings_provider.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/monster_codex_screen.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/persistence/homebrew_persistence_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/persistence/homebrew_persistence_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/arena/arena_monster_picker_sheet.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/monster_codex/monster_card.dart';
 

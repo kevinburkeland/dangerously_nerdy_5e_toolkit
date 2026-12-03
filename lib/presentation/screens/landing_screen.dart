@@ -9,7 +9,7 @@ import '../../domain/models/srd_summons/srd_summons_library.dart';
 import '../../services/haptic_service.dart';
 import '../../infrastructure/party/campaign_registry_service.dart';
 import '../../infrastructure/party/party_room_service.dart';
-import '../../services/persistence/campaign_profile_service.dart';
+import '../../infrastructure/persistence/campaign_profile_service.dart';
 import '../../domain/utils/pwa_helper.dart';
 import '../widgets/dialogs/action_economy_dialog.dart';
 import '../widgets/dialogs/condition_reference_dialog.dart';

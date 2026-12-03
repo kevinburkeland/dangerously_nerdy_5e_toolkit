@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:hive_ce_flutter/hive_ce_flutter.dart';
-import '../logging_service.dart';
+import '../../services/logging_service.dart';
 
 /// Exception thrown when local durable storage fails to initialize or a required box is not open.
 class StorageUnavailableException implements Exception {

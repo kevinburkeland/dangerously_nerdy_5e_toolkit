@@ -2,13 +2,13 @@ import 'package:flutter/foundation.dart';
 import '../infrastructure/importers/community_compendium_importer_service.dart';
 import 'logging_service.dart';
 import 'minion_session_service.dart';
-import 'persistence/app_backup_service.dart';
-import 'persistence/campaign_profile_service.dart';
-import 'persistence/debounced_storage_service.dart';
-import 'persistence/dm_backup_service.dart';
-import 'persistence/dpr_persistence_service.dart';
-import 'persistence/homebrew_persistence_service.dart';
-import 'persistence/storage_migration_service.dart';
+import '../infrastructure/persistence/app_backup_service.dart';
+import '../infrastructure/persistence/campaign_profile_service.dart';
+import '../infrastructure/persistence/debounced_storage_service.dart';
+import '../infrastructure/persistence/dm_backup_service.dart';
+import '../infrastructure/persistence/dpr_persistence_service.dart';
+import '../infrastructure/persistence/homebrew_persistence_service.dart';
+import '../infrastructure/persistence/storage_migration_service.dart';
 import 'preset_service.dart';
 
 /// Centralized application service locator and dependency injection container.

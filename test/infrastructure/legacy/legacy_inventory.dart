@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'package:dangerously_nerdy_5e_toolkit/services/persistence/app_database_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/persistence/app_database_service.dart';
 
 /// A single predicate over a fixture's raw stored data (before any boot).
 class FixturePredicate {

@@ -5,7 +5,7 @@ import '../../domain/models/domain/homebrew_extended_entities.dart';
 import '../codex/codex.dart';
 import '../providers/settings_provider.dart';
 import '../../services/haptic_service.dart';
-import '../../services/persistence/homebrew_persistence_service.dart';
+import '../../infrastructure/persistence/homebrew_persistence_service.dart';
 import '../widgets/classes/class_card.dart';
 import '../widgets/classes/class_detail_dialog.dart';
 import '../widgets/common/compendium_search_header.dart';

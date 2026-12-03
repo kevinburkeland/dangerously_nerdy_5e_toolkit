@@ -7,7 +7,7 @@ import '../../../infrastructure/acl/homebrew_merge_resolver.dart';
 import '../../../infrastructure/fluff/entity_fluff_service.dart';
 import '../../../infrastructure/ingestion/compendium_json_ingestion_pipeline.dart';
 import '../../../infrastructure/io/compendium_file_picker_service.dart';
-import '../../../services/persistence/homebrew_persistence_service.dart';
+import '../../../infrastructure/persistence/homebrew_persistence_service.dart';
 import '../../../infrastructure/modules/dnd5e/dnd5e_ruleset_catalog.dart';
 import '../dialogs/app_dialog_frame.dart';
 

@@ -9,8 +9,8 @@ import '../../../domain/models/magic_items/magic_item_library.dart';
 import '../../../domain/models/monster_codex_data.dart';
 import '../../../domain/models/spellbook_data.dart';
 import '../../../domain/models/tables/srd_tables_library.dart';
-import '../../../infrastructure/acl/compendium_spell_parser.dart';
-import '../../../infrastructure/fluff/entity_fluff_service.dart';
+import '../../acl/compendium_spell_parser.dart';
+import '../../fluff/entity_fluff_service.dart';
 import '../../../application/repository/layered_priority_repository.dart';
 import 'homebrew_compendium_mappers.dart';
 

@@ -1,5 +1,5 @@
 import 'package:vtt_engine_core/crdt/replica_id.dart';
-import '../../services/persistence/app_database_service.dart';
+import '../persistence/app_database_service.dart';
 import '../../domain/opaque_id.dart';
 
 /// Provider for active runtime CRDT replica identity.

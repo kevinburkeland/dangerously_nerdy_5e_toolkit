@@ -4,7 +4,7 @@ import '../domain/models/animated_object.dart';
 import '../domain/models/spell_session.dart';
 import '../domain/models/srd_summons/srd_summons_library.dart';
 import 'logging_service.dart';
-import 'persistence/debounced_storage_service.dart';
+import '../infrastructure/persistence/debounced_storage_service.dart';
 
 /// Service that persists active spell and minion squad sessions in memory
 /// and local storage across screen navigations, tool changes, and app restarts.

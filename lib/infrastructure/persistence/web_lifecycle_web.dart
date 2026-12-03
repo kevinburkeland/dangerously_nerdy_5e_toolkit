@@ -1,7 +1,7 @@
 import 'dart:js_interop';
 import 'package:flutter/foundation.dart';
 import 'package:web/web.dart' as web;
-import '../logging_service.dart';
+import '../../services/logging_service.dart';
 import 'debounced_storage_service.dart';
 
 /// Binds browser lifecycle unload event listener on Web to forcefully flush debounced disk writes.

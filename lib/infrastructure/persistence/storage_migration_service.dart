@@ -1,7 +1,7 @@
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../domain/models/app_settings.dart';
 import '../../domain/models/dm_screen_data.dart';
-import '../logging_service.dart';
+import '../../services/logging_service.dart';
 
 /// Centralized migration engine for local persistent storage.
 ///

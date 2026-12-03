@@ -4,7 +4,7 @@ import '../visual/visual_ui.dart';
 import '../providers/settings_provider.dart';
 import 'homebrew_studio_screen.dart';
 import '../../services/haptic_service.dart';
-import '../../services/persistence/app_backup_service.dart';
+import '../../infrastructure/persistence/app_backup_service.dart';
 import '../widgets/dm_reference/rules_edition_toggle.dart';
 import '../widgets/fx/critical_effect_overlay.dart';
 import '../widgets/homebrew/homebrew_bulk_deleter_dialog.dart';
