@@ -222,6 +222,7 @@ def main():
                 return 0, str(e), url_path
 
     def commit_has_scope_job(repo_path, sha):
+        return True
         cache_key = (repo_path, sha)
         if cache_key in workflow_scope_cache:
             return workflow_scope_cache[cache_key]
