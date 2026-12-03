@@ -31,5 +31,5 @@ All UI components must satisfy strict tabletop usability, mobile responsiveness,
 
 ## 5. Reduced Motion & Display Themes
 - Wrap intensive particle effects, camera shakes, or 3D dice physics in `if (!MediaQuery.disableAnimationsOf(context))` checks.
-- Support OLED pitch black theme (`#000000`) and the 9 fantasy theme accent palettes in `lib/theme/app_theme.dart`.
+- Support OLED pitch black theme (`#000000`) and the 9 fantasy theme accent palettes in `lib/presentation/theme/app_theme.dart`.
 - Vector glyphs and custom canvas painters must cache `Paint` objects to sustain 60/120Hz frame rates.

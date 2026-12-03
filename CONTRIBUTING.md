@@ -60,7 +60,7 @@ To maintain code hygiene, performance, and accessibility:
 2. **D&D 5e Rules & Math:**
    * All 5e score-to-modifier conversions, proficiency calculations, and ratio scaling live in `package:vtt_ruleset_dnd5e`.
    * Spell slot matrices, cantrip tier scaling, upcasting formulas, pact magic, and preparation caps live in `package:vtt_ruleset_dnd5e`.
-   * Dice formula generation and expression formatting live in `lib/utils/dice_formatters.dart`.
+   * Dice formula generation and expression formatting live in `lib/domain/utils/dice_formatters.dart`.
    * Data stat blocks and spell catalogs must adhere strictly to the System Reference Document 5.1 & 5.2.1 (SRD 5.1 & SRD 5.2.1) Creative Commons (CC-BY-4.0) guidelines.
 
 3. **Accessibility & Semantics:**

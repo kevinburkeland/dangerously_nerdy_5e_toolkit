@@ -300,7 +300,7 @@
 ---
 
 ### 17. Cryptographically Secure RNG & Production Security
-* Built using Dart's native `Random.secure()` (`lib/utils/secure_random.dart`) to ensure completely unbiased, cryptographically secure random distribution.
+* Built using Dart's native `Random.secure()` (`lib/domain/utils/secure_random.dart`) to ensure completely unbiased, cryptographically secure random distribution.
 * **Content Security Policy (CSP)** and capability-style Firestore security rules: the room code grants read and join capabilities, host key proof is required for deletion and identity changes, the lobby shape is fixed, and App Check is enforced in the Firebase console.
 * **Data Minimization**: Zero PII collection, no account registration required, and complete user data sovereignty.
 

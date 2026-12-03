@@ -5,7 +5,7 @@
 ```
 ┌────────────────────────────────────────────────────────┐
 │                   Presentation Layer                   │
-│       lib/presentation/, lib/screens/, lib/widgets/    │
+│     lib/presentation/ (screens/, widgets/, providers/)   │
 └───────────────────────────┬────────────────────────────┘
                             │ uses
 ┌───────────────────────────▼────────────────────────────┐
@@ -16,7 +16,7 @@
 ┌──────────────▼─────────────┐ ┌───────────▼─────────────┐
 │    Domain & Rules Layer    │ │  Infrastructure Layer   │
 │ - lib/domain/ingestion/    │ │  lib/infrastructure/    │
-│ - lib/models/ (5e Models)  │ │   - dtos/ & dtos/crdt/  │
+│ - lib/domain/models/ (5e)  │ │   - dtos/ & dtos/crdt/  │
 │ - lib/services/rules/      │ │   - repositories/       │
 │ - lib/infrastructure/      │ │   - adapters/ & mappers/│
 │     modules/dnd5e/         │ │   - storage/ & di/      │
@@ -37,11 +37,11 @@
 - **Agnostic Core (`vtt_engine_core`):** Standalone tabletop domain models (`HitPoints`, `EntityReference`, `CampaignProfile`, `PartyPurse`), CvRDT primitives (`HybridLogicalClock`, `CrdtOrSet`, `PnCounter`, `CrdtLwwRegister`), storage durability contracts, and ruleset SPI reside in `vtt_engine_core`.
 - **Reusable Ruleset Module (`vtt_ruleset_dnd5e`):** Canonical D&D 5e dual-ruleset implementation, progression engines, spellcasting rules, combat arbitration, and canonical 5e domain models reside in `vtt_ruleset_dnd5e`.
 
-### 1.2. Domain Layer (`lib/domain/`, `lib/models/`, `lib/services/rules/`)
+### 1.2. Domain Layer (`lib/domain/`, `lib/domain/models/`, `lib/services/rules/`)
 - **Zero Flutter Engine Runtime:** Files in pure Dart folders (`lib/domain/`, `lib/application/`, `lib/infrastructure/dtos/`) MUST NOT import Flutter-bound packages (decided from the package graph by `test/support/flutter_free_packages.dart`) or `dart:ui`/`dart:ui_web`. Use pure Dart (`package:meta/meta.dart`). Enforced by `test/domain/domain_purity_test.dart`, `test/infrastructure/dtos/dto_purity_test.dart`, and `test/infrastructure/compliance/layer_import_table_test.dart`.
 - **Domain Ingestion Engine (`lib/domain/ingestion/`):** Pure Dart document structure parser, candidate detector, and field extraction ASTs.
-- **D&D 5e Domain Models (`lib/models/`):** Strongly typed 5e entities (`characters/`, `spells/`, `monster_codex/`, `magic_items/`, `animated_object.dart`).
-- **Compatibility Re-export Barrels (`lib/models/domain/`):** Provide backward-compatible re-exports for historical import paths. These barrels must not be confused with canonical ownership.
+- **D&D 5e Domain Models (`lib/domain/models/`):** Strongly typed 5e entities (`characters/`, `spells/`, `monster_codex/`, `magic_items/`, `animated_object.dart`).
+- **Compatibility Re-export Barrels (`lib/domain/models/domain/`):** Provide backward-compatible re-exports for historical import paths. These barrels must not be confused with canonical ownership.
 - **D&D 5e Rules Engines (`lib/services/rules/`):** Concrete rules evaluation (`CharacterProgressionEngine`, `CharacterReparseEngine`, `SpellcastingRulesEngine`).
 - **Pure Models & Copy-Transforms:** Entities and value objects must have `const` constructors and `copyWith()` mutators. In-place mutating methods (`takeDamage`, `heal`, `applyHeal`, `grantTempHp`) are strictly forbidden; use pure copy-transforms (`applyDamage`, `applyHealing`, `applyTempHp`).
 
@@ -58,9 +58,9 @@
 - **DTOs (`lib/infrastructure/dtos/`):** Translate wire/disk JSON to domain models and vice versa. Files in `lib/infrastructure/dtos/` must not import Flutter; use `package:meta/meta.dart` for `@immutable` (enforced by `test/infrastructure/dtos/dto_purity_test.dart`).
 - **Dependency Injection (`lib/infrastructure/di/`):** Service Locator (`injection_container.dart` / `sl`) registers singletons and factories. Downcasting ports to concrete implementations (e.g., `transportPort as CascadingTransportRouter`) is strictly prohibited.
 
-### 1.5. Presentation Layer (`lib/presentation/`, `lib/screens/`, `lib/widgets/`)
+### 1.5. Presentation Layer (`lib/presentation/`, `lib/presentation/screens/`, `lib/presentation/widgets/`)
 - User interface and rendering only.
-- Zero business logic, rule evaluations, or raw dice math. All mechanics are delegated to application services or domain rules. State consumption routes through providers and controllers (`lib/providers/`).
+- Zero business logic, rule evaluations, or raw dice math. All mechanics are delegated to application services or domain rules. State consumption routes through providers and controllers (`lib/presentation/providers/`).
 
 ### 1.6. Clean Room Anti-Corruption Layer (ACL)
 - **Zero Third-Party Tool Coupling:** Core logic must not contain proprietary site keys, splatbook abbreviations, or tool-specific bundle names.

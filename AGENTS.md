@@ -110,13 +110,13 @@ The following components reside in `../vtt-ruleset-dnd5e` and are consumed via `
   ↑
   Application Orchestration (lib/application/services/, lib/application/storage/)
   ↑
-  Presentation (lib/presentation/, lib/screens/, lib/widgets/)
+  Presentation (lib/presentation/, lib/presentation/screens/, lib/presentation/widgets/)
   ```
 - **Hexagonal Purity:**
   - Files in pure Dart folders (`lib/domain/`, `lib/application/`, `lib/infrastructure/dtos/`) MUST NOT import Flutter-bound packages (decided from the package graph by `test/support/flutter_free_packages.dart`) or `dart:ui`/`dart:ui_web`. Use pure Dart (`package:meta/meta.dart`). Verified by `test/domain/domain_purity_test.dart`, `test/infrastructure/dtos/dto_purity_test.dart`, and `test/infrastructure/compliance/layer_import_table_test.dart`.
   - Application services orchestrate domain logic through abstract ports; they must never import concrete infrastructure adapters or DTOs directly.
   - Immutability: Domain entities and value objects must have `const` constructors and `copyWith()` mutators. In-place mutating methods are forbidden; use pure copy-transforms (`applyDamage`, `applyHealing`, `applyTempHp`).
-  - Compatibility barrels in `lib/models/domain/` exist solely to preserve legacy import paths; do not treat them as canonical domain definitions.
+  - Compatibility barrels in `lib/domain/models/domain/` exist solely to preserve legacy import paths; do not treat them as canonical domain definitions.
   - Strict Analysis & Type Safety: The app analyzer runs with `strict-casts`; `scripts/check_strict_analysis.sh` holds the `dynamic`-related ceilings and the canary, and fixes follow the ladder (type the source, use the guard, visible cast) with no defaults and no ignore comments.
 
 ### 2. Upstream Pinned Git Dependency Synchronization Protocol

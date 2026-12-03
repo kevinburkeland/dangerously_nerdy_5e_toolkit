@@ -13,7 +13,7 @@ You are the Principal Software Architect. When generating, modifying, or reviewi
   ↑
   Application Orchestration (`lib/application/services/`, `lib/application/storage/`)
   ↑
-  Presentation (`lib/presentation/`, `lib/screens/`, `lib/widgets/`)
+  Presentation (`lib/presentation/`, `lib/presentation/screens/`, `lib/presentation/widgets/`)
 - **Upstream Pinned Git Dependency Synchronization:** `vtt_engine_core` and `vtt_ruleset_dnd5e` are consumed strictly via pinned Git dependencies (`ref: <commit-sha>`) in `pubspec.yaml`. Never treat repositories as integrated merely because local working trees are compatible. When upstream changes occur:
   1. Changes must be committed with DCO sign-off (`git commit -s`) to produce concrete commit SHAs on `main` in upstream repositories.
   2. Update `pubspec.yaml` with the new commit SHAs in `vtt_engine_core.git.ref` and `vtt_ruleset_dnd5e.git.ref`.

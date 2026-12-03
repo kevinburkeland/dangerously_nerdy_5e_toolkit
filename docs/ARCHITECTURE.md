@@ -5,7 +5,7 @@ This repository strictly follows **Domain-Driven Design (DDD)** combined with **
 ```
 ┌────────────────────────────────────────────────────────┐
 │                   Presentation Layer                   │
-│       lib/presentation/, lib/screens/, lib/widgets/    │
+│       lib/presentation/, lib/presentation/screens/, lib/presentation/widgets/    │
 └───────────────────────────┬────────────────────────────┘
                             │ uses
 ┌───────────────────────────▼────────────────────────────┐
@@ -15,15 +15,15 @@ This repository strictly follows **Domain-Driven Design (DDD)** combined with **
                │ uses                      │ orchestrates
 ┌──────────────▼─────────────┐ ┌───────────▼─────────────┐
 │        Domain Layer        │ │  Infrastructure Layer   │
-│ lib/domain/ & lib/models/  │ │  lib/infrastructure/    │
+│ lib/domain/ & lib/domain/models/  │ │  lib/infrastructure/    │
 │  - domain/ingestion/ ASTs  │ │   - adapters/ (p2p/etc) │
-│  - lib/models/ (5e domain) │ │   - dtos/ & dtos/crdt/  │
+│  - lib/domain/models/ (5e domain) │ │   - dtos/ & dtos/crdt/  │
 │  - package:vtt_engine_core │ │   - repositories/       │
 │  - package:vtt_ruleset...  │ │   - modules/dnd5e/      │
 └────────────────────────────┘ └─────────────────────────┘
 ```
 
-The codebase contains modern layered folders (`lib/application/`, `lib/domain/`, `lib/infrastructure/`, `lib/presentation/`) alongside older flat folders (`lib/models/`, `lib/screens/`, `lib/services/`, `lib/widgets/`, `lib/providers/`, `lib/theme/`, `lib/utils/`). The older folders represent the pre-extraction layout that is progressively migrated into the hexagonal architecture.
+The codebase has migrated `models` and `utils` into `lib/domain/` and `providers`, `screens`, `theme`, and `widgets` into `lib/presentation/`. `lib/services/` remains temporarily until Step 8 moves it into `lib/application/` and `lib/infrastructure/`.
 
 Decision records are indexed in [docs/decisions/README.md](decisions/README.md).
 The complete component index is maintained in [.agents/rules/codebase_map.md](../.agents/rules/codebase_map.md).
@@ -48,6 +48,19 @@ Files in pure Dart folders MUST NOT import Flutter-bound packages (decided from 
 | `lib/domain/ingestion/engine` | Ingestion parser engines, section dividers, and structural token matchers. |
 | `lib/domain/ingestion/models` | Document AST nodes, extraction results, and structural candidate models. |
 | `lib/domain/ingestion/services` | Ingestion workbench orchestration and document candidate detection services. |
+| `lib/domain/models` | D&D 5e domain models and backward-compatible re-export barrels. Colours and icons are held as Argb and AppIcon and turned into Flutter types only in `lib/presentation/visual`. |
+| `lib/domain/models/arena` | Arena simulation combatants and clash models. |
+| `lib/domain/models/characters` | Character sheet, class, subclass, species, background, and feat models. |
+| `lib/domain/models/domain` | Compatibility re-export barrels bridging legacy model imports. |
+| `lib/domain/models/dpr` | Damage-per-round build profiles and weapon preset models. |
+| `lib/domain/models/magic_items` | Equipment and magic item domain models. |
+| `lib/domain/models/monster_codex` | Monster codex stat block, action, and trait models. |
+| `lib/domain/models/party` | Party room session and shared character models. |
+| `lib/domain/models/spells` | Spell, spell school, component, and slot models. |
+| `lib/domain/models/srd_summons` | SRD summon template models. |
+| `lib/domain/models/tables` | Rollable table and row models. |
+| `lib/domain/models/visual` | Domain-safe color (`Argb`) and icon (`AppIcon`) value objects. |
+| `lib/domain/utils` | Cryptographic utilities, secure random generation, and pure formatting helpers. |
 | `lib/infrastructure` | Concrete infrastructure implementations of domain and engine ports. |
 | `lib/infrastructure/adapters` | Platform and network adapters for peer-to-peer transport, storage, and remote ingestion. |
 | `lib/infrastructure/adapters/p2p` | WebRTC mesh networking, Firestore fallback relay, and signaling adapters. |
@@ -68,23 +81,45 @@ Files in pure Dart folders MUST NOT import Flutter-bound packages (decided from 
 | `lib/infrastructure/storage` | Storage durability and snapshot platform adapters. |
 | `lib/infrastructure/storage/stub` | Unsupported platform stub for storage durability snapshotting. |
 | `lib/infrastructure/storage/web` | Web IndexedDB blob store and snapshot download/upload adapters. |
-| `lib/models` | D&D 5e domain models and backward-compatible re-export barrels. Colours and icons are held as Argb and AppIcon and turned into Flutter types only in lib/presentation/visual. |
 | `lib/presentation` | Tabletop user interface presentation components and feature shells. |
 | `lib/presentation/character_sheet` | Character sheet action dispatching and runner presentation logic. |
 | `lib/presentation/codex` | Reusable codex shells, search bars, mode selectors, and filter strips. |
 | `lib/presentation/common` | Common presentation widgets, status indicators, and responsive containers. |
-| `lib/presentation/screens` | Dedicated presentation screen layouts. |
+| `lib/presentation/providers` | State controllers and change notifiers (`CharacterSheetController`, `SettingsProvider`). |
+| `lib/presentation/screens` | Dedicated presentation screen layouts (Character Sheet, Builder, DM Dashboard, Compendiums). |
+| `lib/presentation/screens/character_sheet` | Character sheet screen tabs and subviews. |
 | `lib/presentation/screens/homebrew` | Homebrew studio views, expert options, and creator workspaces. |
 | `lib/presentation/screens/map` | Dedicated full-screen tabletop battle map view (`MapScreen`). |
+| `lib/presentation/theme` | Fantasy accent color palettes, OLED black theme, and typography styles. |
 | `lib/presentation/visual` | Presentation extensions and adapters mapping Argb and AppIcon to Flutter Color and IconData. |
-| `lib/presentation/widgets` | Modular presentation UI components and modals. |
+| `lib/presentation/widgets` | Modular presentation UI components, dialogs, and compendium cards. |
+| `lib/presentation/widgets/arena` | Arena simulation widgets and combatant cards. |
+| `lib/presentation/widgets/batch_attack` | Batch attack roller widgets. |
+| `lib/presentation/widgets/character_builder` | Character creation wizard step widgets. |
+| `lib/presentation/widgets/character_sheet` | Character sheet section and modifier widgets. |
+| `lib/presentation/widgets/classes` | Class progression and feature picker widgets. |
+| `lib/presentation/widgets/common` | Shared presentation widgets and markdown/badge controls. |
+| `lib/presentation/widgets/dialogs` | Modal dialogs including legal/privacy and confirmation dialogs. |
+| `lib/presentation/widgets/dice_roller` | Dice roller tray and roll result widgets. |
+| `lib/presentation/widgets/dm_dashboard` | DM dashboard encounter, initiative, and note widgets. |
+| `lib/presentation/widgets/dm_reference` | DM quick-reference rules and condition widgets. |
+| `lib/presentation/widgets/dpr` | DPR calculator chart and comparison widgets. |
+| `lib/presentation/widgets/feats` | Feat selection and detail widgets. |
+| `lib/presentation/widgets/fx` | Visual effect and animation widgets. |
+| `lib/presentation/widgets/glyphs` | Custom glyph and iconography widgets. |
+| `lib/presentation/widgets/homebrew` | Homebrew editor and importer widgets. |
+| `lib/presentation/widgets/interactive` | Interactive dice and tabletop controls. |
+| `lib/presentation/widgets/item_compendium` | Equipment and magic item compendium widgets. |
 | `lib/presentation/widgets/map` | Battle map rendering canvas, grid overlay, token layer, and control panels. |
-| `lib/providers` | State controllers and change notifiers (`CharacterSheetController`, `SettingsProvider`). |
-| `lib/screens` | Feature screen layouts (Character Sheet, Builder, DM Dashboard, Compendiums). |
+| `lib/presentation/widgets/meters` | HP, hit dice, and resource meter widgets. |
+| `lib/presentation/widgets/minions` | Minion and summon tracker widgets. |
+| `lib/presentation/widgets/monster_codex` | Monster codex stat block and filter widgets. |
+| `lib/presentation/widgets/party` | Party roster and summary widgets. |
+| `lib/presentation/widgets/party_room` | Party room sync, lobby, and shared roll widgets. |
+| `lib/presentation/widgets/races` | Species and trait selection widgets. |
+| `lib/presentation/widgets/spellbook` | Spellbook slot, filter, and preparation widgets. |
+| `lib/presentation/widgets/tables` | Rollable table display and roll widgets. |
 | `lib/services` | Rules engines, persistence services, and Anti-Corruption Layer parsers. |
-| `lib/theme` | Fantasy accent color palettes, OLED black theme, and typography styles. |
-| `lib/utils` | Cryptographic utilities, secure random generation, and platform helpers. |
-| `lib/widgets` | Modular UI components, dialogs, and compendium cards. |
 
 ## Layer import table
 
@@ -130,7 +165,7 @@ DM Image Pick ──> MapIntakeService ──> WebBlobStoreAdapter (IndexedDB)
 ```
 
 ### State & Storage Separation
-- **References in Replicated State:** The campaign state stores only metadata references, never raw image bytes. `CampaignProfile` in `vtt-engine-core/lib/models/campaign_profile.dart` holds `activeMapRegister` (`CrdtLwwRegister<BlobRef?>`), `mapGridRegister` (`CrdtLwwRegister<MapGrid?>`), `mapTokens` (`CrdtOrSet<MapToken>`, token identity), and `mapTokenCells` (`CrdtOrSet<MapTokenCell>`, token position). `BlobRef`, `MapGrid`, and `MapToken` reside in `vtt-engine-core/lib/models/value_objects/`.
+- **References in Replicated State:** The campaign state stores only metadata references, never raw image bytes. `CampaignProfile` in `vtt-engine-core/lib/domain/models/campaign_profile.dart` holds `activeMapRegister` (`CrdtLwwRegister<BlobRef?>`), `mapGridRegister` (`CrdtLwwRegister<MapGrid?>`), `mapTokens` (`CrdtOrSet<MapToken>`, token identity), and `mapTokenCells` (`CrdtOrSet<MapTokenCell>`, token position). `BlobRef`, `MapGrid`, and `MapToken` reside in `vtt-engine-core/lib/domain/models/value_objects/`.
 - **Local Content-Addressed Store:** Blobs are stored locally on each device via `BlobStorePort`. `BlobStoreAdapter` (`lib/infrastructure/storage/web/web_blob_store_adapter.dart`) stores whole blobs in IndexedDB keyed by their SHA-256 hash. If IndexedDB fails to open, the store fails closed, transitioning the controller to `MapStoreUnavailable`.
 
 ### Intake Pipeline
@@ -158,7 +193,7 @@ DM Image Pick ──> MapIntakeService ──> WebBlobStoreAdapter (IndexedDB)
 - **State Machine:** `ActiveMapController` (`lib/application/map/active_map_controller.dart`) manages lifecycle transitions across `MapNone`, `MapLoading`, `MapDownloading`, `MapWaitingForPeer`, `MapConnecting`, `MapRelayOnly`, `MapStoreUnavailable`, `MapReady`, and `MapFailed`.
 - **Grid Geometry:** `MapGridService`, `MapGridEditor` (`lib/application/map/map_grid_editor.dart`), and `lib/application/map/grid_geometry.dart` handle grid cell dimensions, pixel offsets, and Chebyshev 5e distance calculations ("every square counts once").
 - **Token Rules & Placement:** `MapTokenService`, `MapTokenMover` (`lib/application/map/map_token_mover.dart`), `lib/application/map/map_token_rules.dart`, and `lib/application/map/map_token_candidates.dart` govern token authorization: DMs can move any token, while players are restricted to tokens linked to their assigned characters or owned minions.
-- **UI Components:** The map is accessed via `MapScreen` in `lib/presentation/screens/map/map_screen.dart`, launched directly from buttons in `lib/screens/party_room_screen.dart` and `lib/screens/dm_dashboard_screen.dart`. Canvas rendering, token interaction layers, and control toolbars reside in `lib/presentation/widgets/map/` (`MapView`, `MapTokenLayer`, `MapGridOverlay`, `MapGridControls`, `MapTokenPanel`).
+- **UI Components:** The map is accessed via `MapScreen` in `lib/presentation/screens/map/map_screen.dart`, launched directly from buttons in `lib/presentation/screens/party_room_screen.dart` and `lib/presentation/screens/dm_dashboard_screen.dart`. Canvas rendering, token interaction layers, and control toolbars reside in `lib/presentation/widgets/map/` (`MapView`, `MapTokenLayer`, `MapGridOverlay`, `MapGridControls`, `MapTokenPanel`).
 
 ## Synchronization & Transport Topology
 

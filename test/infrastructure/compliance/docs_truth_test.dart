@@ -254,7 +254,7 @@ void main() {
       expect(folders, contains('lib/application/map'));
       expect(folders, contains('lib/infrastructure/map/web'));
       expect(folders, contains('lib/presentation/widgets/map'));
-      expect(folders, contains('lib/models'));
+      expect(folders, contains('lib/domain/models'));
       expect(folders, isNot(contains('lib/infrastructure/modules/dnd5e/ingestion')),
           reason: 'Must not contain 3-levels deep folder');
 
@@ -275,7 +275,7 @@ void main() {
     test('DT2c (control): path extraction and existence checking', () {
       expect(missingPathProblems('`lib/main.dart`', '.'), isEmpty);
       expect(missingPathProblems('`lib/no_such.dart`', '.'), hasLength(1));
-      expect(missingPathProblems('`lib/screens/*_codex_screen.dart`', '.'), isEmpty);
+      expect(missingPathProblems('`lib/presentation/screens/*_codex_screen.dart`', '.'), isEmpty);
       expect(missingPathProblems('`lib/screens/*_no_such.dart`', '.'), hasLength(1));
       expect(missingPathProblems('vtt-engine-core/test/compliance/', '.'), isEmpty);
       expect(missingPathProblems('https://github.com/x/blob/main/lib/no_such.dart', '.'), isEmpty);

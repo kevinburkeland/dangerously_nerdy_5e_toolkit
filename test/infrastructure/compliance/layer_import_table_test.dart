@@ -223,43 +223,43 @@ const Map<String, AllowlistEntry> kLayerViolationAllowlist = {
     reason: 'application uses old services (later locator/folder slice)',
   ),
   'lib/domain/models/animated_object.dart': AllowlistEntry(
-    kinds: {'models -> infrastructure'},
+    kinds: {'domain -> infrastructure'},
     reason: 'compatibility re-export (folder-layout slice)',
   ),
   'lib/domain/models/arena/monster_combat_profile.dart': AllowlistEntry(
-    kinds: {'models -> services'},
+    kinds: {'domain -> services'},
     reason: 'ACL stat block boundary parsing in factory constructor',
   ),
   'lib/domain/models/characters/srd_classes_library.dart': AllowlistEntry(
-    kinds: {'models -> services'},
+    kinds: {'domain -> services'},
     reason: 'AST entry node transformation for subclass feature markdown',
   ),
   'lib/domain/models/dm_screen_data.dart': AllowlistEntry(
-    kinds: {'models -> infrastructure'},
+    kinds: {'domain -> infrastructure'},
     reason: 'compatibility re-export (folder-layout slice)',
   ),
   'lib/domain/models/monster_codex_data.dart': AllowlistEntry(
-    kinds: {'models -> services'},
+    kinds: {'domain -> services'},
     reason: 'baseline DPR calculation method on Monster domain model and UI data',
   ),
   'lib/domain/models/party/party_room_lobby.dart': AllowlistEntry(
-    kinds: {'models -> infrastructure'},
+    kinds: {'domain -> infrastructure'},
     reason: 'compatibility re-export (folder-layout slice)',
   ),
   'lib/domain/models/party/party_session_state.dart': AllowlistEntry(
-    kinds: {'models -> infrastructure'},
+    kinds: {'domain -> infrastructure'},
     reason: 'compatibility re-export (folder-layout slice)',
   ),
   'lib/services/haptic_service.dart': AllowlistEntry(
-    kinds: {'services -> providers'},
+    kinds: {'services -> presentation'},
     reason: 'services reads UI state (later)',
   ),
   'lib/services/persistence/app_backup_service.dart': AllowlistEntry(
-    kinds: {'services -> providers'},
+    kinds: {'services -> presentation'},
     reason: 'services reads UI state (later)',
   ),
   'lib/domain/utils/pwa_helper_web.dart': AllowlistEntry(
-    kinds: {'utils -> services'},
+    kinds: {'domain -> services'},
     reason: 'web PWA helper logs non-fatal error via LoggingService (later locator/folder slice)',
   ),
 };
@@ -589,19 +589,19 @@ List<String> checkDocLayerTable(
 void main() {
   group('Layer Import Table Controls', () {
     test('In-memory controls verify edge rules, Flutter rules, conditional imports, staleness, and doc table sync', () {
-      // 1. lib/models/x.dart importing ../screens/y.dart -> models -> screens
+      // 1. lib/domain/models/x.dart importing ../../screens/y.dart -> domain -> screens
       final v1 = evaluateFileLayerImports(
         'lib/domain/models/x.dart',
-        "import '../screens/y.dart';\n",
+        "import '../../screens/y.dart';\n",
       );
-      expect(v1.map((v) => v.formatted), equals(['lib/domain/models/x.dart:1: models -> screens']));
+      expect(v1.map((v) => v.formatted), equals(['lib/domain/models/x.dart:1: domain -> screens']));
 
-      // 2. lib/models/x.dart importing package:.../widgets/z.dart -> models -> widgets
+      // 2. lib/domain/models/x.dart importing package:.../presentation/widgets/z.dart -> domain -> presentation
       final v2 = evaluateFileLayerImports(
         'lib/domain/models/x.dart',
-        "import 'package:dangerously_nerdy_5e_toolkit/widgets/z.dart';\n",
+        "import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/z.dart';\n",
       );
-      expect(v2.map((v) => v.formatted), equals(['lib/domain/models/x.dart:1: models -> widgets']));
+      expect(v2.map((v) => v.formatted), equals(['lib/domain/models/x.dart:1: domain -> presentation']));
 
       // 3. lib/models/x.dart importing package:flutter/foundation.dart -> flutter
       final v3 = evaluateFileLayerImports(
@@ -646,14 +646,14 @@ void main() {
       // 4. Conditional import whose second branch reaches screens -> flagged
       final v4 = evaluateFileLayerImports(
         'lib/domain/models/x.dart',
-        "import 'a_stub.dart' if (dart.library.html) '../screens/web_screen.dart';\n",
+        "import 'a_stub.dart' if (dart.library.html) '../../presentation/screens/web_screen.dart';\n",
       );
-      expect(v4.map((v) => v.formatted), equals(['lib/domain/models/x.dart:1: models -> screens']));
+      expect(v4.map((v) => v.formatted), equals(['lib/domain/models/x.dart:1: domain -> presentation']));
 
-      // 5. lib/screens/a.dart importing ../models/b.dart -> not flagged
+      // 5. lib/presentation/screens/a.dart importing ../../domain/models/b.dart -> not flagged
       final v5 = evaluateFileLayerImports(
         'lib/presentation/screens/a.dart',
-        "import '../models/b.dart';\n",
+        "import '../../domain/models/b.dart';\n",
       );
       expect(v5, isEmpty);
 
@@ -769,8 +769,8 @@ void main() {
       expect(problems, isEmpty);
     });
 
-    test('lib/models has zero Flutter imports with zero allowlist', () {
-      final modelsDir = Directory('lib/models');
+    test('lib/domain/models has zero Flutter imports with zero allowlist', () {
+      final modelsDir = Directory('lib/domain/models');
       expect(modelsDir.existsSync(), isTrue, reason: 'lib/models directory must exist');
 
       final dartFiles = modelsDir
@@ -780,7 +780,7 @@ void main() {
           .toList()
         ..sort((a, b) => a.path.compareTo(b.path));
 
-      expect(dartFiles, isNotEmpty, reason: 'No .dart files found under lib/models');
+      expect(dartFiles, isNotEmpty, reason: 'No .dart files found under lib/domain/models');
 
       final flutterImports = <String>[];
       for (final file in dartFiles) {
