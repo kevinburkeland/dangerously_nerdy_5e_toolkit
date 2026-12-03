@@ -9,7 +9,7 @@ import 'package:vtt_engine_core/models/room_roll.dart';
 import '../../domain/utils/crypto_utils.dart';
 import '../dtos/campaign_profile_dto.dart';
 import '../dtos/crdt/crdt_or_set_dto.dart';
-import '../../services/logging_service.dart';
+import '../services/logging_service.dart';
 
 export 'package:vtt_engine_core/ports/i_room_sync_payload_port.dart';
 

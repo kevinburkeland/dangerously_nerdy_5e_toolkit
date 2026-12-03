@@ -7,7 +7,7 @@ import '../../../domain/models/dm_screen_data.dart' show DmRulesEdition;
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart' show RulesetVersion;
 import '../../../domain/models/domain/homebrew_extended_entities.dart' show FeatureOption;
 import '../../providers/character_sheet_controller.dart';
-import '../../../services/haptic_service.dart';
+import '../../../infrastructure/services/haptic_service.dart';
 import '../../widgets/character_sheet/add_feat_dialog.dart';
 import '../../widgets/common/formatted_markdown_text.dart';
 import '../../widgets/glyphs/dnd_glyph.dart';

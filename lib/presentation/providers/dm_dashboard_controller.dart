@@ -17,7 +17,7 @@ import '../../infrastructure/dtos/character_telemetry_dto.dart';
 import '../../infrastructure/resolvers/character_telemetry_resolver.dart';
 import '../../application/services/room_connection_telemetry.dart';
 import '../../application/services/room_sync_orchestrator.dart';
-import '../../services/logging_service.dart';
+import '../../infrastructure/services/logging_service.dart';
 import '../../infrastructure/party/party_room_service.dart';
 
 /// State management controller for DM Dashboard.

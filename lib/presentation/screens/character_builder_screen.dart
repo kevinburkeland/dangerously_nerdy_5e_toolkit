@@ -5,7 +5,7 @@ import '../../domain/models/dm_screen_data.dart' show DmRulesEdition;
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../providers/character_sheet_controller.dart';
 import '../providers/settings_provider.dart';
-import '../../services/haptic_service.dart';
+import '../../infrastructure/services/haptic_service.dart';
 import '../../infrastructure/persistence/character_persistence_service.dart';
 import '../../infrastructure/persistence/homebrew_persistence_service.dart';
 import '../../application/repository/layered_priority_repository.dart';

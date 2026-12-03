@@ -6,7 +6,7 @@ import '../../../domain/models/party/party_loot_item.dart';
 import 'package:vtt_engine_core/models/party_purse.dart';
 import '../../../domain/models/tables/rollable_table.dart';
 import '../../providers/settings_provider.dart';
-import '../../../services/haptic_service.dart';
+import '../../../infrastructure/services/haptic_service.dart';
 import '../../../infrastructure/party/campaign_registry_service.dart';
 import '../../../infrastructure/party/party_room_service.dart';
 import '../../../application/rules/treasure_generator_engine.dart';

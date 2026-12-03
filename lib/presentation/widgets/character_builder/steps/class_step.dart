@@ -5,7 +5,7 @@ import '../../../../domain/models/characters/srd_classes_library.dart';
 import '../../../../domain/models/characters/srd_proficiencies_library.dart';
 import '../../../../domain/models/characters/srd_species_library.dart';
 import '../../../../domain/models/domain/homebrew_extended_entities.dart';
-import '../../../../services/haptic_service.dart';
+import '../../../../infrastructure/services/haptic_service.dart';
 import '../../glyphs/dnd_glyph.dart';
 import 'builder_step_order.dart';
 

@@ -1,4 +1,4 @@
-import '../application/ports/log_sink.dart';
+import '../../application/ports/log_sink.dart';
 
 /// Pure Dart logging and crash-reporting facade.
 ///

@@ -5,7 +5,7 @@ import 'package:vtt_engine_core/models/campaign_profile.dart';
 import 'package:vtt_engine_core/models/party_purse.dart';
 import '../../infrastructure/dtos/character_telemetry_dto.dart';
 import 'package:vtt_engine_core/models/party_event.dart';
-import '../../services/logging_service.dart';
+import '../services/logging_service.dart';
 
 /// Legacy Firestore ledger migration into the single-owner CRDT [CampaignProfile].
 ///

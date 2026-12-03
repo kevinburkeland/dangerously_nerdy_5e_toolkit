@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../../../../domain/models/domain/homebrew_extended_entities.dart';
-import '../../../../services/haptic_service.dart';
+import '../../../../infrastructure/services/haptic_service.dart';
 import '../../common/formatted_markdown_text.dart';
 
 class BuilderSubclassStep extends StatelessWidget {

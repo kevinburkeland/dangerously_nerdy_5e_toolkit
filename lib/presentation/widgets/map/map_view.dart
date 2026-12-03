@@ -15,7 +15,7 @@ import '../../../application/map/map_token_mover.dart';
 import '../../../application/map/map_token_rules.dart';
 import '../../../application/map/map_token_service.dart';
 import '../../../infrastructure/di/injection_container.dart';
-import '../../../services/logging_service.dart';
+import '../../../infrastructure/services/logging_service.dart';
 import 'map_grid_controls.dart';
 import 'map_grid_overlay.dart';
 import 'map_token_layer.dart';

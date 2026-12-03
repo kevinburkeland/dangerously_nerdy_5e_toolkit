@@ -9,7 +9,7 @@ import 'package:vtt_engine_core/models/session_graph_models.dart';
 import 'package:vtt_engine_core/ports/i_campaign_repository.dart';
 
 import '../../domain/models/dm_screen_data.dart';
-import '../../services/logging_service.dart';
+import '../services/logging_service.dart';
 import '../../domain/models/party/campaign_membership.dart';
 import '../party/campaign_registry_service.dart';
 import '../persistence/app_database_service.dart';

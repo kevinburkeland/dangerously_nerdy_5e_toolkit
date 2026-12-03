@@ -8,7 +8,7 @@ import 'package:vtt_engine_core/homebrew/value_objects/github_repo_source.dart';
 import 'package:vtt_engine_core/homebrew/value_objects/ruleset_version.dart';
 import '../../../infrastructure/adapters/remote/github_ingestor_adapter.dart';
 import '../../../infrastructure/di/injection_container.dart';
-import '../../../services/haptic_service.dart';
+import '../../../infrastructure/services/haptic_service.dart';
 import '../../../infrastructure/persistence/homebrew_persistence_service.dart';
 import 'package:vtt_engine_core/crdt/stateful_hlc_clock.dart';
 

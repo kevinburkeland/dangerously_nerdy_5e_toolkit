@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
-import '../../../../services/haptic_service.dart';
+import '../../../../infrastructure/services/haptic_service.dart';
 import '../level_up_wizard_dialog.dart';
 
 class CharacterLevelUpTab extends StatelessWidget {

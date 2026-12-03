@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/providers/character_sheet_controller.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/dice_room_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/services/dice_room_service.dart';
 import 'package:vtt_engine_core/crdt/replica_id.dart';
 import 'package:vtt_engine_core/ports/i_character_repository.dart';
 

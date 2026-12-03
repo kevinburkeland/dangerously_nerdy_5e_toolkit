@@ -6,7 +6,7 @@ import '../../domain/models/party/campaign_membership.dart';
 import '../../domain/models/spellbook_data.dart';
 import '../providers/settings_provider.dart';
 import '../../domain/models/srd_summons/srd_summons_library.dart';
-import '../../services/haptic_service.dart';
+import '../../infrastructure/services/haptic_service.dart';
 import '../../infrastructure/party/campaign_registry_service.dart';
 import '../../infrastructure/party/party_room_service.dart';
 import '../../infrastructure/persistence/campaign_profile_service.dart';

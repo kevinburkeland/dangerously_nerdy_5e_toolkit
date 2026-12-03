@@ -5,7 +5,7 @@ import '../../domain/models/dm_screen_data.dart';
 import '../../domain/models/glyph_gallery_data.dart';
 import '../../domain/models/srd_summons/srd_summons_library.dart';
 import '../providers/settings_provider.dart';
-import '../../services/haptic_service.dart';
+import '../../infrastructure/services/haptic_service.dart';
 import '../widgets/dm_reference/rules_edition_toggle.dart';
 import '../widgets/glyphs/glyph_tokens.dart';
 import '../widgets/glyphs/dnd_glyph.dart';

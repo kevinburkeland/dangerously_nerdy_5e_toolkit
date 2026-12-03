@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../domain/models/spellbook_data.dart';
 import '../../visual/visual_ui.dart';
-import '../../../services/haptic_service.dart';
+import '../../../infrastructure/services/haptic_service.dart';
 
 import '../common/filter_bottom_sheet_frame.dart';
 

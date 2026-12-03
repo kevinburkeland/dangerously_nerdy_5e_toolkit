@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../domain/models/dm_screen_data.dart';
-import '../../../services/haptic_service.dart';
+import '../../../infrastructure/services/haptic_service.dart';
 import '../../theme/app_theme.dart';
 import '../common/diff_highlight_banner.dart';
 import '../common/formatted_markdown_text.dart';

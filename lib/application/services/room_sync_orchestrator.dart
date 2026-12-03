@@ -17,7 +17,7 @@ import 'package:vtt_engine_core/crdt/replica_id.dart';
 import 'package:vtt_engine_core/crdt/stateful_hlc_clock.dart';
 import 'package:vtt_engine_core/models/aggregate_hlc_extractor.dart';
 import '../ports/remote_roll_ingestor.dart';
-import '../../services/logging_service.dart';
+import '../../infrastructure/services/logging_service.dart';
 
 /// Application service orchestrating bidirectional synchronization between
 /// the cascading P2P network transport mesh and local IndexedDB/Hive persistence.

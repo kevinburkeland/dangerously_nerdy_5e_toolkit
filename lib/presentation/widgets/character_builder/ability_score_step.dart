@@ -2,8 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../../../domain/models/domain/homebrew_extended_entities.dart';
 import '../../providers/character_builder_controller.dart';
-import '../../../services/a11y_service.dart';
-import '../../../services/haptic_service.dart';
+import '../../../infrastructure/services/a11y_service.dart';
+import '../../../infrastructure/services/haptic_service.dart';
 
 /// Step 5: Ability Score Allocation widget supporting Consumable Resource Pools,
 /// standard array, point buy, rolled stats, and manual entry with 100% accessible touch targets.

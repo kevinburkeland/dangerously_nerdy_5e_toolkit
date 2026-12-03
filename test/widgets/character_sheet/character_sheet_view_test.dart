@@ -4,7 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/providers/character_sheet_controller.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/character_sheet_view.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/app_services.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/services/app_services.dart';
 import 'package:vtt_engine_core/crdt/replica_id.dart';
 import '../../test_doubles/hive_test_harness.dart';
 

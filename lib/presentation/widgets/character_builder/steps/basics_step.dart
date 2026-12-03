@@ -2,7 +2,7 @@ import 'dart:math' as math;
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../../../../domain/models/dm_screen_data.dart' show DmRulesEdition;
 import 'package:material_ui/material_ui.dart';
-import '../../../../services/haptic_service.dart';
+import '../../../../infrastructure/services/haptic_service.dart';
 import 'builder_step_order.dart';
 
 class BuilderBasicsStep extends StatelessWidget {

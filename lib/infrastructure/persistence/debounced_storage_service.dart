@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
-import '../../services/logging_service.dart';
+import '../services/logging_service.dart';
 
 typedef AsyncWriteTask = Future<void> Function();
 

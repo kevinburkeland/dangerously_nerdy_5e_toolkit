@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 
-import '../../services/haptic_service.dart';
+import '../../infrastructure/services/haptic_service.dart';
 
 /// A pure Flutter, vector-rendered tech + fantasy d20 logo.
 /// 100% Vector geometry (no external font dependencies), ensuring pixel-perfect

@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
-import '../../../services/logging_service.dart';
+import '../../services/logging_service.dart';
 import '../../../domain/opaque_id.dart';
 import 'signaling_message.dart';
 

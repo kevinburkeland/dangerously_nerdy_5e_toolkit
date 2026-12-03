@@ -6,7 +6,7 @@ import 'package:dangerously_nerdy_5e_toolkit/domain/models/dm_screen_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/domain/session_graph_models.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/dm_dashboard_screen.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/dm_reference/rules_edition_toggle.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/app_services.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/services/app_services.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/persistence/campaign_profile_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';

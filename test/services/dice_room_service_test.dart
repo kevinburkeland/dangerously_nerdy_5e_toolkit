@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vtt_engine_core/models/room_roll.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/dice_room_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/services/dice_room_service.dart';
 import '../test_doubles/service_test_configurator.dart';
 
 void main() {

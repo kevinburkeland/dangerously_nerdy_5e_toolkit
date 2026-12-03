@@ -1,5 +1,5 @@
 import 'dart:js_interop';
-import '../../services/logging_service.dart';
+import '../../infrastructure/services/logging_service.dart';
 
 @JS('triggerPwaInstall')
 external void _triggerPwaInstall();

@@ -7,7 +7,7 @@ import 'package:vtt_engine_core/storage/models/storage_telemetry_report.dart';
 import 'package:vtt_engine_core/storage/ports/i_campaign_snapshot_serializer_port.dart';
 import 'package:vtt_engine_core/storage/ports/i_physical_snapshot_port.dart';
 import 'package:vtt_engine_core/storage/ports/i_storage_durability_port.dart';
-import '../../services/logging_service.dart';
+import '../../infrastructure/services/logging_service.dart';
 
 /// Application coordinator governing browser storage persistence negotiation,
 /// ambient telemetry reporting, and tamper-evident cold storage backups.

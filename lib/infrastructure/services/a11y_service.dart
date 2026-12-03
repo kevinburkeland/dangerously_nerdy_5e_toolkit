@@ -1,6 +1,6 @@
 import 'package:flutter/rendering.dart';
-import '../domain/models/dice_roll.dart';
-import '../domain/models/spell_session.dart';
+import '../../domain/models/dice_roll.dart';
+import '../../domain/models/spell_session.dart';
 
 /// Centralized accessibility announcement and assistive technology support service
 class A11yService {

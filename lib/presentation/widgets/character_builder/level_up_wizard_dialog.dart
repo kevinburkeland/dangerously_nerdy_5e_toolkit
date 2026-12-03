@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 import 'package:material_ui/material_ui.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
-import '../../../services/haptic_service.dart';
+import '../../../infrastructure/services/haptic_service.dart';
 import '../../theme/app_theme.dart';
 import 'level_up/level_up_asi_feat_step.dart';
 import 'level_up/level_up_class_step.dart';

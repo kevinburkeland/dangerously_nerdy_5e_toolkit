@@ -18,7 +18,7 @@ import '../../acl/compendium_monster_parser.dart';
 import '../../acl/compendium_race_parser.dart';
 import '../../acl/compendium_spell_parser.dart';
 import '../../acl/srd_equivalence_index.dart';
-import '../../../services/logging_service.dart';
+import '../../services/logging_service.dart';
 import '../app_database_service.dart';
 import '../character_persistence_service.dart';
 import 'homebrew_raw_payload_store.dart';

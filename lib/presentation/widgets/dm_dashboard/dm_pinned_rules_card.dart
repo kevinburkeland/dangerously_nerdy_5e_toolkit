@@ -4,7 +4,7 @@ import 'package:vtt_engine_core/models/campaign_profile.dart';
 import '../../../domain/models/dm_screen_data.dart';
 import '../../providers/dm_dashboard_controller.dart';
 import '../../screens/rules_compendium_screen.dart';
-import '../../../services/haptic_service.dart';
+import '../../../infrastructure/services/haptic_service.dart';
 import '../dm_reference/dm_interactive_tools.dart';
 import '../dm_reference/dm_rule_card.dart';
 

@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import '../../../services/haptic_service.dart';
+import '../../../infrastructure/services/haptic_service.dart';
 
 /// Reusable amber '2024 Diff' chip badge used across cards to indicate revised 5.2 mechanics.
 class EditionDiffBadge extends StatelessWidget {

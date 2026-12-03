@@ -3,7 +3,7 @@ import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart' show EntityType;
 
-import '../../../services/logging_service.dart';
+import '../../services/logging_service.dart';
 import '../app_database_service.dart';
 
 /// Shared storage keys, string-list persistence, slug index cache, and raw JSON

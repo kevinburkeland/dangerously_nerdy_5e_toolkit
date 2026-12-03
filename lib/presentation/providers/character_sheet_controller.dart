@@ -11,7 +11,7 @@ import '../../domain/models/party/campaign_membership.dart';
 import 'package:vtt_engine_core/models/party_purse.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import 'package:vtt_engine_core/models/room_roll.dart';
-import '../../services/dice_room_service.dart';
+import '../../infrastructure/services/dice_room_service.dart';
 import '../../infrastructure/party/campaign_registry_service.dart';
 import '../../infrastructure/party/party_room_service.dart';
 import 'package:vtt_engine_core/ports/i_character_repository.dart';
@@ -23,7 +23,7 @@ import '../../application/repository/reference_resolver.dart';
 import '../../application/rules/character_homebrew_validator.dart';
 import '../../application/rules/character_reparse_engine.dart';
 import '../../application/rules/inventory_transaction_service.dart';
-import '../../services/logging_service.dart';
+import '../../infrastructure/services/logging_service.dart';
 /// State controller for managing an active Character sheet, handling live stat recalculation,
 /// resource management, equipment/attunement toggles, condition management, and debounced persistence.
 class CharacterSheetController extends ChangeNotifier {

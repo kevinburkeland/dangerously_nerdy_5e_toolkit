@@ -10,7 +10,7 @@ import '../../../../domain/models/domain/homebrew_extended_entities.dart';
 import '../../../providers/character_builder_controller.dart';
 import '../../../providers/settings_provider.dart';
 import '../../../../infrastructure/mappers/character_creation_request_mapper.dart';
-import '../../../../services/haptic_service.dart';
+import '../../../../infrastructure/services/haptic_service.dart';
 import '../ability_score_step.dart';
 import '../background_step.dart';
 import '../steps/basics_step.dart';

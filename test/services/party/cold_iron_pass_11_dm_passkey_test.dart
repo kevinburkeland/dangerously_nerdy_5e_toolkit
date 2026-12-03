@@ -13,7 +13,7 @@ import 'package:dangerously_nerdy_5e_toolkit/domain/models/party/campaign_member
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/party/party_session_state.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/party/campaign_registry_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/party/party_room_service.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/dice_room_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/services/dice_room_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/party/campaign_dialogs.dart';
 
 import '../../test_doubles/fake_room_document_port.dart';

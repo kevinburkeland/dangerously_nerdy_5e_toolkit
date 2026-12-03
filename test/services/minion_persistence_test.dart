@@ -3,7 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/animated_object.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/spell_session.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/srd_summons/srd_summons_library.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/minion_session_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/services/minion_session_service.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

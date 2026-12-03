@@ -2,7 +2,7 @@ import 'package:meta/meta.dart';
 import 'package:vtt_engine_core/crdt/crdt_lww_register.dart';
 import 'package:vtt_engine_core/crdt/crdt_or_set.dart';
 import 'package:vtt_engine_core/crdt/hybrid_logical_clock.dart';
-import '../../../services/logging_service.dart';
+import '../../services/logging_service.dart';
 import 'crdt_lww_register_dto.dart';
 import 'hybrid_logical_clock_dto.dart';
 

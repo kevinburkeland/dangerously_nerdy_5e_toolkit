@@ -5,7 +5,7 @@ import '../../../../domain/models/characters/srd_feats_library.dart';
 import '../../../visual/visual_ui.dart';
 import '../../../../domain/models/characters/srd_species_library.dart';
 import '../../../../domain/models/domain/homebrew_extended_entities.dart';
-import '../../../../services/haptic_service.dart';
+import '../../../../infrastructure/services/haptic_service.dart';
 import '../../common/formatted_markdown_text.dart';
 import '../../glyphs/dnd_glyph.dart';
 

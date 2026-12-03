@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../domain/models/characters/subclass_spells_library.dart';
 import '../../../../domain/models/dm_screen_data.dart';
 import '../../../../domain/models/spellbook_data.dart';
-import '../../../../services/haptic_service.dart';
+import '../../../../infrastructure/services/haptic_service.dart';
 import '../../../theme/app_theme.dart';
 import '../../glyphs/dnd_glyph.dart';
 import '../../spellbook/spell_comparison_dialog.dart';

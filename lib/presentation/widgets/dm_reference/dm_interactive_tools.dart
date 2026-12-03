@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import '../../../services/a11y_service.dart';
-import '../../../services/haptic_service.dart';
+import '../../../infrastructure/services/a11y_service.dart';
+import '../../../infrastructure/services/haptic_service.dart';
 import '../../../domain/utils/secure_random.dart';
 
 /// Interactive tool widget for calculating Concentration Saving Throw DCs & rolling tests.

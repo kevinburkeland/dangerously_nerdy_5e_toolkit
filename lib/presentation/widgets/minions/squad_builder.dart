@@ -4,7 +4,7 @@ import '../../../domain/models/monster_codex_data.dart';
 import '../../../domain/models/spell_session.dart';
 import '../../../domain/models/srd_summons/srd_summons_library.dart';
 import '../../visual/minion_stat_block_ui.dart';
-import '../../../services/a11y_service.dart';
+import '../../../infrastructure/services/a11y_service.dart';
 import '../../theme/app_theme.dart';
 import '../dialogs/creature_stat_block_dialog.dart';
 import '../glyphs/dnd_glyph.dart';

@@ -8,7 +8,7 @@ import 'package:dangerously_nerdy_5e_toolkit/application/blob/blob_store_port.da
 import 'package:dangerously_nerdy_5e_toolkit/application/services/room_connection_telemetry.dart';
 import 'package:dangerously_nerdy_5e_toolkit/application/services/room_session_starter.dart';
 import 'package:dangerously_nerdy_5e_toolkit/application/services/room_sync_orchestrator.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/dice_room_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/services/dice_room_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/party/campaign_registry_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/persistence/campaign_profile_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/persistence/dm_backup_service.dart';

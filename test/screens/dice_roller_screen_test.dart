@@ -14,7 +14,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vtt_engine_core/models/room_roll.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/dice_roller_screen.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/dice_room_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/services/dice_room_service.dart';
 import '../test_doubles/fake_room_document_port.dart';
 import '../test_doubles/service_test_configurator.dart';
 

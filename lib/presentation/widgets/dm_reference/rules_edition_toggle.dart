@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../domain/models/dm_screen_data.dart';
-import '../../../services/a11y_service.dart';
-import '../../../services/haptic_service.dart';
+import '../../../infrastructure/services/a11y_service.dart';
+import '../../../infrastructure/services/haptic_service.dart';
 
 /// A theme-reactive, accessible toggle widget for switching between
 /// 2014 5e RAW rules and 2024 Revised rules.

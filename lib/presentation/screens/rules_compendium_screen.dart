@@ -2,8 +2,8 @@ import 'package:dangerously_nerdy_5e_toolkit/presentation/theme/domain_ui_extens
 import 'package:material_ui/material_ui.dart';
 import '../../domain/models/dm_screen_data.dart';
 import '../providers/settings_provider.dart';
-import '../../services/a11y_service.dart';
-import '../../services/haptic_service.dart';
+import '../../infrastructure/services/a11y_service.dart';
+import '../../infrastructure/services/haptic_service.dart';
 import '../../domain/utils/secure_random.dart';
 import '../widgets/common/empty_state_card.dart';
 import '../widgets/common/responsive_card_grid.dart';

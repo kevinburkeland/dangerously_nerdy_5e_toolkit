@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../domain/models/dm_screen_data.dart';
 import '../../../domain/models/dpr/dpr_models.dart';
-import '../../../services/haptic_service.dart';
+import '../../../infrastructure/services/haptic_service.dart';
 import '../../../domain/opaque_id.dart';
 import '../common/numeric_stepper.dart';
 import 'dpr_attack_editor_card.dart';

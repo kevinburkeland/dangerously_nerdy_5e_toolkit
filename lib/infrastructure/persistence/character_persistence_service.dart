@@ -3,7 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vtt_engine_core/ports/i_character_repository.dart';
 import '../../domain/models/characters/srd_equipment_library.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
-import '../../services/logging_service.dart';
+import '../services/logging_service.dart';
 import '../../application/rules/character_homebrew_validator.dart';
 import '../../application/rules/character_reparse_engine.dart';
 import 'app_database_service.dart';

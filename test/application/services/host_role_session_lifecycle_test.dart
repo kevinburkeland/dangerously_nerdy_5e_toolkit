@@ -22,7 +22,7 @@ import 'package:dangerously_nerdy_5e_toolkit/infrastructure/mappers/room_sync_pa
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/party/campaign_membership.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/party/party_session_state.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/party_room_screen.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/dice_room_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/services/dice_room_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/party/campaign_registry_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/party/party_room_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/room_banner_widget.dart';

@@ -1,7 +1,7 @@
 import 'dart:math';
 import 'package:material_ui/material_ui.dart';
 import '../../providers/settings_provider.dart';
-import '../../../services/haptic_service.dart';
+import '../../../infrastructure/services/haptic_service.dart';
 
 enum CritEffectType { critSuccess, critFumble, spellBurst }
 

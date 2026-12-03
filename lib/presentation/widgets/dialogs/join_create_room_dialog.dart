@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import '../../../domain/models/party/campaign_membership.dart';
-import '../../../services/dice_room_service.dart';
+import '../../../infrastructure/services/dice_room_service.dart';
 
 class JoinCreateRoomDialog extends StatefulWidget {
   final List<CampaignMembership> campaigns;

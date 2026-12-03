@@ -3,7 +3,7 @@ import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../../../../domain/models/characters/srd_classes_library.dart';
 import '../../../../domain/models/characters/srd_equipment_library.dart';
 import '../../../visual/visual_ui.dart';
-import '../../../../services/haptic_service.dart';
+import '../../../../infrastructure/services/haptic_service.dart';
 
 class BuilderEquipmentStep extends StatelessWidget {
   final String? selectedClass;

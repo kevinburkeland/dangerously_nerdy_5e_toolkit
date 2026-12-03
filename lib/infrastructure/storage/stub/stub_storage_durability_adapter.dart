@@ -3,7 +3,7 @@ import 'package:vtt_engine_core/storage/models/engine_profile.dart';
 import 'package:vtt_engine_core/storage/models/storage_telemetry_report.dart';
 import 'package:vtt_engine_core/storage/ports/i_storage_durability_port.dart';
 
-import '../../../services/logging_service.dart';
+import '../../services/logging_service.dart';
 
 /// Non-web fallback adapter for storage durability inspection and persistence.
 class StorageDurabilityAdapter implements IStorageDurabilityPort {

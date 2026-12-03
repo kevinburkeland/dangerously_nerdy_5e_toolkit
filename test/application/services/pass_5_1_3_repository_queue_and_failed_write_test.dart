@@ -18,7 +18,7 @@ import 'package:dangerously_nerdy_5e_toolkit/infrastructure/persistence/dm_backu
 import 'package:dangerously_nerdy_5e_toolkit/application/services/clock_sync_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/di/injection_container.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/mappers/room_sync_payload_mapper.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/app_services.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/services/app_services.dart';
 import 'room_sync_orchestrator_test.dart' as h;
 
 CampaignProfile _buildProfile(String id, ReplicaId replicaId, {int gp = 0, String name = ''}) {

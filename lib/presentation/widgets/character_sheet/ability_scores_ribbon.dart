@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../../providers/character_sheet_controller.dart';
 import '../../theme/app_theme.dart';
-import '../../../services/haptic_service.dart';
+import '../../../infrastructure/services/haptic_service.dart';
 import 'modify_ability_scores_dialog.dart';
 
 /// Horizontal ribbon / responsive grid displaying the 6 core ability scores,

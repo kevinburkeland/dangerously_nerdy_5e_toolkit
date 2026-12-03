@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../../domain/models/domain/homebrew_extended_entities.dart';
 import '../../domain/models/domain/homebrew_other_category.dart';
-import '../../services/haptic_service.dart';
+import '../../infrastructure/services/haptic_service.dart';
 import '../../infrastructure/persistence/homebrew_persistence_service.dart';
 import '../widgets/homebrew/equipment_builder_dialog.dart';
 import '../widgets/homebrew/homebrew_bulk_deleter_dialog.dart';

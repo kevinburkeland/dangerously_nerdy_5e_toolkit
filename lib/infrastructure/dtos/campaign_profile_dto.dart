@@ -13,7 +13,7 @@ import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../../domain/models/domain/session_graph_models.dart';
 import 'package:vtt_engine_core/models/party_event.dart';
 import 'package:vtt_engine_core/models/party_purse.dart';
-import '../../services/logging_service.dart';
+import '../services/logging_service.dart';
 import 'character_dto.dart';
 import 'crdt/crdt_lww_register_dto.dart';
 import 'campaign_edition_codec.dart';

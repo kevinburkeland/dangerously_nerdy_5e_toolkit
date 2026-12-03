@@ -11,8 +11,8 @@ import 'domain/models/app_settings.dart' hide ThemeMode;
 import 'presentation/visual/visual_ui.dart';
 import 'presentation/providers/settings_provider.dart';
 import 'presentation/screens/landing_screen.dart';
-import 'services/app_services.dart';
-import 'services/logging_service.dart';
+import 'infrastructure/services/app_services.dart';
+import 'infrastructure/services/logging_service.dart';
 import 'infrastructure/party/campaign_registry_service.dart';
 import 'infrastructure/persistence/app_database_service.dart';
 import 'infrastructure/persistence/character_persistence_service.dart';
@@ -25,7 +25,7 @@ import 'package:vtt_engine_core/ports/i_campaign_repository.dart';
 import 'package:vtt_engine_core/storage/models/engine_profile.dart';
 import 'infrastructure/storage/storage_durability_adapter.dart';
 import 'infrastructure/repositories/campaign_storage_migration.dart';
-import 'services/dice_room_service.dart';
+import 'infrastructure/services/dice_room_service.dart';
 import 'presentation/theme/app_theme.dart';
 
 /// Runs the startup campaign storage migration using the collaborators registered in [sl]

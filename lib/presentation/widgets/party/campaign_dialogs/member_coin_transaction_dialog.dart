@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:vtt_engine_core/models/party_purse.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
-import '../../../../services/haptic_service.dart';
+import '../../../../infrastructure/services/haptic_service.dart';
 import '../../../../infrastructure/party/party_room_service.dart';
 
 class MemberCoinTransactionDialog extends StatefulWidget {

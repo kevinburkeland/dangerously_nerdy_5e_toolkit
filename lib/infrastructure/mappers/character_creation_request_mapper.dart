@@ -1,7 +1,7 @@
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 
 import '../../domain/models/domain/character_draft.dart';
-import '../../services/logging_service.dart';
+import '../services/logging_service.dart';
 
 /// Maps a mutable UI [CharacterDraft] into a validated [CharacterCreationRequest]
 /// for [Dnd5eCharacterFactory].

@@ -4,7 +4,7 @@ import 'package:dangerously_nerdy_5e_toolkit/domain/models/domain/minion_instanc
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/dice_roll.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/spell_session.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/srd_summons/srd_summons_library.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/a11y_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/services/a11y_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/batch_attack/batch_attack_results_card.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/dialogs/creature_stat_block_dialog.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/dice_roller/latest_roll_card.dart';

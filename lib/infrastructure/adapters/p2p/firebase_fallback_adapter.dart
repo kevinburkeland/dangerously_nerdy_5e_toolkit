@@ -2,7 +2,7 @@ import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:vtt_engine_core/ports/i_p2p_transport_port.dart';
-import '../../../services/logging_service.dart';
+import '../../services/logging_service.dart';
 import '../../../domain/utils/crypto_utils.dart';
 import '../../../domain/opaque_id.dart';
 

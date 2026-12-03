@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../domain/models/tables/rollable_table.dart';
 import '../../domain/models/tables/srd_tables_library.dart';
 import '../visual/visual_ui.dart';
-import '../../services/haptic_service.dart';
+import '../../infrastructure/services/haptic_service.dart';
 import '../widgets/room_banner_widget.dart';
 import '../widgets/tables/quick_roller_card.dart';
 import '../widgets/tables/rollable_table_card.dart';

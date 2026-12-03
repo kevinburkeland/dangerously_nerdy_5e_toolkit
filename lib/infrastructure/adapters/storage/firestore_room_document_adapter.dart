@@ -2,7 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
 
 import '../../../application/services/room_document_port.dart';
-import '../../../services/logging_service.dart';
+import '../../services/logging_service.dart';
 import '../../party/party_room_service.dart';
 import '../../../domain/utils/crypto_utils.dart';
 

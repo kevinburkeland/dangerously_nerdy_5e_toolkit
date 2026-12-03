@@ -2,8 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import '../../../domain/models/dm_screen_data.dart';
 import '../../../domain/models/spellbook_data.dart';
 import '../../visual/visual_ui.dart';
-import '../../../services/a11y_service.dart';
-import '../../../services/haptic_service.dart';
+import '../../../infrastructure/services/a11y_service.dart';
+import '../../../infrastructure/services/haptic_service.dart';
 import '../../theme/app_theme.dart';
 import '../glyphs/dnd_glyph.dart';
 

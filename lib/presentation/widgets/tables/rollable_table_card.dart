@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../domain/models/tables/rollable_table.dart';
 import '../../visual/visual_ui.dart';
-import '../../../services/haptic_service.dart';
+import '../../../infrastructure/services/haptic_service.dart';
 
 /// Interactive card component representing a rollable SRD table with dice rolls,
 /// search term highlighting, and landed row highlighting.

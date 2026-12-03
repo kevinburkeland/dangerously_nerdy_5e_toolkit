@@ -3,7 +3,7 @@ import '../../../domain/models/dm_screen_data.dart';
 import '../../../domain/models/monster_codex_data.dart';
 import '../../../domain/models/srd_summons/minion_stat_block.dart';
 import '../../providers/settings_provider.dart';
-import '../../../services/haptic_service.dart';
+import '../../../infrastructure/services/haptic_service.dart';
 import '../common/diff_highlight_banner.dart';
 import '../dm_reference/rules_edition_toggle.dart';
 import '../glyphs/dnd_glyph.dart';

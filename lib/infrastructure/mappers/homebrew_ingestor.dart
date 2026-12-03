@@ -2,7 +2,7 @@ import 'package:vtt_engine_core/homebrew/value_objects/ruleset_version.dart'
     as domain_rules;
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../../domain/models/domain/homebrew_extended_entities.dart';
-import '../../services/logging_service.dart';
+import '../services/logging_service.dart';
 import '../dtos/animated_object_dto.dart';
 import '../dtos/homebrew_entity_dto.dart';
 import '../dtos/spell_dto.dart';

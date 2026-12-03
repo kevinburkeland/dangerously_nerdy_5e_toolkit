@@ -2,7 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/custom_preset.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/dice_roll.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/preset_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/services/preset_service.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

@@ -6,7 +6,7 @@ import 'package:vtt_engine_core/models/party_purse.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../dtos/character_telemetry_dto.dart';
 import '../migration/party_ledger_legacy_import.dart';
-import '../../services/logging_service.dart';
+import '../services/logging_service.dart';
 
 /// Pure functional member-purse and ledger transforms over [CampaignProfile].
 ///

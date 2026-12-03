@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../../../screens/character_sheet_view.dart';
-import '../../../../services/logging_service.dart';
+import '../../../../infrastructure/services/logging_service.dart';
 import '../../../../infrastructure/party/party_room_service.dart';
 import '../../../../infrastructure/persistence/character_persistence_service.dart';
 

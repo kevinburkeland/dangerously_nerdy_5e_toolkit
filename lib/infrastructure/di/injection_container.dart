@@ -11,7 +11,7 @@ import '../../application/services/room_state_reconciliation_service.dart';
 import '../../application/services/room_sync_orchestrator.dart';
 import '../../application/services/room_session_starter.dart';
 import '../../application/storage/storage_durability_coordinator.dart';
-import '../../services/dice_room_service.dart';
+import '../services/dice_room_service.dart';
 import '../persistence/app_database_service.dart';
 import '../persistence/campaign_profile_service.dart';
 import '../persistence/dm_backup_service.dart';

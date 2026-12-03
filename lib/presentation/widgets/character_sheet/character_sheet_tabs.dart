@@ -13,7 +13,7 @@ import '../../screens/party_room_screen.dart';
 import '../../../infrastructure/party/campaign_registry_service.dart';
 import '../../../application/rules/inventory_transaction_service.dart';
 import '../../theme/app_theme.dart';
-import '../../../services/haptic_service.dart';
+import '../../../infrastructure/services/haptic_service.dart';
 import '../party/campaign_dialogs.dart';
 import 'abilities_and_traits_tab.dart';
 import 'interactive_spell_tile.dart';

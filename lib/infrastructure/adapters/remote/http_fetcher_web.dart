@@ -1,7 +1,7 @@
 import 'dart:async';
 import 'dart:js_interop';
 import 'package:web/web.dart' as web;
-import '../../../services/logging_service.dart';
+import '../../services/logging_service.dart';
 import 'http_fetcher.dart';
 
 HttpFetchClient createPlatformClient() => WebHttpFetchClient();

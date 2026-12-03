@@ -5,7 +5,7 @@ import 'package:flutter_webrtc/flutter_webrtc.dart';
 import 'package:vtt_engine_core/ports/i_p2p_transport_port.dart';
 import '../../../application/blob/blob_channel_port.dart';
 import '../../../application/blob/blob_transfer_protocol.dart';
-import '../../../services/logging_service.dart';
+import '../../services/logging_service.dart';
 import 'firebase_signaling_adapter.dart';
 import 'signaling_message.dart';
 

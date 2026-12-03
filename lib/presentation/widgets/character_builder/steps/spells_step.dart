@@ -5,7 +5,7 @@ import '../../../../domain/models/characters/subclass_spells_library.dart';
 import '../../../../domain/models/domain/homebrew_extended_entities.dart';
 import '../../../../domain/models/dm_screen_data.dart' show DmRulesEdition;
 import '../../../../domain/models/spellbook_data.dart';
-import '../../../../services/haptic_service.dart';
+import '../../../../infrastructure/services/haptic_service.dart';
 import '../../glyphs/dnd_glyph.dart';
 import 'builder_step_order.dart';
 

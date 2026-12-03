@@ -8,7 +8,7 @@ import 'package:vtt_engine_core/homebrew/models/homebrew_entity.dart';
 import 'package:vtt_engine_core/homebrew/ports/i_github_ingestor_port.dart';
 import 'package:vtt_engine_core/homebrew/value_objects/github_repo_source.dart';
 import 'package:vtt_engine_core/homebrew/value_objects/ruleset_version.dart';
-import '../../services/logging_service.dart';
+import '../../infrastructure/services/logging_service.dart';
 
 /// Reactive telemetry snapshot emitted during homebrew ingestion.
 @immutable
