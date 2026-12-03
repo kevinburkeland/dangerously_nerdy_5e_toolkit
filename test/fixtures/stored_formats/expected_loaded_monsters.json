@@ -6448,21 +6448,21 @@
         "slug": "hb-minimal-id-name",
         "domainMonster": {
           "actionsMarkdown": "",
-          "alignment": null,
-          "armorClass": null,
+          "alignment": "unaligned",
+          "armorClass": 10,
           "attackMath": [],
-          "challengeRating": null,
+          "challengeRating": "1",
           "customProperties": {},
-          "hitDieFormula": null,
-          "hitPoints": null,
+          "hitDieFormula": "2d8",
+          "hitPoints": 10,
           "id": {
             "ruleset": "homebrew",
             "slug": "hb-minimal-id-name"
           },
           "innateSpells": [],
-          "monsterType": null,
+          "monsterType": "Humanoid",
           "name": "Minimal Shade",
-          "size": null
+          "size": "Medium"
         },
         "codexItem": {
           "id": "hb-minimal-id-name",
@@ -6477,18 +6477,18 @@
           "sourceSpellId": null,
           "sourceCategory": "spell",
           "isHomebrew": true,
-          "challengeRating": null,
+          "challengeRating": 1.0,
           "xp": null,
-          "size": null,
-          "type": null,
-          "alignment": null,
-          "crDisplay": null,
-          "ac": null,
-          "hp": null,
+          "size": "Medium",
+          "type": "Humanoid",
+          "alignment": "unaligned",
+          "crDisplay": "CR 1",
+          "ac": 10,
+          "hp": 10,
           "speed": null,
           "v2014": {
             "editionName": "Minimal Shade",
-            "baselineDpr": null,
+            "baselineDpr": 2.925,
             "matchesName": true,
             "combatProfile": {
               "attackNames": [],
@@ -6513,7 +6513,7 @@
             "dprProfile": {
               "id": "hb-minimal-id-name",
               "name": "Minimal Shade",
-              "description": "CR — — —",
+              "description": "CR CR 1 Medium Humanoid",
               "level": 1,
               "abilityScore": 10,
               "proficiencyBonus": 2,
@@ -6526,14 +6526,14 @@
             "statBlock": {
               "id": "hb-minimal-id-name",
               "name": "Minimal Shade",
-              "sizeDisplay": null,
-              "crDisplay": null,
-              "typeDisplay": null,
-              "alignment": null,
-              "ac": null,
+              "sizeDisplay": "Medium",
+              "crDisplay": "CR 1",
+              "typeDisplay": "Humanoid",
+              "alignment": "unaligned",
+              "ac": 10,
               "armorType": null,
-              "maxHp": null,
-              "hitDice": null,
+              "maxHp": 10,
+              "hitDice": "2d8",
               "speed": null,
               "strScore": null,
               "dexScore": null,
@@ -6561,7 +6561,7 @@
               "hasHover": null,
               "spellSaveDc": null,
               "spellAttackBonus": null,
-              "attackBonus": 2,
+              "attackBonus": 4,
               "damageDiceCount": 1,
               "damageDiceSides": 6,
               "damageBonus": 2,
@@ -6573,14 +6573,14 @@
               "specialTrait": null,
               "presentation": {
                 "accentArgb": 4287323382,
-                "glyphCreatureType": "beast",
+                "glyphCreatureType": "humanoid",
                 "glyphCrTier": 1,
                 "glyphActionRings": [
                   "Instance of 'ActionTraitRing'"
                 ]
               },
               "derived": {
-                "crValue": null,
+                "crValue": 1.0,
                 "strMod": null,
                 "dexMod": null,
                 "conMod": null,
@@ -6592,10 +6592,10 @@
                 "hasLegendaryActions": false
               },
               "displayText": {
-                "subtitleText": "— —, —",
-                "acLine": "—",
-                "hpLine": "—",
-                "challengeLine": "—",
+                "subtitleText": "Medium humanoid, unaligned",
+                "acLine": "10",
+                "hpLine": "10 (2d8)",
+                "challengeLine": "1",
                 "primaryDamageFormula": "1d6+2",
                 "fullDamageFormula": "1d6+2 Slashing"
               }
@@ -6603,7 +6603,7 @@
           },
           "v2024": {
             "editionName": "Minimal Shade",
-            "baselineDpr": null,
+            "baselineDpr": 2.925,
             "matchesName": true,
             "combatProfile": {
               "attackNames": [],
@@ -6628,7 +6628,7 @@
             "dprProfile": {
               "id": "hb-minimal-id-name",
               "name": "Minimal Shade",
-              "description": "CR — — —",
+              "description": "CR CR 1 Medium Humanoid",
               "level": 1,
               "abilityScore": 10,
               "proficiencyBonus": 2,
@@ -6641,14 +6641,14 @@
             "statBlock": {
               "id": "hb-minimal-id-name",
               "name": "Minimal Shade",
-              "sizeDisplay": null,
-              "crDisplay": null,
-              "typeDisplay": null,
-              "alignment": null,
-              "ac": null,
+              "sizeDisplay": "Medium",
+              "crDisplay": "CR 1",
+              "typeDisplay": "Humanoid",
+              "alignment": "unaligned",
+              "ac": 10,
               "armorType": null,
-              "maxHp": null,
-              "hitDice": null,
+              "maxHp": 10,
+              "hitDice": "2d8",
               "speed": null,
               "strScore": null,
               "dexScore": null,
@@ -6676,7 +6676,7 @@
               "hasHover": null,
               "spellSaveDc": null,
               "spellAttackBonus": null,
-              "attackBonus": 2,
+              "attackBonus": 4,
               "damageDiceCount": 1,
               "damageDiceSides": 6,
               "damageBonus": 2,
@@ -6688,14 +6688,14 @@
               "specialTrait": null,
               "presentation": {
                 "accentArgb": 4287323382,
-                "glyphCreatureType": "beast",
+                "glyphCreatureType": "humanoid",
                 "glyphCrTier": 1,
                 "glyphActionRings": [
                   "Instance of 'ActionTraitRing'"
                 ]
               },
               "derived": {
-                "crValue": null,
+                "crValue": 1.0,
                 "strMod": null,
                 "dexMod": null,
                 "conMod": null,
@@ -6707,10 +6707,10 @@
                 "hasLegendaryActions": false
               },
               "displayText": {
-                "subtitleText": "— —, —",
-                "acLine": "—",
-                "hpLine": "—",
-                "challengeLine": "—",
+                "subtitleText": "Medium humanoid, unaligned",
+                "acLine": "10",
+                "hpLine": "10 (2d8)",
+                "challengeLine": "1",
                 "primaryDamageFormula": "1d6+2",
                 "fullDamageFormula": "1d6+2 Slashing"
               }
@@ -6720,14 +6720,14 @@
         "statBlock": {
           "id": "hb-minimal-id-name",
           "name": "Minimal Shade",
-          "sizeDisplay": null,
-          "crDisplay": null,
-          "typeDisplay": null,
-          "alignment": null,
-          "ac": null,
+          "sizeDisplay": "Medium",
+          "crDisplay": "CR 1",
+          "typeDisplay": "Humanoid",
+          "alignment": "unaligned",
+          "ac": 10,
           "armorType": null,
-          "maxHp": null,
-          "hitDice": null,
+          "maxHp": 10,
+          "hitDice": "2d8",
           "speed": null,
           "strScore": null,
           "dexScore": null,
@@ -6755,7 +6755,7 @@
           "hasHover": null,
           "spellSaveDc": null,
           "spellAttackBonus": null,
-          "attackBonus": 2,
+          "attackBonus": 4,
           "damageDiceCount": 1,
           "damageDiceSides": 6,
           "damageBonus": 2,
@@ -6767,14 +6767,14 @@
           "specialTrait": null,
           "presentation": {
             "accentArgb": 4287323382,
-            "glyphCreatureType": "beast",
+            "glyphCreatureType": "humanoid",
             "glyphCrTier": 1,
             "glyphActionRings": [
               "Instance of 'ActionTraitRing'"
             ]
           },
           "derived": {
-            "crValue": null,
+            "crValue": 1.0,
             "strMod": null,
             "dexMod": null,
             "conMod": null,
@@ -6786,10 +6786,10 @@
             "hasLegendaryActions": false
           },
           "displayText": {
-            "subtitleText": "— —, —",
-            "acLine": "—",
-            "hpLine": "—",
-            "challengeLine": "—",
+            "subtitleText": "Medium humanoid, unaligned",
+            "acLine": "10",
+            "hpLine": "10 (2d8)",
+            "challengeLine": "1",
             "primaryDamageFormula": "1d6+2",
             "fullDamageFormula": "1d6+2 Slashing"
           }
@@ -6813,7 +6813,7 @@
           "innateSpells": [],
           "monsterType": "Beast",
           "name": "Sizeless Hound",
-          "size": null
+          "size": "Medium"
         },
         "codexItem": {
           "id": "hb-missing-size",
@@ -6830,7 +6830,7 @@
           "isHomebrew": true,
           "challengeRating": 2.0,
           "xp": null,
-          "size": null,
+          "size": "Medium",
           "type": "Beast",
           "alignment": "neutral",
           "crDisplay": "CR 2",
@@ -6864,7 +6864,7 @@
             "dprProfile": {
               "id": "hb-missing-size",
               "name": "Sizeless Hound",
-              "description": "CR CR 2 — Beast",
+              "description": "CR CR 2 Medium Beast",
               "level": 2,
               "abilityScore": 10,
               "proficiencyBonus": 2,
@@ -6877,7 +6877,7 @@
             "statBlock": {
               "id": "hb-missing-size",
               "name": "Sizeless Hound",
-              "sizeDisplay": null,
+              "sizeDisplay": "Medium",
               "crDisplay": "CR 2",
               "typeDisplay": "Beast",
               "alignment": "neutral",
@@ -6943,7 +6943,7 @@
                 "hasLegendaryActions": false
               },
               "displayText": {
-                "subtitleText": "— beast, neutral",
+                "subtitleText": "Medium beast, neutral",
                 "acLine": "14",
                 "hpLine": "45 (6d10 + 12)",
                 "challengeLine": "2",
@@ -6979,7 +6979,7 @@
             "dprProfile": {
               "id": "hb-missing-size",
               "name": "Sizeless Hound",
-              "description": "CR CR 2 — Beast",
+              "description": "CR CR 2 Medium Beast",
               "level": 2,
               "abilityScore": 10,
               "proficiencyBonus": 2,
@@ -6992,7 +6992,7 @@
             "statBlock": {
               "id": "hb-missing-size",
               "name": "Sizeless Hound",
-              "sizeDisplay": null,
+              "sizeDisplay": "Medium",
               "crDisplay": "CR 2",
               "typeDisplay": "Beast",
               "alignment": "neutral",
@@ -7058,7 +7058,7 @@
                 "hasLegendaryActions": false
               },
               "displayText": {
-                "subtitleText": "— beast, neutral",
+                "subtitleText": "Medium beast, neutral",
                 "acLine": "14",
                 "hpLine": "45 (6d10 + 12)",
                 "challengeLine": "2",
@@ -7071,7 +7071,7 @@
         "statBlock": {
           "id": "hb-missing-size",
           "name": "Sizeless Hound",
-          "sizeDisplay": null,
+          "sizeDisplay": "Medium",
           "crDisplay": "CR 2",
           "typeDisplay": "Beast",
           "alignment": "neutral",
@@ -7137,7 +7137,7 @@
             "hasLegendaryActions": false
           },
           "displayText": {
-            "subtitleText": "— beast, neutral",
+            "subtitleText": "Medium beast, neutral",
             "acLine": "14",
             "hpLine": "45 (6d10 + 12)",
             "challengeLine": "2",
@@ -7162,7 +7162,7 @@
             "slug": "hb-missing-type"
           },
           "innateSpells": [],
-          "monsterType": null,
+          "monsterType": "Humanoid",
           "name": "Typeless Stalker",
           "size": "Large"
         },
@@ -7182,7 +7182,7 @@
           "challengeRating": 2.0,
           "xp": null,
           "size": "Large",
-          "type": null,
+          "type": "Humanoid",
           "alignment": "neutral",
           "crDisplay": "CR 2",
           "ac": 14,
@@ -7215,7 +7215,7 @@
             "dprProfile": {
               "id": "hb-missing-type",
               "name": "Typeless Stalker",
-              "description": "CR CR 2 Large —",
+              "description": "CR CR 2 Large Humanoid",
               "level": 2,
               "abilityScore": 10,
               "proficiencyBonus": 2,
@@ -7230,7 +7230,7 @@
               "name": "Typeless Stalker",
               "sizeDisplay": "Large",
               "crDisplay": "CR 2",
-              "typeDisplay": null,
+              "typeDisplay": "Humanoid",
               "alignment": "neutral",
               "ac": 14,
               "armorType": null,
@@ -7275,7 +7275,7 @@
               "specialTrait": null,
               "presentation": {
                 "accentArgb": 4287323382,
-                "glyphCreatureType": "beast",
+                "glyphCreatureType": "humanoid",
                 "glyphCrTier": 1,
                 "glyphActionRings": [
                   "Instance of 'ActionTraitRing'"
@@ -7294,7 +7294,7 @@
                 "hasLegendaryActions": false
               },
               "displayText": {
-                "subtitleText": "Large —, neutral",
+                "subtitleText": "Large humanoid, neutral",
                 "acLine": "14",
                 "hpLine": "45 (6d10 + 12)",
                 "challengeLine": "2",
@@ -7330,7 +7330,7 @@
             "dprProfile": {
               "id": "hb-missing-type",
               "name": "Typeless Stalker",
-              "description": "CR CR 2 Large —",
+              "description": "CR CR 2 Large Humanoid",
               "level": 2,
               "abilityScore": 10,
               "proficiencyBonus": 2,
@@ -7345,7 +7345,7 @@
               "name": "Typeless Stalker",
               "sizeDisplay": "Large",
               "crDisplay": "CR 2",
-              "typeDisplay": null,
+              "typeDisplay": "Humanoid",
               "alignment": "neutral",
               "ac": 14,
               "armorType": null,
@@ -7390,7 +7390,7 @@
               "specialTrait": null,
               "presentation": {
                 "accentArgb": 4287323382,
-                "glyphCreatureType": "beast",
+                "glyphCreatureType": "humanoid",
                 "glyphCrTier": 1,
                 "glyphActionRings": [
                   "Instance of 'ActionTraitRing'"
@@ -7409,7 +7409,7 @@
                 "hasLegendaryActions": false
               },
               "displayText": {
-                "subtitleText": "Large —, neutral",
+                "subtitleText": "Large humanoid, neutral",
                 "acLine": "14",
                 "hpLine": "45 (6d10 + 12)",
                 "challengeLine": "2",
@@ -7424,7 +7424,7 @@
           "name": "Typeless Stalker",
           "sizeDisplay": "Large",
           "crDisplay": "CR 2",
-          "typeDisplay": null,
+          "typeDisplay": "Humanoid",
           "alignment": "neutral",
           "ac": 14,
           "armorType": null,
@@ -7469,7 +7469,7 @@
           "specialTrait": null,
           "presentation": {
             "accentArgb": 4287323382,
-            "glyphCreatureType": "beast",
+            "glyphCreatureType": "humanoid",
             "glyphCrTier": 1,
             "glyphActionRings": [
               "Instance of 'ActionTraitRing'"
@@ -7488,7 +7488,7 @@
             "hasLegendaryActions": false
           },
           "displayText": {
-            "subtitleText": "Large —, neutral",
+            "subtitleText": "Large humanoid, neutral",
             "acLine": "14",
             "hpLine": "45 (6d10 + 12)",
             "challengeLine": "2",
@@ -7501,7 +7501,7 @@
         "slug": "hb-missing-alignment",
         "domainMonster": {
           "actionsMarkdown": "",
-          "alignment": null,
+          "alignment": "unaligned",
           "armorClass": 14,
           "attackMath": [],
           "challengeRating": "2",
@@ -7534,7 +7534,7 @@
           "xp": null,
           "size": "Large",
           "type": "Beast",
-          "alignment": null,
+          "alignment": "unaligned",
           "crDisplay": "CR 2",
           "ac": 14,
           "hp": 45,
@@ -7582,7 +7582,7 @@
               "sizeDisplay": "Large",
               "crDisplay": "CR 2",
               "typeDisplay": "Beast",
-              "alignment": null,
+              "alignment": "unaligned",
               "ac": 14,
               "armorType": null,
               "maxHp": 45,
@@ -7645,7 +7645,7 @@
                 "hasLegendaryActions": false
               },
               "displayText": {
-                "subtitleText": "Large beast, —",
+                "subtitleText": "Large beast, unaligned",
                 "acLine": "14",
                 "hpLine": "45 (6d10 + 12)",
                 "challengeLine": "2",
@@ -7697,7 +7697,7 @@
               "sizeDisplay": "Large",
               "crDisplay": "CR 2",
               "typeDisplay": "Beast",
-              "alignment": null,
+              "alignment": "unaligned",
               "ac": 14,
               "armorType": null,
               "maxHp": 45,
@@ -7760,7 +7760,7 @@
                 "hasLegendaryActions": false
               },
               "displayText": {
-                "subtitleText": "Large beast, —",
+                "subtitleText": "Large beast, unaligned",
                 "acLine": "14",
                 "hpLine": "45 (6d10 + 12)",
                 "challengeLine": "2",
@@ -7776,7 +7776,7 @@
           "sizeDisplay": "Large",
           "crDisplay": "CR 2",
           "typeDisplay": "Beast",
-          "alignment": null,
+          "alignment": "unaligned",
           "ac": 14,
           "armorType": null,
           "maxHp": 45,
@@ -7839,7 +7839,7 @@
             "hasLegendaryActions": false
           },
           "displayText": {
-            "subtitleText": "Large beast, —",
+            "subtitleText": "Large beast, unaligned",
             "acLine": "14",
             "hpLine": "45 (6d10 + 12)",
             "challengeLine": "2",
@@ -7853,7 +7853,7 @@
         "domainMonster": {
           "actionsMarkdown": "",
           "alignment": "neutral",
-          "armorClass": null,
+          "armorClass": 10,
           "attackMath": [],
           "challengeRating": "2",
           "customProperties": {},
@@ -7887,12 +7887,12 @@
           "type": "Beast",
           "alignment": "neutral",
           "crDisplay": "CR 2",
-          "ac": null,
+          "ac": 10,
           "hp": 45,
           "speed": null,
           "v2014": {
             "editionName": "Unarmored Phantom",
-            "baselineDpr": null,
+            "baselineDpr": 3.2,
             "matchesName": true,
             "combatProfile": {
               "attackNames": [],
@@ -7934,7 +7934,7 @@
               "crDisplay": "CR 2",
               "typeDisplay": "Beast",
               "alignment": "neutral",
-              "ac": null,
+              "ac": 10,
               "armorType": null,
               "maxHp": 45,
               "hitDice": "6d10 + 12",
@@ -7997,7 +7997,7 @@
               },
               "displayText": {
                 "subtitleText": "Large beast, neutral",
-                "acLine": "—",
+                "acLine": "10",
                 "hpLine": "45 (6d10 + 12)",
                 "challengeLine": "2",
                 "primaryDamageFormula": "1d6+2",
@@ -8007,7 +8007,7 @@
           },
           "v2024": {
             "editionName": "Unarmored Phantom",
-            "baselineDpr": null,
+            "baselineDpr": 3.2,
             "matchesName": true,
             "combatProfile": {
               "attackNames": [],
@@ -8049,7 +8049,7 @@
               "crDisplay": "CR 2",
               "typeDisplay": "Beast",
               "alignment": "neutral",
-              "ac": null,
+              "ac": 10,
               "armorType": null,
               "maxHp": 45,
               "hitDice": "6d10 + 12",
@@ -8112,7 +8112,7 @@
               },
               "displayText": {
                 "subtitleText": "Large beast, neutral",
-                "acLine": "—",
+                "acLine": "10",
                 "hpLine": "45 (6d10 + 12)",
                 "challengeLine": "2",
                 "primaryDamageFormula": "1d6+2",
@@ -8128,7 +8128,7 @@
           "crDisplay": "CR 2",
           "typeDisplay": "Beast",
           "alignment": "neutral",
-          "ac": null,
+          "ac": 10,
           "armorType": null,
           "maxHp": 45,
           "hitDice": "6d10 + 12",
@@ -8191,7 +8191,7 @@
           },
           "displayText": {
             "subtitleText": "Large beast, neutral",
-            "acLine": "—",
+            "acLine": "10",
             "hpLine": "45 (6d10 + 12)",
             "challengeLine": "2",
             "primaryDamageFormula": "1d6+2",
@@ -8209,7 +8209,7 @@
           "challengeRating": "2",
           "customProperties": {},
           "hitDieFormula": "6d10 + 12",
-          "hitPoints": null,
+          "hitPoints": 10,
           "id": {
             "ruleset": "homebrew",
             "slug": "hb-missing-hp"
@@ -8239,11 +8239,11 @@
           "alignment": "neutral",
           "crDisplay": "CR 2",
           "ac": 14,
-          "hp": null,
+          "hp": 10,
           "speed": null,
           "v2014": {
             "editionName": "Hpless Specter",
-            "baselineDpr": null,
+            "baselineDpr": 3.2,
             "matchesName": true,
             "combatProfile": {
               "attackNames": [],
@@ -8287,7 +8287,7 @@
               "alignment": "neutral",
               "ac": 14,
               "armorType": null,
-              "maxHp": null,
+              "maxHp": 10,
               "hitDice": "6d10 + 12",
               "speed": null,
               "strScore": null,
@@ -8349,7 +8349,7 @@
               "displayText": {
                 "subtitleText": "Large beast, neutral",
                 "acLine": "14",
-                "hpLine": "— (6d10 + 12)",
+                "hpLine": "10 (6d10 + 12)",
                 "challengeLine": "2",
                 "primaryDamageFormula": "1d6+2",
                 "fullDamageFormula": "1d6+2 Slashing"
@@ -8358,7 +8358,7 @@
           },
           "v2024": {
             "editionName": "Hpless Specter",
-            "baselineDpr": null,
+            "baselineDpr": 3.2,
             "matchesName": true,
             "combatProfile": {
               "attackNames": [],
@@ -8402,7 +8402,7 @@
               "alignment": "neutral",
               "ac": 14,
               "armorType": null,
-              "maxHp": null,
+              "maxHp": 10,
               "hitDice": "6d10 + 12",
               "speed": null,
               "strScore": null,
@@ -8464,7 +8464,7 @@
               "displayText": {
                 "subtitleText": "Large beast, neutral",
                 "acLine": "14",
-                "hpLine": "— (6d10 + 12)",
+                "hpLine": "10 (6d10 + 12)",
                 "challengeLine": "2",
                 "primaryDamageFormula": "1d6+2",
                 "fullDamageFormula": "1d6+2 Slashing"
@@ -8481,7 +8481,7 @@
           "alignment": "neutral",
           "ac": 14,
           "armorType": null,
-          "maxHp": null,
+          "maxHp": 10,
           "hitDice": "6d10 + 12",
           "speed": null,
           "strScore": null,
@@ -8543,7 +8543,7 @@
           "displayText": {
             "subtitleText": "Large beast, neutral",
             "acLine": "14",
-            "hpLine": "— (6d10 + 12)",
+            "hpLine": "10 (6d10 + 12)",
             "challengeLine": "2",
             "primaryDamageFormula": "1d6+2",
             "fullDamageFormula": "1d6+2 Slashing"
@@ -8559,7 +8559,7 @@
           "attackMath": [],
           "challengeRating": "2",
           "customProperties": {},
-          "hitDieFormula": null,
+          "hitDieFormula": "2d8",
           "hitPoints": 45,
           "id": {
             "ruleset": "homebrew",
@@ -8639,7 +8639,7 @@
               "ac": 14,
               "armorType": null,
               "maxHp": 45,
-              "hitDice": null,
+              "hitDice": "2d8",
               "speed": null,
               "strScore": null,
               "dexScore": null,
@@ -8700,7 +8700,7 @@
               "displayText": {
                 "subtitleText": "Large beast, neutral",
                 "acLine": "14",
-                "hpLine": "45",
+                "hpLine": "45 (2d8)",
                 "challengeLine": "2",
                 "primaryDamageFormula": "1d6+2",
                 "fullDamageFormula": "1d6+2 Slashing"
@@ -8754,7 +8754,7 @@
               "ac": 14,
               "armorType": null,
               "maxHp": 45,
-              "hitDice": null,
+              "hitDice": "2d8",
               "speed": null,
               "strScore": null,
               "dexScore": null,
@@ -8815,7 +8815,7 @@
               "displayText": {
                 "subtitleText": "Large beast, neutral",
                 "acLine": "14",
-                "hpLine": "45",
+                "hpLine": "45 (2d8)",
                 "challengeLine": "2",
                 "primaryDamageFormula": "1d6+2",
                 "fullDamageFormula": "1d6+2 Slashing"
@@ -8833,7 +8833,7 @@
           "ac": 14,
           "armorType": null,
           "maxHp": 45,
-          "hitDice": null,
+          "hitDice": "2d8",
           "speed": null,
           "strScore": null,
           "dexScore": null,
@@ -8894,7 +8894,7 @@
           "displayText": {
             "subtitleText": "Large beast, neutral",
             "acLine": "14",
-            "hpLine": "45",
+            "hpLine": "45 (2d8)",
             "challengeLine": "2",
             "primaryDamageFormula": "1d6+2",
             "fullDamageFormula": "1d6+2 Slashing"
@@ -8908,7 +8908,7 @@
           "alignment": "neutral",
           "armorClass": 14,
           "attackMath": [],
-          "challengeRating": null,
+          "challengeRating": "1",
           "customProperties": {},
           "hitDieFormula": "6d10 + 12",
           "hitPoints": 45,
@@ -8934,18 +8934,18 @@
           "sourceSpellId": null,
           "sourceCategory": "spell",
           "isHomebrew": true,
-          "challengeRating": null,
+          "challengeRating": 1.0,
           "xp": null,
           "size": "Large",
           "type": "Beast",
           "alignment": "neutral",
-          "crDisplay": null,
+          "crDisplay": "CR 1",
           "ac": 14,
           "hp": 45,
           "speed": null,
           "v2014": {
             "editionName": "Unrated Beast",
-            "baselineDpr": null,
+            "baselineDpr": 2.925,
             "matchesName": true,
             "combatProfile": {
               "attackNames": [],
@@ -8970,7 +8970,7 @@
             "dprProfile": {
               "id": "hb-missing-cr",
               "name": "Unrated Beast",
-              "description": "CR — Large Beast",
+              "description": "CR CR 1 Large Beast",
               "level": 1,
               "abilityScore": 10,
               "proficiencyBonus": 2,
@@ -8984,7 +8984,7 @@
               "id": "hb-missing-cr",
               "name": "Unrated Beast",
               "sizeDisplay": "Large",
-              "crDisplay": null,
+              "crDisplay": "CR 1",
               "typeDisplay": "Beast",
               "alignment": "neutral",
               "ac": 14,
@@ -9018,7 +9018,7 @@
               "hasHover": null,
               "spellSaveDc": null,
               "spellAttackBonus": null,
-              "attackBonus": 2,
+              "attackBonus": 4,
               "damageDiceCount": 1,
               "damageDiceSides": 6,
               "damageBonus": 2,
@@ -9037,7 +9037,7 @@
                 ]
               },
               "derived": {
-                "crValue": null,
+                "crValue": 1.0,
                 "strMod": null,
                 "dexMod": null,
                 "conMod": null,
@@ -9052,7 +9052,7 @@
                 "subtitleText": "Large beast, neutral",
                 "acLine": "14",
                 "hpLine": "45 (6d10 + 12)",
-                "challengeLine": "—",
+                "challengeLine": "1",
                 "primaryDamageFormula": "1d6+2",
                 "fullDamageFormula": "1d6+2 Slashing"
               }
@@ -9060,7 +9060,7 @@
           },
           "v2024": {
             "editionName": "Unrated Beast",
-            "baselineDpr": null,
+            "baselineDpr": 2.925,
             "matchesName": true,
             "combatProfile": {
               "attackNames": [],
@@ -9085,7 +9085,7 @@
             "dprProfile": {
               "id": "hb-missing-cr",
               "name": "Unrated Beast",
-              "description": "CR — Large Beast",
+              "description": "CR CR 1 Large Beast",
               "level": 1,
               "abilityScore": 10,
               "proficiencyBonus": 2,
@@ -9099,7 +9099,7 @@
               "id": "hb-missing-cr",
               "name": "Unrated Beast",
               "sizeDisplay": "Large",
-              "crDisplay": null,
+              "crDisplay": "CR 1",
               "typeDisplay": "Beast",
               "alignment": "neutral",
               "ac": 14,
@@ -9133,7 +9133,7 @@
               "hasHover": null,
               "spellSaveDc": null,
               "spellAttackBonus": null,
-              "attackBonus": 2,
+              "attackBonus": 4,
               "damageDiceCount": 1,
               "damageDiceSides": 6,
               "damageBonus": 2,
@@ -9152,7 +9152,7 @@
                 ]
               },
               "derived": {
-                "crValue": null,
+                "crValue": 1.0,
                 "strMod": null,
                 "dexMod": null,
                 "conMod": null,
@@ -9167,7 +9167,7 @@
                 "subtitleText": "Large beast, neutral",
                 "acLine": "14",
                 "hpLine": "45 (6d10 + 12)",
-                "challengeLine": "—",
+                "challengeLine": "1",
                 "primaryDamageFormula": "1d6+2",
                 "fullDamageFormula": "1d6+2 Slashing"
               }
@@ -9178,7 +9178,7 @@
           "id": "hb-missing-cr",
           "name": "Unrated Beast",
           "sizeDisplay": "Large",
-          "crDisplay": null,
+          "crDisplay": "CR 1",
           "typeDisplay": "Beast",
           "alignment": "neutral",
           "ac": 14,
@@ -9212,7 +9212,7 @@
           "hasHover": null,
           "spellSaveDc": null,
           "spellAttackBonus": null,
-          "attackBonus": 2,
+          "attackBonus": 4,
           "damageDiceCount": 1,
           "damageDiceSides": 6,
           "damageBonus": 2,
@@ -9231,7 +9231,7 @@
             ]
           },
           "derived": {
-            "crValue": null,
+            "crValue": 1.0,
             "strMod": null,
             "dexMod": null,
             "conMod": null,
@@ -9246,7 +9246,7 @@
             "subtitleText": "Large beast, neutral",
             "acLine": "14",
             "hpLine": "45 (6d10 + 12)",
-            "challengeLine": "—",
+            "challengeLine": "1",
             "primaryDamageFormula": "1d6+2",
             "fullDamageFormula": "1d6+2 Slashing"
           }
@@ -9256,6 +9256,8 @@
     "codexState": {
       "homebrewIds": [
         "hb-senses-no-passive",
+        "hb-minimal-id-name",
+        "hb-missing-cr",
         "hb-missing-alignment",
         "hb-missing-hitdice",
         "hb-missing-hp",
@@ -9264,13 +9266,13 @@
         "hb-missing-ac",
         "hb-full-props-maps-lists",
         "hb-full-props-string",
-        "hb-minimal-id-name",
-        "hb-unreadable-cr",
-        "hb-missing-cr"
+        "hb-unreadable-cr"
       ],
       "homebrewCrBands": {
         "all": [
           "hb-senses-no-passive",
+          "hb-minimal-id-name",
+          "hb-missing-cr",
           "hb-missing-alignment",
           "hb-missing-hitdice",
           "hb-missing-hp",
@@ -9279,13 +9281,13 @@
           "hb-missing-ac",
           "hb-full-props-maps-lists",
           "hb-full-props-string",
-          "hb-minimal-id-name",
-          "hb-unreadable-cr",
-          "hb-missing-cr"
+          "hb-unreadable-cr"
         ],
         "cr0ToQuarter": [],
         "crHalfToOne": [
-          "hb-senses-no-passive"
+          "hb-senses-no-passive",
+          "hb-minimal-id-name",
+          "hb-missing-cr"
         ],
         "crTwoToFour": [
           "hb-missing-alignment",
@@ -9304,6 +9306,8 @@
       "homebrewSortModes2024": {
         "crAscending": [
           "hb-senses-no-passive",
+          "hb-minimal-id-name",
+          "hb-missing-cr",
           "hb-missing-alignment",
           "hb-missing-hitdice",
           "hb-missing-hp",
@@ -9312,9 +9316,7 @@
           "hb-missing-ac",
           "hb-full-props-maps-lists",
           "hb-full-props-string",
-          "hb-minimal-id-name",
-          "hb-unreadable-cr",
-          "hb-missing-cr"
+          "hb-unreadable-cr"
         ],
         "crDescending": [
           "hb-full-props-string",
@@ -9325,10 +9327,10 @@
           "hb-missing-size",
           "hb-missing-type",
           "hb-missing-ac",
-          "hb-senses-no-passive",
           "hb-minimal-id-name",
-          "hb-unreadable-cr",
-          "hb-missing-cr"
+          "hb-missing-cr",
+          "hb-senses-no-passive",
+          "hb-unreadable-cr"
         ],
         "dprDescending": [
           "hb-full-props-string",
@@ -9336,13 +9338,13 @@
           "hb-senses-no-passive",
           "hb-missing-alignment",
           "hb-missing-hitdice",
+          "hb-missing-hp",
           "hb-missing-size",
           "hb-missing-type",
-          "hb-missing-hp",
-          "hb-minimal-id-name",
-          "hb-unreadable-cr",
           "hb-missing-ac",
-          "hb-missing-cr"
+          "hb-minimal-id-name",
+          "hb-missing-cr",
+          "hb-unreadable-cr"
         ],
         "nameAscending": [
           "hb-missing-alignment",
