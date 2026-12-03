@@ -5,7 +5,7 @@ import 'package:dangerously_nerdy_5e_toolkit/domain/models/domain/homebrew_exten
 import 'package:dangerously_nerdy_5e_toolkit/presentation/common/landing_tool_item.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/ingestion/compendium_json_ingestion_pipeline.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/persistence/homebrew_persistence_service.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/repository/layered_priority_repository.dart';
+import 'package:dangerously_nerdy_5e_toolkit/application/repository/layered_priority_repository.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

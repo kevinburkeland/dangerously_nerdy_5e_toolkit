@@ -15,7 +15,7 @@ import '../../domain/models/monster_codex_data.dart';
 import '../../domain/models/tables/rollable_table.dart';
 import '../acl/homebrew_merge_resolver.dart';
 import '../fluff/entity_fluff_service.dart';
-import '../repository/layered_priority_repository.dart';
+import '../../application/repository/layered_priority_repository.dart';
 import 'homebrew/homebrew_bundle_io.dart';
 import 'homebrew/homebrew_category_store.dart';
 import 'homebrew/homebrew_clearing.dart';

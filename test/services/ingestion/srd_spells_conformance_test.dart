@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/dm_screen_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/spellbook_data.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/repository/layered_priority_repository.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/repository/reference_resolver.dart';
+import 'package:dangerously_nerdy_5e_toolkit/application/repository/layered_priority_repository.dart';
+import 'package:dangerously_nerdy_5e_toolkit/application/repository/reference_resolver.dart';
 
 void main() {
   group('SRD Spells Conformance & Baseline Ingestion Tests', () {

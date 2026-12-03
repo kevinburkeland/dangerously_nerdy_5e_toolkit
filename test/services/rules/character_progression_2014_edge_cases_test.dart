@@ -3,8 +3,8 @@ import 'package:dangerously_nerdy_5e_toolkit/domain/models/dm_screen_data.dart'
     show DmRulesEdition;
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/characters/srd_classes_library.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/repository/layered_priority_repository.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/repository/reference_resolver.dart';
+import 'package:dangerously_nerdy_5e_toolkit/application/repository/layered_priority_repository.dart';
+import 'package:dangerously_nerdy_5e_toolkit/application/repository/reference_resolver.dart';
 
 void main() {
   group('2014 Rules Character Lifecycle & Level Up Edge Cases', () {

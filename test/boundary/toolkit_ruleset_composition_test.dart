@@ -1,8 +1,8 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vtt_engine_core/rules/i_ruleset_module.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/repository/reference_resolver.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/repository/layered_priority_repository.dart';
+import 'package:dangerously_nerdy_5e_toolkit/application/repository/reference_resolver.dart';
+import 'package:dangerously_nerdy_5e_toolkit/application/repository/layered_priority_repository.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

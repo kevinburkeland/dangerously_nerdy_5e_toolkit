@@ -4,7 +4,7 @@ import '../../../../domain/models/characters/srd_equipment_library.dart';
 import '../../../../domain/models/characters/srd_feats_library.dart';
 import '../../../../domain/models/characters/srd_species_library.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
-import '../../../../services/repository/layered_priority_repository.dart';
+import '../../../../application/repository/layered_priority_repository.dart';
 
 /// Populates the builder's initial sample SRD repository entries.
 void populateBuilderSampleRepository(LayeredPriorityRepository repository) {

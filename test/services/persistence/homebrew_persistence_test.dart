@@ -12,7 +12,7 @@ import 'package:dangerously_nerdy_5e_toolkit/domain/models/magic_items/magic_ite
 import 'package:dangerously_nerdy_5e_toolkit/services/fluff/entity_fluff_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/persistence/app_database_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/persistence/homebrew_persistence_service.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/repository/layered_priority_repository.dart';
+import 'package:dangerously_nerdy_5e_toolkit/application/repository/layered_priority_repository.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/utils/crypto_utils.dart';
 
 import '../../test_doubles/hive_test_harness.dart';

@@ -3,7 +3,7 @@ import '../../../visual/visual_ui.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../../character_sheet/missing_homebrew_warning_widget.dart';
 import '../../../../services/haptic_service.dart';
-import '../../../../services/repository/reference_resolver.dart';
+import '../../../../application/repository/reference_resolver.dart';
 import '../../../../application/rules/character_homebrew_validator.dart';
 import '../../glyphs/dnd_glyph.dart';
 import '../steps/builder_step_order.dart';
