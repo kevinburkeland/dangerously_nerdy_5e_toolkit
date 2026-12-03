@@ -13,7 +13,7 @@ const Map<String, String> kAllowedDisplayPlaceholderFiles = {
       'DprCombatantProfile description line formatting using em-dash display placeholders',
   'lib/services/rules/arena/arena_challenge_rating_validator.dart':
       'Pre-match refusal exception message formatting for missing CR text using em-dash placeholder',
-  'lib/widgets/homebrew/monster_builder_dialog.dart':
+  'lib/presentation/widgets/homebrew/monster_builder_dialog.dart':
       'Form controller initialization when editing an existing monster with null facts (empty TextEditingController text)',
 };
 
@@ -21,14 +21,14 @@ bool _isDisplayPlaceholderAllowed(String path, String literal) {
   final isEmDash = literal == "'—'" || literal == '"—"' || literal == r"'\u2014'";
   final isEmptyFormText = literal == "''" || literal == '""';
   if (isEmDash) {
-    if (path.startsWith('lib/widgets/') ||
+    if (path.startsWith('lib/presentation/widgets/') ||
         path.startsWith('lib/presentation/screens/') ||
         path.startsWith('lib/presentation/') ||
         kAllowedDisplayPlaceholderFiles.containsKey(path)) {
       return true;
     }
   }
-  if (isEmptyFormText && path == 'lib/widgets/homebrew/monster_builder_dialog.dart') {
+  if (isEmptyFormText && path == 'lib/presentation/widgets/homebrew/monster_builder_dialog.dart') {
     return true;
   }
   return false;
@@ -149,7 +149,7 @@ void main() {
       expect(commented, isEmpty);
 
       final displayDash = scanNullMonsterFactDefaultViolations({
-        'lib/widgets/monster_codex/monster_card.dart':
+        'lib/presentation/widgets/monster_codex/monster_card.dart':
             "final label = sb.sizeDisplay ?? '—';\n",
       });
       expect(displayDash, isEmpty);

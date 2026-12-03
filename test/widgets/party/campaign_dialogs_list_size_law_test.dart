@@ -20,7 +20,7 @@ import 'package:dangerously_nerdy_5e_toolkit/services/dice_room_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/party/campaign_registry_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/party/party_room_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/persistence/character_persistence_service.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/party/campaign_dialogs.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/party/campaign_dialogs.dart';
 
 import '../../support/dart_directive_reader.dart';
 import '../../test_doubles/fake_room_document_port.dart';

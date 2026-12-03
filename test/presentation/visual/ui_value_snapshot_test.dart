@@ -19,7 +19,7 @@ import 'package:dangerously_nerdy_5e_toolkit/models/spellbook_data.dart'
     show SpellClass;
 import 'package:dangerously_nerdy_5e_toolkit/models/srd_summons/srd_summons_library.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/tables/rollable_table.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/glyphs/glyph_tokens.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/glyphs/glyph_tokens.dart';
 
 String _formatColor(Color color) {
   return '0x${color.toARGB32().toRadixString(16).padLeft(8, '0').toUpperCase()}';

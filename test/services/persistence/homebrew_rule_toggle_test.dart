@@ -7,8 +7,8 @@ import 'package:dangerously_nerdy_5e_toolkit/models/dm_screen_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/tables/srd_tables_library.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/persistence/homebrew_persistence_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/homebrew_studio_screen.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/dm_reference/dm_rule_comparison_dialog.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/dm_reference/dm_rule_card.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/dm_reference/dm_rule_comparison_dialog.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/dm_reference/dm_rule_card.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

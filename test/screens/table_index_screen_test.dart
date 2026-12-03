@@ -5,9 +5,9 @@ import 'package:dangerously_nerdy_5e_toolkit/models/dm_screen_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/providers/settings_provider.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/table_index_screen.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/theme/app_theme.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/tables/quick_roller_card.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/tables/rollable_table_card.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/tables/treasure_hoard_view.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/tables/quick_roller_card.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/tables/rollable_table_card.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/tables/treasure_hoard_view.dart';
 
 void main() {
   Widget buildTestableScreen({int initialTabIndex = 0}) {

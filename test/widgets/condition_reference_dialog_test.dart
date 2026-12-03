@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/dialogs/condition_reference_dialog.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/dialogs/condition_reference_dialog.dart';
 
 void main() {
   Widget createTestWidget() {

@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/app_logo.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/app_logo.dart';
 
 void main() {
   group('AppLogo Widget Tests', () {

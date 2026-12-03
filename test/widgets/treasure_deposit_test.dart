@@ -5,7 +5,7 @@ import 'package:dangerously_nerdy_5e_toolkit/models/party/campaign_membership.da
 import 'package:dangerously_nerdy_5e_toolkit/services/party/campaign_registry_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/party/party_room_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/theme/app_theme.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/tables/treasure_hoard_view.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/tables/treasure_hoard_view.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import 'package:vtt_engine_core/crdt/replica_id.dart';
 import 'package:vtt_engine_core/crdt/stateful_hlc_clock.dart';

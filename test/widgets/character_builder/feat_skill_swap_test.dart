@@ -5,8 +5,8 @@ import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/domain/homebrew_extended_entities.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/characters/srd_feats_library.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/providers/character_sheet_controller.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/character_builder/level_up_wizard_dialog.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/character_sheet/add_feat_dialog.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/character_builder/level_up_wizard_dialog.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/character_sheet/add_feat_dialog.dart';
 import 'package:vtt_engine_core/crdt/replica_id.dart';
 import '../../test_doubles/hive_test_harness.dart';
 

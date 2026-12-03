@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/common/formatted_markdown_text.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/common/formatted_markdown_text.dart';
 
 void main() {
   group('FormattedMarkdownText Widget Tests', () {

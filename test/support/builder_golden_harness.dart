@@ -8,8 +8,8 @@ import 'package:dangerously_nerdy_5e_toolkit/models/characters/srd_species_libra
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/domain/homebrew_extended_entities.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/character_builder_screen.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/character_builder/steps/builder_step_order.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/character_sheet/character_header_banner.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/character_builder/steps/builder_step_order.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/character_sheet/character_header_banner.dart';
 import 'step6_normalizer.dart';
 
 class BuilderGoldenSpec {

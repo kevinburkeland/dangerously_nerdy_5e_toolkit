@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/dice_roller/geometry/polyhedral_mesh.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/dice_roller/geometry/polyhedral_mesh.dart';
 
 void main() {
   group('PolyhedronMesh Geometry Tests', () {

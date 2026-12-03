@@ -4,7 +4,7 @@ import 'package:dangerously_nerdy_5e_toolkit/models/dm_screen_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/providers/settings_provider.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/rules_compendium_screen.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/table_index_screen.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/dm_reference/dm_interactive_tools.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/dm_reference/dm_interactive_tools.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {

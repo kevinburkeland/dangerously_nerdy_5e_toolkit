@@ -5,13 +5,13 @@ import '../../models/domain/homebrew_extended_entities.dart';
 import '../codex/codex.dart';
 import '../providers/settings_provider.dart';
 import '../../services/haptic_service.dart';
-import '../../widgets/common/compendium_search_header.dart';
-import '../../widgets/common/empty_state_card.dart';
-import '../../widgets/common/responsive_card_grid.dart';
-import '../../widgets/dm_reference/rules_edition_toggle.dart';
-import '../../widgets/races/race_card.dart';
-import '../../widgets/races/race_detail_dialog.dart';
-import '../../widgets/room_banner_widget.dart';
+import '../widgets/common/compendium_search_header.dart';
+import '../widgets/common/empty_state_card.dart';
+import '../widgets/common/responsive_card_grid.dart';
+import '../widgets/dm_reference/rules_edition_toggle.dart';
+import '../widgets/races/race_card.dart';
+import '../widgets/races/race_detail_dialog.dart';
+import '../widgets/room_banner_widget.dart';
 
 enum SpeciesViewMode {
   all('All Species', Icons.people_alt),

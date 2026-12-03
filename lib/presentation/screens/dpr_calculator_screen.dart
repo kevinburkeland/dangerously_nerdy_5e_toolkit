@@ -7,11 +7,11 @@ import '../../services/app_services.dart';
 import '../../services/haptic_service.dart';
 import '../../services/persistence/dpr_persistence_service.dart';
 import '../../services/rules/dpr_calculator_async.dart';
-import '../../widgets/dm_reference/rules_edition_toggle.dart';
-import '../../widgets/dpr/dpr_chart_widget.dart';
-import '../../widgets/dpr/dpr_combatant_configurator.dart';
-import '../../widgets/dpr/dpr_metrics_card.dart';
-import '../../widgets/dpr/dpr_weapon_picker_sheet.dart';
+import '../widgets/dm_reference/rules_edition_toggle.dart';
+import '../widgets/dpr/dpr_chart_widget.dart';
+import '../widgets/dpr/dpr_combatant_configurator.dart';
+import '../widgets/dpr/dpr_metrics_card.dart';
+import '../widgets/dpr/dpr_weapon_picker_sheet.dart';
 
 /// Full-featured Damage Per Round (DPR) Calculator and Statistical Analysis Screen.
 class DprCalculatorScreen extends StatefulWidget {

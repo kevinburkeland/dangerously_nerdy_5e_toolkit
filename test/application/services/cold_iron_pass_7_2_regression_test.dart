@@ -13,7 +13,7 @@ import 'package:dangerously_nerdy_5e_toolkit/services/party/party_room_service.d
 import 'package:dangerously_nerdy_5e_toolkit/services/persistence/campaign_profile_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/di/injection_container.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/dm_dashboard_screen.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/party/campaign_dialogs.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/party/campaign_dialogs.dart';
 import 'package:dangerously_nerdy_5e_toolkit/application/services/room_document_port.dart';
 import '../../test_doubles/fake_room_document_port.dart';
 import '../../test_doubles/service_test_configurator.dart';

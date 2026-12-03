@@ -13,7 +13,7 @@ import '../../services/logging_service.dart';
 import '../../services/persistence/character_persistence_service.dart';
 import 'dice_roller_screen.dart';
 import '../theme/app_theme.dart';
-import '../../widgets/party/campaign_dialogs.dart';
+import '../widgets/party/campaign_dialogs.dart';
 import 'dm_dashboard_screen.dart';
 import '../../infrastructure/di/injection_container.dart';
 import 'package:vtt_engine_core/ports/i_p2p_transport_port.dart';
@@ -22,10 +22,10 @@ import '../../application/services/room_sync_orchestrator.dart';
 import '../widgets/room_connection_badge.dart';
 import '../../application/services/room_session_starter.dart';
 import 'map/map_screen.dart';
-import '../../widgets/party_room/party_dice_feed_tab.dart';
-import '../../widgets/party_room/party_history_and_trash_tab.dart';
-import '../../widgets/party_room/party_room_dialogs.dart';
-import '../../widgets/party_room/party_vault_tab.dart';
+import '../widgets/party_room/party_dice_feed_tab.dart';
+import '../widgets/party_room/party_history_and_trash_tab.dart';
+import '../widgets/party_room/party_room_dialogs.dart';
+import '../widgets/party_room/party_vault_tab.dart';
 
 /// Comprehensive multi-tab Party Room Screen featuring Shared Party Vault,
 /// Coin Purse with Party Share distribution, Live Dice Feed, and History/Audit Log with Host Trash Recovery.

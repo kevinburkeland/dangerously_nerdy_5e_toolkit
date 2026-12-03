@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/character_builder/level_up_wizard_dialog.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/spellbook/spell_comparison_dialog.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/character_builder/level_up_wizard_dialog.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/spellbook/spell_comparison_dialog.dart';
 
 void main() {
   group('LevelUpWizardDialog Spell Level Separation & Info Button Tests', () {

@@ -16,7 +16,7 @@ import 'package:dangerously_nerdy_5e_toolkit/services/persistence/app_backup_ser
 import 'package:dangerously_nerdy_5e_toolkit/services/persistence/app_database_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/persistence/dm_backup_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/persistence/homebrew_persistence_service.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/homebrew/monster_builder_dialog.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/homebrew/monster_builder_dialog.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';

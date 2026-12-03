@@ -9,8 +9,8 @@ import 'package:dangerously_nerdy_5e_toolkit/models/srd_summons/srd_summons_libr
 import 'package:dangerously_nerdy_5e_toolkit/presentation/providers/settings_provider.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/monster_codex_screen.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/persistence/homebrew_persistence_service.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/arena/arena_monster_picker_sheet.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/monster_codex/monster_card.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/arena/arena_monster_picker_sheet.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/monster_codex/monster_card.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

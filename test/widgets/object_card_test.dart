@@ -2,8 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/animated_object.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/theme/app_theme.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/dialogs/set_object_hp_dialog.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/minions/object_card.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/dialogs/set_object_hp_dialog.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/minions/object_card.dart';
 
 void main() {
   Widget buildTestCard({

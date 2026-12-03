@@ -3,7 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/character_builder_screen.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/character_builder/ability_score_step.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/character_builder/ability_score_step.dart';
 
 void main() {
   setUp(() {

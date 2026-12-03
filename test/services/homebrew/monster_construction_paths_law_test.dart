@@ -10,7 +10,7 @@ import 'package:dangerously_nerdy_5e_toolkit/infrastructure/modules/dnd5e/ingest
 import 'package:dangerously_nerdy_5e_toolkit/models/monster_codex_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/acl/compendium_monster_parser.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/importers/community_compendium_adapters.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/homebrew/monster_builder_dialog.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/homebrew/monster_builder_dialog.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 

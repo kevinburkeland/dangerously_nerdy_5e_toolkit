@@ -3,9 +3,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/magic_items/magic_item_library.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/providers/settings_provider.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/item_compendium/item_card.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/item_compendium/item_detail_dialog.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/common/formatted_markdown_text.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/item_compendium/item_card.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/item_compendium/item_detail_dialog.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/common/formatted_markdown_text.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

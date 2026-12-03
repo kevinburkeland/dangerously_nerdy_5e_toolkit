@@ -22,7 +22,7 @@ import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/landing_screen
 import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/party_room_screen.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/dice_room_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/party/party_room_service.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/room_banner_widget.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/room_banner_widget.dart';
 
 import '../test_doubles/fake_room_document_port.dart';
 import '../test_doubles/hive_test_harness.dart';

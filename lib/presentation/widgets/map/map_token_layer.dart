@@ -6,7 +6,7 @@ import '../../../application/map/active_map_controller.dart';
 import '../../../application/map/map_token_mover.dart';
 import '../../../application/map/map_token_rules.dart';
 import '../../../models/srd_summons/minion_stat_block.dart';
-import '../../../widgets/glyphs/dnd_glyph.dart';
+import '../glyphs/dnd_glyph.dart';
 
 class MapTokenWidget extends StatelessWidget {
   final MapToken token;

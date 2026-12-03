@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/dm_screen_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/spellbook_data.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/spellbook/spell_card.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/spellbook/spell_card.dart';
 
 void main() {
   group('SpellCard Roll Filter Tests', () {

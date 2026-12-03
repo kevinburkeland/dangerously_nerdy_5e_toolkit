@@ -3,8 +3,8 @@ import 'package:dangerously_nerdy_5e_toolkit/models/characters/srd_classes_libra
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/acl/compendium_class_parser.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/persistence/homebrew_persistence_service.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/character_builder/level_up/level_up_wizard_controller.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/character_builder/steps/builder_step_order.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/character_builder/level_up/level_up_wizard_controller.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/character_builder/steps/builder_step_order.dart';
 import 'package:flutter_test/flutter_test.dart';
 import '../../test_doubles/hive_test_harness.dart';
 

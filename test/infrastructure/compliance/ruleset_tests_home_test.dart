@@ -193,7 +193,7 @@ void main() {}
 
     test('control: in-memory test importing an app widget is not flagged', () {
       const source = '''
-import 'package:dangerously_nerdy_5e_toolkit/widgets/room_banner_widget.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/room_banner_widget.dart';
 void main() {}
 ''';
       final result = checkTestSourceForPureRulesetImports(

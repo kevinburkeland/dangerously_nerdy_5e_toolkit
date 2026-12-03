@@ -4,9 +4,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/dm_screen_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/providers/settings_provider.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/item_compendium_screen.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/dm_reference/rules_edition_toggle.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/item_compendium/item_card.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/item_compendium/item_comparison_dialog.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/dm_reference/rules_edition_toggle.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/item_compendium/item_card.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/item_compendium/item_comparison_dialog.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

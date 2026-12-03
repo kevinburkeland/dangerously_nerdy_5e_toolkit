@@ -10,14 +10,14 @@ import '../../services/persistence/character_persistence_service.dart';
 import '../../services/persistence/homebrew_persistence_service.dart';
 import '../../services/repository/layered_priority_repository.dart';
 import '../../services/repository/reference_resolver.dart';
-import '../../widgets/character_builder/views/active_live_sheet_view.dart';
-import '../../widgets/character_builder/views/builder_sample_repository.dart';
-import '../../widgets/character_builder/views/character_inventory_tab.dart';
-import '../../widgets/character_builder/views/character_level_up_tab.dart';
-import '../../widgets/character_builder/views/character_selector_view.dart';
-import '../../widgets/character_builder/views/guided_builder_tab.dart';
-import '../../widgets/dm_reference/rules_edition_toggle.dart';
-import '../../widgets/room_banner_widget.dart';
+import '../widgets/character_builder/views/active_live_sheet_view.dart';
+import '../widgets/character_builder/views/builder_sample_repository.dart';
+import '../widgets/character_builder/views/character_inventory_tab.dart';
+import '../widgets/character_builder/views/character_level_up_tab.dart';
+import '../widgets/character_builder/views/character_selector_view.dart';
+import '../widgets/character_builder/views/guided_builder_tab.dart';
+import '../widgets/dm_reference/rules_edition_toggle.dart';
+import '../widgets/room_banner_widget.dart';
 
 /// Interactive Character Generator, Live State Sheet, and Multiclassing Studio
 class CharacterBuilderScreen extends StatefulWidget {

@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/glyphs/glyph_tokens.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/glyphs/dnd_glyph.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/glyphs/glyph_tokens.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/glyphs/dnd_glyph.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/glyph_gallery_data.dart';
 
 void main() {

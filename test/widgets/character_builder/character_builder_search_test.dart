@@ -6,8 +6,8 @@ import 'package:dangerously_nerdy_5e_toolkit/models/dm_screen_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/domain/homebrew_extended_entities.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/providers/character_builder_controller.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/character_builder_screen.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/character_builder/background_step.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/character_builder/level_up_wizard_dialog.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/character_builder/background_step.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/character_builder/level_up_wizard_dialog.dart';
 
 void main() {
   group('Character Builder & Level Up Search Widget Tests', () {

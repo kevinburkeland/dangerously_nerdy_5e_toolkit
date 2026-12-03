@@ -14,8 +14,8 @@ import 'package:dangerously_nerdy_5e_toolkit/models/spellbook_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/acl/compendium_item_parser.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/acl/compendium_spell_parser.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/importers/community_compendium_adapters.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/homebrew/equipment_builder_dialog.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/homebrew/spell_builder_dialog.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/homebrew/equipment_builder_dialog.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/homebrew/spell_builder_dialog.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 

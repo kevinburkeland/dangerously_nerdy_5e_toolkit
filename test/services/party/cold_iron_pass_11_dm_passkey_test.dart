@@ -14,7 +14,7 @@ import 'package:dangerously_nerdy_5e_toolkit/models/party/party_session_state.da
 import 'package:dangerously_nerdy_5e_toolkit/services/party/campaign_registry_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/party/party_room_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/dice_room_service.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/party/campaign_dialogs.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/party/campaign_dialogs.dart';
 
 import '../../test_doubles/fake_room_document_port.dart';
 import '../../test_doubles/hive_test_harness.dart';

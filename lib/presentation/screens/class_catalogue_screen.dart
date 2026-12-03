@@ -6,13 +6,13 @@ import '../codex/codex.dart';
 import '../providers/settings_provider.dart';
 import '../../services/haptic_service.dart';
 import '../../services/persistence/homebrew_persistence_service.dart';
-import '../../widgets/classes/class_card.dart';
-import '../../widgets/classes/class_detail_dialog.dart';
-import '../../widgets/common/compendium_search_header.dart';
-import '../../widgets/common/empty_state_card.dart';
-import '../../widgets/common/responsive_card_grid.dart';
-import '../../widgets/dm_reference/rules_edition_toggle.dart';
-import '../../widgets/room_banner_widget.dart';
+import '../widgets/classes/class_card.dart';
+import '../widgets/classes/class_detail_dialog.dart';
+import '../widgets/common/compendium_search_header.dart';
+import '../widgets/common/empty_state_card.dart';
+import '../widgets/common/responsive_card_grid.dart';
+import '../widgets/dm_reference/rules_edition_toggle.dart';
+import '../widgets/room_banner_widget.dart';
 
 enum ClassViewMode {
   allClasses('All Classes', Icons.shield),

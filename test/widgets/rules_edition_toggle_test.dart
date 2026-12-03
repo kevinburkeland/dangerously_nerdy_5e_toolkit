@@ -1,9 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/dm_screen_data.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/dm_reference/rules_edition_toggle.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/common/diff_highlight_banner.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/common/edition_diff_badge.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/dm_reference/rules_edition_toggle.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/common/diff_highlight_banner.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/common/edition_diff_badge.dart';
 
 void main() {
   group('RulesEditionToggle Tests', () {

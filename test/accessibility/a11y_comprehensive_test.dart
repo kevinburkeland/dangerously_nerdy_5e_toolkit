@@ -5,13 +5,13 @@ import 'package:dangerously_nerdy_5e_toolkit/models/dice_roll.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/spell_session.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/srd_summons/srd_summons_library.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/a11y_service.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/batch_attack/batch_attack_results_card.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/dialogs/creature_stat_block_dialog.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/dice_roller/latest_roll_card.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/fx/critical_effect_overlay.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/interactive/pressable_card.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/meters/animated_resource_meter.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/minions/object_card.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/batch_attack/batch_attack_results_card.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/dialogs/creature_stat_block_dialog.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/dice_roller/latest_roll_card.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/fx/critical_effect_overlay.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/interactive/pressable_card.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/meters/animated_resource_meter.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/minions/object_card.dart';
 
 void main() {
   group('Comprehensive Accessibility (a11y) Verification Tests', () {

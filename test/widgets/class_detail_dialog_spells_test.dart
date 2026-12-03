@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/domain/homebrew_extended_entities.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/classes/class_detail_dialog.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/classes/class_detail_dialog.dart';
 
 void main() {
   group('ClassDetailDialog Spells & Subclass Spells UI Tests', () {

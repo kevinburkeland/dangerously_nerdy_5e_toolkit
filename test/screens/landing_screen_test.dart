@@ -11,7 +11,7 @@ import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/dpr_calculator
 import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/spellbook_screen.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/item_compendium_screen.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/party/party_room_service.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/glyphs/dnd_glyph.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/glyphs/dnd_glyph.dart';
 
 class _FakeLandingPartyRoomService extends Fake implements PartyRoomService {
   @override

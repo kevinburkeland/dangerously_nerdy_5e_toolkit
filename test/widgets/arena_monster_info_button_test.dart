@@ -4,10 +4,10 @@ import 'package:dangerously_nerdy_5e_toolkit/models/arena/arena_combatant.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/arena/arena_simulation_models.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/dm_screen_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/monster_codex_data.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/arena/arena_clash_stage.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/arena/arena_combatant_card.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/arena/arena_monster_picker_sheet.dart';
-import 'package:dangerously_nerdy_5e_toolkit/widgets/dialogs/creature_stat_block_dialog.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/arena/arena_clash_stage.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/arena/arena_combatant_card.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/arena/arena_monster_picker_sheet.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/dialogs/creature_stat_block_dialog.dart';
 
 void main() {
   group('Arena Monster Info Dots & Codex Dialog Tests', () {

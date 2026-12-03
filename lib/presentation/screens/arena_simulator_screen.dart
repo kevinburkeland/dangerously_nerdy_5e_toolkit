@@ -13,13 +13,13 @@ import '../../services/haptic_service.dart';
 import '../../services/persistence/homebrew_persistence_service.dart';
 import '../../services/rules/arena/arena_challenge_rating_validator.dart';
 import '../../services/rules/arena_combat_engine.dart';
-import '../../widgets/arena/arena_clash_stage.dart';
-import '../../widgets/arena/arena_combat_log_view.dart';
-import '../../widgets/arena/arena_combatant_card.dart';
-import '../../widgets/arena/arena_monster_picker_sheet.dart';
-import '../../widgets/arena/arena_monte_carlo_dialog.dart';
-import '../../widgets/dm_reference/rules_edition_toggle.dart';
-import '../../widgets/fx/critical_effect_overlay.dart';
+import '../widgets/arena/arena_clash_stage.dart';
+import '../widgets/arena/arena_combat_log_view.dart';
+import '../widgets/arena/arena_combatant_card.dart';
+import '../widgets/arena/arena_monster_picker_sheet.dart';
+import '../widgets/arena/arena_monte_carlo_dialog.dart';
+import '../widgets/dm_reference/rules_edition_toggle.dart';
+import '../widgets/fx/critical_effect_overlay.dart';
 
 /// Monster Fighting Arena Screen under Tools for Nerds.
 class ArenaSimulatorScreen extends StatefulWidget {
