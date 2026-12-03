@@ -4,6 +4,7 @@ only change import/export/part/part-of URIs and nothing else.
 """
 
 import argparse
+import posixpath
 import re
 import subprocess
 import sys
@@ -47,7 +48,7 @@ def check_pure_move_commit(repo: str, rev: str = "HEAD") -> list[str]:
             repo,
             "diff-tree",
             "--no-commit-id",
-            "-M",
+            "-M10%",
             "-r",
             "--name-status",
             rev,
@@ -59,6 +60,9 @@ def check_pure_move_commit(repo: str, rev: str = "HEAD") -> list[str]:
     lines = [l for l in res.stdout.splitlines() if l.strip()]
     if not lines:
         return ["No file changes in commit"]
+
+    added: list[str] = []
+    deleted: list[str] = []
 
     for line in lines:
         parts = line.split("\t")
@@ -86,8 +90,35 @@ def check_pure_move_commit(repo: str, rev: str = "HEAD") -> list[str]:
                 problems.append(
                     f"Non-URI content changed in modified file {path}"
                 )
+        elif status == "A":
+            added.append(parts[1])
+        elif status == "D":
+            deleted.append(parts[1])
         else:
             problems.append(f"Unexpected diff status {status} in pure move commit: {parts[1:]}")
+
+    # Pair any small 1-line Dart renames that git -M missed
+    unmatched_added = list(added)
+    for d_path in deleted:
+        if not d_path.endswith(".dart"):
+            problems.append(f"Unexpected deleted file in pure move commit: {d_path}")
+            continue
+        d_base = posixpath.basename(d_path)
+        matches = [a for a in unmatched_added if posixpath.basename(a) == d_base]
+        if len(matches) != 1:
+            problems.append(f"Unpaired deleted file in pure move commit: {d_path}")
+            continue
+        a_path = matches[0]
+        unmatched_added.remove(a_path)
+        old_src = git_show(repo, f"{rev}^", d_path)
+        new_src = git_show(repo, rev, a_path)
+        if normalize_dart_uris(old_src) != normalize_dart_uris(new_src):
+            problems.append(
+                f"Non-URI content changed in moved file {d_path} -> {a_path}"
+            )
+    for a_path in unmatched_added:
+        problems.append(f"Unpaired added file in pure move commit: {a_path}")
+
     return problems
 
 
