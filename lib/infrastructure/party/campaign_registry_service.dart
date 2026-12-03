@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../domain/models/party/campaign_membership.dart';
-import '../logging_service.dart';
+import '../../services/logging_service.dart';
 
 /// Manages local multi-campaign indexing and host passkey persistence
 class CampaignRegistryService {

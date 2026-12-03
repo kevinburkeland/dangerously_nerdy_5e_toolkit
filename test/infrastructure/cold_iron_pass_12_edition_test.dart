@@ -14,7 +14,7 @@ import 'package:dangerously_nerdy_5e_toolkit/infrastructure/repositories/local_c
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/dm_screen_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/dm_dashboard_screen.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/app_services.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/party/party_room_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/party/party_room_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/persistence/app_database_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/persistence/campaign_profile_service.dart';
 import '../test_doubles/hive_test_harness.dart';

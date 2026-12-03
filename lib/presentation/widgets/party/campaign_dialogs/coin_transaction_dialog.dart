@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import '../../../../services/party/party_room_service.dart';
+import '../../../../infrastructure/party/party_room_service.dart';
 
 /// Dialog for Quick Coin Deposit & Withdrawal
 class CoinTransactionDialog extends StatefulWidget {

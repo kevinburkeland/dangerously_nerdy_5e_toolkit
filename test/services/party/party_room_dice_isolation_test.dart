@@ -7,7 +7,7 @@ import 'package:vtt_engine_core/crdt/stateful_hlc_clock.dart';
 import 'package:vtt_engine_core/ports/i_p2p_transport_port.dart';
 
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/di/injection_container.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/party/party_room_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/party/party_room_service.dart';
 
 import '../../test_doubles/fake_campaign_repository.dart';
 import '../../test_doubles/fake_room_document_port.dart';

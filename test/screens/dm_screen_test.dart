@@ -1,4 +1,4 @@
-import 'package:dangerously_nerdy_5e_toolkit/services/party/party_room_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/party/party_room_service.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/dm_screen_data.dart';

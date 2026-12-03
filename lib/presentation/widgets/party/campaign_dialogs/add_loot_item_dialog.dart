@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../../domain/models/party/party_loot_item.dart';
-import '../../../../services/party/party_room_service.dart';
+import '../../../../infrastructure/party/party_room_service.dart';
 import '../../../../domain/opaque_id.dart';
 
 class AddLootItemDialog extends StatefulWidget {

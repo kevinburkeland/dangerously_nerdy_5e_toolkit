@@ -9,7 +9,7 @@ import 'package:vtt_engine_core/ports/i_campaign_repository.dart';
 
 import '../../infrastructure/repositories/campaign_storage_migration.dart';
 import '../../application/blob/blob_store_port.dart';
-import '../party/campaign_registry_service.dart';
+import '../../infrastructure/party/campaign_registry_service.dart';
 import 'character_persistence_service.dart';
 import '../../domain/models/dm_screen_data.dart';
 import 'package:vtt_engine_core/models/party_event.dart';

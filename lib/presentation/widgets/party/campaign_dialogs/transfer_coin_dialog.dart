@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../../services/haptic_service.dart';
-import '../../../../services/party/party_room_service.dart';
+import '../../../../infrastructure/party/party_room_service.dart';
 
 /// Dialog to Transfer Coins between Personal Store and Party Reserve
 class TransferCoinDialog extends StatefulWidget {

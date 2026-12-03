@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../domain/models/party/party_loot_item.dart';
 import '../../../services/haptic_service.dart';
-import '../../../services/party/party_room_service.dart';
+import '../../../infrastructure/party/party_room_service.dart';
 
 /// Modal dialog for DMs / Host Key holders to inspect and resolve structural conflicts
 /// between local offline edits and cloud / remote item updates.

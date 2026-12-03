@@ -4,9 +4,9 @@ import 'package:vtt_engine_core/crdt/stateful_hlc_clock.dart';
 import 'package:vtt_engine_core/models/campaign_profile.dart';
 import 'package:vtt_engine_core/models/party_purse.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
-import '../../infrastructure/dtos/character_telemetry_dto.dart';
-import '../../infrastructure/migration/party_ledger_legacy_import.dart';
-import '../logging_service.dart';
+import '../dtos/character_telemetry_dto.dart';
+import '../migration/party_ledger_legacy_import.dart';
+import '../../services/logging_service.dart';
 
 /// Pure functional member-purse and ledger transforms over [CampaignProfile].
 ///

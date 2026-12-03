@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../../services/haptic_service.dart';
-import '../../../../services/party/party_room_service.dart';
+import '../../../../infrastructure/party/party_room_service.dart';
 
 /// Dialog to explicitly Create a New Campaign Room
 class CreateCampaignDialog extends StatefulWidget {

@@ -11,7 +11,7 @@ import 'package:vtt_engine_core/ports/i_campaign_repository.dart';
 import '../../domain/models/dm_screen_data.dart';
 import '../../services/logging_service.dart';
 import '../../domain/models/party/campaign_membership.dart';
-import '../../services/party/campaign_registry_service.dart';
+import '../party/campaign_registry_service.dart';
 import '../../services/persistence/app_database_service.dart';
 import '../../services/persistence/character_persistence_service.dart';
 import '../dtos/campaign_profile_dto.dart';

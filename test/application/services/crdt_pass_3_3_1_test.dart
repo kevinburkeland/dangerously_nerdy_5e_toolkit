@@ -14,7 +14,7 @@ import 'package:dangerously_nerdy_5e_toolkit/infrastructure/mappers/room_sync_pa
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/domain/minion_instance.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/domain/session_graph_models.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/providers/dm_dashboard_controller.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/party/party_room_service.dart'
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/party/party_room_service.dart'
     as svc_party;
 
 class _FakeCharRepo implements ICharacterRepository<Character> {

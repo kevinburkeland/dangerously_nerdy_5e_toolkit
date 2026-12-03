@@ -9,7 +9,7 @@ import 'package:dangerously_nerdy_5e_toolkit/domain/models/dm_screen_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/domain/session_graph_models.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/party/campaign_membership.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/app_services.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/party/campaign_registry_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/party/campaign_registry_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/persistence/campaign_profile_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/persistence/dm_backup_service.dart';
 import 'package:vtt_engine_core/vtt_engine_core.dart';

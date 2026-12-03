@@ -1,5 +1,5 @@
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/party/campaign_membership.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/party/campaign_registry_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/party/campaign_registry_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/persistence/character_persistence_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';

@@ -13,7 +13,7 @@ import 'presentation/providers/settings_provider.dart';
 import 'presentation/screens/landing_screen.dart';
 import 'services/app_services.dart';
 import 'services/logging_service.dart';
-import 'services/party/campaign_registry_service.dart';
+import 'infrastructure/party/campaign_registry_service.dart';
 import 'services/persistence/app_database_service.dart';
 import 'services/persistence/character_persistence_service.dart';
 import 'services/persistence/homebrew_persistence_service.dart';

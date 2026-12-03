@@ -5,7 +5,7 @@ import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/landing_screen
 import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/minion_tool_screen.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/dice_roller_screen.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/minion_session_service.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/party/party_room_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/party/party_room_service.dart';
 
 class _FakePartyRoomService extends Fake implements PartyRoomService {
   @override

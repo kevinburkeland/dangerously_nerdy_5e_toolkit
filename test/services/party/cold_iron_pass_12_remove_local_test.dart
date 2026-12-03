@@ -12,8 +12,8 @@ import 'package:dangerously_nerdy_5e_toolkit/infrastructure/repositories/local_c
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/party/campaign_membership.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/party/party_room_lobby.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/landing_screen.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/party/campaign_registry_service.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/party/party_room_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/party/campaign_registry_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/party/party_room_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/persistence/app_database_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/persistence/character_persistence_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/theme/app_theme.dart';

@@ -18,7 +18,7 @@ import '../../infrastructure/resolvers/character_telemetry_resolver.dart';
 import '../../application/services/room_connection_telemetry.dart';
 import '../../application/services/room_sync_orchestrator.dart';
 import '../../services/logging_service.dart';
-import '../../services/party/party_room_service.dart';
+import '../../infrastructure/party/party_room_service.dart';
 
 /// State management controller for DM Dashboard.
 /// Refactored to depend on abstract Ports ([ICampaignRepository], [ICharacterRepository])

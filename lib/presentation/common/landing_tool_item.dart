@@ -18,7 +18,7 @@ import '../screens/species_codex_screen.dart';
 import '../screens/spellbook_screen.dart';
 import '../screens/table_index_screen.dart';
 import '../../services/haptic_service.dart';
-import '../../services/party/campaign_registry_service.dart';
+import '../../infrastructure/party/campaign_registry_service.dart';
 import '../widgets/party/campaign_dialogs.dart';
 
 /// Data class representing a launcher tool or companion card on the Landing Screen.

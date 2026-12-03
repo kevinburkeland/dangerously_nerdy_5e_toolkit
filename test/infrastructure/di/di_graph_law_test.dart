@@ -19,7 +19,7 @@ import 'package:dangerously_nerdy_5e_toolkit/application/map/map_grid_service.da
 import 'package:dangerously_nerdy_5e_toolkit/application/map/map_image_intake_port.dart';
 import 'package:dangerously_nerdy_5e_toolkit/application/map/map_intake_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/application/map/map_token_service.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/party/party_room_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/party/party_room_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/application/services/room_session_starter.dart';
 import 'package:dangerously_nerdy_5e_toolkit/application/services/room_state_reconciliation_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/application/services/room_sync_orchestrator.dart';

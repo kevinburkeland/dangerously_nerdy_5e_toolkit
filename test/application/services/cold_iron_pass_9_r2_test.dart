@@ -7,7 +7,7 @@ import 'package:vtt_engine_core/models/campaign_profile.dart';
 import 'package:vtt_engine_core/models/party_purse.dart';
 import 'package:vtt_engine_core/models/session_graph_models.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/party/room_code_relink.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/party/room_code_relink.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
