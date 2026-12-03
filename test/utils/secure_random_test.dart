@@ -46,8 +46,8 @@ void main() {
     });
 
     test('source check: lib/utils/secure_random.dart contains zero non-secure Random() instantiations', () {
-      final file = File('lib/utils/secure_random.dart');
-      expect(file.existsSync(), isTrue, reason: 'lib/utils/secure_random.dart must exist');
+      final file = File('lib/domain/utils/secure_random.dart');
+      expect(file.existsSync(), isTrue, reason: 'lib/domain/utils/secure_random.dart must exist');
       final lines = file.readAsLinesSync();
 
       // Matches standalone invocation of Random(...) without .secure
