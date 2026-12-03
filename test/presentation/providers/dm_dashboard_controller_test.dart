@@ -27,8 +27,8 @@ import 'package:dangerously_nerdy_5e_toolkit/infrastructure/persistence/characte
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/persistence/app_database_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/repositories/campaign_storage_migration.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/mappers/room_sync_payload_mapper.dart';
-import '../test_doubles/hive_test_harness.dart';
-import '../test_doubles/service_test_configurator.dart';
+import '../../test_doubles/hive_test_harness.dart';
+import '../../test_doubles/service_test_configurator.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

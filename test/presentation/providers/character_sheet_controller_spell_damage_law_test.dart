@@ -6,7 +6,7 @@ import 'package:dangerously_nerdy_5e_toolkit/domain/models/spellbook_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/providers/character_sheet_controller.dart';
 import 'package:vtt_engine_core/crdt/replica_id.dart';
 
-import '../test_doubles/service_test_configurator.dart';
+import '../../test_doubles/service_test_configurator.dart';
 
 final _testReplica = ReplicaId('law_test_replica');
 

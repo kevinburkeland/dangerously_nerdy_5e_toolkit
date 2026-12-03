@@ -7,7 +7,7 @@ import 'package:dangerously_nerdy_5e_toolkit/infrastructure/services/dice_room_s
 import 'package:vtt_engine_core/crdt/replica_id.dart';
 import 'package:vtt_engine_core/ports/i_character_repository.dart';
 
-import '../test_doubles/service_test_configurator.dart';
+import '../../test_doubles/service_test_configurator.dart';
 
 final _lawReplica = ReplicaId('spell_damage_law_replica');
 
