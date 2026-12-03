@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:dangerously_nerdy_5e_toolkit/utils/dice_formatters.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/utils/dice_formatters.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 
 void main() {

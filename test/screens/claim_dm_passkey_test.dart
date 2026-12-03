@@ -5,7 +5,7 @@ import 'package:dangerously_nerdy_5e_toolkit/domain/models/party/campaign_member
 import 'package:dangerously_nerdy_5e_toolkit/services/dice_room_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/party/campaign_registry_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/party/party_room_service.dart';
-import 'package:dangerously_nerdy_5e_toolkit/utils/crypto_utils.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/utils/crypto_utils.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/party/campaign_dialogs.dart';
 import 'package:vtt_engine_core/crdt/replica_id.dart';
 import 'package:vtt_engine_core/crdt/stateful_hlc_clock.dart';

@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../../domain/models/party/campaign_membership.dart';
 import '../../../../services/haptic_service.dart';
 import '../../../../services/party/party_room_service.dart';
-import '../../../../utils/crypto_utils.dart';
+import '../../../../domain/utils/crypto_utils.dart';
 
 class ClaimDmPasskeyDialog extends StatefulWidget {
   final String? initialRoomCode;

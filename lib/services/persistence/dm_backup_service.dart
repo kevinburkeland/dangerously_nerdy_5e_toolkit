@@ -7,7 +7,7 @@ import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../../domain/models/domain/dm_backup_models.dart';
 import '../../domain/models/domain/homebrew_extended_entities.dart';
 import '../../domain/models/dpr/dpr_serialization.dart';
-import '../../utils/campaign_file_downloader.dart';
+import '../../domain/utils/campaign_file_downloader.dart';
 import '../../domain/models/characters/srd_backgrounds_library.dart';
 import '../../domain/models/characters/srd_classes_library.dart';
 import '../../domain/models/characters/srd_feats_library.dart';

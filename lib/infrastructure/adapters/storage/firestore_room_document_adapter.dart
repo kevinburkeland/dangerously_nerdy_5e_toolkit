@@ -4,7 +4,7 @@ import 'package:firebase_core/firebase_core.dart';
 import '../../../application/services/room_document_port.dart';
 import '../../../services/logging_service.dart';
 import '../../../services/party/party_room_service.dart';
-import '../../../utils/crypto_utils.dart';
+import '../../../domain/utils/crypto_utils.dart';
 
 /// Builds the fresh host proof payload containing [hostKey] and the server timestamp sentinel.
 Map<String, dynamic> buildHostProofPayload(String hostKey) {

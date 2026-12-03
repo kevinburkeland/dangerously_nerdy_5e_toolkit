@@ -10,7 +10,7 @@ import '../../services/haptic_service.dart';
 import '../../services/party/campaign_registry_service.dart';
 import '../../services/party/party_room_service.dart';
 import '../../services/persistence/campaign_profile_service.dart';
-import '../../utils/pwa_helper.dart';
+import '../../domain/utils/pwa_helper.dart';
 import '../widgets/dialogs/action_economy_dialog.dart';
 import '../widgets/dialogs/condition_reference_dialog.dart';
 import '../widgets/dm_reference/rules_edition_toggle.dart';

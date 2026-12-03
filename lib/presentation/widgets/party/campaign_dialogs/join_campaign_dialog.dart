@@ -4,7 +4,7 @@ import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../../../../services/haptic_service.dart';
 import '../../../../services/party/party_room_service.dart';
 import '../../../../services/persistence/character_persistence_service.dart';
-import '../../../../utils/crypto_utils.dart';
+import '../../../../domain/utils/crypto_utils.dart';
 
 class JoinCampaignDialog extends StatefulWidget {
   final String? initialRoomCode;

@@ -4,7 +4,7 @@ import '../../domain/models/dm_screen_data.dart';
 import '../providers/settings_provider.dart';
 import '../../services/a11y_service.dart';
 import '../../services/haptic_service.dart';
-import '../../utils/secure_random.dart';
+import '../../domain/utils/secure_random.dart';
 import '../widgets/common/empty_state_card.dart';
 import '../widgets/common/responsive_card_grid.dart';
 import '../widgets/dm_reference/dm_rule_card.dart';

@@ -16,7 +16,7 @@ import '../../domain/models/party/party_session_state.dart';
 import '../../domain/models/party/party_room_lobby.dart';
 import '../../infrastructure/migration/party_ledger_legacy_import.dart';
 import '../../infrastructure/di/injection_container.dart';
-import '../../utils/crypto_utils.dart';
+import '../../domain/utils/crypto_utils.dart';
 import '../../domain/opaque_id.dart';
 import '../../application/services/room_document_port.dart';
 import '../logging_service.dart';

@@ -1,7 +1,7 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/adapters/p2p/firebase_fallback_adapter.dart';
-import 'package:dangerously_nerdy_5e_toolkit/utils/crypto_utils.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/utils/crypto_utils.dart';
 
 void main() {
   group('FirebaseFallbackAdapter Relay Tests', () {

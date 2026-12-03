@@ -4,7 +4,7 @@ import 'dart:convert';
 import 'package:meta/meta.dart';
 import 'package:vtt_engine_core/ports/i_p2p_transport_port.dart';
 import '../../services/logging_service.dart';
-import '../../utils/crypto_utils.dart';
+import '../../domain/utils/crypto_utils.dart';
 
 export 'package:vtt_engine_core/ports/transport_state.dart';
 

@@ -6,7 +6,7 @@ import '../../../domain/models/arena/arena_simulation_models.dart';
 import '../../../domain/models/dm_screen_data.dart';
 import '../../../domain/models/dpr/dpr_models.dart';
 import '../../../domain/models/spellbook_data.dart';
-import '../../../utils/secure_random.dart';
+import '../../../domain/utils/secure_random.dart';
 
 /// Shared RNG, targeting, slot management, defense, and summary helpers for the arena engine.
 class ArenaCombatContext {

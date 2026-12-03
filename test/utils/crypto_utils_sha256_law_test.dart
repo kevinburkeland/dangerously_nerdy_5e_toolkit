@@ -3,7 +3,7 @@ import 'dart:math';
 
 import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:dangerously_nerdy_5e_toolkit/utils/crypto_utils.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/utils/crypto_utils.dart';
 
 void main() {
   group('Fix 5.3 Guard Law: CryptoUtils.sha256Hex matches NIST KATs and package:crypto', () {

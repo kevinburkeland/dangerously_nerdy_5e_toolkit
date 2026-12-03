@@ -7,7 +7,7 @@ import '../providers/settings_provider.dart';
 import '../../services/app_services.dart';
 import '../../services/logging_service.dart';
 import '../../services/haptic_service.dart';
-import '../../utils/secure_random.dart';
+import '../../domain/utils/secure_random.dart';
 import '../widgets/dm_reference/rules_edition_toggle.dart';
 import '../../services/persistence/campaign_profile_service.dart';
 import 'character_sheet_view.dart';

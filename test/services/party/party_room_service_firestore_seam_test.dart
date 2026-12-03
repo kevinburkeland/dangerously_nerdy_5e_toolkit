@@ -16,7 +16,7 @@ import 'package:dangerously_nerdy_5e_toolkit/domain/models/party/campaign_member
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/party/party_room_lobby.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/party/campaign_registry_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/party/party_room_service.dart';
-import 'package:dangerously_nerdy_5e_toolkit/utils/crypto_utils.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/utils/crypto_utils.dart';
 
 import '../../test_doubles/fake_room_document_port.dart';
 import '../../test_doubles/hive_test_harness.dart';

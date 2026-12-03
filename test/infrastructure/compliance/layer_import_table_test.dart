@@ -258,7 +258,7 @@ const Map<String, AllowlistEntry> kLayerViolationAllowlist = {
     kinds: {'services -> providers'},
     reason: 'services reads UI state (later)',
   ),
-  'lib/utils/pwa_helper_web.dart': AllowlistEntry(
+  'lib/domain/utils/pwa_helper_web.dart': AllowlistEntry(
     kinds: {'utils -> services'},
     reason: 'web PWA helper logs non-fatal error via LoggingService (later locator/folder slice)',
   ),

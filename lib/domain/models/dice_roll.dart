@@ -1,6 +1,6 @@
 import 'dart:math';
-import '../../utils/dice_formatters.dart';
-import '../../utils/secure_random.dart';
+import '../utils/dice_formatters.dart';
+import '../utils/secure_random.dart';
 
 enum DieType {
   d4(4, 'd4'),

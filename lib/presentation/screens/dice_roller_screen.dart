@@ -9,7 +9,7 @@ import '../../services/dice_room_service.dart';
 import '../../services/haptic_service.dart';
 import '../../services/logging_service.dart';
 import '../../services/preset_service.dart';
-import '../../utils/dice_formatters.dart';
+import '../../domain/utils/dice_formatters.dart';
 import '../widgets/dialogs/action_economy_dialog.dart';
 import '../widgets/dialogs/condition_reference_dialog.dart';
 import '../widgets/dialogs/preset_import_export_dialogs.dart';

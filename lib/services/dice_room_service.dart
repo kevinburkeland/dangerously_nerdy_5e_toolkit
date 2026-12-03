@@ -10,7 +10,7 @@ import '../application/services/room_sync_orchestrator.dart';
 import '../application/services/room_session_starter.dart';
 import 'package:vtt_engine_core/ports/i_p2p_transport_port.dart';
 import 'package:vtt_engine_core/models/room_roll.dart';
-import '../utils/secure_random.dart';
+import '../domain/utils/secure_random.dart';
 import 'logging_service.dart';
 import 'party/campaign_registry_service.dart';
 

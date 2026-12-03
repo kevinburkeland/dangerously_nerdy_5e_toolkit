@@ -1,6 +1,6 @@
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/animated_object.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
-import '../../../utils/dice_formatters.dart';
+import '../../utils/dice_formatters.dart';
 import '../monster_codex/monster_presentation_registry.dart';
 import '../visual/glyph_kinds.dart';
 

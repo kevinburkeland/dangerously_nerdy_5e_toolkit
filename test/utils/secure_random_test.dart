@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'dart:math';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:dangerously_nerdy_5e_toolkit/utils/secure_random.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/utils/secure_random.dart';
 
 void main() {
   group('SecureRandom fail-closed enforcement', () {

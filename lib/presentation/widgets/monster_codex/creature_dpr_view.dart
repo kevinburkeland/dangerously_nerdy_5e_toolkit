@@ -5,7 +5,7 @@ import '../../../domain/models/srd_summons/minion_stat_block.dart';
 import '../../visual/minion_stat_block_ui.dart';
 import '../../../services/haptic_service.dart';
 import '../../../services/rules/dpr_calculator_engine.dart';
-import '../../../utils/dice_formatters.dart';
+import '../../../domain/utils/dice_formatters.dart';
 
 enum CreatureCombatTurnMode {
   amortized3Round,
