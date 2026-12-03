@@ -1,0 +1,65 @@
+# Network slice 1 progress notes
+Status: IN PROGRESS
+Start heads: core 68c0f5c77e5eb47990296d7f99b2f7b70ec58e60, ruleset a8888fcf8b7100a29d24aa4d8b62ee8be670fab2, app 0d97a16c387c59ab484d2dcb07a36a679ea92232
+Last pushed heads (CI green): core e97629cadd53244dd45e26dc6e6b086a8725c7b1, ruleset 0696f50a566a13aa77a3fffd3d52bce8aacec234, app de57827e7d927e412ebc24d647618f1489a16f75
+Pins now: ruleset -> core ec9f155cbdce8315b0d84213842ddf8a22e46a66; app -> core ec9f155cbdce8315b0d84213842ddf8a22e46a66, ruleset a8888fcf8b7100a29d24aa4d8b62ee8be670fab2
+Fix ids: 1.1 1.2 2.1 2.2 2.3 3.1 3.2 3.3 4.1 4.2 4.3 5.1 5.2 6.1 6.2 6.3 6.4 6.5 6.6 6.7 7.1 7.2 7.3 7.4 8.1 8.2
+Mutation ids: RK1 RS1 RC1 RA1 RM1 RD2 RB1 RL1 RL2 RE1 RN1 RN2 RN3 A1 A2 L1 X1 X2 W1 W2 W3 W4 W5 W6 W7 W8
+
+## Fix titles
+Fix 1.1: Retire cs20
+Fix 1.2: A look-ahead run of the dependency check
+Fix 2.1: A fixture commit check in all three repos
+Fix 2.2: Stored user-data inputs go back to their original bytes
+Fix 2.3: The slice 20 expected-file changes get a per-field check
+Fix 3.1: An unknown ability score is never read as a number
+Fix 3.2: The arena refuses a monster with an unknown ability score
+Fix 3.3: The source bar bans any literal after ?? on a fact
+Fix 4.1: Character languages and speed are required constructor values
+Fix 4.2: A seeded law for reading characters
+Fix 4.3: The level-up goldens, the lobby payload and the trait guard go back to their recorded bytes
+Fix 5.1: A mutation output checker
+Fix 5.2: The mutation table for this slice is committed
+Fix 6.1: The router keeps WebRTC running while the room is open
+Fix 6.2: Being alone is not a network failure
+Fix 6.3: The relay carries traffic only for known peers without a direct channel
+Fix 6.4: Every device listens to the relay while the room is open
+Fix 6.5: The relay heartbeat is every 15 seconds and only while writing
+Fix 6.6: A known peer without a channel is retried with backoff
+Fix 6.7: A router law with fakes whose viability follows their own state
+Fix 7.1: Handshake messages for one peer are handled in order
+Fix 7.2: Early ICE candidates are queued, not dropped
+Fix 7.3: Starting the WebRTC adapter twice leaves one listener and sends one join
+Fix 7.4: The WebRTC adapter sends only on open channels and reports its peers
+Fix 8.1: Real-browser tests for alone, recovery, a mixed room and a restart
+Fix 8.2: The docs say how the transport works now
+
+## Steps
+- [x] Step 1 Retire and look-ahead: core e97629cadd53244dd45e26dc6e6b086a8725c7b1 run 47220186396, ruleset 0696f50a566a13aa77a3fffd3d52bce8aacec234 run 47220190114, app de57827e7d927e412ebc24d647618f1489a16f75 run 47220767450
+- [ ] Step 2 Fixture commit check and restored inputs
+- [ ] Step 3 Unknown ability scores in the arena
+- [ ] Step 4 Required languages and speed
+- [ ] Step 5 Mutation output checker
+- [ ] Step 6 The router
+- [ ] Step 7 The WebRTC adapter
+- [ ] Step 8 Real-browser tests and docs
+- [ ] Step 9 Mutations and report
+
+## Fix checklist
+Fix 1.1 done: [Retire cs20] Retired cs20 mutation branches in ruleset and app, verified zero remaining mutation branches across all three repos, and updated CHANGELOG.md in all three repos.
+Fix 1.2 done: [A look-ahead run of the dependency check] Ran 14-day dependency look-ahead across all three repos; core and ruleset passed cleanly, and app updated pubspec.lock (petitparser), firestore_rules_test/package.json and firestore_rules_test/package-lock.json (firebase-tools, tar), dependency_exceptions.tsv, .github/workflows/dependencies.yml, and .github/workflows/release.yml (setup-node).
+
+## Mutation branches
+None
+
+## Red runs on main
+None
+
+## Resets
+None
+
+## Next
+Begin Step 2 by building the fixture commit check and self-tests across all three repos, then restoring the stored-format input files and running the expected-file per-field check in the app.
+
+## Open issues and deviations
+None
