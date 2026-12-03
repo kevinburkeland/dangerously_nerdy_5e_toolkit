@@ -10,7 +10,7 @@ import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/domain/homebrew_bundle.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/domain/homebrew_extended_entities.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/acl/homebrew_merge_resolver.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/fluff/entity_fluff_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/fluff/entity_fluff_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/importers/community_compendium_importer_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/persistence/app_backup_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/persistence/dm_backup_service.dart';

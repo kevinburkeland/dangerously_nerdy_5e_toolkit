@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../domain/models/srd_summons/minion_stat_block.dart';
 import '../../visual/minion_stat_block_ui.dart';
-import '../../../services/fluff/entity_fluff_service.dart';
+import '../../../infrastructure/fluff/entity_fluff_service.dart';
 import '../../../services/haptic_service.dart';
 import '../../../domain/utils/dice_formatters.dart';
 import '../common/formatted_markdown_text.dart';

@@ -8,7 +8,7 @@ import '../../../domain/models/domain/homebrew_bundle.dart';
 import '../../../domain/models/domain/homebrew_extended_entities.dart';
 import '../../../domain/models/spellbook_data.dart';
 import '../../../infrastructure/acl/homebrew_merge_resolver.dart';
-import '../../fluff/entity_fluff_service.dart';
+import '../../../infrastructure/fluff/entity_fluff_service.dart';
 import 'homebrew_raw_payload_store.dart';
 
 /// Bundle export and collision-resolved import operations for persisted homebrew data.

@@ -12,7 +12,7 @@ import '../../domain/models/characters/srd_backgrounds_library.dart';
 import '../../domain/models/characters/srd_classes_library.dart';
 import '../../domain/models/characters/srd_feats_library.dart';
 import '../../domain/models/characters/srd_species_library.dart';
-import '../fluff/entity_fluff_service.dart';
+import '../../infrastructure/fluff/entity_fluff_service.dart';
 import '../logging_service.dart';
 import '../preset_service.dart';
 import 'campaign_profile_service.dart';

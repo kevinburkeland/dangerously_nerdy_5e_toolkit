@@ -3,7 +3,7 @@ export '../../domain/models/domain/entity_fluff.dart';
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../persistence/debounced_storage_service.dart';
+import '../../services/persistence/debounced_storage_service.dart';
 
 /// Central reactive service managing imported lore/fluff entries and user-generated custom notes
 /// across all 5e entities (Monsters, Spells, Items, Classes, Feats, Races/Species).

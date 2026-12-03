@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../../domain/models/dm_screen_data.dart';
 import '../../../domain/models/domain/homebrew_extended_entities.dart';
 import '../../providers/settings_provider.dart';
-import '../../../services/fluff/entity_fluff_service.dart';
+import '../../../infrastructure/fluff/entity_fluff_service.dart';
 import '../../../services/haptic_service.dart';
 import '../common/edition_diff_badge.dart';
 import '../common/formatted_markdown_text.dart';

@@ -4,7 +4,7 @@ import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../../../domain/models/domain/homebrew_extended_entities.dart';
 import '../../../domain/models/domain/homebrew_other_category.dart';
 import '../../../infrastructure/acl/homebrew_merge_resolver.dart';
-import '../../../services/fluff/entity_fluff_service.dart';
+import '../../../infrastructure/fluff/entity_fluff_service.dart';
 import '../../../services/ingestion/compendium_json_ingestion_pipeline.dart';
 import '../../../services/io/compendium_file_picker_service.dart';
 import '../../../services/persistence/homebrew_persistence_service.dart';

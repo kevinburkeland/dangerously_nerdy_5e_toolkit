@@ -12,7 +12,7 @@ import '../../infrastructure/acl/compendium_monster_parser.dart';
 import '../../infrastructure/acl/compendium_race_parser.dart';
 import '../../infrastructure/acl/compendium_spell_parser.dart';
 import '../../infrastructure/acl/entry_tag_transformer.dart';
-import '../fluff/entity_fluff_service.dart';
+import '../../infrastructure/fluff/entity_fluff_service.dart';
 import '../../infrastructure/mappers/homebrew_ingestor.dart';
 import '../../domain/models/characters/srd_classes_library.dart';
 
