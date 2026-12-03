@@ -4,7 +4,7 @@ import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/monster_codex/
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../support/monster_golden_serializer.dart';
+import '../../support/monster_golden_serializer.dart';
 
 void main() {
   group('Fix 7.2 codex test: unreadable and missing CR are unknown, not CR 0', () {

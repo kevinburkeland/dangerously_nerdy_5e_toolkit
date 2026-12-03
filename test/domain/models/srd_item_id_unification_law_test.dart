@@ -12,7 +12,7 @@ import 'package:dangerously_nerdy_5e_toolkit/infrastructure/persistence/homebrew
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../test_doubles/hive_test_harness.dart';
+import '../../test_doubles/hive_test_harness.dart';
 
 void main() {
   final hive = HiveTestHarness();
