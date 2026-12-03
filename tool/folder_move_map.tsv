@@ -5,3 +5,18 @@ lib/screens/	lib/presentation/screens/
 lib/widgets/	lib/presentation/widgets/
 lib/models/	lib/domain/models/
 lib/utils/	lib/domain/utils/
+
+# Step 8 (Fix 8.1): services -> application & infrastructure
+lib/services/rules/arena_combat_engine_async.dart	lib/infrastructure/rules/arena_combat_engine_async.dart
+lib/services/rules/dpr_calculator_async.dart	lib/infrastructure/rules/dpr_calculator_async.dart
+lib/services/rules/	lib/application/rules/
+lib/services/repository/	lib/application/repository/
+lib/services/acl/	lib/infrastructure/acl/
+lib/services/fluff/	lib/infrastructure/fluff/
+lib/services/importers/	lib/infrastructure/importers/
+lib/services/ingestion/	lib/infrastructure/ingestion/
+lib/services/io/	lib/infrastructure/io/
+lib/services/party/	lib/infrastructure/party/
+lib/services/persistence/	lib/infrastructure/persistence/
+lib/services/	lib/infrastructure/services/
+

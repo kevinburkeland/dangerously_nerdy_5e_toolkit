@@ -36,8 +36,10 @@ def load_move_map(map_path: str) -> list[tuple[str, str]]:
             parts = line.split("\t")
             if len(parts) != 2:
                 raise ValueError(f"Invalid TSV row in {map_path}: {raw!r}")
-            old_p = parts[0].strip().strip("/") + "/"
-            new_p = parts[1].strip().strip("/") + "/"
+            raw_old = parts[0].strip().strip("/")
+            raw_new = parts[1].strip().strip("/")
+            old_p = raw_old if raw_old.endswith(".dart") else raw_old + "/"
+            new_p = raw_new if raw_new.endswith(".dart") else raw_new + "/"
             mappings.append((old_p, new_p))
     return mappings
 
@@ -111,7 +113,10 @@ def apply_moves(
 ) -> dict[str, str]:
     pkg_name = read_pubspec_name(repo_root)
     all_mappings = load_move_map(map_path)
-    selected_prefixes = [g.strip("/") + "/" for g in groups]
+    selected_prefixes = [
+        g.strip("/") if g.strip("/").endswith(".dart") else g.strip("/") + "/"
+        for g in groups
+    ]
     active = [
         (old_p, new_p)
         for (old_p, new_p) in all_mappings
@@ -127,7 +132,11 @@ def apply_moves(
     file_moves: dict[str, str] = {}
     for rel_path in dart_files:
         for old_p, new_p in active:
-            if rel_path.startswith(old_p):
+            if old_p.endswith(".dart"):
+                if rel_path == old_p:
+                    file_moves[rel_path] = new_p
+                    break
+            elif rel_path.startswith(old_p):
                 file_moves[rel_path] = new_p + rel_path[len(old_p) :]
                 break
 
@@ -189,3 +198,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     sys.exit(main())
+
