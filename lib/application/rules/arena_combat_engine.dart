@@ -10,7 +10,6 @@ import 'arena/arena_cantrip_resolver.dart';
 import 'arena/arena_combat_context.dart';
 import 'arena/arena_legendary_action_resolver.dart';
 import 'arena/arena_simulation_runner.dart';
-import '../../infrastructure/rules/arena_combat_engine_async.dart';
 
 export 'arena/arena_challenge_rating_validator.dart'
     show InvalidArenaChallengeRatingException;
@@ -120,47 +119,5 @@ class ArenaCombatEngine {
         environment: environment,
         iterations: iterations,
         maxRounds: maxRounds,
-      );
-
-  /// High-speed Monte Carlo simulation running [iterations] times offloaded to a background isolate.
-  Future<ArenaMonteCarloResult> runMonteCarloAsync({
-    required List<ArenaCombatant> teamA,
-    required List<ArenaCombatant> teamB,
-    ArenaTargetingStrategy strategy = ArenaTargetingStrategy.focusLowestHp,
-    DmRulesEdition edition = DmRulesEdition.v2024,
-    ArenaEnvironment environment = ArenaEnvironment.colosseum,
-    int iterations = 500,
-    int maxRounds = 50,
-    int? seed,
-  }) =>
-      runArenaMonteCarloAsync(
-        teamA: teamA,
-        teamB: teamB,
-        strategy: strategy,
-        edition: edition,
-        environment: environment,
-        iterations: iterations,
-        maxRounds: maxRounds,
-        seed: seed,
-      );
-
-  /// Simulates a complete pit fight match to completion offloaded to a background isolate.
-  Future<ArenaSimulationResult> simulateMatchAsync({
-    required List<ArenaCombatant> initialTeamA,
-    required List<ArenaCombatant> initialTeamB,
-    ArenaTargetingStrategy strategy = ArenaTargetingStrategy.focusLowestHp,
-    DmRulesEdition edition = DmRulesEdition.v2024,
-    ArenaEnvironment environment = ArenaEnvironment.colosseum,
-    int maxRounds = 50,
-    int? seed,
-  }) =>
-      simulateArenaMatchAsync(
-        initialTeamA: initialTeamA,
-        initialTeamB: initialTeamB,
-        strategy: strategy,
-        edition: edition,
-        environment: environment,
-        maxRounds: maxRounds,
-        seed: seed,
       );
 }

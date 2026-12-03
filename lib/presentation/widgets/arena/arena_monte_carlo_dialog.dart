@@ -4,6 +4,7 @@ import '../../../domain/models/arena/arena_combatant.dart';
 import '../../../domain/models/arena/arena_simulation_models.dart';
 import '../../../domain/models/dm_screen_data.dart';
 import '../../../application/rules/arena_combat_engine.dart';
+import '../../../infrastructure/rules/arena_combat_engine_async.dart';
 
 /// Modal dialog showing Monte Carlo probability outcomes and statistical breakdown.
 class ArenaMonteCarloDialog extends StatefulWidget {

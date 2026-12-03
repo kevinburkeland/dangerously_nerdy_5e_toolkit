@@ -127,17 +127,13 @@ Files in pure Dart folders MUST NOT import Flutter-bound packages (decided from 
 | Folder | May import these app folders | Flutter allowed? |
 |---|---|---|
 | `domain` | `domain` | no |
-| `utils` | `domain`, `utils` | no |
-| `models` | `domain`, `models`, `utils` | no |
-| `application` | `domain`, `models`, `utils`, `application` | no |
-| `services` | `domain`, `models`, `utils`, `application`, `services`, `infrastructure` | yes |
-| `infrastructure` | `domain`, `models`, `utils`, `application`, `services`, `infrastructure` | yes |
-| `providers` | everything above, and `providers` | yes |
-| `presentation`, `screens`, `widgets`, `theme` | everything above, and `presentation`, `screens`, `widgets`, `theme` | yes |
+| `application` | `domain`, `application` | no |
+| `infrastructure` | `domain`, `application`, `infrastructure` | yes |
+| `presentation` | everything above, and `presentation` | yes |
 <!-- layer-table:end -->
 
 ### Pure Folder Package Allowlist
-Files in `domain`, `utils`, `models`, and `application` are strictly bounded to pure Dart dependencies. They may import or export only these packages:
+Files in `domain` and `application` are strictly bounded to pure Dart dependencies. They may import or export only these packages:
 - `meta`
 - `uuid`
 - `collection`

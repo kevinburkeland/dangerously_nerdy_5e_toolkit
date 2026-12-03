@@ -14,8 +14,6 @@ const String kLayerTableEndMarker = '<!-- layer-table:end -->';
 
 const Set<String> kPureFoldersWithPackageAllowlist = {
   'domain',
-  'utils',
-  'models',
   'application',
 };
 
@@ -51,25 +49,9 @@ class LayerRule {
 const List<List<String>> kExpectedDocLayerTableRows = [
   ['Folder', 'May import these app folders', 'Flutter allowed?'],
   ['`domain`', '`domain`', 'no'],
-  ['`utils`', '`domain`, `utils`', 'no'],
-  ['`models`', '`domain`, `models`, `utils`', 'no'],
-  ['`application`', '`domain`, `models`, `utils`, `application`', 'no'],
-  [
-    '`services`',
-    '`domain`, `models`, `utils`, `application`, `services`, `infrastructure`',
-    'yes',
-  ],
-  [
-    '`infrastructure`',
-    '`domain`, `models`, `utils`, `application`, `services`, `infrastructure`',
-    'yes',
-  ],
-  ['`providers`', 'everything above, and `providers`', 'yes'],
-  [
-    '`presentation`, `screens`, `widgets`, `theme`',
-    'everything above, and `presentation`, `screens`, `widgets`, `theme`',
-    'yes',
-  ],
+  ['`application`', '`domain`, `application`', 'no'],
+  ['`infrastructure`', '`domain`, `application`, `infrastructure`', 'yes'],
+  ['`presentation`', 'everything above, and `presentation`', 'yes'],
 ];
 
 const Map<String, LayerRule> kLayerRules = {
@@ -77,113 +59,20 @@ const Map<String, LayerRule> kLayerRules = {
     allowedAppFolders: {'domain'},
     flutterAllowed: false,
   ),
-  'utils': LayerRule(
-    allowedAppFolders: {'domain', 'utils'},
-    flutterAllowed: false,
-  ),
-  'models': LayerRule(
-    allowedAppFolders: {'domain', 'models', 'utils'},
-    flutterAllowed: false,
-  ),
   'application': LayerRule(
-    allowedAppFolders: {'domain', 'models', 'utils', 'application'},
+    allowedAppFolders: {'domain', 'application'},
     flutterAllowed: false,
-  ),
-  'services': LayerRule(
-    allowedAppFolders: {
-      'domain',
-      'models',
-      'utils',
-      'application',
-      'services',
-      'infrastructure',
-    },
-    flutterAllowed: true,
   ),
   'infrastructure': LayerRule(
-    allowedAppFolders: {
-      'domain',
-      'models',
-      'utils',
-      'application',
-      'services',
-      'infrastructure',
-    },
-    flutterAllowed: true,
-  ),
-  'providers': LayerRule(
-    allowedAppFolders: {
-      'domain',
-      'models',
-      'utils',
-      'application',
-      'services',
-      'infrastructure',
-      'providers',
-    },
+    allowedAppFolders: {'domain', 'application', 'infrastructure'},
     flutterAllowed: true,
   ),
   'presentation': LayerRule(
     allowedAppFolders: {
       'domain',
-      'models',
-      'utils',
       'application',
-      'services',
       'infrastructure',
-      'providers',
       'presentation',
-      'screens',
-      'widgets',
-      'theme',
-    },
-    flutterAllowed: true,
-  ),
-  'screens': LayerRule(
-    allowedAppFolders: {
-      'domain',
-      'models',
-      'utils',
-      'application',
-      'services',
-      'infrastructure',
-      'providers',
-      'presentation',
-      'screens',
-      'widgets',
-      'theme',
-    },
-    flutterAllowed: true,
-  ),
-  'widgets': LayerRule(
-    allowedAppFolders: {
-      'domain',
-      'models',
-      'utils',
-      'application',
-      'services',
-      'infrastructure',
-      'providers',
-      'presentation',
-      'screens',
-      'widgets',
-      'theme',
-    },
-    flutterAllowed: true,
-  ),
-  'theme': LayerRule(
-    allowedAppFolders: {
-      'domain',
-      'models',
-      'utils',
-      'application',
-      'services',
-      'infrastructure',
-      'providers',
-      'presentation',
-      'screens',
-      'widgets',
-      'theme',
     },
     flutterAllowed: true,
   ),
@@ -203,35 +92,35 @@ class AllowlistEntry {
 /// each with a one-line reason.
 const Map<String, AllowlistEntry> kLayerViolationAllowlist = {
   'lib/application/services/cascading_transport_router.dart': AllowlistEntry(
-    kinds: {'application -> services'},
-    reason: 'application uses old services (later locator/folder slice)',
+    kinds: {'application -> infrastructure'},
+    reason: 'application uses logging service in infrastructure (later locator slice)',
   ),
   'lib/application/services/homebrew_import_orchestrator.dart': AllowlistEntry(
-    kinds: {'application -> services'},
-    reason: 'application uses old services (later locator/folder slice)',
+    kinds: {'application -> infrastructure'},
+    reason: 'application uses logging service in infrastructure (later locator slice)',
   ),
   'lib/application/services/room_state_reconciliation_service.dart': AllowlistEntry(
     kinds: {'application -> infrastructure'},
     reason: 'compatibility re-export (folder-layout slice)',
   ),
   'lib/application/services/room_sync_orchestrator.dart': AllowlistEntry(
-    kinds: {'application -> services'},
-    reason: 'application uses old services (later locator/folder slice)',
+    kinds: {'application -> infrastructure'},
+    reason: 'application uses logging service in infrastructure (later locator slice)',
   ),
   'lib/application/storage/storage_durability_coordinator.dart': AllowlistEntry(
-    kinds: {'application -> services'},
-    reason: 'application uses old services (later locator/folder slice)',
+    kinds: {'application -> infrastructure'},
+    reason: 'application uses logging service in infrastructure (later locator slice)',
   ),
   'lib/domain/models/animated_object.dart': AllowlistEntry(
     kinds: {'domain -> infrastructure'},
     reason: 'compatibility re-export (folder-layout slice)',
   ),
   'lib/domain/models/arena/monster_combat_profile.dart': AllowlistEntry(
-    kinds: {'domain -> services'},
+    kinds: {'domain -> infrastructure'},
     reason: 'ACL stat block boundary parsing in factory constructor',
   ),
   'lib/domain/models/characters/srd_classes_library.dart': AllowlistEntry(
-    kinds: {'domain -> services'},
+    kinds: {'domain -> infrastructure'},
     reason: 'AST entry node transformation for subclass feature markdown',
   ),
   'lib/domain/models/dm_screen_data.dart': AllowlistEntry(
@@ -239,7 +128,7 @@ const Map<String, AllowlistEntry> kLayerViolationAllowlist = {
     reason: 'compatibility re-export (folder-layout slice)',
   ),
   'lib/domain/models/monster_codex_data.dart': AllowlistEntry(
-    kinds: {'domain -> services'},
+    kinds: {'domain -> application'},
     reason: 'baseline DPR calculation method on Monster domain model and UI data',
   ),
   'lib/domain/models/party/party_room_lobby.dart': AllowlistEntry(
@@ -250,16 +139,16 @@ const Map<String, AllowlistEntry> kLayerViolationAllowlist = {
     kinds: {'domain -> infrastructure'},
     reason: 'compatibility re-export (folder-layout slice)',
   ),
-  'lib/services/haptic_service.dart': AllowlistEntry(
-    kinds: {'services -> presentation'},
-    reason: 'services reads UI state (later)',
+  'lib/infrastructure/services/haptic_service.dart': AllowlistEntry(
+    kinds: {'infrastructure -> presentation'},
+    reason: 'infrastructure haptic service reads SettingsProvider state',
   ),
-  'lib/services/persistence/app_backup_service.dart': AllowlistEntry(
-    kinds: {'services -> presentation'},
-    reason: 'services reads UI state (later)',
+  'lib/infrastructure/persistence/app_backup_service.dart': AllowlistEntry(
+    kinds: {'infrastructure -> presentation'},
+    reason: 'infrastructure backup service reads SettingsProvider state',
   ),
   'lib/domain/utils/pwa_helper_web.dart': AllowlistEntry(
-    kinds: {'domain -> services'},
+    kinds: {'domain -> infrastructure'},
     reason: 'web PWA helper logs non-fatal error via LoggingService (later locator/folder slice)',
   ),
 };
@@ -589,12 +478,12 @@ List<String> checkDocLayerTable(
 void main() {
   group('Layer Import Table Controls', () {
     test('In-memory controls verify edge rules, Flutter rules, conditional imports, staleness, and doc table sync', () {
-      // 1. lib/domain/models/x.dart importing ../../screens/y.dart -> domain -> screens
+      // 1. lib/domain/models/x.dart importing ../../infrastructure/y.dart -> domain -> infrastructure
       final v1 = evaluateFileLayerImports(
         'lib/domain/models/x.dart',
-        "import '../../screens/y.dart';\n",
+        "import '../../infrastructure/y.dart';\n",
       );
-      expect(v1.map((v) => v.formatted), equals(['lib/domain/models/x.dart:1: domain -> screens']));
+      expect(v1.map((v) => v.formatted), equals(['lib/domain/models/x.dart:1: domain -> infrastructure']));
 
       // 2. lib/domain/models/x.dart importing package:.../presentation/widgets/z.dart -> domain -> presentation
       final v2 = evaluateFileLayerImports(
@@ -675,8 +564,8 @@ void main() {
       // 7. Doc table with one changed cell fails
       final realDoc = File('docs/ARCHITECTURE.md').readAsStringSync();
       final mutatedDoc = realDoc.replaceFirst(
-        '| `models` | `domain`, `models`, `utils` | no |',
-        '| `models` | `domain`, `models`, `utils`, `providers` | no |',
+        '| `application` | `domain`, `application` | no |',
+        '| `application` | `domain`, `application`, `presentation` | no |',
       );
       final docProblems = checkDocLayerTable(mutatedDoc);
       expect(

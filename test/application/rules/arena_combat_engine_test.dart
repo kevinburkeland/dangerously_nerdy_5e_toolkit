@@ -4,6 +4,7 @@ library;
 import 'dart:io';
 import 'dart:math';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/rules/arena_combat_engine_async.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/arena/arena_combatant.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/arena/arena_preset_matchups.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/arena/arena_simulation_models.dart';
