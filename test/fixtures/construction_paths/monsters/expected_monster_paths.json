@@ -900,7 +900,7 @@
       }
     }
   },
-  "lib/services/acl/compendium_monster_parser.dart": {
+  "lib/infrastructure/acl/compendium_monster_parser.dart": {
     "acl_rich_dragon": {
       "domainMonster": {
         "actionsMarkdown": "**Speed:** walk 40ft., fly 80ft., swim 40ft.\n\n| STR | DEX | CON | INT | WIS | CHA |\n|:---:|:---:|:---:|:---:|:---:|:---:|\n| 22 (+6) | 14 (+2) | 19 (+4) | 16 (+3) | 15 (+2) | 18 (+4) |\n\n**Saving Throws:** DEX +7, CON +9, WIS +7, CHA +9\n**Skills:** perception +12, stealth +7\n**Damage Vulnerabilities:** thunder\n**Damage Resistances:** cold, [bludgeoning, piercing, slashing] (from nonmagical attacks)\n**Damage Immunities:** lightning\n**Condition Immunities:** paralyzed\n**Senses:** blindsight 60 ft., darkvision 120 ft., passive Perception 22\n**Languages:** Common, Draconic\n\n### Traits\n**Legendary Resistance (3/Day)**: If the drake fails a saving throw, it can choose to succeed instead.\n\n### Spellcasting\n**Innate Spellcasting**: The drake can innately cast the following spells (spell save DC 17):\n\n- **At will:** *light*\n- **1/day each:** *haste*\n- **Cantrips (at will):** *prestidigitation*\n- **Level 1 (2 slots):** *shield*\n\n### Actions\n**Multiattack**: The drake makes one bite attack and two claw attacks.\n\n**Bite**: *Melee Weapon Attack:* **`+11`** to hit, reach 10 ft., one target. *Hit:* 17 (**`2d10 + 6`**) piercing damage plus 7 (**`2d6`**) lightning damage.\n\n**Claw**: *Melee Weapon Attack:* **`+11`** to hit, reach 5 ft., one target. *Hit:* 13 (**`2d6 + 6`**) slashing damage.\n\n### Bonus Actions\n**Quicksilver Step**: The drake teleports 15 feet to an unoccupied space.\n\n### Reactions\n**Deflect Blow**: The drake adds 3 to its AC against one melee attack.\n\n### Legendary Actions\nThe creature can take 3 legendary actions, choosing from the options below.\n\n**Tail Swipe**: The drake makes a tail attack: +11 to hit, reach 15 ft. Hit: 15 (2d8 + 6) bludgeoning damage.",
@@ -2526,7 +2526,7 @@
       }
     }
   },
-  "lib/services/importers/community_compendium_adapters.dart": {
+  "lib/infrastructure/importers/community_compendium_adapters.dart": {
     "comm_full_fiend": {
       "domainMonster": {
         "actionsMarkdown": "### Traits\n\n#### Devil's Sight\n\nMagical darkness doesn't impede the devil's darkvision.\n\n### Actions\n\n#### Pitchfork\n\nMelee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 14 (2d8 + 5) piercing damage.",

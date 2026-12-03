@@ -95,7 +95,7 @@ void main() {
 
     group('Source Bar Self-Tests', () {
       test('One violation caught in an unapproved file', () {
-        const fakeUnapprovedPath = 'lib/services/fake_unapproved_service.dart';
+        const fakeUnapprovedPath = 'lib/infrastructure/services/fake_unapproved_service.dart';
         const fakeContentWithViolation = '''
 class FakeService {
   void doSomething() {

@@ -175,8 +175,8 @@ void main() {
 
       final allowedPaths = {
         'lib/infrastructure/repositories/local_campaign_repository.dart',
-        'lib/services/persistence/campaign_profile_service.dart',
-        'lib/services/party/party_room_service.dart',
+        'lib/infrastructure/persistence/campaign_profile_service.dart',
+        'lib/infrastructure/party/party_room_service.dart',
         'lib/presentation/screens/dm_dashboard_screen.dart',
       };
 
@@ -200,7 +200,7 @@ void main() {
       }
 
       // Check campaign_profile_service.dart: deleteProfile method has repo.deleteProfile followed by releaseCampaign
-      final cpsFile = File('lib/services/persistence/campaign_profile_service.dart');
+      final cpsFile = File('lib/infrastructure/persistence/campaign_profile_service.dart');
       final cpsContent = cpsFile.readAsStringSync();
       expect(cpsContent.contains(deleteProfileToken), isTrue);
       final deleteIdx = cpsContent.indexOf(deleteProfileToken);

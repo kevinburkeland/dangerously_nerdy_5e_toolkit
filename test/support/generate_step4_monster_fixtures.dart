@@ -512,7 +512,7 @@ void main() {
       );
       aclRecords[id] = _syncAndSerializeMonsterPath(monster);
     }
-    expected['lib/services/acl/compendium_monster_parser.dart'] = aclRecords;
+    expected['lib/infrastructure/acl/compendium_monster_parser.dart'] = aclRecords;
 
     // 3. CommunityCompendiumAdapters
     final adapters = CommunityCompendiumAdapters();
@@ -525,7 +525,7 @@ void main() {
       );
       commRecords[id] = _syncAndSerializeMonsterPath(monster);
     }
-    expected['lib/services/importers/community_compendium_adapters.dart'] =
+    expected['lib/infrastructure/importers/community_compendium_adapters.dart'] =
         commRecords;
 
     // 4. Dnd5eIngestionCapability

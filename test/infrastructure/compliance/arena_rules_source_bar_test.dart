@@ -87,7 +87,7 @@ bool f(int d20) => d20 > 0;
 
     test('real bar: lib/services/rules/ delegates attack roll classification and Shield AC+5 to vtt_ruleset_dnd5e',
         () {
-      final hits = scanInlineArenaCombatRules(Directory('lib/services/rules'));
+      final hits = scanInlineArenaCombatRules(Directory('lib/infrastructure/services/rules'));
       expect(hits, isEmpty, reason: hits.join('\n'));
     });
   });

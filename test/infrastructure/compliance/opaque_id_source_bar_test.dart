@@ -10,7 +10,7 @@ const String _kHelperPath = 'lib/domain/opaque_id.dart';
 const Map<String, String> _kNonIdAllowlistByFile = {
   'lib/application/storage/storage_durability_coordinator.dart':
       'Exported .dndvault snapshot filename includes bundle.exportedAt.millisecondsSinceEpoch, not an entity id.',
-  'lib/services/party/party_room_service.dart':
+  'lib/infrastructure/party/party_room_service.dart':
       'Outbox/copy ids (outbox_create_*, outbox_claim_*, *_copy_*) frozen outside Fix 5.3 scope; evt_ line uses newOpaqueId.',
 };
 

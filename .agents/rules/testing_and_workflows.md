@@ -25,12 +25,12 @@ flutter test test/infrastructure/compliance/srd_legal_compliance_test.dart
 flutter test test/accessibility/
 
 # Character sheet & action economy
-flutter test test/widgets/character_sheet/
-flutter test test/services/rules/
+flutter test test/presentation/widgets/character_sheet/
+flutter test test/application/rules/
 
 # Compendium & ACL ingestion
-flutter test test/services/ingestion/
-flutter test test/services/importers/
+flutter test test/infrastructure/ingestion/
+flutter test test/infrastructure/importers/
 
 # Full test suite
 flutter test

@@ -11,7 +11,7 @@ const Map<String, String> kAllowedDisplayPlaceholderFiles = {
       'Canonical MonsterStatBlockDisplayExt formatting helpers returning em-dash display placeholders',
   'lib/domain/models/dpr/dpr_models.dart':
       'DprCombatantProfile description line formatting using em-dash display placeholders',
-  'lib/services/rules/arena/arena_challenge_rating_validator.dart':
+  'lib/application/rules/arena/arena_challenge_rating_validator.dart':
       'Pre-match refusal exception message formatting for missing CR text using em-dash placeholder',
   'lib/presentation/widgets/homebrew/monster_builder_dialog.dart':
       'Form controller initialization when editing an existing monster with null facts (empty TextEditingController text)',
@@ -156,7 +156,7 @@ void main() {
 
       // Em dash in non-display domain/service code is still rejected unless allowlisted
       final nonDisplayDash = scanNullMonsterFactDefaultViolations({
-        'lib/services/acl/some_parser.dart':
+        'lib/infrastructure/acl/some_parser.dart':
             "final label = sb.sizeDisplay ?? '—';\n",
       });
       expect(nonDisplayDash, hasLength(1));

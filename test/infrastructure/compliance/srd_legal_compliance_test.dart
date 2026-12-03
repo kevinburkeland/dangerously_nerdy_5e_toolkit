@@ -397,7 +397,7 @@ void main() {
 
       test('4. Expansion spell-name lookup data is absent from codebase', () {
         final parserFile =
-            File('lib/services/acl/compendium_spell_parser.dart');
+            File('lib/infrastructure/acl/compendium_spell_parser.dart');
         expect(parserFile.existsSync(), isTrue);
         final parserCode = parserFile.readAsStringSync();
 

@@ -319,7 +319,7 @@
   - **Infrastructure Layer (`lib/infrastructure/`)**: Adapters implementing domain ports, persistent repositories, and fault-tolerant DTOs.
 * **Capability-Driven Mechanics & Zero Platform Tying**:
   - Combat resolution, stat calculation, and character progression are 100% capability-driven via domain `FeatureGrant` entities (`attackAbilitySubstitution`, `capabilityFlag`, `armorClassModifier`, `bonusSpell`).
-  - Ingestion Anti-Corruption Layer (`lib/services/acl/`) isolates external JSON schemas and pipe tokens, ensuring the domain core is pristine and completely decoupled from any external tool or repository structure.
+  - Ingestion Anti-Corruption Layer (`lib/infrastructure/acl/`) isolates external JSON schemas and pipe tokens, ensuring the domain core is pristine and completely decoupled from any external tool or repository structure.
 * **Fault-Tolerant Data Transfer Objects (DTOs)**:
   - Strict numeric bounds clamping for safe tabletop play (HP `0..999`, Level `1..20`, Currency `>= 0`).
   - `unparsedPayload` preservation prevents data loss of custom homebrew traits across schema migrations.

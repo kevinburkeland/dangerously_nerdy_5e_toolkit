@@ -142,7 +142,7 @@ void main() {
 
     group('Source Bar Self-Tests & Controls', () {
       test('Flags hand-written dice regex literal', () {
-        const fakePath = 'lib/services/fake_service.dart';
+        const fakePath = 'lib/infrastructure/services/fake_service.dart';
         const fakeContent = r'''
 class FakeService {
   void parse(String text) {
@@ -155,7 +155,7 @@ class FakeService {
       });
 
       test('Flags .split("d") call', () {
-        const fakePath = 'lib/services/fake_service.dart';
+        const fakePath = 'lib/infrastructure/services/fake_service.dart';
         const fakeContent = '''
 class FakeService {
   void parse(String text) {
@@ -168,7 +168,7 @@ class FakeService {
       });
 
       test('Flags ad-hoc dice helper method', () {
-        const fakePath = 'lib/services/fake_service.dart';
+        const fakePath = 'lib/infrastructure/services/fake_service.dart';
         const fakeContent = '''
 class FakeService {
   static String? extractHigherLevelsDice(String? text) {
@@ -237,7 +237,7 @@ class FakeService {
       });
 
       test('Flags string split across adjacent lines', () {
-        const fakePath = 'lib/services/fake_service.dart';
+        const fakePath = 'lib/infrastructure/services/fake_service.dart';
         const fakeContent = r'''
 final r = RegExp(
   r'(\d+)'
@@ -250,7 +250,7 @@ final r = RegExp(
       });
 
       test('Flags .split("d") and indexOf("d") calls', () {
-        const fakePath = 'lib/services/fake_service.dart';
+        const fakePath = 'lib/infrastructure/services/fake_service.dart';
         const fakeContent = '''
 void parse(String text) {
   final idx = text.indexOf('d');

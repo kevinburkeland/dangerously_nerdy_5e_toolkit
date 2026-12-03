@@ -282,12 +282,40 @@ void main() {
       expect(missingPathProblems('`lib/main.dart`.', '.'), isEmpty);
     });
 
+bool isFrozenNotesFile(String relPath, String content) {
+  final norm = relPath.replaceAll('\\', '/');
+  if (!norm.startsWith('notes/')) return false;
+  if (norm != 'notes/cleanup_slice_20_progress.md') {
+    return true;
+  }
+  return RegExp(r'^Status:\s*COMPLETE\s*$', multiLine: true).hasMatch(content);
+}
+
+    test('DT2d (control): isFrozenNotesFile skips COMPLETE and pre-slice-20 notes files', () {
+      expect(
+        isFrozenNotesFile('notes/cleanup_slice_19_progress.md', 'Status: IN PROGRESS\n'),
+        isTrue,
+      );
+      expect(
+        isFrozenNotesFile('notes/cleanup_slice_20_progress.md', 'Status: COMPLETE\n'),
+        isTrue,
+      );
+      expect(
+        isFrozenNotesFile('notes/cleanup_slice_20_progress.md', 'Status: IN PROGRESS\n'),
+        isFalse,
+      );
+    });
+
     test('DT2: all repo paths mentioned across docs exist', () {
       final files = findMarkdownAndRulesFiles('.')
-          .where((f) =>
-              !f.endsWith('CHANGELOG.md') &&
-              !(f.startsWith('notes/') &&
-                  f != 'notes/cleanup_slice_20_progress.md'))
+          .where((f) {
+            if (f.endsWith('CHANGELOG.md')) return false;
+            if (f.startsWith('notes/')) {
+              final content = File(f).readAsStringSync();
+              return !isFrozenNotesFile(f, content);
+            }
+            return true;
+          })
           .toList();
 
       final allProblems = <String>[];

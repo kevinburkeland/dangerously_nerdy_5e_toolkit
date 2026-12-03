@@ -33,9 +33,9 @@ import '../../support/dart_directive_reader.dart';
 const Map<String, String> kConstructionSiteInventory = {
   'lib/presentation/widgets/homebrew/spell_builder_dialog.dart': 'path',
   'lib/presentation/widgets/homebrew/equipment_builder_dialog.dart': 'path',
-  'lib/services/acl/compendium_item_parser.dart': 'path',
-  'lib/services/acl/compendium_spell_parser.dart': 'path',
-  'lib/services/importers/community_compendium_adapters.dart': 'path',
+  'lib/infrastructure/acl/compendium_item_parser.dart': 'path',
+  'lib/infrastructure/acl/compendium_spell_parser.dart': 'path',
+  'lib/infrastructure/importers/community_compendium_adapters.dart': 'path',
   'lib/infrastructure/modules/dnd5e/ingestion/dnd5e_ingestion_capability.dart':
       'path',
   'lib/infrastructure/dtos/spell_dto.dart': 'path',
@@ -200,7 +200,7 @@ void main() {
   group('Fix 2.3 inventory bar: every Spell/EquipmentItem construction site in lib/', () {
     test('control: unlisted EquipmentItem.singleEdition fails naming file; comment passes', () {
       final badSources = {
-        'lib/services/unlisted_importer.dart': '''
+        'lib/infrastructure/services/unlisted_importer.dart': '''
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 EquipmentItem buildOne(EntityId id) {
   return EquipmentItem.singleEdition(
@@ -219,10 +219,10 @@ EquipmentItem buildOne(EntityId id) {
         inventory: const {},
       );
       expect(badErrors, hasLength(1));
-      expect(badErrors.single, contains('lib/services/unlisted_importer.dart'));
+      expect(badErrors.single, contains('lib/infrastructure/services/unlisted_importer.dart'));
 
       final commentSources = {
-        'lib/services/comment_only.dart': '''
+        'lib/infrastructure/services/comment_only.dart': '''
 // EquipmentItem.singleEdition(id: id, name: 'x')
 /* EquipmentItem.singleEdition(id: id, name: 'y') */
 const msg = 'EquipmentItem.singleEdition(';
@@ -473,7 +473,7 @@ const msg = 'EquipmentItem.singleEdition(';
         );
         aclItemRecords[id] = _syncAndSerializeItem(item);
       }
-      actualAll['lib/services/acl/compendium_item_parser.dart'] = aclItemRecords;
+      actualAll['lib/infrastructure/acl/compendium_item_parser.dart'] = aclItemRecords;
 
       // 4. CompendiumSpellParser
       final spellParser = CompendiumSpellParser();
@@ -486,7 +486,7 @@ const msg = 'EquipmentItem.singleEdition(';
         );
         aclSpellRecords[id] = _syncAndSerializeSpell(spell);
       }
-      actualAll['lib/services/acl/compendium_spell_parser.dart'] = aclSpellRecords;
+      actualAll['lib/infrastructure/acl/compendium_spell_parser.dart'] = aclSpellRecords;
 
       // 5. CommunityCompendiumAdapters
       final adapters = CommunityCompendiumAdapters();
@@ -507,7 +507,7 @@ const msg = 'EquipmentItem.singleEdition(';
         );
         commRecords[id] = _syncAndSerializeSpell(spell);
       }
-      actualAll['lib/services/importers/community_compendium_adapters.dart'] =
+      actualAll['lib/infrastructure/importers/community_compendium_adapters.dart'] =
           commRecords;
 
       // 6. Dnd5eIngestionCapability

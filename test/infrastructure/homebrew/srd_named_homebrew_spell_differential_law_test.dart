@@ -299,44 +299,44 @@ void main() {
     // 3. CompendiumItemParser
     final itemParser = CompendiumItemParser();
     final aclItems = <String, dynamic>{};
-    namesByKey['lib/services/acl/compendium_item_parser.dart'] = {};
+    namesByKey['lib/infrastructure/acl/compendium_item_parser.dart'] = {};
     for (final entry in inputs.compendiumItems) {
       final id = entry['inputId'] as String;
       final raw = Map<String, dynamic>.from(entry['raw'] as Map);
-      namesByKey['lib/services/acl/compendium_item_parser.dart']![id] = raw['name'] as String;
+      namesByKey['lib/infrastructure/acl/compendium_item_parser.dart']![id] = raw['name'] as String;
       aclItems[id] = _syncAndSerializeItem(itemParser.parseItem(raw));
     }
-    actualAll['lib/services/acl/compendium_item_parser.dart'] = aclItems;
+    actualAll['lib/infrastructure/acl/compendium_item_parser.dart'] = aclItems;
 
     // 4. CompendiumSpellParser
     final spellParser = CompendiumSpellParser();
     final aclSpells = <String, dynamic>{};
-    namesByKey['lib/services/acl/compendium_spell_parser.dart'] = {};
+    namesByKey['lib/infrastructure/acl/compendium_spell_parser.dart'] = {};
     for (final entry in inputs.compendiumSpells) {
       final id = entry['inputId'] as String;
       final raw = Map<String, dynamic>.from(entry['raw'] as Map);
-      namesByKey['lib/services/acl/compendium_spell_parser.dart']![id] = raw['name'] as String;
+      namesByKey['lib/infrastructure/acl/compendium_spell_parser.dart']![id] = raw['name'] as String;
       aclSpells[id] = await _syncAndSerializeSpell(spellParser.parseSpell(raw));
     }
-    actualAll['lib/services/acl/compendium_spell_parser.dart'] = aclSpells;
+    actualAll['lib/infrastructure/acl/compendium_spell_parser.dart'] = aclSpells;
 
     // 5. CommunityCompendiumAdapters
     final adapters = CommunityCompendiumAdapters();
     final commRecords = <String, dynamic>{};
-    namesByKey['lib/services/importers/community_compendium_adapters.dart'] = {};
+    namesByKey['lib/infrastructure/importers/community_compendium_adapters.dart'] = {};
     for (final entry in inputs.communityItems) {
       final id = entry['inputId'] as String;
       final raw = Map<String, dynamic>.from(entry['raw'] as Map);
-      namesByKey['lib/services/importers/community_compendium_adapters.dart']![id] = raw['name'] as String;
+      namesByKey['lib/infrastructure/importers/community_compendium_adapters.dart']![id] = raw['name'] as String;
       commRecords[id] = _syncAndSerializeItem(adapters.parseItem(raw));
     }
     for (final entry in inputs.communitySpells) {
       final id = entry['inputId'] as String;
       final raw = Map<String, dynamic>.from(entry['raw'] as Map);
-      namesByKey['lib/services/importers/community_compendium_adapters.dart']![id] = raw['name'] as String;
+      namesByKey['lib/infrastructure/importers/community_compendium_adapters.dart']![id] = raw['name'] as String;
       commRecords[id] = await _syncAndSerializeSpell(adapters.parseSpell(raw));
     }
-    actualAll['lib/services/importers/community_compendium_adapters.dart'] = commRecords;
+    actualAll['lib/infrastructure/importers/community_compendium_adapters.dart'] = commRecords;
 
     // 6. Dnd5eIngestionCapability
     const cap = Dnd5eIngestionCapability();

@@ -312,7 +312,7 @@
       "classList2024": []
     }
   },
-  "lib/services/acl/compendium_item_parser.dart": {
+  "lib/infrastructure/acl/compendium_item_parser.dart": {
     "acl_item_weapon_rare_attuned_cost": {
       "kind": "item",
       "catalog": {
@@ -478,7 +478,7 @@
       }
     }
   },
-  "lib/services/acl/compendium_spell_parser.dart": {
+  "lib/infrastructure/acl/compendium_spell_parser.dart": {
     "acl_spell_wizard_one_class": {
       "kind": "spell",
       "catalog": {
@@ -646,7 +646,7 @@
       ]
     }
   },
-  "lib/services/importers/community_compendium_adapters.dart": {
+  "lib/infrastructure/importers/community_compendium_adapters.dart": {
     "community_item_weapon_rare": {
       "kind": "item",
       "catalog": {

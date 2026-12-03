@@ -132,14 +132,14 @@ void main() {
   });
 
   test('SR6: Source bar: each of the 18 settings keys appears exactly once as a string literal in the codec file', () {
-    final source = File('lib/services/persistence/app_backup_settings_codec.dart')
+    final source = File('lib/infrastructure/persistence/app_backup_settings_codec.dart')
         .readAsStringSync();
     final problems = checkSettingsCodecKeyLiteralOccurrences(source);
     expect(problems, isEmpty, reason: problems.join('\n'));
   });
 
   test('SR6c: Control: checkSettingsCodecKeyLiteralOccurrences fails on extra themeMode and missing pinnedRaceIds', () {
-    final source = File('lib/services/persistence/app_backup_settings_codec.dart')
+    final source = File('lib/infrastructure/persistence/app_backup_settings_codec.dart')
         .readAsStringSync();
 
     final withExtra = "$source\n  const dummy = 'themeMode';\n";

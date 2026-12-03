@@ -8,9 +8,9 @@ List<String> findForbiddenCharacterRuleDeclarations(
   String rootPrefix,
 ) {
   final forbiddenFiles = <String>{
-    'lib/services/rules/character_factory.dart',
-    'lib/services/rules/skill_trait_resolver.dart',
-    'lib/services/rules/character_actions_resolver.dart',
+    'lib/application/rules/character_factory.dart',
+    'lib/application/rules/skill_trait_resolver.dart',
+    'lib/application/rules/character_actions_resolver.dart',
   };
   final classPattern = RegExp(
     r'\b(?:abstract\s+|final\s+|sealed\s+)?class\s+'
@@ -39,7 +39,7 @@ void main() {
     test('control: scanner catches forbidden local character-rule class', () {
       final tmp = Directory.systemTemp.createTempSync('char_rules_bar_');
       addTearDown(() => tmp.deleteSync(recursive: true));
-      final fake = File('${tmp.path}/lib/services/rules/character_factory.dart')
+      final fake = File('${tmp.path}/lib/application/rules/character_factory.dart')
         ..createSync(recursive: true)
         ..writeAsStringSync('class CharacterFactory {}\n');
       final violations = findForbiddenCharacterRuleDeclarations(
@@ -49,8 +49,8 @@ void main() {
       expect(
         violations,
         containsAll([
-          'lib/services/rules/character_factory.dart: moved character-rules file still exists in app lib/',
-          'lib/services/rules/character_factory.dart: declares CharacterFactory',
+          'lib/application/rules/character_factory.dart: moved character-rules file still exists in app lib/',
+          'lib/application/rules/character_factory.dart: declares CharacterFactory',
         ]),
       );
     });

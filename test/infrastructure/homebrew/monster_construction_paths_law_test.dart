@@ -26,8 +26,8 @@ import '../../support/monster_golden_serializer.dart';
 /// - `'converter'`: legacy domain-to-codex converter (deleted in Step 6).
 const Map<String, String> kMonsterConstructionSiteInventory = {
   'lib/presentation/widgets/homebrew/monster_builder_dialog.dart': 'path',
-  'lib/services/acl/compendium_monster_parser.dart': 'path',
-  'lib/services/importers/community_compendium_adapters.dart': 'path',
+  'lib/infrastructure/acl/compendium_monster_parser.dart': 'path',
+  'lib/infrastructure/importers/community_compendium_adapters.dart': 'path',
   'lib/infrastructure/modules/dnd5e/ingestion/dnd5e_ingestion_capability.dart':
       'path',
   'lib/domain/models/domain/minion_instance.dart': 'fallback_baseline',
@@ -202,7 +202,7 @@ void main() {
     test('control: unlisted Monster/StatBlock call fails naming file; comment passes',
         () {
       final badSources = {
-        'lib/services/unlisted_monster_importer.dart': '''
+        'lib/infrastructure/services/unlisted_monster_importer.dart': '''
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 Monster buildOne(EntityId id) {
   return Monster.singleEdition(id: id, name: 'Test');
@@ -216,11 +216,11 @@ Monster buildOne(EntityId id) {
       expect(badErrors, hasLength(1));
       expect(
         badErrors.single,
-        contains('lib/services/unlisted_monster_importer.dart'),
+        contains('lib/infrastructure/services/unlisted_monster_importer.dart'),
       );
 
       final commentSources = {
-        'lib/services/comment_only.dart': '''
+        'lib/infrastructure/services/comment_only.dart': '''
 // Monster(id: id, name: 'x')
 /* MonsterStatBlock(id: 'y') */
 const msg = 'MinionStatBlock(';
@@ -371,7 +371,7 @@ const msg = 'MinionStatBlock(';
         );
         aclRecords[id] = _syncAndSerializeMonster(monster);
       }
-      actualAll['lib/services/acl/compendium_monster_parser.dart'] = aclRecords;
+      actualAll['lib/infrastructure/acl/compendium_monster_parser.dart'] = aclRecords;
 
       // 3. CommunityCompendiumAdapters
       final adapters = CommunityCompendiumAdapters();
@@ -384,7 +384,7 @@ const msg = 'MinionStatBlock(';
         );
         commRecords[id] = _syncAndSerializeMonster(monster);
       }
-      actualAll['lib/services/importers/community_compendium_adapters.dart'] =
+      actualAll['lib/infrastructure/importers/community_compendium_adapters.dart'] =
           commRecords;
 
       // 4. Dnd5eIngestionCapability

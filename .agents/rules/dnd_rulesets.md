@@ -11,7 +11,7 @@ The toolkit natively supports both the **2014 Rules As Written (SRD 5.1)** and t
 
 ## 2. Key Ruleset Divergence Patterns
 
-Rather than maintaining a redundant second copy of the SRD in rule text, mechanics are canonically enforced in code (`DndRulesetStrategy`, `CharacterEvaluationEngine`) and verified by `test/services/rules/dual_ruleset_divergence_test.dart`. Agents must uphold these primary divergence patterns:
+Rather than maintaining a redundant second copy of the SRD in rule text, mechanics are canonically enforced in code (`DndRulesetStrategy`, `CharacterEvaluationEngine`) and verified by `test/application/rules/dual_ruleset_divergence_test.dart`. Agents must uphold these primary divergence patterns:
 
 - **Action Economy & Consumption:**
   - Potion drinking is a standard Action in 2014 RAW, but a Bonus Action in 2024.

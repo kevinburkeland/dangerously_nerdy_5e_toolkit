@@ -651,13 +651,13 @@ class SampleService {
 
       // 2. Real service files check
       final campaignProfileSource =
-          File('lib/services/persistence/campaign_profile_service.dart')
+          File('lib/infrastructure/persistence/campaign_profile_service.dart')
               .readAsStringSync();
       final dmBackupSource =
-          File('lib/services/persistence/dm_backup_service.dart')
+          File('lib/infrastructure/persistence/dm_backup_service.dart')
               .readAsStringSync();
       final diceRoomSource =
-          File('lib/services/dice_room_service.dart').readAsStringSync();
+          File('lib/infrastructure/services/dice_room_service.dart').readAsStringSync();
 
       final tableSet = <(String, String)>{
         for (final row in lawRows) (row.service, row.member),

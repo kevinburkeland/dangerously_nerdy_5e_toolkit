@@ -38,7 +38,7 @@ const Map<String, String> kAllowedLocatorImporters = {
       'Resolves PartyRoomService to sync campaigns on landing screen open',
   'lib/presentation/screens/party_room_screen.dart':
       'Resolves transport, sync orchestrator, and room session starter',
-  'lib/services/party/party_room_service.dart':
+  'lib/infrastructure/party/party_room_service.dart':
       'Resolves singleton instance and test unregistration hooks',
   'lib/presentation/widgets/room_banner_widget.dart':
       'Resolves P2P transport and sync orchestrator for banner status',
@@ -338,17 +338,17 @@ bool _isDeclarationPrefix(String prefix) {
 }
 
 const Map<String, Set<String>> kCollaboratorFieldsByServiceFile = {
-  'lib/services/persistence/campaign_profile_service.dart': {
+  'lib/infrastructure/persistence/campaign_profile_service.dart': {
     '_repository',
     '_replicaId',
     '_clock',
     '_blobStoreProvider',
     '_registryService',
   },
-  'lib/services/persistence/dm_backup_service.dart': {
+  'lib/infrastructure/persistence/dm_backup_service.dart': {
     '_clock',
   },
-  'lib/services/dice_room_service.dart': {
+  'lib/infrastructure/services/dice_room_service.dart': {
     '_transport',
     '_orchestrator',
     '_sessionStarter',
@@ -738,7 +738,7 @@ void run() {}
 
       expect(
         importsInjectionContainer(
-          'lib/services/my_service.dart',
+          'lib/infrastructure/services/my_service.dart',
           relativeImportFile,
         ),
         isTrue,
@@ -746,7 +746,7 @@ void run() {}
       );
       expect(
         importsInjectionContainer(
-          'lib/services/my_service.dart',
+          'lib/infrastructure/services/my_service.dart',
           packageImportFile,
         ),
         isTrue,
@@ -754,7 +754,7 @@ void run() {}
       );
       expect(
         importsInjectionContainer(
-          'lib/services/my_service.dart',
+          'lib/infrastructure/services/my_service.dart',
           unrelatedImportFile,
         ),
         isFalse,
@@ -1137,17 +1137,17 @@ class DiceRoomService {
 ''';
 
       final badViolations = findCollaboratorFieldAccessViolations(
-        'lib/services/dice_room_service.dart',
+        'lib/infrastructure/services/dice_room_service.dart',
         badClass,
         {'_transport'},
       );
       expect(
         badViolations,
-        equals(['lib/services/dice_room_service.dart:15: final t = _transport;']),
+        equals(['lib/infrastructure/services/dice_room_service.dart:15: final t = _transport;']),
       );
 
       final goodViolations = findCollaboratorFieldAccessViolations(
-        'lib/services/dice_room_service.dart',
+        'lib/infrastructure/services/dice_room_service.dart',
         goodClass,
         {'_transport'},
       );

@@ -474,7 +474,7 @@ final List<LegacyInventoryRow> legacyInventory = [
   ),
   LegacyInventoryRow(
     id: 'B24',
-    filePath: 'lib/services/persistence/storage_migration_service.dart',
+    filePath: 'lib/infrastructure/persistence/storage_migration_service.dart',
     symbol: '_migrateV1ToV2',
     oldShape:
         'Legacy v1 integer enum settings keys (`setting_theme_mode`, `setting_fantasy_accent`, `setting_haptic_level`, `setting_rules_edition`) migrated to v2 string keys',
@@ -494,7 +494,7 @@ final List<LegacyInventoryRow> legacyInventory = [
   ),
   LegacyInventoryRow(
     id: 'B25',
-    filePath: 'lib/services/persistence/app_backup_service.dart',
+    filePath: 'lib/infrastructure/persistence/app_backup_service.dart',
     symbol: 'importFullBackupJson',
     oldShape: 'Schema version 1 and 2 backup envelopes restored',
     fixtures: [
@@ -504,7 +504,7 @@ final List<LegacyInventoryRow> legacyInventory = [
   ),
   LegacyInventoryRow(
     id: 'B26',
-    filePath: 'lib/services/persistence/dm_backup_service.dart',
+    filePath: 'lib/infrastructure/persistence/dm_backup_service.dart',
     symbol: 'validateAndImportProfile',
     oldShape: 'Schema version 1 campaign profile JSON snapshot files restored',
     fixtures: [
@@ -554,7 +554,7 @@ final List<LegacyInventoryRow> legacyInventory = [
   ),
   const LegacyInventoryRow(
     id: 'B29',
-    filePath: 'lib/services/persistence/homebrew_persistence_service.dart',
+    filePath: 'lib/infrastructure/persistence/homebrew_persistence_service.dart',
     symbol: 'HomebrewPersistenceService',
     oldShape: 'Legacy homebrew store formats',
     reason: 'not covered: later slice',

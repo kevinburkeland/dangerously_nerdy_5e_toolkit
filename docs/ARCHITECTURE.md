@@ -23,7 +23,7 @@ This repository strictly follows **Domain-Driven Design (DDD)** combined with **
 └────────────────────────────┘ └─────────────────────────┘
 ```
 
-The codebase has migrated `models` and `utils` into `lib/domain/` and `providers`, `screens`, `theme`, and `widgets` into `lib/presentation/`. `lib/services/` remains temporarily until Step 8 moves it into `lib/application/` and `lib/infrastructure/`.
+The codebase follows the four-layer hexagonal architecture (`lib/domain/`, `lib/application/`, `lib/infrastructure/`, `lib/presentation/`), with all legacy flat folders (`models`, `utils`, `providers`, `screens`, `theme`, `widgets`, `services`) migrated into those four layers.
 
 Decision records are indexed in [docs/decisions/README.md](decisions/README.md).
 The complete component index is maintained in [.agents/rules/codebase_map.md](../.agents/rules/codebase_map.md).
@@ -39,6 +39,9 @@ Files in pure Dart folders MUST NOT import Flutter-bound packages (decided from 
 | `lib/application/blob` | Large asset transfer protocol, chunking, verification, and data channel messaging. |
 | `lib/application/map` | Battle map intake, grid manipulation, token rules, candidate resolution, and view states. |
 | `lib/application/ports` | Pure Dart application ports (`LogSink`, `IRemoteRollIngestor`) decoupling pure layers from platform sinks and services. |
+| `lib/application/repository` | Layered priority repository and reference resolver. |
+| `lib/application/rules` | Pure Dart rules orchestration engines (arena, DPR, AoE, validation, treasure, inventory transactions). |
+| `lib/application/rules/arena` | Arena combat simulation resolvers, context, and AI. |
 | `lib/application/services` | Replicated room state reconciliation, encounter lifecycles, and clock synchronization. |
 | `lib/application/storage` | Durability coordination, atomic physical snapshot import/export, and checksum verification. |
 | `lib/domain` | Pure Dart tabletop domain logic with zero platform dependencies. |
@@ -62,6 +65,7 @@ Files in pure Dart folders MUST NOT import Flutter-bound packages (decided from 
 | `lib/domain/models/visual` | Domain-safe color (`Argb`) and icon (`AppIcon`) value objects. |
 | `lib/domain/utils` | Cryptographic utilities, secure random generation, and pure formatting helpers. |
 | `lib/infrastructure` | Concrete infrastructure implementations of domain and engine ports. |
+| `lib/infrastructure/acl` | Anti-corruption layer compendium parsers and tag transformers. |
 | `lib/infrastructure/adapters` | Platform and network adapters for peer-to-peer transport, storage, and remote ingestion. |
 | `lib/infrastructure/adapters/p2p` | WebRTC mesh networking, Firestore fallback relay, and signaling adapters. |
 | `lib/infrastructure/adapters/remote` | HTTP fetching and remote GitHub compendium ingestion clients. |
@@ -69,6 +73,10 @@ Files in pure Dart folders MUST NOT import Flutter-bound packages (decided from 
 | `lib/infrastructure/di` | Service locator registry and dependency injection container (`sl`). |
 | `lib/infrastructure/dtos` | Wire and disk serialization DTOs enforcing bounds clamping. |
 | `lib/infrastructure/dtos/crdt` | Serialization DTOs for CvRDT primitives and hybrid logical clocks. |
+| `lib/infrastructure/fluff` | Entity fluff persistence and lookup service. |
+| `lib/infrastructure/importers` | Community compendium adapters and importer service. |
+| `lib/infrastructure/ingestion` | Compendium JSON ingestion pipeline and stat block ACL parser. |
+| `lib/infrastructure/io` | Platform file loader, saver, and picker services. |
 | `lib/infrastructure/map` | Battle map image intake, encoding, and storage adapters. |
 | `lib/infrastructure/map/stub` | Fallback platform stub for map intake and image decoding. |
 | `lib/infrastructure/map/web` | Web canvas map image re-encoding and dimension scaling adapter. |
@@ -76,8 +84,13 @@ Files in pure Dart folders MUST NOT import Flutter-bound packages (decided from 
 | `lib/infrastructure/migration` | Data store migration scripts and schema evolution utilities. |
 | `lib/infrastructure/modules` | Modular game system adapters for the engine SPI. |
 | `lib/infrastructure/modules/dnd5e` | Concrete D&D 5e engine plug-ins bridging the toolkit to `vtt_ruleset_dnd5e`. |
+| `lib/infrastructure/party` | Campaign registry, party room service, and room code relink infrastructure. |
+| `lib/infrastructure/persistence` | Hive/SharedPreferences persistence, backup, and migration services. |
+| `lib/infrastructure/persistence/homebrew` | Homebrew bundle I/O, category store, and library sync persistence. |
 | `lib/infrastructure/repositories` | Local campaign and character persistence repositories implementing engine ports. |
 | `lib/infrastructure/resolvers` | Runtime telemetry resolvers and character state evaluators. |
+| `lib/infrastructure/rules` | Isolate-offloaded `compute()` wrappers for arena and DPR engines. |
+| `lib/infrastructure/services` | App services locator, logging, a11y, haptics, dice room, and presets. |
 | `lib/infrastructure/storage` | Storage durability and snapshot platform adapters. |
 | `lib/infrastructure/storage/stub` | Unsupported platform stub for storage durability snapshotting. |
 | `lib/infrastructure/storage/web` | Web IndexedDB blob store and snapshot download/upload adapters. |
@@ -119,7 +132,6 @@ Files in pure Dart folders MUST NOT import Flutter-bound packages (decided from 
 | `lib/presentation/widgets/races` | Species and trait selection widgets. |
 | `lib/presentation/widgets/spellbook` | Spellbook slot, filter, and preparation widgets. |
 | `lib/presentation/widgets/tables` | Rollable table display and roll widgets. |
-| `lib/services` | Rules engines, persistence services, and Anti-Corruption Layer parsers. |
 
 ## Layer import table
 

@@ -14909,7 +14909,7 @@
       "classList2024": []
     }
   },
-  "lib/services/acl/compendium_item_parser.dart": {
+  "lib/infrastructure/acl/compendium_item_parser.dart": {
     "comp_item_0": {
       "kind": "item",
       "catalog": {
@@ -20371,7 +20371,7 @@
       }
     }
   },
-  "lib/services/acl/compendium_spell_parser.dart": {
+  "lib/infrastructure/acl/compendium_spell_parser.dart": {
     "comp_spell_0": {
       "kind": "spell",
       "catalog": {
@@ -29881,7 +29881,7 @@
       ]
     }
   },
-  "lib/services/importers/community_compendium_adapters.dart": {
+  "lib/infrastructure/importers/community_compendium_adapters.dart": {
     "comm_item_0": {
       "kind": "item",
       "catalog": {

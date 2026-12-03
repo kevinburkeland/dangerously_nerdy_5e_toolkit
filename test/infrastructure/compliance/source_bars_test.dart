@@ -479,7 +479,7 @@ void main() {
                 caseSensitive: false)
             .hasMatch(receiver);
 
-        final isRelinkFile = filePath.replaceAll('\\', '/').endsWith('lib/services/party/room_code_relink.dart');
+        final isRelinkFile = filePath.replaceAll('\\', '/').endsWith('lib/infrastructure/party/room_code_relink.dart');
 
         bool isViolation = false;
         if (hasPosition || hasIsVisible || hasRuntimeData) {
@@ -599,14 +599,14 @@ void main() {
       expect(
         findImmutableConfigViolations(
           badRoomCode,
-          'lib/services/party/room_code_relink.dart',
+          'lib/infrastructure/party/room_code_relink.dart',
         ),
         isEmpty,
       );
       expect(
         findImmutableConfigViolations(
           badRoomId,
-          'lib/services/party/room_code_relink.dart',
+          'lib/infrastructure/party/room_code_relink.dart',
         ),
         isEmpty,
       );

@@ -8,11 +8,9 @@ import '../support/dart_directive_reader.dart';
 const String kAppPackagePrefix = 'package:dangerously_nerdy_5e_toolkit/';
 
 const List<String> kTransitivePureFolders = [
-  'lib/models',
   'lib/domain',
   'lib/application',
   'lib/infrastructure/dtos',
-  'lib/services/rules/arena',
 ];
 
 /// Empty allowlist — no pure-layer file may transitively reach Flutter or Crashlytics.
@@ -151,42 +149,42 @@ void main() {
   group('Fix 6.1: Transitive Purity Controls (in-memory)', () {
     test('control: models -> services -> flutter/foundation.dart is flagged with both hops', () {
       final files = <String, String>{
-        'lib/models/a.dart': "import '../services/b.dart';\nclass A {}\n",
-        'lib/services/b.dart': "import 'package:flutter/foundation.dart';\nclass B {}\n",
+        'lib/domain/a.dart': "import '../infrastructure/b.dart';\nclass A {}\n",
+        'lib/infrastructure/b.dart': "import 'package:flutter/foundation.dart';\nclass B {}\n",
       };
 
       final result = scanTransitivePurity(files);
-      expect(result.violationsByFolder['lib/models'], hasLength(1));
-      final chain = result.violationsByFolder['lib/models']!.single;
+      expect(result.violationsByFolder['lib/domain'], hasLength(1));
+      final chain = result.violationsByFolder['lib/domain']!.single;
       expect(
         chain,
         equals([
-          'lib/models/a.dart',
-          'lib/services/b.dart',
+          'lib/domain/a.dart',
+          'lib/infrastructure/b.dart',
           'package:flutter/foundation.dart',
         ]),
       );
-      expect(result.formatReport(), contains('lib/models/a.dart'));
-      expect(result.formatReport(), contains('lib/services/b.dart'));
+      expect(result.formatReport(), contains('lib/domain/a.dart'));
+      expect(result.formatReport(), contains('lib/infrastructure/b.dart'));
       expect(result.formatReport(), contains('package:flutter/foundation.dart'));
     });
 
     test('control: conditional import branch reaching Flutter or Crashlytics is flagged', () {
       final files = <String, String>{
-        'lib/models/a.dart':
-            "import '../services/pure.dart'\n    if (dart.library.io) '../services/io_sink.dart';\nclass A {}\n",
-        'lib/services/pure.dart': 'class Pure {}\n',
-        'lib/services/io_sink.dart':
+        'lib/domain/a.dart':
+            "import '../infrastructure/pure.dart'\n    if (dart.library.io) '../infrastructure/io_sink.dart';\nclass A {}\n",
+        'lib/infrastructure/pure.dart': 'class Pure {}\n',
+        'lib/infrastructure/io_sink.dart':
             "import 'package:firebase_crashlytics/firebase_crashlytics.dart';\nclass IoSink {}\n",
       };
 
       final result = scanTransitivePurity(files);
-      expect(result.violationsByFolder['lib/models'], hasLength(1));
+      expect(result.violationsByFolder['lib/domain'], hasLength(1));
       expect(
-        result.violationsByFolder['lib/models']!.single,
+        result.violationsByFolder['lib/domain']!.single,
         equals([
-          'lib/models/a.dart',
-          'lib/services/io_sink.dart',
+          'lib/domain/a.dart',
+          'lib/infrastructure/io_sink.dart',
           'package:firebase_crashlytics/firebase_crashlytics.dart',
         ]),
       );

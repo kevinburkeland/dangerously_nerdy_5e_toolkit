@@ -34,7 +34,7 @@ void _assertSourceBar(String source) {
 void main() {
   group('Compendium Ingestion Guard Source Bar (F4)', () {
     test('compendium_json_ingestion_pipeline.dart has exactly 1 catch and 1 on CatalogNotInstalledError inside _guard', () {
-      final file = File('lib/services/ingestion/compendium_json_ingestion_pipeline.dart');
+      final file = File('lib/infrastructure/ingestion/compendium_json_ingestion_pipeline.dart');
       expect(file.existsSync(), isTrue,
           reason: 'Pipeline source file must exist');
 

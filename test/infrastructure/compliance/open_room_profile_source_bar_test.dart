@@ -8,9 +8,9 @@ import 'package:flutter_test/flutter_test.dart';
 /// remain public on `PartyRoomService` for `PartyRoomScreen` in `lib/presentation/screens/`,
 /// and Dart has no friend/package-private visibility to hide it from `lib/presentation/widgets/`.
 const Set<String> kOpenRoomProfileCallerAllowlist = {
-  'lib/services/party/party_room_service.dart',
+  'lib/infrastructure/party/party_room_service.dart',
   'lib/presentation/screens/party_room_screen.dart',
-  'lib/services/party/shared_room_campaign_opener.dart',
+  'lib/infrastructure/party/shared_room_campaign_opener.dart',
 };
 
 String normalizeSourceBarPath(String path) {
@@ -151,9 +151,9 @@ class SharedRoomCampaignOpener {
 
       // Control 1: widget file with a call is flagged and named with its line
       final widgetProblems = evaluateOpenRoomProfileSourceBar({
-        'lib/services/party/party_room_service.dart': allowedPartyService,
+        'lib/infrastructure/party/party_room_service.dart': allowedPartyService,
         'lib/presentation/screens/party_room_screen.dart': allowedPartyScreen,
-        'lib/services/party/shared_room_campaign_opener.dart': allowedOpener,
+        'lib/infrastructure/party/shared_room_campaign_opener.dart': allowedOpener,
         'lib/presentation/widgets/room_banner_widget.dart': widgetWithCall,
       });
       expect(
@@ -165,23 +165,23 @@ class SharedRoomCampaignOpener {
 
       // Control 2: doc/line/block comments mentioning openRoomProfile are not flagged
       final commentProblems = evaluateOpenRoomProfileSourceBar({
-        'lib/services/party/party_room_service.dart': allowedPartyService,
+        'lib/infrastructure/party/party_room_service.dart': allowedPartyService,
         'lib/presentation/screens/party_room_screen.dart': allowedPartyScreen,
-        'lib/services/party/shared_room_campaign_opener.dart': allowedOpener,
+        'lib/infrastructure/party/shared_room_campaign_opener.dart': allowedOpener,
         'lib/presentation/widgets/comment_only_widget.dart': fileWithDocCommentOnly,
       });
       expect(commentProblems, isEmpty);
 
       // Control 3: allowlist entry with no call fails as stale
       final staleProblems = evaluateOpenRoomProfileSourceBar({
-        'lib/services/party/party_room_service.dart': allowedPartyService,
+        'lib/infrastructure/party/party_room_service.dart': allowedPartyService,
         'lib/presentation/screens/party_room_screen.dart': allowedPartyScreen,
-        'lib/services/party/shared_room_campaign_opener.dart': fileWithDocCommentOnly,
+        'lib/infrastructure/party/shared_room_campaign_opener.dart': fileWithDocCommentOnly,
       });
       expect(
         staleProblems,
         equals([
-          'lib/services/party/shared_room_campaign_opener.dart:1: stale allowlist entry (no call to openRoomProfile() found)',
+          'lib/infrastructure/party/shared_room_campaign_opener.dart:1: stale allowlist entry (no call to openRoomProfile() found)',
         ]),
       );
     });
