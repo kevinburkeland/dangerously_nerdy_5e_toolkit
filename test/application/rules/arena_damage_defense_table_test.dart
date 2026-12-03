@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import '../support/arena_goldens_codec.dart';
+import '../../support/arena_goldens_codec.dart';
 
 void main() {
   group('Fix 4.2: Bundled creature damage-defense table', () {

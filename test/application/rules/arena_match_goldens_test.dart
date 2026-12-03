@@ -3,7 +3,7 @@ import 'package:dangerously_nerdy_5e_toolkit/domain/models/arena/arena_preset_ma
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/arena/arena_simulation_models.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/dm_screen_data.dart';
 
-import '../support/arena_goldens_codec.dart';
+import '../../support/arena_goldens_codec.dart';
 
 void main() {
   group('Fix 4.1: Arena match goldens for fixed seeds', () {
