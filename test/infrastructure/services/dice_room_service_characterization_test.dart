@@ -11,7 +11,7 @@ import 'package:dangerously_nerdy_5e_toolkit/infrastructure/di/injection_contain
 import 'package:vtt_engine_core/models/room_roll.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/services/dice_room_service.dart';
 
-import '../test_doubles/hive_test_harness.dart';
+import '../../test_doubles/hive_test_harness.dart';
 
 class FakeP2pTransport implements IP2pTransportPort, BlobChannelPort {
   final List<String> broadcasted = [];

@@ -24,7 +24,7 @@ import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/monster_codex/
 import 'package:vtt_engine_core/crdt/replica_id.dart';
 import 'package:vtt_engine_core/simulation/precomputed_attack.dart';
 
-import '../test_doubles/service_test_configurator.dart';
+import '../../test_doubles/service_test_configurator.dart';
 
 final _testReplica = ReplicaId('test_runner_replica');
 

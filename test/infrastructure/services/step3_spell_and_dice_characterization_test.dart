@@ -16,7 +16,7 @@ import 'package:vtt_engine_core/crdt/replica_id.dart';
 import 'package:vtt_engine_core/ports/i_character_repository.dart';
 import 'package:vtt_engine_core/simulation/precomputed_attack.dart';
 
-import '../test_doubles/service_test_configurator.dart';
+import '../../test_doubles/service_test_configurator.dart';
 
 final _testReplica = ReplicaId('step3_char_replica');
 

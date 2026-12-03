@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/services/logging_service.dart';
-import '../test_doubles/recording_log_sink.dart';
+import '../../test_doubles/recording_log_sink.dart';
 
 void main() {
   group('LoggingService PII Redaction Tests', () {
