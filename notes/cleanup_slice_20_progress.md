@@ -1,7 +1,7 @@
 # Cleanup slice 20 progress notes
-Status: IN PROGRESS
+Status: COMPLETE
 Start heads: core 325b293fd087a129db847cbd7dc77e052578e58b, ruleset e6abe9435125e1fdcccd6f72e4aa498afd90ab16, app 310438e6f9ae002522c5167dbab66eeaecbafe9d
-Last pushed heads (CI green): core 68c0f5c77e5eb47990296d7f99b2f7b70ec58e60, ruleset a8888fcf8b7100a29d24aa4d8b62ee8be670fab2, app fa48a68f6dbcd4f0c38c1a00fa767285c4eb76c5
+Last pushed heads (CI green): core 68c0f5c77e5eb47990296d7f99b2f7b70ec58e60, ruleset a8888fcf8b7100a29d24aa4d8b62ee8be670fab2, app 9624fe33e52867f5d89798bfa0f110a67e53172e
 Pins now: ruleset -> core ec9f155cbdce8315b0d84213842ddf8a22e46a66; app -> core ec9f155cbdce8315b0d84213842ddf8a22e46a66, ruleset a8888fcf8b7100a29d24aa4d8b62ee8be670fab2
 Fix ids: 1.1 1.2 1.3 2.1 2.2 2.3 2.4 3.1 3.2 3.3 4.1 4.2 5.1 5.2 5.3 6.1 6.2 6.3 6.4 7.1 7.2 7.3 7.4 8.1 8.2 8.3 8.4
 Mutation ids: N1 N2 N3 R1 K1 S1 C1 A1 G1 M1 D1 D2 B1 P1 E1 L1 L2 O1
@@ -43,8 +43,8 @@ Fix 8.4: Docs, generated maps and old paths in frozen files
 - [x] Step 5 Character creation and actions in the ruleset: ruleset 1d2b36b81b290f7f1f038e1a80a05327e35343a5 run 46984694130
 - [x] Step 6 One module and unknown facts stay unknown: ruleset a8888fcf8b7100a29d24aa4d8b62ee8be670fab2 run 47003062039
 - [x] Step 7 Folder move part 1: app fa48a68f6dbcd4f0c38c1a00fa767285c4eb76c5 run 47162357618
-- [ ] Step 8 Folder move part 2
-- [ ] Step 9 Mutations and report
+- [x] Step 8 Folder move part 2: app 9624fe33e52867f5d89798bfa0f110a67e53172e run 47196422271
+- [x] Step 9 Mutations and report: 18 cs20 mutation branches verified (ruleset 6, app 12), exit check and dependencies.yml green across all 3 repos
 
 ## Fix checklist
 Fix 1.1 done: [Retire cs19] Retired 1 core branch (cs19-d1) and 15 app branches with 16 archive tags via scripts/retire_mutation_branches.sh
@@ -76,7 +76,24 @@ Fix 8.3 done: [One layer table with four layers] Collapsed kLayerRules and docs/
 Fix 8.4 done: [Docs, generated maps and old paths in frozen files] Updated living docs, regenerated .agents/rules/codebase_map.md, added DT2 isFrozenNotesFile rule and DT2d control test, and verified docs_truth_test.dart, check_strict_analysis.sh, legacy_load_law_test.dart, and build_web.sh
 
 ## Mutation branches
-None
+mutation/cs20-a1 1c170d500c627800c77e64f6fbecd9f21ff0f7e6
+mutation/cs20-b1 a62fb4beb698905deff36fef53a097e9e81dcf30
+mutation/cs20-c1 c3e7b453f315ba64a36656f6c6a598b49deedc51
+mutation/cs20-d1 2a6f3a5d061970b7a4cae513b8cc4d1c359a3262
+mutation/cs20-d2 d2bea19159a18dd71a09a2ea7bca0e42dc24b56f
+mutation/cs20-e1 6bba73bc7f33dc431b1957f93bbe427874d2c07b
+mutation/cs20-g1 74ec21eec2d9d11a6616d95a72da471b4a270e65
+mutation/cs20-k1 1263948e4df844a83759f80b3bb6f945627ecf9e
+mutation/cs20-l1 67d28b25e886a1f5a84a781076a9b99067ea5ed8
+mutation/cs20-l2 83a65109a8f326085d2739882db8448c45aafff8
+mutation/cs20-m1 569fc8581b49fd378e56adf9c84d908795aa409b
+mutation/cs20-n1 25e9ad0df5c4f9334c7909af038e2d11a5cadf24
+mutation/cs20-n2 ecce69151cacdcd6a4f24b2a7729b2c1651440ac
+mutation/cs20-n3 936f31fee2c8e748b5ca0e823fca53350113d219
+mutation/cs20-o1 18567aee4b579c54bc4b4521fbead5527c671a64
+mutation/cs20-p1 0db0249d36a2f26aa23020351e1969ad1d999946
+mutation/cs20-r1 4325e709ad1ed6bfcb5864321348d3101d1dd643
+mutation/cs20-s1 1464c958292d85b2dcae4d47c3e758bbaacc3722
 
 ## Red runs on main
 fb3e033ede6cadf34f4117f359fb26d4b1733af0 red run 46760589449
@@ -104,7 +121,7 @@ a06a585822eeb632b8dedeaa16fe660e8f5d3533 red run 47165450353
 None
 
 ## Next
-Run the 18 cs20 mutation branches, exit check, and final report (Step 9).
+None (Cleanup slice 20 complete).
 
 ## Open issues and deviations
 Run 46760589449 cause: npm audit reported newly published N2 vulnerabilities (tar, websocket-driver, ws) in firestore_rules_test; fixed by dfa15664cce57b815de0930f12d0039938b9a680
