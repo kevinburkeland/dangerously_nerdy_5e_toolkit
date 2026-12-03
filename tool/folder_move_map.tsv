@@ -20,3 +20,35 @@ lib/services/party/	lib/infrastructure/party/
 lib/services/persistence/	lib/infrastructure/persistence/
 lib/services/	lib/infrastructure/services/
 
+# Step 8 (Fix 8.2): test/ folders match lib/
+test/theme/	test/presentation/theme/
+test/providers/	test/presentation/providers/
+test/screens/	test/presentation/screens/
+test/widgets/	test/presentation/widgets/
+test/models/	test/domain/models/
+test/utils/	test/domain/utils/
+test/services/rules/	test/application/rules/
+test/services/repository/	test/application/repository/
+test/services/acl/	test/infrastructure/acl/
+test/services/fluff/	test/infrastructure/fluff/
+test/services/homebrew/	test/infrastructure/homebrew/
+test/services/importers/	test/infrastructure/importers/
+test/services/ingestion/	test/infrastructure/ingestion/
+test/services/party/	test/infrastructure/party/
+test/services/persistence/	test/infrastructure/persistence/
+test/services/arena_challenge_rating_test.dart	test/application/rules/arena_challenge_rating_test.dart
+test/services/arena_combat_engine_test.dart	test/application/rules/arena_combat_engine_test.dart
+test/services/arena_damage_defense_table_test.dart	test/application/rules/arena_damage_defense_table_test.dart
+test/services/arena_default_save_dc_law_test.dart	test/application/rules/arena_default_save_dc_law_test.dart
+test/services/arena_defensive_modifiers_law_test.dart	test/application/rules/arena_defensive_modifiers_law_test.dart
+test/services/arena_evasion_characterization_test.dart	test/application/rules/arena_evasion_characterization_test.dart
+test/services/arena_healing_word_test.dart	test/application/rules/arena_healing_word_test.dart
+test/services/arena_match_goldens_test.dart	test/application/rules/arena_match_goldens_test.dart
+test/services/arena_missing_facts_refusal_test.dart	test/application/rules/arena_missing_facts_refusal_test.dart
+test/services/combat_mechanics_comprehensive_audit_test.dart	test/application/rules/combat_mechanics_comprehensive_audit_test.dart
+test/services/dpr_calculator_engine_test.dart	test/application/rules/dpr_calculator_engine_test.dart
+test/services/dpr_golden_characterization_test.dart	test/application/rules/dpr_golden_characterization_test.dart
+test/services/spellcasting_rules_engine_test.dart	test/application/rules/spellcasting_rules_engine_test.dart
+test/services/treasure_generator_engine_test.dart	test/application/rules/treasure_generator_engine_test.dart
+test/services/	test/infrastructure/services/
+
