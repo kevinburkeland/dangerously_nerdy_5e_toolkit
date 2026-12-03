@@ -66,6 +66,8 @@ Fix 6.1 done: [One ruleset module class] Removed Dnd5e2014Module and Dnd5e2024Mo
 Fix 6.2 done: [A character's missing languages and speed stay unknown] Removed Common and 30 ft defaults for Character/CharacterCreationRequest/EvaluatedCharacterStats and CharacterTelemetryDto
 Fix 6.3 done: [A stat block's missing scores, speed, senses and languages stay unknown] Made MonsterStatBlock scores, speed, senses, and languages nullable with null defaults, updated Monster/CompendiumMonsterParser/StatBlockAclParser, and extended no_null_monster_fact_defaults_bar_test.dart
 Fix 6.4 done: [The named fixture changes for unknown facts] Updated ruleset character_map_goldens.json and app skill_trait_resolver.json for unknown facts and one ruleset module
+Fix 7.1 done: [A move script and a pure-move check] Added move_folders.py, check_pure_move.py, test_folder_move.py, and folder_move_map.tsv, plus a CI step in .github/workflows/release.yml
+Fix 7.2 done: [The re-export shims go] Added source bar no_reexport_shims_bar_test.dart (failed on 15 shims), rewrote callers to canonical packages, and deleted all 15 re-export shims
 
 ## Mutation branches
 None
@@ -83,12 +85,13 @@ f0a808ff343312236a98f0c820e437d240b45768 red run 46981322754
 7c590691feb97cf9fc30c32d91f87e8721933306 cancelled run 46984152515
 0666f1719cd7477d6cf959b0313872c6ad769ad7 red run 46984174515
 a3670513223b056be213d3983cb665e5ad3f27b8 red run 46986078149
+87ec393e0a674a4b743a2d9907c0bd0d52746e32 red run 47004518670
 
 ## Resets
 None
 
 ## Next
-Begin Step 7: build the folder-move and pure-move scripts, remove the 15 re-export shims, and move theme, providers, screens, widgets, models, and utils into presentation and domain.
+Move theme, providers, screens, widgets, models, and utils into presentation and domain (Fixes 7.3-7.4).
 
 ## Open issues and deviations
 Run 46760589449 cause: npm audit reported newly published N2 vulnerabilities (tar, websocket-driver, ws) in firestore_rules_test; fixed by dfa15664cce57b815de0930f12d0039938b9a680
@@ -103,6 +106,7 @@ Run 46982711347 cause: notes/cleanup_slice_20_progress.md named vtt-ruleset-dnd5
 Run 46984152515 cause: cancelled by push of 0666f1719cd7477d6cf959b0313872c6ad769ad7; fixed by 0666f1719cd7477d6cf959b0313872c6ad769ad7
 Run 46984174515 cause: notes/cleanup_slice_20_progress.md did not yet disclose red 46982711347 cause line; fixed by a256ff94b39ef9fd1048250524d103b7d68908f2
 Run 46986078149 cause: reachability_law_test failed on now-unused action_economy_models shim; fixed by b493d3ef6495611280643adb974e92736840383b
+Run 47004518670 cause: ArenaCombatant.isAlive treated null strScore as 0 and Step 6 monster, builder, level-up, and Firestore golden fixtures needed regeneration for unknown facts; fixed by a5d5d3097040951df3698e5535f3def9209a891f
 Run 46984152515 cause: cancelled by push of 0666f1719cd7477d6cf959b0313872c6ad769ad7; fixed by 0666f1719cd7477d6cf959b0313872c6ad769ad7
 Run 46984174515 cause: notes/cleanup_slice_20_progress.md did not yet disclose red 46982711347 cause line and cancelled 46984152515; fixed by a256ff94b39ef9fd1048250524d103b7d68908f2
 Added N4 override and dependency_exceptions.tsv row for tar 8.0.4 (beyond the four existing N4 rows) to eliminate the newly published high-severity tar N2 vulnerability (GHSA-25mm-r35j-6hgm) rather than leaving a vulnerable tar 7.x installed.
