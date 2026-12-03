@@ -1,6 +1,4 @@
-import '../../models/domain/core_types.dart';
-import '../../models/domain/feature_grant.dart';
-import '../../models/domain/spell_monster_equipment.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import 'entry_tag_transformer.dart';
 
 /// Anti-Corruption Layer (ACL) dedicated transformer for Community Compendium and Homebrew Equipment / Magic Items.

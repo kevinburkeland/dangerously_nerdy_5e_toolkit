@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
-import '../../models/domain/loot_models.dart';
-import '../../models/party/party_purse.dart';
+import 'package:vtt_engine_core/models/loot_models.dart';
+import 'package:vtt_engine_core/models/party_purse.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import 'package:vtt_engine_core/crdt/replica_id.dart';
 
 /// Result container for atomic loot transactions

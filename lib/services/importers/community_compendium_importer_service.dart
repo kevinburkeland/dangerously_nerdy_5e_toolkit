@@ -1,7 +1,6 @@
 import 'dart:convert';
-import '../../models/domain/core_types.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../../models/domain/homebrew_extended_entities.dart';
-import '../../models/domain/spell_monster_equipment.dart';
 import '../logging_service.dart';
 import '../persistence/homebrew_persistence_service.dart';
 import '../acl/compendium_class_parser.dart';

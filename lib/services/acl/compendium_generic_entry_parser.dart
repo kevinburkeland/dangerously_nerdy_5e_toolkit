@@ -1,5 +1,5 @@
 import 'package:vtt_engine_core/simulation/combat_rider.dart';
-import '../../models/domain/core_types.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../../models/domain/homebrew_extended_entities.dart';
 import '../ingestion/stat_block_acl_parser.dart';
 import 'entry_tag_transformer.dart';

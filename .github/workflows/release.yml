@@ -71,6 +71,9 @@ jobs:
       - name: 🔒 Verify Strict Analysis Ceilings
         run: ./scripts/check_strict_analysis.sh
 
+      - name: 🧪 Verify Folder Move & Pure Move Scripts
+        run: python3 -B -I scripts/test_folder_move.py
+
   dependencies:
     name: 📦 Check Dependency Currency & Security
     needs: scope

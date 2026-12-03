@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import '../../../models/domain/character_models.dart';
-import '../../../models/domain/core_types.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../../../models/magic_items/magic_item_library.dart';
 import '../../../domain/opaque_id.dart';
 import '../../../services/rules/inventory_transaction_service.dart';

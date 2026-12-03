@@ -6,10 +6,9 @@ import 'package:dangerously_nerdy_5e_toolkit/models/characters/srd_backgrounds_l
 import 'package:dangerously_nerdy_5e_toolkit/models/characters/srd_classes_library.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/characters/srd_feats_library.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/characters/srd_species_library.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/domain/core_types.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/domain/homebrew_bundle.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/domain/homebrew_extended_entities.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/domain/spell_monster_equipment.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/acl/homebrew_merge_resolver.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/fluff/entity_fluff_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/importers/community_compendium_importer_service.dart';

@@ -1,7 +1,6 @@
 import '../../models/characters/srd_feats_library.dart';
-import '../../models/domain/character_models.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import 'package:vtt_engine_core/models/generic_tabletop_primitives.dart';
-import '../../infrastructure/modules/dnd5e/rules/ruleset_edition.dart';
 import '../../models/domain/character_draft.dart';
 
 enum ValidationSeverity { warning, error }

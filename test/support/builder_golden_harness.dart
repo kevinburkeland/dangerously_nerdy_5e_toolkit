@@ -5,7 +5,7 @@ import 'package:dangerously_nerdy_5e_toolkit/models/characters/srd_backgrounds_l
 import 'package:dangerously_nerdy_5e_toolkit/models/characters/srd_classes_library.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/characters/srd_feats_library.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/characters/srd_species_library.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/domain/core_types.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/domain/homebrew_extended_entities.dart';
 import 'package:dangerously_nerdy_5e_toolkit/screens/character_builder_screen.dart';
 import 'package:dangerously_nerdy_5e_toolkit/widgets/character_builder/steps/builder_step_order.dart';

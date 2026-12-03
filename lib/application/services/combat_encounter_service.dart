@@ -6,11 +6,10 @@ import 'package:vtt_engine_core/models/campaign_profile.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/domain/minion_instance.dart';
 import 'package:vtt_engine_core/ports/i_campaign_repository.dart';
 import 'package:vtt_engine_core/ports/i_character_repository.dart';
-import '../../models/domain/character_models.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../../models/domain/session_graph_models.dart';
 import 'package:vtt_engine_core/rules/i_combat_resolver.dart';
 import 'package:vtt_engine_core/models/generic_tabletop_primitives.dart';
-import '../../services/rules/character_evaluation_engine.dart';
 
 /// Application Service orchestrating combat encounters, HP modifications,
 /// minion damage routing, and initiative turn tracking across domain entities and repositories.

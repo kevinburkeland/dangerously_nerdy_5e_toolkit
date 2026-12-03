@@ -85,7 +85,7 @@
           "strength": 15,
           "wisdom": 10
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -104,9 +104,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 23,
         "name": "Hero 2014_barbarian_L1_to_L2",
@@ -264,7 +262,7 @@
           "strength": 15,
           "wisdom": 10
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -283,9 +281,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 32,
         "name": "Hero 2014_barbarian_L2_to_L3",
@@ -450,7 +446,7 @@
           "strength": 15,
           "wisdom": 10
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -469,9 +465,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 41,
         "name": "Hero 2014_barbarian_L3_to_L4",
@@ -630,7 +624,7 @@
           "strength": 15,
           "wisdom": 10
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -649,9 +643,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 50,
         "name": "Hero 2014_barbarian_L4_to_L5",
@@ -810,7 +802,7 @@
           "strength": 13,
           "wisdom": 8
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -829,9 +821,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 17,
         "name": "Hero 2014_bard_L1_to_L2",
@@ -993,7 +983,7 @@
           "strength": 13,
           "wisdom": 8
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -1012,9 +1002,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 24,
         "name": "Hero 2014_bard_L2_to_L3",
@@ -1185,7 +1173,7 @@
           "strength": 13,
           "wisdom": 8
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -1204,9 +1192,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 31,
         "name": "Hero 2014_bard_L3_to_L4",
@@ -1371,7 +1357,7 @@
           "strength": 13,
           "wisdom": 8
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -1390,9 +1376,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 38,
         "name": "Hero 2014_bard_L4_to_L5",
@@ -1576,7 +1560,7 @@
           "strength": 13,
           "wisdom": 15
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -1595,9 +1579,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 17,
         "name": "Hero 2014_cleric_L1_to_L2",
@@ -1821,7 +1803,7 @@
           "strength": 13,
           "wisdom": 15
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -1840,9 +1822,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 24,
         "name": "Hero 2014_cleric_L2_to_L3",
@@ -2096,7 +2076,7 @@
           "strength": 13,
           "wisdom": 15
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -2115,9 +2095,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 31,
         "name": "Hero 2014_cleric_L3_to_L4",
@@ -2385,7 +2363,7 @@
           "strength": 13,
           "wisdom": 15
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -2404,9 +2382,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 38,
         "name": "Hero 2014_cleric_L4_to_L5",
@@ -2664,7 +2640,7 @@
           "strength": 13,
           "wisdom": 15
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -2683,9 +2659,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 17,
         "name": "Hero 2014_druid_L1_to_L2",
@@ -2854,7 +2828,7 @@
           "strength": 13,
           "wisdom": 15
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -2873,9 +2847,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 24,
         "name": "Hero 2014_druid_L2_to_L3",
@@ -3040,7 +3012,7 @@
           "strength": 13,
           "wisdom": 15
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -3059,9 +3031,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 31,
         "name": "Hero 2014_druid_L3_to_L4",
@@ -3226,7 +3196,7 @@
           "strength": 13,
           "wisdom": 15
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -3245,9 +3215,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 38,
         "name": "Hero 2014_druid_L4_to_L5",
@@ -3414,7 +3382,7 @@
           "strength": 15,
           "wisdom": 10
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -3433,9 +3401,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 20,
         "name": "Hero 2014_fighter_L1_to_L2",
@@ -3593,7 +3559,7 @@
           "strength": 15,
           "wisdom": 10
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -3612,9 +3578,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 28,
         "name": "Hero 2014_fighter_L2_to_L3",
@@ -3779,7 +3743,7 @@
           "strength": 15,
           "wisdom": 10
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -3798,9 +3762,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 36,
         "name": "Hero 2014_fighter_L3_to_L4",
@@ -3959,7 +3921,7 @@
           "strength": 15,
           "wisdom": 10
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -3978,9 +3940,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 44,
         "name": "Hero 2014_fighter_L4_to_L5",
@@ -4139,7 +4099,7 @@
           "strength": 15,
           "wisdom": 10
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -4158,9 +4118,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 17,
         "name": "Hero 2014_monk_L1_to_L2",
@@ -4318,7 +4276,7 @@
           "strength": 15,
           "wisdom": 10
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -4337,9 +4295,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 24,
         "name": "Hero 2014_monk_L2_to_L3",
@@ -4504,7 +4460,7 @@
           "strength": 15,
           "wisdom": 10
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -4523,9 +4479,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 31,
         "name": "Hero 2014_monk_L3_to_L4",
@@ -4684,7 +4638,7 @@
           "strength": 15,
           "wisdom": 10
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -4703,9 +4657,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 38,
         "name": "Hero 2014_monk_L4_to_L5",
@@ -4864,7 +4816,7 @@
           "strength": 13,
           "wisdom": 8
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -4883,9 +4835,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 20,
         "name": "Hero 2014_paladin_L1_to_L2",
@@ -5066,7 +5016,7 @@
           "strength": 13,
           "wisdom": 8
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -5085,9 +5035,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 28,
         "name": "Hero 2014_paladin_L2_to_L3",
@@ -5303,7 +5251,7 @@
           "strength": 13,
           "wisdom": 8
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -5322,9 +5270,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 36,
         "name": "Hero 2014_paladin_L3_to_L4",
@@ -5548,7 +5494,7 @@
           "strength": 13,
           "wisdom": 8
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -5567,9 +5513,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 44,
         "name": "Hero 2014_paladin_L4_to_L5",
@@ -5792,7 +5736,7 @@
           "strength": 13,
           "wisdom": 15
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -5811,9 +5755,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 20,
         "name": "Hero 2014_ranger_L1_to_L2",
@@ -5977,7 +5919,7 @@
           "strength": 13,
           "wisdom": 15
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -5996,9 +5938,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 28,
         "name": "Hero 2014_ranger_L2_to_L3",
@@ -6167,7 +6107,7 @@
           "strength": 13,
           "wisdom": 15
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -6186,9 +6126,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 36,
         "name": "Hero 2014_ranger_L3_to_L4",
@@ -6351,7 +6289,7 @@
           "strength": 13,
           "wisdom": 15
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -6370,9 +6308,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 44,
         "name": "Hero 2014_ranger_L4_to_L5",
@@ -6537,7 +6473,7 @@
           "strength": 15,
           "wisdom": 10
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -6556,9 +6492,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 17,
         "name": "Hero 2014_rogue_L1_to_L2",
@@ -6716,7 +6650,7 @@
           "strength": 15,
           "wisdom": 10
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -6735,9 +6669,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 24,
         "name": "Hero 2014_rogue_L2_to_L3",
@@ -6902,7 +6834,7 @@
           "strength": 15,
           "wisdom": 10
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -6921,9 +6853,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 31,
         "name": "Hero 2014_rogue_L3_to_L4",
@@ -7082,7 +7012,7 @@
           "strength": 15,
           "wisdom": 10
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -7101,9 +7031,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 38,
         "name": "Hero 2014_rogue_L4_to_L5",
@@ -7262,7 +7190,7 @@
           "strength": 13,
           "wisdom": 8
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -7281,9 +7209,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 15,
         "name": "Hero 2014_sorcerer_L1_to_L2",
@@ -7446,7 +7372,7 @@
           "strength": 13,
           "wisdom": 8
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -7465,9 +7391,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 21,
         "name": "Hero 2014_sorcerer_L2_to_L3",
@@ -7632,7 +7556,7 @@
           "strength": 13,
           "wisdom": 8
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -7651,9 +7575,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 27,
         "name": "Hero 2014_sorcerer_L3_to_L4",
@@ -7818,7 +7740,7 @@
           "strength": 13,
           "wisdom": 8
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -7837,9 +7759,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 33,
         "name": "Hero 2014_sorcerer_L4_to_L5",
@@ -8006,7 +7926,7 @@
           "strength": 13,
           "wisdom": 8
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -8025,9 +7945,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 17,
         "name": "Hero 2014_warlock_L1_to_L2",
@@ -8188,7 +8106,7 @@
           "strength": 13,
           "wisdom": 8
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -8207,9 +8125,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 24,
         "name": "Hero 2014_warlock_L2_to_L3",
@@ -8370,7 +8286,7 @@
           "strength": 13,
           "wisdom": 8
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -8389,9 +8305,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 31,
         "name": "Hero 2014_warlock_L3_to_L4",
@@ -8550,7 +8464,7 @@
           "strength": 13,
           "wisdom": 8
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -8569,9 +8483,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 38,
         "name": "Hero 2014_warlock_L4_to_L5",
@@ -8737,7 +8649,7 @@
           "strength": 13,
           "wisdom": 10
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -8756,9 +8668,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 14,
         "name": "Hero 2014_wizard_L1_to_L2",
@@ -8927,7 +8837,7 @@
           "strength": 13,
           "wisdom": 10
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -8946,9 +8856,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 20,
         "name": "Hero 2014_wizard_L2_to_L3",
@@ -9113,7 +9021,7 @@
           "strength": 13,
           "wisdom": 10
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -9132,9 +9040,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 26,
         "name": "Hero 2014_wizard_L3_to_L4",
@@ -9299,7 +9205,7 @@
           "strength": 13,
           "wisdom": 10
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -9318,9 +9224,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 32,
         "name": "Hero 2014_wizard_L4_to_L5",
@@ -9487,7 +9391,7 @@
           "strength": 15,
           "wisdom": 10
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -9506,9 +9410,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 23,
         "name": "Hero 2024_barbarian_L1_to_L2",
@@ -9666,7 +9568,7 @@
           "strength": 15,
           "wisdom": 10
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -9685,9 +9587,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 32,
         "name": "Hero 2024_barbarian_L2_to_L3",
@@ -9852,7 +9752,7 @@
           "strength": 15,
           "wisdom": 10
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -9871,9 +9771,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 41,
         "name": "Hero 2024_barbarian_L3_to_L4",
@@ -10032,7 +9930,7 @@
           "strength": 15,
           "wisdom": 10
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -10051,9 +9949,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 50,
         "name": "Hero 2024_barbarian_L4_to_L5",
@@ -10212,7 +10108,7 @@
           "strength": 13,
           "wisdom": 8
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -10231,9 +10127,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 17,
         "name": "Hero 2024_bard_L1_to_L2",
@@ -10395,7 +10289,7 @@
           "strength": 13,
           "wisdom": 8
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -10414,9 +10308,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 24,
         "name": "Hero 2024_bard_L2_to_L3",
@@ -10587,7 +10479,7 @@
           "strength": 13,
           "wisdom": 8
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -10606,9 +10498,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 31,
         "name": "Hero 2024_bard_L3_to_L4",
@@ -10773,7 +10663,7 @@
           "strength": 13,
           "wisdom": 8
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -10792,9 +10682,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 38,
         "name": "Hero 2024_bard_L4_to_L5",
@@ -10961,7 +10849,7 @@
           "strength": 13,
           "wisdom": 15
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -10980,9 +10868,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 17,
         "name": "Hero 2024_cleric_L1_to_L2",
@@ -11139,7 +11025,7 @@
           "strength": 13,
           "wisdom": 15
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -11158,9 +11044,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 24,
         "name": "Hero 2024_cleric_L2_to_L3",
@@ -11350,7 +11234,7 @@
           "strength": 13,
           "wisdom": 15
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -11369,9 +11253,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 31,
         "name": "Hero 2024_cleric_L3_to_L4",
@@ -11639,7 +11521,7 @@
           "strength": 13,
           "wisdom": 15
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -11658,9 +11540,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 38,
         "name": "Hero 2024_cleric_L4_to_L5",
@@ -11918,7 +11798,7 @@
           "strength": 13,
           "wisdom": 15
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -11937,9 +11817,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 17,
         "name": "Hero 2024_druid_L1_to_L2",
@@ -12108,7 +11986,7 @@
           "strength": 13,
           "wisdom": 15
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -12127,9 +12005,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 24,
         "name": "Hero 2024_druid_L2_to_L3",
@@ -12288,7 +12164,7 @@
           "strength": 13,
           "wisdom": 15
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -12307,9 +12183,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 31,
         "name": "Hero 2024_druid_L3_to_L4",
@@ -12474,7 +12348,7 @@
           "strength": 13,
           "wisdom": 15
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -12493,9 +12367,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 38,
         "name": "Hero 2024_druid_L4_to_L5",
@@ -12662,7 +12534,7 @@
           "strength": 15,
           "wisdom": 10
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -12681,9 +12553,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 20,
         "name": "Hero 2024_fighter_L1_to_L2",
@@ -12841,7 +12711,7 @@
           "strength": 15,
           "wisdom": 10
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -12860,9 +12730,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 28,
         "name": "Hero 2024_fighter_L2_to_L3",
@@ -13027,7 +12895,7 @@
           "strength": 15,
           "wisdom": 10
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -13046,9 +12914,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 36,
         "name": "Hero 2024_fighter_L3_to_L4",
@@ -13207,7 +13073,7 @@
           "strength": 15,
           "wisdom": 10
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -13226,9 +13092,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 44,
         "name": "Hero 2024_fighter_L4_to_L5",
@@ -13387,7 +13251,7 @@
           "strength": 15,
           "wisdom": 10
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -13406,9 +13270,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 17,
         "name": "Hero 2024_monk_L1_to_L2",
@@ -13566,7 +13428,7 @@
           "strength": 15,
           "wisdom": 10
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -13585,9 +13447,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 24,
         "name": "Hero 2024_monk_L2_to_L3",
@@ -13752,7 +13612,7 @@
           "strength": 15,
           "wisdom": 10
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -13771,9 +13631,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 31,
         "name": "Hero 2024_monk_L3_to_L4",
@@ -13932,7 +13790,7 @@
           "strength": 15,
           "wisdom": 10
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -13951,9 +13809,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 38,
         "name": "Hero 2024_monk_L4_to_L5",
@@ -14112,7 +13968,7 @@
           "strength": 13,
           "wisdom": 8
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -14131,9 +13987,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 20,
         "name": "Hero 2024_paladin_L1_to_L2",
@@ -14314,7 +14168,7 @@
           "strength": 13,
           "wisdom": 8
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -14333,9 +14187,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 28,
         "name": "Hero 2024_paladin_L2_to_L3",
@@ -14551,7 +14403,7 @@
           "strength": 13,
           "wisdom": 8
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -14570,9 +14422,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 36,
         "name": "Hero 2024_paladin_L3_to_L4",
@@ -14796,7 +14646,7 @@
           "strength": 13,
           "wisdom": 8
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -14815,9 +14665,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 44,
         "name": "Hero 2024_paladin_L4_to_L5",
@@ -15040,7 +14888,7 @@
           "strength": 13,
           "wisdom": 15
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -15059,9 +14907,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 20,
         "name": "Hero 2024_ranger_L1_to_L2",
@@ -15225,7 +15071,7 @@
           "strength": 13,
           "wisdom": 15
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -15244,9 +15090,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 28,
         "name": "Hero 2024_ranger_L2_to_L3",
@@ -15415,7 +15259,7 @@
           "strength": 13,
           "wisdom": 15
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -15434,9 +15278,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 36,
         "name": "Hero 2024_ranger_L3_to_L4",
@@ -15599,7 +15441,7 @@
           "strength": 13,
           "wisdom": 15
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -15618,9 +15460,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 44,
         "name": "Hero 2024_ranger_L4_to_L5",
@@ -15785,7 +15625,7 @@
           "strength": 15,
           "wisdom": 10
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -15804,9 +15644,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 17,
         "name": "Hero 2024_rogue_L1_to_L2",
@@ -15964,7 +15802,7 @@
           "strength": 15,
           "wisdom": 10
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -15983,9 +15821,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 24,
         "name": "Hero 2024_rogue_L2_to_L3",
@@ -16150,7 +15986,7 @@
           "strength": 15,
           "wisdom": 10
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -16169,9 +16005,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 31,
         "name": "Hero 2024_rogue_L3_to_L4",
@@ -16330,7 +16164,7 @@
           "strength": 15,
           "wisdom": 10
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -16349,9 +16183,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 38,
         "name": "Hero 2024_rogue_L4_to_L5",
@@ -16510,7 +16342,7 @@
           "strength": 13,
           "wisdom": 8
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -16529,9 +16361,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 14,
         "name": "Hero 2024_sorcerer_L1_to_L2",
@@ -16688,7 +16518,7 @@
           "strength": 13,
           "wisdom": 8
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -16707,9 +16537,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 20,
         "name": "Hero 2024_sorcerer_L2_to_L3",
@@ -16868,7 +16696,7 @@
           "strength": 13,
           "wisdom": 8
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -16887,9 +16715,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 27,
         "name": "Hero 2024_sorcerer_L3_to_L4",
@@ -17054,7 +16880,7 @@
           "strength": 13,
           "wisdom": 8
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -17073,9 +16899,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 33,
         "name": "Hero 2024_sorcerer_L4_to_L5",
@@ -17242,7 +17066,7 @@
           "strength": 13,
           "wisdom": 8
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -17261,9 +17085,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 17,
         "name": "Hero 2024_warlock_L1_to_L2",
@@ -17418,7 +17240,7 @@
           "strength": 13,
           "wisdom": 8
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -17437,9 +17259,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 24,
         "name": "Hero 2024_warlock_L2_to_L3",
@@ -17592,7 +17412,7 @@
           "strength": 13,
           "wisdom": 8
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -17611,9 +17431,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 31,
         "name": "Hero 2024_warlock_L3_to_L4",
@@ -17772,7 +17590,7 @@
           "strength": 13,
           "wisdom": 8
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -17791,9 +17609,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 38,
         "name": "Hero 2024_warlock_L4_to_L5",
@@ -17959,7 +17775,7 @@
           "strength": 13,
           "wisdom": 10
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -17978,9 +17794,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 14,
         "name": "Hero 2024_wizard_L1_to_L2",
@@ -18149,7 +17963,7 @@
           "strength": 13,
           "wisdom": 10
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -18168,9 +17982,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 20,
         "name": "Hero 2024_wizard_L2_to_L3",
@@ -18329,7 +18141,7 @@
           "strength": 13,
           "wisdom": 10
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -18348,9 +18160,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 26,
         "name": "Hero 2024_wizard_L3_to_L4",
@@ -18515,7 +18325,7 @@
           "strength": 13,
           "wisdom": 10
         },
-        "baseSpeedFeet": 30,
+        "baseSpeedFeet": null,
         "bonusScores": {
           "charisma": 0,
           "constitution": 0,
@@ -18534,9 +18344,7 @@
           "slug": "<normalized-id>"
         },
         "inventory": [],
-        "languages": [
-          "Common"
-        ],
+        "languages": [],
         "maxAttunementSlots": 3,
         "maxHp": 32,
         "name": "Hero 2024_wizard_L4_to_L5",

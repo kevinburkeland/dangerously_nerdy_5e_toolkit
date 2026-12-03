@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import '../../models/magic_items/magic_item_library.dart';
 import '../../models/party/campaign_membership.dart';
 import '../../models/party/party_loot_item.dart';
-import '../../models/party/party_purse.dart';
+import 'package:vtt_engine_core/models/party_purse.dart';
 import '../../models/tables/rollable_table.dart';
 import '../../providers/settings_provider.dart';
 import '../../services/haptic_service.dart';

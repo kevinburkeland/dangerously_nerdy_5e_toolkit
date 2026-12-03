@@ -1,13 +1,11 @@
 import 'package:material_ui/material_ui.dart';
-import '../../../models/domain/character_models.dart';
-import '../../../models/domain/core_types.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../../../models/characters/srd_equipment_library.dart';
 import '../../../models/characters/srd_feats_library.dart';
 import '../../../models/domain/homebrew_extended_entities.dart';
 import '../../../models/dm_screen_data.dart' show DmRulesEdition;
 import '../../../models/spellbook_data.dart';
 import '../../../services/haptic_service.dart';
-import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 
 class BuilderReviewStep extends StatelessWidget {
   final Race? curSpecies;

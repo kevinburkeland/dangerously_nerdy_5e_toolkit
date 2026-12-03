@@ -2,7 +2,6 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/characters/srd_classes_library.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/domain/core_types.dart';
 
 AbilityType? _parseAbility(String? raw) {
   if (raw == null || raw.trim().isEmpty) return null;

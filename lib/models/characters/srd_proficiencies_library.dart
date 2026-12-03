@@ -1,5 +1,5 @@
 import 'package:meta/meta.dart';
-import '../domain/character_models.dart' show AbilityType;
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart' show AbilityType;
 
 /// Category of tool proficiency in 5e rules.
 enum ToolCategory {

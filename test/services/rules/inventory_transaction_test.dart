@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/domain/loot_models.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/party/party_purse.dart';
+import 'package:vtt_engine_core/models/loot_models.dart';
+import 'package:vtt_engine_core/models/party_purse.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/rules/inventory_transaction_service.dart';
 import 'package:vtt_engine_core/crdt/replica_id.dart';
 

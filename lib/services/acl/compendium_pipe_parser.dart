@@ -1,4 +1,4 @@
-import '../../models/domain/feature_grant.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 
 /// Anti-Corruption Layer (ACL) parser for isolating and transforming
 /// external pipe-delimited tokens (e.g. `Feature|Class|Source|Level`, `Spell|Source#c`)

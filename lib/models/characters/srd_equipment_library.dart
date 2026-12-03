@@ -1,7 +1,5 @@
 import 'package:meta/meta.dart';
-import '../domain/core_types.dart';
-import '../domain/character_models.dart';
-import '../domain/spell_monster_equipment.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../magic_items/magic_item_library.dart';
 
 /// Predefined SRD starting equipment package with specific items, slot mappings, and starting purse.

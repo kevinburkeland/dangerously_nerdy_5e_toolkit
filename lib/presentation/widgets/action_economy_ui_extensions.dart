@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import '../../models/domain/core_types.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 
 extension CharacterCombatActionUiExtension on CharacterCombatAction {
   Color get actionTypeColor {

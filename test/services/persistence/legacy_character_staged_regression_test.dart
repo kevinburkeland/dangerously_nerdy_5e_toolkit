@@ -7,11 +7,9 @@ import 'package:dangerously_nerdy_5e_toolkit/screens/character_sheet_view.dart';
 import 'package:dangerously_nerdy_5e_toolkit/screens/character_builder_screen.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/persistence/character_persistence_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/repositories/local_character_repository.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/domain/character_models.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/dtos/character_dto.dart';
 import 'package:dangerously_nerdy_5e_toolkit/providers/character_sheet_controller.dart';
-import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/rules/character_evaluation_engine.dart';
 import 'package:vtt_engine_core/crdt/replica_id.dart';
 
 import 'package:shared_preferences/shared_preferences.dart';

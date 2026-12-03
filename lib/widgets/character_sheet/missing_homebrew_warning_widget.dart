@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import '../../models/domain/character_models.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../../services/rules/character_homebrew_validator.dart';
 
 /// Interactive warning banner rendered at the top of the character sheet

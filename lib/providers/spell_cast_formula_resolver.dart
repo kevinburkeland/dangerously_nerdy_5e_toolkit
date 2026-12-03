@@ -1,5 +1,6 @@
 import '../models/dm_screen_data.dart' show DmRulesEdition;
-import '../models/domain/spell_monster_equipment.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
+import '../models/spellbook_data.dart' show SpellUi;
 import '../models/spellbook_data.dart'
     show SpellScalingFormula, SpellbookLibrary;
 

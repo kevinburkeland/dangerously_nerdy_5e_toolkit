@@ -1,6 +1,5 @@
 import 'dart:math' as math;
-import '../../../models/domain/character_models.dart';
-import '../../../models/domain/core_types.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../../../models/dm_screen_data.dart' show DmRulesEdition;
 import 'package:material_ui/material_ui.dart';
 import '../../../services/haptic_service.dart';

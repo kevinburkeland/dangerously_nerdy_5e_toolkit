@@ -6,10 +6,10 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/adapters/p2p/firebase_fallback_adapter.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/adapters/p2p/signaling_message.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/dtos/character_telemetry_dto.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/party/party_event.dart';
+import 'package:vtt_engine_core/models/party_event.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/party/party_loot_item.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/party/party_room_lobby.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/room_roll.dart';
+import 'package:vtt_engine_core/models/room_roll.dart';
 
 void main() {
   const fixturesDir = 'test/fixtures/firestore_payloads';

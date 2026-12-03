@@ -1,5 +1,5 @@
 import 'dart:math' as math;
-import '../domain/character_models.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import 'package:vtt_engine_core/simulation/precomputed_attack.dart';
 import '../../services/ingestion/stat_block_acl_parser.dart';
 

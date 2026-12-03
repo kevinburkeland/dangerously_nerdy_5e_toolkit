@@ -1,9 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:dangerously_nerdy_5e_toolkit/models/domain/character_models.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/domain/character_draft.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/domain/core_types.dart';
-import 'package:dangerously_nerdy_5e_toolkit/infrastructure/modules/dnd5e/rules/ruleset_edition.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/rules/character_validation_engine.dart';
 
 void main() {

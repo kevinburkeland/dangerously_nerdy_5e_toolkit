@@ -1,10 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/party/party_loot_item.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/party/party_purse.dart';
+import 'package:vtt_engine_core/models/party_purse.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import 'package:vtt_engine_core/crdt/replica_id.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/party/party_session_state.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/party/campaign_membership.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/party/party_event.dart';
+import 'package:vtt_engine_core/models/party_event.dart';
 
 void main() {
   group('Party Models & Mathematical Integrity', () {

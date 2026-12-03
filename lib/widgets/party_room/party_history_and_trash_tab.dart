@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../models/party/campaign_membership.dart';
-import '../../models/party/party_event.dart';
+import 'package:vtt_engine_core/models/party_event.dart';
 import '../../models/party/party_loot_item.dart';
 import '../../services/party/party_room_service.dart';
 import '../../theme/app_theme.dart';

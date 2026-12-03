@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import '../../models/domain/core_types.dart';
-import '../../models/domain/spell_monster_equipment.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../dialogs/app_dialog_frame.dart';
 
 /// Modal dialog for building or editing a custom Homebrew Monster / Creature.

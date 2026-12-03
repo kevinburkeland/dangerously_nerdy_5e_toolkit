@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../models/arena/arena_condition.dart';
-import '../../models/campaign_profile.dart';
+import 'package:vtt_engine_core/models/campaign_profile.dart';
 import '../../models/domain/session_graph_models.dart';
 import '../../theme/domain_ui_extensions.dart';
 

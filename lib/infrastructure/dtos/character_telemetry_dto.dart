@@ -3,7 +3,6 @@ import 'dart:math' as math;
 import 'package:meta/meta.dart';
 import 'package:vtt_engine_core/utils/deep_immutable.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
-import '../../models/domain/character_models.dart';
 
 /// Lightweight pointer representing a single class progression level.
 @immutable

@@ -4,7 +4,7 @@ import '../models/srd_summons/srd_summons_library.dart';
 import '../services/haptic_service.dart';
 import '../services/minion_session_service.dart';
 import '../services/persistence/homebrew_persistence_service.dart';
-import '../services/rules/dnd_5e_rules_engine.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../utils/secure_random.dart';
 import '../widgets/minions/active_session_header.dart';
 import '../widgets/dialogs/action_economy_dialog.dart';

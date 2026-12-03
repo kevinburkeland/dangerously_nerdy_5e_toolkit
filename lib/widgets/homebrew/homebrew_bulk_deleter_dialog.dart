@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import '../../models/domain/core_types.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../../models/domain/homebrew_other_category.dart';
 import '../../services/haptic_service.dart';
 import '../../services/persistence/homebrew_persistence_service.dart';

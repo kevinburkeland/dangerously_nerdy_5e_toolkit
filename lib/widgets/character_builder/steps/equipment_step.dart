@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import '../../../models/domain/core_types.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../../../models/characters/srd_classes_library.dart';
 import '../../../models/characters/srd_equipment_library.dart';
 import '../../../presentation/visual/visual_ui.dart';

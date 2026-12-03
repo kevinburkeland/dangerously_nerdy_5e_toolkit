@@ -1,4 +1,4 @@
-import '../../models/domain/character_models.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 
 /// Thin Data Transfer Object codec for [Character], wrapping raw map
 /// serialization at the Infrastructure boundary.

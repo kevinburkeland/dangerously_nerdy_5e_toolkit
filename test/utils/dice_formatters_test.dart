@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:dangerously_nerdy_5e_toolkit/utils/dice_formatters.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/rules/dnd_5e_rules_engine.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 
 void main() {
   group('DiceFormatters Tests', () {

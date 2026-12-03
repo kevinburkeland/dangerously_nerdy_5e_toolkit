@@ -9,7 +9,7 @@ import '../models/characters/srd_equipment_library.dart';
 import '../models/characters/srd_feats_library.dart';
 import '../models/characters/srd_species_library.dart';
 import '../models/characters/subclass_spells_library.dart';
-import '../models/party/party_purse.dart';
+import 'package:vtt_engine_core/models/party_purse.dart';
 import '../models/spellbook_data.dart';
 import '../services/rules/character_validation_engine.dart';
 

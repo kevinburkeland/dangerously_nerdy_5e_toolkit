@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../../../presentation/visual/visual_ui.dart';
-import '../../../models/domain/character_models.dart';
-import '../../../models/domain/core_types.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../../character_sheet/missing_homebrew_warning_widget.dart';
 import '../../../services/haptic_service.dart';
 import '../../../services/repository/reference_resolver.dart';

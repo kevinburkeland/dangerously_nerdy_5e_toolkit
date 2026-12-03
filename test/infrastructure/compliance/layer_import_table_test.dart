@@ -206,10 +206,6 @@ const Map<String, AllowlistEntry> kLayerViolationAllowlist = {
     kinds: {'application -> services'},
     reason: 'application uses old services (later locator/folder slice)',
   ),
-  'lib/application/services/combat_encounter_service.dart': AllowlistEntry(
-    kinds: {'application -> services'},
-    reason: 'application uses old services (later locator/folder slice)',
-  ),
   'lib/application/services/homebrew_import_orchestrator.dart': AllowlistEntry(
     kinds: {'application -> services'},
     reason: 'application uses old services (later locator/folder slice)',
@@ -234,10 +230,6 @@ const Map<String, AllowlistEntry> kLayerViolationAllowlist = {
     kinds: {'models -> services'},
     reason: 'ACL stat block boundary parsing in factory constructor',
   ),
-  'lib/models/campaign_profile.dart': AllowlistEntry(
-    kinds: {'models -> infrastructure'},
-    reason: 'compatibility re-export (folder-layout slice)',
-  ),
   'lib/models/characters/srd_classes_library.dart': AllowlistEntry(
     kinds: {'models -> services'},
     reason: 'AST entry node transformation for subclass feature markdown',
@@ -249,10 +241,6 @@ const Map<String, AllowlistEntry> kLayerViolationAllowlist = {
   'lib/models/monster_codex_data.dart': AllowlistEntry(
     kinds: {'models -> services'},
     reason: 'baseline DPR calculation method on Monster domain model and UI data',
-  ),
-  'lib/models/party/party_purse.dart': AllowlistEntry(
-    kinds: {'models -> infrastructure'},
-    reason: 'compatibility re-export (folder-layout slice)',
   ),
   'lib/models/party/party_room_lobby.dart': AllowlistEntry(
     kinds: {'models -> infrastructure'},

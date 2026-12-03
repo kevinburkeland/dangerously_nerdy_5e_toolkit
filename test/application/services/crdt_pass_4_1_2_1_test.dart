@@ -3,7 +3,7 @@ import 'package:vtt_engine_core/crdt/crdt_or_set.dart';
 import 'package:vtt_engine_core/crdt/hybrid_logical_clock.dart';
 import 'package:vtt_engine_core/models/campaign_profile.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/dtos/campaign_profile_dto.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/party/party_event.dart';
+import 'package:vtt_engine_core/models/party_event.dart';
 
 void main() {
   group('Cold Iron Birdcage — Pass 4.1.2.1: Authoritative Presence & Pass-4 Closure', () {

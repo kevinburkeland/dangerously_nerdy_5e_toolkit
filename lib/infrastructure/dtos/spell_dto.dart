@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:meta/meta.dart';
-import '../../models/domain/core_types.dart';
-import '../../models/domain/spell_monster_equipment.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import 'package:vtt_engine_core/simulation/combat_rider.dart';
 import '../../services/ingestion/stat_block_acl_parser.dart';
 import '../mappers/homebrew_ingestor.dart';

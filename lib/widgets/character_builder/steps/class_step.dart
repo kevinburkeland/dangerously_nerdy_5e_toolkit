@@ -1,13 +1,11 @@
 import 'package:material_ui/material_ui.dart';
-import '../../../models/domain/character_models.dart';
-import '../../../models/domain/core_types.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../../../models/dm_screen_data.dart' show DmRulesEdition;
 import '../../../models/characters/srd_classes_library.dart';
 import '../../../models/characters/srd_proficiencies_library.dart';
 import '../../../models/characters/srd_species_library.dart';
 import '../../../models/domain/homebrew_extended_entities.dart';
 import '../../../services/haptic_service.dart';
-import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../../glyphs/dnd_glyph.dart';
 import 'builder_step_order.dart';
 

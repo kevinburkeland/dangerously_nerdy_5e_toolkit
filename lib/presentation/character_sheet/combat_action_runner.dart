@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../models/domain/character_models.dart';
-import '../../models/room_roll.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
+import 'package:vtt_engine_core/models/room_roll.dart';
 import '../../models/spellbook_data.dart';
 import '../../providers/character_sheet_controller.dart';
 import '../../services/dice_room_service.dart';

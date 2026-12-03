@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import '../domain/opaque_id.dart';
 import '../models/party/campaign_membership.dart';
 import '../models/party/party_session_state.dart';
-import '../models/room_roll.dart';
+import 'package:vtt_engine_core/models/room_roll.dart';
 import '../services/dice_room_service.dart';
 import '../services/haptic_service.dart';
 import '../services/party/campaign_registry_service.dart';

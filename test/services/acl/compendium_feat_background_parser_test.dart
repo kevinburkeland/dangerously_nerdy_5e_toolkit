@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/domain/core_types.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/acl/compendium_background_parser.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/acl/compendium_feat_parser.dart';
 

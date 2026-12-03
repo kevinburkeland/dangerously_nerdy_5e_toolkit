@@ -6,19 +6,19 @@
   "campaignProfiles": [
     {
       "recordVersion": 1,
-      "id": "campaign_1795802464138",
+      "id": "campaign_1796258699783",
       "name": "My Campaign",
       "nameRegister": {
         "v": "My Campaign",
         "ts": {
-          "pt": 1795802464138,
+          "pt": 1796258699783,
           "lc": 0,
           "node": "test_replica"
         }
       },
       "edition": "v2024",
-      "createdAt": "2026-11-27T10:01:04.138519",
-      "lastPlayedAt": "2026-11-27T10:01:04.138519",
+      "createdAt": "2026-12-02T16:44:59.783363",
+      "lastPlayedAt": "2026-12-02T16:44:59.783363",
       "roomState": {
         "roomId": "",
         "roomCode": "",
@@ -72,7 +72,7 @@
           "concentration": {
             "v": "concentration",
             "ts": {
-              "pt": 1795802464138,
+              "pt": 1796258699783,
               "lc": 0,
               "node": "test_replica"
             }
@@ -80,7 +80,7 @@
           "grapple_shove": {
             "v": "grapple_shove",
             "ts": {
-              "pt": 1795802464138,
+              "pt": 1796258699783,
               "lc": 0,
               "node": "test_replica"
             }
@@ -92,7 +92,7 @@
       "notesRegister": {
         "v": "",
         "ts": {
-          "pt": 1795802464138,
+          "pt": 1796258699783,
           "lc": 0,
           "node": "test_replica"
         }
@@ -154,7 +154,130 @@
         "conditionImmunities": "charmed, frightened",
         "senses": "darkvision 60 ft., passive Perception 15",
         "languages": "Common, Infernal"
-      }
+      },
+      "statBlock2014": {
+        "id": "hb-full-props-string",
+        "name": "Ashbound Warden",
+        "sizeDisplay": "Large",
+        "crDisplay": "CR 7",
+        "typeDisplay": "Fiend",
+        "alignment": "lawful evil",
+        "ac": 17,
+        "maxHp": 114,
+        "hitDice": "12d10 + 48",
+        "speed": "35 ft., climb 20 ft.",
+        "strScore": 20,
+        "dexScore": 12,
+        "conScore": 18,
+        "intScore": 11,
+        "wisScore": 14,
+        "chaScore": 15,
+        "savingThrows": "STR +8, CON +7, WIS +5",
+        "skills": "Athletics +8, Perception +5",
+        "damageVulnerabilities": "cold",
+        "damageResistances": "necrotic, poison",
+        "damageImmunities": "fire",
+        "conditionImmunities": "charmed, frightened",
+        "senses": "darkvision 60 ft., passive Perception 15",
+        "languages": "Common, Infernal",
+        "traits": [
+          {
+            "name": "Smoke Aura",
+            "description": "Creatures within 5 feet have disadvantage on Perception checks."
+          },
+          {
+            "name": "Feature",
+            "description": "Pack Tactics.** The warden has advantage on an attack roll against a creature if at least one ally is within 5 feet."
+          },
+          {
+            "name": "Feature",
+            "description": "Multiattack.** The warden makes two halberd attacks."
+          }
+        ],
+        "actions": [
+          {
+            "name": "Halberd.** Melee Weapon Attack",
+            "description": "+8 to hit, reach 10 ft., one target. Hit: 14 (2d8 + 5) slashing damage.",
+            "attackBonus": 8,
+            "reach": "10 ft.",
+            "hitDamage": "14 (2d8 + 5) slashing damage"
+          }
+        ],
+        "reactions": [],
+        "legendaryActions": [],
+        "attackBonus": 8,
+        "damageDiceCount": 2,
+        "damageDiceSides": 8,
+        "damageBonus": 5,
+        "damageType": "Slashing",
+        "secondaryDamageDiceCount": 0,
+        "secondaryDamageDiceSides": 0,
+        "hasPackTactics": true
+      },
+      "statBlock2024": {
+        "id": "hb-full-props-string",
+        "name": "Ashbound Warden",
+        "sizeDisplay": "Large",
+        "crDisplay": "CR 7",
+        "typeDisplay": "Fiend",
+        "alignment": "lawful evil",
+        "ac": 17,
+        "maxHp": 114,
+        "hitDice": "12d10 + 48",
+        "speed": "35 ft., climb 20 ft.",
+        "strScore": 20,
+        "dexScore": 12,
+        "conScore": 18,
+        "intScore": 11,
+        "wisScore": 14,
+        "chaScore": 15,
+        "savingThrows": "STR +8, CON +7, WIS +5",
+        "skills": "Athletics +8, Perception +5",
+        "damageVulnerabilities": "cold",
+        "damageResistances": "necrotic, poison",
+        "damageImmunities": "fire",
+        "conditionImmunities": "charmed, frightened",
+        "senses": "darkvision 60 ft., passive Perception 15",
+        "languages": "Common, Infernal",
+        "traits": [
+          {
+            "name": "Smoke Aura",
+            "description": "Creatures within 5 feet have disadvantage on Perception checks."
+          },
+          {
+            "name": "Feature",
+            "description": "Pack Tactics.** The warden has advantage on an attack roll against a creature if at least one ally is within 5 feet."
+          },
+          {
+            "name": "Feature",
+            "description": "Multiattack.** The warden makes two halberd attacks."
+          }
+        ],
+        "actions": [
+          {
+            "name": "Halberd.** Melee Weapon Attack",
+            "description": "+8 to hit, reach 10 ft., one target. Hit: 14 (2d8 + 5) slashing damage.",
+            "attackBonus": 8,
+            "reach": "10 ft.",
+            "hitDamage": "14 (2d8 + 5) slashing damage"
+          }
+        ],
+        "reactions": [],
+        "legendaryActions": [],
+        "attackBonus": 8,
+        "damageDiceCount": 2,
+        "damageDiceSides": 8,
+        "damageBonus": 5,
+        "damageType": "Slashing",
+        "secondaryDamageDiceCount": 0,
+        "secondaryDamageDiceSides": 0,
+        "hasPackTactics": true
+      },
+      "isChangedIn2024": false,
+      "diffHighlights": [],
+      "sourcePresetId": "homebrew",
+      "sourcePresetName": "Homebrew & Custom Creatures",
+      "sourceCategory": "spell"
     },
     {
       "id": {
@@ -213,7 +336,178 @@
           "Common",
           "Primordial"
         ]
-      }
+      },
+      "statBlock2014": {
+        "id": "hb-full-props-maps-lists",
+        "name": "Gale Revenant",
+        "sizeDisplay": "Medium",
+        "crDisplay": "CR 4",
+        "typeDisplay": "Undead",
+        "alignment": "neutral evil",
+        "ac": 15,
+        "maxHp": 75,
+        "hitDice": "10d8 + 30",
+        "speed": "40 ft., fly 60 ft.",
+        "strScore": 14,
+        "dexScore": 18,
+        "conScore": 16,
+        "intScore": 10,
+        "wisScore": 13,
+        "chaScore": 15,
+        "savingThrows": "DEX +6, WIS +3",
+        "skills": "STEALTH +6, PERCEPTION +3",
+        "damageVulnerabilities": "radiant",
+        "damageResistances": "cold, bludgeoning, piercing, slashing (from nonmagical attacks)",
+        "damageImmunities": "poison, necrotic",
+        "conditionImmunities": "exhaustion, poisoned",
+        "senses": "[darkvision 120 ft.]",
+        "languages": "[Common, Primordial]",
+        "traits": [
+          {
+            "name": "Speed",
+            "description": "** 40 ft., fly 60 ft."
+          },
+          {
+            "name": "Storm Shroud",
+            "description": "Ranged attacks against the revenant have disadvantage."
+          },
+          {
+            "name": "Wind Walk",
+            "description": "Moves through hostile spaces without penalty."
+          },
+          {
+            "name": "Feature",
+            "description": "Cold Presence.* Deals 3 cold damage to grappling creatures."
+          },
+          {
+            "name": "Hollow Echo",
+            "description": "Cannot be tracked by nonmagical means."
+          },
+          {
+            "name": "Misty Form",
+            "description": "Can squeeze through a 1-inch gap."
+          },
+          {
+            "name": "Silent Drift",
+            "description": "Silent Drift"
+          },
+          {
+            "name": "Gale Surge",
+            "description": "Pushes nearby creatures 10 feet on initiative count 20."
+          },
+          {
+            "name": "Feature",
+            "description": "An ancient echo lingers in the storm."
+          }
+        ],
+        "actions": [
+          {
+            "name": "Gale Slash.** Melee Weapon Attack",
+            "description": "+6 to hit, reach 5 ft, one target. Hit: 12 (2d6 + 5) cold damage.",
+            "attackBonus": 6,
+            "reach": "5 ft.",
+            "hitDamage": "12 (2d6 + 5) cold damage"
+          }
+        ],
+        "reactions": [],
+        "legendaryActions": [],
+        "attackBonus": 6,
+        "damageDiceCount": 2,
+        "damageDiceSides": 6,
+        "damageBonus": 5,
+        "damageType": "Cold",
+        "secondaryDamageDiceCount": 0,
+        "secondaryDamageDiceSides": 0,
+        "hasPackTactics": false
+      },
+      "statBlock2024": {
+        "id": "hb-full-props-maps-lists",
+        "name": "Gale Revenant",
+        "sizeDisplay": "Medium",
+        "crDisplay": "CR 4",
+        "typeDisplay": "Undead",
+        "alignment": "neutral evil",
+        "ac": 15,
+        "maxHp": 75,
+        "hitDice": "10d8 + 30",
+        "speed": "40 ft., fly 60 ft.",
+        "strScore": 14,
+        "dexScore": 18,
+        "conScore": 16,
+        "intScore": 10,
+        "wisScore": 13,
+        "chaScore": 15,
+        "savingThrows": "DEX +6, WIS +3",
+        "skills": "STEALTH +6, PERCEPTION +3",
+        "damageVulnerabilities": "radiant",
+        "damageResistances": "cold, bludgeoning, piercing, slashing (from nonmagical attacks)",
+        "damageImmunities": "poison, necrotic",
+        "conditionImmunities": "exhaustion, poisoned",
+        "senses": "[darkvision 120 ft.]",
+        "languages": "[Common, Primordial]",
+        "traits": [
+          {
+            "name": "Speed",
+            "description": "** 40 ft., fly 60 ft."
+          },
+          {
+            "name": "Storm Shroud",
+            "description": "Ranged attacks against the revenant have disadvantage."
+          },
+          {
+            "name": "Wind Walk",
+            "description": "Moves through hostile spaces without penalty."
+          },
+          {
+            "name": "Feature",
+            "description": "Cold Presence.* Deals 3 cold damage to grappling creatures."
+          },
+          {
+            "name": "Hollow Echo",
+            "description": "Cannot be tracked by nonmagical means."
+          },
+          {
+            "name": "Misty Form",
+            "description": "Can squeeze through a 1-inch gap."
+          },
+          {
+            "name": "Silent Drift",
+            "description": "Silent Drift"
+          },
+          {
+            "name": "Gale Surge",
+            "description": "Pushes nearby creatures 10 feet on initiative count 20."
+          },
+          {
+            "name": "Feature",
+            "description": "An ancient echo lingers in the storm."
+          }
+        ],
+        "actions": [
+          {
+            "name": "Gale Slash.** Melee Weapon Attack",
+            "description": "+6 to hit, reach 5 ft, one target. Hit: 12 (2d6 + 5) cold damage.",
+            "attackBonus": 6,
+            "reach": "5 ft.",
+            "hitDamage": "12 (2d6 + 5) cold damage"
+          }
+        ],
+        "reactions": [],
+        "legendaryActions": [],
+        "attackBonus": 6,
+        "damageDiceCount": 2,
+        "damageDiceSides": 6,
+        "damageBonus": 5,
+        "damageType": "Cold",
+        "secondaryDamageDiceCount": 0,
+        "secondaryDamageDiceSides": 0,
+        "hasPackTactics": false
+      },
+      "isChangedIn2024": false,
+      "diffHighlights": [],
+      "sourcePresetId": "homebrew",
+      "sourcePresetName": "Homebrew & Custom Creatures",
+      "sourceCategory": "spell"
     },
     {
       "id": {
@@ -244,7 +538,72 @@
           "tremorsense 30 ft."
         ],
         "languages": []
-      }
+      },
+      "statBlock2014": {
+        "id": "hb-senses-no-passive",
+        "name": "Shard Beetle",
+        "sizeDisplay": "Small",
+        "crDisplay": "CR 1/2",
+        "typeDisplay": "Construct",
+        "alignment": "unaligned",
+        "ac": 16,
+        "maxHp": 33,
+        "hitDice": "6d6 + 12",
+        "senses": "[tremorsense 30 ft.]",
+        "languages": "[]",
+        "traits": [
+          {
+            "name": "Feature",
+            "description": "Crystal Carapace.** Sheds dim light in a 10-foot radius."
+          }
+        ],
+        "actions": [],
+        "reactions": [],
+        "legendaryActions": [],
+        "attackBonus": 3,
+        "damageDiceCount": 2,
+        "damageDiceSides": 4,
+        "damageBonus": 3,
+        "damageType": "Piercing",
+        "secondaryDamageDiceCount": 0,
+        "secondaryDamageDiceSides": 0,
+        "hasPackTactics": false
+      },
+      "statBlock2024": {
+        "id": "hb-senses-no-passive",
+        "name": "Shard Beetle",
+        "sizeDisplay": "Small",
+        "crDisplay": "CR 1/2",
+        "typeDisplay": "Construct",
+        "alignment": "unaligned",
+        "ac": 16,
+        "maxHp": 33,
+        "hitDice": "6d6 + 12",
+        "senses": "[tremorsense 30 ft.]",
+        "languages": "[]",
+        "traits": [
+          {
+            "name": "Feature",
+            "description": "Crystal Carapace.** Sheds dim light in a 10-foot radius."
+          }
+        ],
+        "actions": [],
+        "reactions": [],
+        "legendaryActions": [],
+        "attackBonus": 3,
+        "damageDiceCount": 2,
+        "damageDiceSides": 4,
+        "damageBonus": 3,
+        "damageType": "Piercing",
+        "secondaryDamageDiceCount": 0,
+        "secondaryDamageDiceSides": 0,
+        "hasPackTactics": false
+      },
+      "isChangedIn2024": false,
+      "diffHighlights": [],
+      "sourcePresetId": "homebrew",
+      "sourcePresetName": "Homebrew & Custom Creatures",
+      "sourceCategory": "spell"
     },
     {
       "id": {
@@ -264,7 +623,76 @@
       "attackMath": [],
       "customProperties": {
         "speed": "30 ft."
-      }
+      },
+      "statBlock2014": {
+        "id": "hb-unreadable-cr",
+        "name": "Rift Mimic",
+        "sizeDisplay": "Medium",
+        "crDisplay": "varies",
+        "typeDisplay": "Aberration",
+        "alignment": "chaotic neutral",
+        "ac": 14,
+        "maxHp": 58,
+        "hitDice": "9d8 + 18",
+        "speed": "30 ft.",
+        "traits": [],
+        "actions": [
+          {
+            "name": "Pseudopod.** Melee Weapon Attack",
+            "description": "+5 to hit, reach 5 ft., one target. Hit: 9 (1d10 + 4) force damage.",
+            "attackBonus": 5,
+            "reach": "5 ft.",
+            "hitDamage": "9 (1d10 + 4) force damage"
+          }
+        ],
+        "reactions": [],
+        "legendaryActions": [],
+        "attackBonus": 5,
+        "damageDiceCount": 1,
+        "damageDiceSides": 10,
+        "damageBonus": 4,
+        "damageType": "Force",
+        "secondaryDamageDiceCount": 0,
+        "secondaryDamageDiceSides": 0,
+        "hasPackTactics": false
+      },
+      "statBlock2024": {
+        "id": "hb-unreadable-cr",
+        "name": "Rift Mimic",
+        "sizeDisplay": "Medium",
+        "crDisplay": "varies",
+        "typeDisplay": "Aberration",
+        "alignment": "chaotic neutral",
+        "ac": 14,
+        "maxHp": 58,
+        "hitDice": "9d8 + 18",
+        "speed": "30 ft.",
+        "traits": [],
+        "actions": [
+          {
+            "name": "Pseudopod.** Melee Weapon Attack",
+            "description": "+5 to hit, reach 5 ft., one target. Hit: 9 (1d10 + 4) force damage.",
+            "attackBonus": 5,
+            "reach": "5 ft.",
+            "hitDamage": "9 (1d10 + 4) force damage"
+          }
+        ],
+        "reactions": [],
+        "legendaryActions": [],
+        "attackBonus": 5,
+        "damageDiceCount": 1,
+        "damageDiceSides": 10,
+        "damageBonus": 4,
+        "damageType": "Force",
+        "secondaryDamageDiceCount": 0,
+        "secondaryDamageDiceSides": 0,
+        "hasPackTactics": false
+      },
+      "isChangedIn2024": false,
+      "diffHighlights": [],
+      "sourcePresetId": "homebrew",
+      "sourcePresetName": "Homebrew & Custom Creatures",
+      "sourceCategory": "spell"
     },
     {
       "id": {
@@ -272,17 +700,47 @@
         "ruleset": "homebrew"
       },
       "name": "Minimal Shade",
-      "size": "Medium",
-      "monsterType": "Humanoid",
-      "alignment": "unaligned",
-      "armorClass": 10,
-      "hitPoints": 10,
-      "hitDieFormula": "2d8",
-      "challengeRating": "1",
       "actionsMarkdown": "",
       "innateSpells": [],
       "attackMath": [],
-      "customProperties": {}
+      "customProperties": {},
+      "statBlock2014": {
+        "id": "hb-minimal-id-name",
+        "name": "Minimal Shade",
+        "traits": [],
+        "actions": [],
+        "reactions": [],
+        "legendaryActions": [],
+        "attackBonus": 2,
+        "damageDiceCount": 1,
+        "damageDiceSides": 6,
+        "damageBonus": 2,
+        "damageType": "Slashing",
+        "secondaryDamageDiceCount": 0,
+        "secondaryDamageDiceSides": 0,
+        "hasPackTactics": false
+      },
+      "statBlock2024": {
+        "id": "hb-minimal-id-name",
+        "name": "Minimal Shade",
+        "traits": [],
+        "actions": [],
+        "reactions": [],
+        "legendaryActions": [],
+        "attackBonus": 2,
+        "damageDiceCount": 1,
+        "damageDiceSides": 6,
+        "damageBonus": 2,
+        "damageType": "Slashing",
+        "secondaryDamageDiceCount": 0,
+        "secondaryDamageDiceSides": 0,
+        "hasPackTactics": false
+      },
+      "isChangedIn2024": false,
+      "diffHighlights": [],
+      "sourcePresetId": "homebrew",
+      "sourcePresetName": "Homebrew & Custom Creatures",
+      "sourceCategory": "spell"
     },
     {
       "id": {
@@ -290,7 +748,6 @@
         "ruleset": "homebrew"
       },
       "name": "Sizeless Hound",
-      "size": "Medium",
       "monsterType": "Beast",
       "alignment": "neutral",
       "armorClass": 14,
@@ -300,7 +757,56 @@
       "actionsMarkdown": "",
       "innateSpells": [],
       "attackMath": [],
-      "customProperties": {}
+      "customProperties": {},
+      "statBlock2014": {
+        "id": "hb-missing-size",
+        "name": "Sizeless Hound",
+        "crDisplay": "CR 2",
+        "typeDisplay": "Beast",
+        "alignment": "neutral",
+        "ac": 14,
+        "maxHp": 45,
+        "hitDice": "6d10 + 12",
+        "traits": [],
+        "actions": [],
+        "reactions": [],
+        "legendaryActions": [],
+        "attackBonus": 5,
+        "damageDiceCount": 1,
+        "damageDiceSides": 6,
+        "damageBonus": 2,
+        "damageType": "Slashing",
+        "secondaryDamageDiceCount": 0,
+        "secondaryDamageDiceSides": 0,
+        "hasPackTactics": false
+      },
+      "statBlock2024": {
+        "id": "hb-missing-size",
+        "name": "Sizeless Hound",
+        "crDisplay": "CR 2",
+        "typeDisplay": "Beast",
+        "alignment": "neutral",
+        "ac": 14,
+        "maxHp": 45,
+        "hitDice": "6d10 + 12",
+        "traits": [],
+        "actions": [],
+        "reactions": [],
+        "legendaryActions": [],
+        "attackBonus": 5,
+        "damageDiceCount": 1,
+        "damageDiceSides": 6,
+        "damageBonus": 2,
+        "damageType": "Slashing",
+        "secondaryDamageDiceCount": 0,
+        "secondaryDamageDiceSides": 0,
+        "hasPackTactics": false
+      },
+      "isChangedIn2024": false,
+      "diffHighlights": [],
+      "sourcePresetId": "homebrew",
+      "sourcePresetName": "Homebrew & Custom Creatures",
+      "sourceCategory": "spell"
     },
     {
       "id": {
@@ -309,7 +815,6 @@
       },
       "name": "Typeless Stalker",
       "size": "Large",
-      "monsterType": "Humanoid",
       "alignment": "neutral",
       "armorClass": 14,
       "hitPoints": 45,
@@ -318,7 +823,56 @@
       "actionsMarkdown": "",
       "innateSpells": [],
       "attackMath": [],
-      "customProperties": {}
+      "customProperties": {},
+      "statBlock2014": {
+        "id": "hb-missing-type",
+        "name": "Typeless Stalker",
+        "sizeDisplay": "Large",
+        "crDisplay": "CR 2",
+        "alignment": "neutral",
+        "ac": 14,
+        "maxHp": 45,
+        "hitDice": "6d10 + 12",
+        "traits": [],
+        "actions": [],
+        "reactions": [],
+        "legendaryActions": [],
+        "attackBonus": 5,
+        "damageDiceCount": 1,
+        "damageDiceSides": 6,
+        "damageBonus": 2,
+        "damageType": "Slashing",
+        "secondaryDamageDiceCount": 0,
+        "secondaryDamageDiceSides": 0,
+        "hasPackTactics": false
+      },
+      "statBlock2024": {
+        "id": "hb-missing-type",
+        "name": "Typeless Stalker",
+        "sizeDisplay": "Large",
+        "crDisplay": "CR 2",
+        "alignment": "neutral",
+        "ac": 14,
+        "maxHp": 45,
+        "hitDice": "6d10 + 12",
+        "traits": [],
+        "actions": [],
+        "reactions": [],
+        "legendaryActions": [],
+        "attackBonus": 5,
+        "damageDiceCount": 1,
+        "damageDiceSides": 6,
+        "damageBonus": 2,
+        "damageType": "Slashing",
+        "secondaryDamageDiceCount": 0,
+        "secondaryDamageDiceSides": 0,
+        "hasPackTactics": false
+      },
+      "isChangedIn2024": false,
+      "diffHighlights": [],
+      "sourcePresetId": "homebrew",
+      "sourcePresetName": "Homebrew & Custom Creatures",
+      "sourceCategory": "spell"
     },
     {
       "id": {
@@ -328,7 +882,6 @@
       "name": "Alignmentless Spirit",
       "size": "Large",
       "monsterType": "Beast",
-      "alignment": "unaligned",
       "armorClass": 14,
       "hitPoints": 45,
       "hitDieFormula": "6d10 + 12",
@@ -336,7 +889,56 @@
       "actionsMarkdown": "",
       "innateSpells": [],
       "attackMath": [],
-      "customProperties": {}
+      "customProperties": {},
+      "statBlock2014": {
+        "id": "hb-missing-alignment",
+        "name": "Alignmentless Spirit",
+        "sizeDisplay": "Large",
+        "crDisplay": "CR 2",
+        "typeDisplay": "Beast",
+        "ac": 14,
+        "maxHp": 45,
+        "hitDice": "6d10 + 12",
+        "traits": [],
+        "actions": [],
+        "reactions": [],
+        "legendaryActions": [],
+        "attackBonus": 5,
+        "damageDiceCount": 1,
+        "damageDiceSides": 6,
+        "damageBonus": 2,
+        "damageType": "Slashing",
+        "secondaryDamageDiceCount": 0,
+        "secondaryDamageDiceSides": 0,
+        "hasPackTactics": false
+      },
+      "statBlock2024": {
+        "id": "hb-missing-alignment",
+        "name": "Alignmentless Spirit",
+        "sizeDisplay": "Large",
+        "crDisplay": "CR 2",
+        "typeDisplay": "Beast",
+        "ac": 14,
+        "maxHp": 45,
+        "hitDice": "6d10 + 12",
+        "traits": [],
+        "actions": [],
+        "reactions": [],
+        "legendaryActions": [],
+        "attackBonus": 5,
+        "damageDiceCount": 1,
+        "damageDiceSides": 6,
+        "damageBonus": 2,
+        "damageType": "Slashing",
+        "secondaryDamageDiceCount": 0,
+        "secondaryDamageDiceSides": 0,
+        "hasPackTactics": false
+      },
+      "isChangedIn2024": false,
+      "diffHighlights": [],
+      "sourcePresetId": "homebrew",
+      "sourcePresetName": "Homebrew & Custom Creatures",
+      "sourceCategory": "spell"
     },
     {
       "id": {
@@ -347,14 +949,62 @@
       "size": "Large",
       "monsterType": "Beast",
       "alignment": "neutral",
-      "armorClass": 10,
       "hitPoints": 45,
       "hitDieFormula": "6d10 + 12",
       "challengeRating": "2",
       "actionsMarkdown": "",
       "innateSpells": [],
       "attackMath": [],
-      "customProperties": {}
+      "customProperties": {},
+      "statBlock2014": {
+        "id": "hb-missing-ac",
+        "name": "Unarmored Phantom",
+        "sizeDisplay": "Large",
+        "crDisplay": "CR 2",
+        "typeDisplay": "Beast",
+        "alignment": "neutral",
+        "maxHp": 45,
+        "hitDice": "6d10 + 12",
+        "traits": [],
+        "actions": [],
+        "reactions": [],
+        "legendaryActions": [],
+        "attackBonus": 5,
+        "damageDiceCount": 1,
+        "damageDiceSides": 6,
+        "damageBonus": 2,
+        "damageType": "Slashing",
+        "secondaryDamageDiceCount": 0,
+        "secondaryDamageDiceSides": 0,
+        "hasPackTactics": false
+      },
+      "statBlock2024": {
+        "id": "hb-missing-ac",
+        "name": "Unarmored Phantom",
+        "sizeDisplay": "Large",
+        "crDisplay": "CR 2",
+        "typeDisplay": "Beast",
+        "alignment": "neutral",
+        "maxHp": 45,
+        "hitDice": "6d10 + 12",
+        "traits": [],
+        "actions": [],
+        "reactions": [],
+        "legendaryActions": [],
+        "attackBonus": 5,
+        "damageDiceCount": 1,
+        "damageDiceSides": 6,
+        "damageBonus": 2,
+        "damageType": "Slashing",
+        "secondaryDamageDiceCount": 0,
+        "secondaryDamageDiceSides": 0,
+        "hasPackTactics": false
+      },
+      "isChangedIn2024": false,
+      "diffHighlights": [],
+      "sourcePresetId": "homebrew",
+      "sourcePresetName": "Homebrew & Custom Creatures",
+      "sourceCategory": "spell"
     },
     {
       "id": {
@@ -366,13 +1016,61 @@
       "monsterType": "Beast",
       "alignment": "neutral",
       "armorClass": 14,
-      "hitPoints": 10,
       "hitDieFormula": "6d10 + 12",
       "challengeRating": "2",
       "actionsMarkdown": "",
       "innateSpells": [],
       "attackMath": [],
-      "customProperties": {}
+      "customProperties": {},
+      "statBlock2014": {
+        "id": "hb-missing-hp",
+        "name": "Hpless Specter",
+        "sizeDisplay": "Large",
+        "crDisplay": "CR 2",
+        "typeDisplay": "Beast",
+        "alignment": "neutral",
+        "ac": 14,
+        "hitDice": "6d10 + 12",
+        "traits": [],
+        "actions": [],
+        "reactions": [],
+        "legendaryActions": [],
+        "attackBonus": 5,
+        "damageDiceCount": 1,
+        "damageDiceSides": 6,
+        "damageBonus": 2,
+        "damageType": "Slashing",
+        "secondaryDamageDiceCount": 0,
+        "secondaryDamageDiceSides": 0,
+        "hasPackTactics": false
+      },
+      "statBlock2024": {
+        "id": "hb-missing-hp",
+        "name": "Hpless Specter",
+        "sizeDisplay": "Large",
+        "crDisplay": "CR 2",
+        "typeDisplay": "Beast",
+        "alignment": "neutral",
+        "ac": 14,
+        "hitDice": "6d10 + 12",
+        "traits": [],
+        "actions": [],
+        "reactions": [],
+        "legendaryActions": [],
+        "attackBonus": 5,
+        "damageDiceCount": 1,
+        "damageDiceSides": 6,
+        "damageBonus": 2,
+        "damageType": "Slashing",
+        "secondaryDamageDiceCount": 0,
+        "secondaryDamageDiceSides": 0,
+        "hasPackTactics": false
+      },
+      "isChangedIn2024": false,
+      "diffHighlights": [],
+      "sourcePresetId": "homebrew",
+      "sourcePresetName": "Homebrew & Custom Creatures",
+      "sourceCategory": "spell"
     },
     {
       "id": {
@@ -385,12 +1083,60 @@
       "alignment": "neutral",
       "armorClass": 14,
       "hitPoints": 45,
-      "hitDieFormula": "2d8",
       "challengeRating": "2",
       "actionsMarkdown": "",
       "innateSpells": [],
       "attackMath": [],
-      "customProperties": {}
+      "customProperties": {},
+      "statBlock2014": {
+        "id": "hb-missing-hitdice",
+        "name": "Diceless Golem",
+        "sizeDisplay": "Large",
+        "crDisplay": "CR 2",
+        "typeDisplay": "Beast",
+        "alignment": "neutral",
+        "ac": 14,
+        "maxHp": 45,
+        "traits": [],
+        "actions": [],
+        "reactions": [],
+        "legendaryActions": [],
+        "attackBonus": 5,
+        "damageDiceCount": 1,
+        "damageDiceSides": 6,
+        "damageBonus": 2,
+        "damageType": "Slashing",
+        "secondaryDamageDiceCount": 0,
+        "secondaryDamageDiceSides": 0,
+        "hasPackTactics": false
+      },
+      "statBlock2024": {
+        "id": "hb-missing-hitdice",
+        "name": "Diceless Golem",
+        "sizeDisplay": "Large",
+        "crDisplay": "CR 2",
+        "typeDisplay": "Beast",
+        "alignment": "neutral",
+        "ac": 14,
+        "maxHp": 45,
+        "traits": [],
+        "actions": [],
+        "reactions": [],
+        "legendaryActions": [],
+        "attackBonus": 5,
+        "damageDiceCount": 1,
+        "damageDiceSides": 6,
+        "damageBonus": 2,
+        "damageType": "Slashing",
+        "secondaryDamageDiceCount": 0,
+        "secondaryDamageDiceSides": 0,
+        "hasPackTactics": false
+      },
+      "isChangedIn2024": false,
+      "diffHighlights": [],
+      "sourcePresetId": "homebrew",
+      "sourcePresetName": "Homebrew & Custom Creatures",
+      "sourceCategory": "spell"
     },
     {
       "id": {
@@ -404,11 +1150,59 @@
       "armorClass": 14,
       "hitPoints": 45,
       "hitDieFormula": "6d10 + 12",
-      "challengeRating": "1",
       "actionsMarkdown": "",
       "innateSpells": [],
       "attackMath": [],
-      "customProperties": {}
+      "customProperties": {},
+      "statBlock2014": {
+        "id": "hb-missing-cr",
+        "name": "Unrated Beast",
+        "sizeDisplay": "Large",
+        "typeDisplay": "Beast",
+        "alignment": "neutral",
+        "ac": 14,
+        "maxHp": 45,
+        "hitDice": "6d10 + 12",
+        "traits": [],
+        "actions": [],
+        "reactions": [],
+        "legendaryActions": [],
+        "attackBonus": 2,
+        "damageDiceCount": 1,
+        "damageDiceSides": 6,
+        "damageBonus": 2,
+        "damageType": "Slashing",
+        "secondaryDamageDiceCount": 0,
+        "secondaryDamageDiceSides": 0,
+        "hasPackTactics": false
+      },
+      "statBlock2024": {
+        "id": "hb-missing-cr",
+        "name": "Unrated Beast",
+        "sizeDisplay": "Large",
+        "typeDisplay": "Beast",
+        "alignment": "neutral",
+        "ac": 14,
+        "maxHp": 45,
+        "hitDice": "6d10 + 12",
+        "traits": [],
+        "actions": [],
+        "reactions": [],
+        "legendaryActions": [],
+        "attackBonus": 2,
+        "damageDiceCount": 1,
+        "damageDiceSides": 6,
+        "damageBonus": 2,
+        "damageType": "Slashing",
+        "secondaryDamageDiceCount": 0,
+        "secondaryDamageDiceSides": 0,
+        "hasPackTactics": false
+      },
+      "isChangedIn2024": false,
+      "diffHighlights": [],
+      "sourcePresetId": "homebrew",
+      "sourcePresetName": "Homebrew & Custom Creatures",
+      "sourceCategory": "spell"
     }
   ],
   "customItems": [],

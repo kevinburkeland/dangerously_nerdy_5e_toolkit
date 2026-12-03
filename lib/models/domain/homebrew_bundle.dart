@@ -1,8 +1,7 @@
 import 'package:meta/meta.dart';
 import 'entity_fluff.dart';
-import 'core_types.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import 'homebrew_extended_entities.dart';
-import 'spell_monster_equipment.dart';
 
 /// Portable bundle envelope for sharing and transferring user-created homebrew entities.
 @immutable

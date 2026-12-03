@@ -13,7 +13,8 @@ import 'package:dangerously_nerdy_5e_toolkit/infrastructure/di/injection_contain
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/repositories/local_campaign_repository.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/repositories/local_character_repository.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/party/campaign_membership.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/party/party_purse.dart';
+import 'package:vtt_engine_core/models/party_purse.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/party/party_session_state.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/dice_room_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/party/campaign_registry_service.dart';
@@ -244,7 +245,6 @@ void main() {
       addTearDown(() => tmp.deleteSync(recursive: true));
 
       File('${tmp.path}/alpha_dialog.dart').writeAsStringSync('''
-import 'package:material_ui/material_ui.dart';
 // class CommentedOutDialog extends StatelessWidget {}
 const ignored = 'class StringDialog extends StatefulWidget {}';
 class AlphaDialog extends StatelessWidget {
@@ -258,7 +258,6 @@ class _PrivateHelper extends StatelessWidget {
 }
 ''');
       File('${tmp.path}/beta_dialog.dart').writeAsStringSync('''
-import 'package:material_ui/material_ui.dart';
 class BetaDialog extends StatefulWidget {
   const BetaDialog({super.key});
   @override

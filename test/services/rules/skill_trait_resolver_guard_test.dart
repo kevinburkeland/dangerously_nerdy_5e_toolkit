@@ -8,7 +8,7 @@ import 'package:dangerously_nerdy_5e_toolkit/models/characters/srd_feats_library
 import 'package:dangerously_nerdy_5e_toolkit/models/characters/srd_species_library.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/dm_screen_data.dart'
     show DmRulesEdition;
-import 'package:dangerously_nerdy_5e_toolkit/models/domain/core_types.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 
 import '../../support/character_rules_fixture_adapter.dart';
 import '../../support/seeded_character_rules_input_generator.dart';

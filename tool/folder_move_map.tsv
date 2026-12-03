@@ -1,0 +1,7 @@
+# Step 7: UI folders -> presentation, models & utils -> domain
+lib/theme/	lib/presentation/theme/
+lib/providers/	lib/presentation/providers/
+lib/screens/	lib/presentation/screens/
+lib/widgets/	lib/presentation/widgets/
+lib/models/	lib/domain/models/
+lib/utils/	lib/domain/utils/

@@ -320,10 +320,10 @@ class ArenaCombatant {
   }
 
   int get effectiveMaxHp => (maxHp - maxHpReduction).clamp(0, maxHp);
-  bool get isAlive =>
-      currentHp > 0 &&
-      effectiveMaxHp > 0 &&
-      getAbilityScore(AbilityType.strength) > 0;
+  bool get isAlive {
+    final str = getAbilityScoreOrNull(AbilityType.strength);
+    return currentHp > 0 && effectiveMaxHp > 0 && (str == null || str > 0);
+  }
   bool get isDefeated => !isAlive;
   double get hpPercent =>
       effectiveMaxHp > 0 ? (currentHp / effectiveMaxHp).clamp(0.0, 1.0) : 0.0;
@@ -695,7 +695,7 @@ class ArenaCombatant {
   }
 
   /// Returns effective ability score accounting for any attribute drains.
-  int getAbilityScore(AbilityType ability,
+  int? getAbilityScoreOrNull(AbilityType ability,
       [DmRulesEdition edition = DmRulesEdition.v2024]) {
     final sb = getStatBlock(edition);
     final base = switch (ability) {
@@ -706,9 +706,15 @@ class ArenaCombatant {
       AbilityType.wisdom => sb.wisScore,
       AbilityType.charisma => sb.chaScore,
     };
-    if (base == null) return 0;
+    if (base == null) return null;
     final drain = drainedAbilityScores[ability.shortName.toLowerCase()] ?? 0;
     return base - drain;
+  }
+
+  /// Returns effective ability score accounting for any attribute drains.
+  int getAbilityScore(AbilityType ability,
+      [DmRulesEdition edition = DmRulesEdition.v2024]) {
+    return getAbilityScoreOrNull(ability, edition) ?? 0;
   }
 
   /// Returns effective ability modifier accounting for any attribute drains.

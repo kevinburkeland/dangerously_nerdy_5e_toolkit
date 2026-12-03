@@ -12,7 +12,7 @@ import '../../application/blob/blob_store_port.dart';
 import '../party/campaign_registry_service.dart';
 import 'character_persistence_service.dart';
 import '../../models/dm_screen_data.dart';
-import '../../models/party/party_event.dart';
+import 'package:vtt_engine_core/models/party_event.dart';
 
 /// Thrown when a campaign profile is deleted from the repository but its associated
 /// map blob ownership could not be fully released from the blob store.

@@ -21,7 +21,7 @@ import 'package:dangerously_nerdy_5e_toolkit/infrastructure/dtos/crdt/crdt_or_se
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/mappers/room_sync_payload_mapper.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/dm_screen_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/domain/session_graph_models.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/party/party_purse.dart';
+import 'package:vtt_engine_core/models/party_purse.dart';
 
 class MockTransportPort implements IP2pTransportPort {
   final List<String> broadcastedPayloads = [];

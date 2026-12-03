@@ -1,12 +1,11 @@
 import 'dart:convert';
 import 'package:meta/meta.dart';
 import '../../domain/opaque_id.dart';
-import '../../models/campaign_profile.dart';
+import '../../infrastructure/dtos/campaign_profile_dto.dart';
 import '../../models/custom_preset.dart';
-import '../../models/domain/core_types.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../../models/domain/dm_backup_models.dart';
 import '../../models/domain/homebrew_extended_entities.dart';
-import '../../models/domain/spell_monster_equipment.dart';
 import '../../models/dpr/dpr_serialization.dart';
 import '../../utils/campaign_file_downloader.dart';
 import '../../models/characters/srd_backgrounds_library.dart';

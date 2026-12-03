@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/dice_roll.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/room_roll.dart';
+import 'package:vtt_engine_core/models/room_roll.dart';
 
 void main() {
   group('RoomRoll Model Serialization Tests', () {

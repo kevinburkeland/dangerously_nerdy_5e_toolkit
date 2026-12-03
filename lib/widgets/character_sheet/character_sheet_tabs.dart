@@ -3,7 +3,7 @@ import '../../presentation/character_sheet/combat_action_runner.dart';
 import '../../presentation/widgets/action_economy_ui_extensions.dart';
 import '../../models/party/campaign_membership.dart';
 import '../../domain/opaque_id.dart';
-import '../../models/party/party_purse.dart';
+import 'package:vtt_engine_core/models/party_purse.dart';
 import '../../models/party/party_session_state.dart';
 import '../../services/party/party_room_service.dart';
 import '../../models/magic_items/magic_item_library.dart';

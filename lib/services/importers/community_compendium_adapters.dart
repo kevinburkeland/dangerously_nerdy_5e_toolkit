@@ -1,6 +1,5 @@
-import '../../models/domain/core_types.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../../models/domain/homebrew_extended_entities.dart';
-import '../../models/domain/spell_monster_equipment.dart';
 import '../acl/compendium_class_parser.dart';
 import 'compendium_tag_parser.dart';
 

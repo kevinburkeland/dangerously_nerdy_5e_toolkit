@@ -1,6 +1,5 @@
 import '../infrastructure/dtos/campaign_edition_codec.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
-import 'domain/character_models.dart';
 import 'package:vtt_engine_core/models/campaign_profile.dart';
 export 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 

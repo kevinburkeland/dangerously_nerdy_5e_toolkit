@@ -1,15 +1,10 @@
 import 'dart:math' as math;
 import 'package:collection/collection.dart';
-import '../../models/domain/core_types.dart';
-import '../../models/domain/character_models.dart';
-import '../../models/domain/feature_grant.dart';
-import '../../models/domain/spell_monster_equipment.dart';
+import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../../models/characters/srd_classes_library.dart';
 import '../../models/characters/srd_backgrounds_library.dart';
 import '../../models/characters/srd_feats_library.dart';
 import '../../models/dm_screen_data.dart' show DmRulesEdition;
-import 'character_progression_engine.dart';
-import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 
 /// Pure rules engine that reparses, refreshes, and heals existing [Character] sheets
 /// against the latest compendiums, homebrew registries, and 5e RAW rulesets.

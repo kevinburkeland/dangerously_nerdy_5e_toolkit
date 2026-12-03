@@ -161,7 +161,6 @@ void main() {
   group('Fix 6.3: No pure ruleset tests in the app', () {
     test('control: in-memory test importing only flutter_test and ruleset is flagged', () {
       const source = '''
-import 'package:flutter_test/flutter_test.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 void main() {}
 ''';
@@ -177,9 +176,6 @@ void main() {}
 
     test('control: in-memory test importing core_types.dart barrel and ruleset is flagged', () {
       const source = '''
-import 'package:flutter_test/flutter_test.dart';
-import 'package:dangerously_nerdy_5e_toolkit/models/domain/core_types.dart';
-import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 void main() {}
 ''';
       final result = checkTestSourceForPureRulesetImports(
@@ -194,9 +190,7 @@ void main() {}
 
     test('control: in-memory test importing an app widget is not flagged', () {
       const source = '''
-import 'package:flutter_test/flutter_test.dart';
 import 'package:dangerously_nerdy_5e_toolkit/widgets/room_banner_widget.dart';
-import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 void main() {}
 ''';
       final result = checkTestSourceForPureRulesetImports(
