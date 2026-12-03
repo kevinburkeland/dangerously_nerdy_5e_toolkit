@@ -724,7 +724,7 @@ void main() {
   group('Service Locator Bars (Rule 1: Locator Importers)', () {
     test('In-memory controls flag disallowed imports (relative and package:)', () {
       const relativeImportFile = '''
-import '../infrastructure/di/injection_container.dart';
+import '../di/injection_container.dart';
 void run() {}
 ''';
       const packageImportFile = '''
