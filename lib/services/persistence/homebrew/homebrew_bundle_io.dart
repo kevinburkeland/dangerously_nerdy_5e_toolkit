@@ -7,7 +7,7 @@ import '../../../domain/models/characters/srd_species_library.dart';
 import '../../../domain/models/domain/homebrew_bundle.dart';
 import '../../../domain/models/domain/homebrew_extended_entities.dart';
 import '../../../domain/models/spellbook_data.dart';
-import '../../acl/homebrew_merge_resolver.dart';
+import '../../../infrastructure/acl/homebrew_merge_resolver.dart';
 import '../../fluff/entity_fluff_service.dart';
 import 'homebrew_raw_payload_store.dart';
 

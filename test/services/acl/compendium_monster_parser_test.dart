@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/acl/compendium_monster_parser.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/acl/compendium_monster_parser.dart';
 
 void main() {
   group('Community Compendium & Homebrew Monster Parser Tests', () {

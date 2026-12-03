@@ -11,7 +11,7 @@ import 'package:dangerously_nerdy_5e_toolkit/domain/models/monster_codex_data.da
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/magic_items/magic_item_library.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/domain/homebrew_extended_entities.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/acl/compendium_spell_parser.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/acl/compendium_spell_parser.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/dpr/dpr_models.dart';
 import 'canonical_srd_allowlists.dart';
 

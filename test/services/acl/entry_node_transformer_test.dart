@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/acl/entry_node_transformer.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/acl/entry_node_transformer.dart';
 
 void main() {
   group('EntryNodeTransformer AST & Tag Processing Tests', () {

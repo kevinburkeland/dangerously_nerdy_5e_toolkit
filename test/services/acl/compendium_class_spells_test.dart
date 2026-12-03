@@ -4,13 +4,13 @@ import 'package:dangerously_nerdy_5e_toolkit/domain/models/characters/subclass_s
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/dm_screen_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/domain/homebrew_extended_entities.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/spellbook_data.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/acl/compendium_class_parser.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/acl/entry_node_transformer.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/acl/compendium_class_parser.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/acl/entry_node_transformer.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/ingestion/compendium_json_ingestion_pipeline.dart';
 
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/domain/homebrew_bundle.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/acl/compendium_spell_parser.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/acl/homebrew_merge_resolver.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/acl/compendium_spell_parser.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/acl/homebrew_merge_resolver.dart';
 
 void main() {
   group('CompendiumClassParser Spell & Grant Extraction Tests', () {

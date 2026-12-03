@@ -13,7 +13,7 @@ import '../../domain/models/domain/homebrew_other_category.dart';
 import '../../domain/models/magic_items/magic_item_library.dart';
 import '../../domain/models/monster_codex_data.dart';
 import '../../domain/models/tables/rollable_table.dart';
-import '../acl/homebrew_merge_resolver.dart';
+import '../../infrastructure/acl/homebrew_merge_resolver.dart';
 import '../fluff/entity_fluff_service.dart';
 import '../../application/repository/layered_priority_repository.dart';
 import 'homebrew/homebrew_bundle_io.dart';

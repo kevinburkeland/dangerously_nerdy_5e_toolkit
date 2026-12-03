@@ -12,8 +12,8 @@ import 'package:dangerously_nerdy_5e_toolkit/domain/models/characters/srd_feats_
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/domain/homebrew_extended_entities.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/providers/character_sheet_controller.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/acl/compendium_class_parser.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/acl/compendium_feat_parser.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/acl/compendium_class_parser.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/acl/compendium_feat_parser.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/dm_screen_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/dtos/homebrew_entity_dto.dart';
 import '../test_doubles/hive_test_harness.dart';

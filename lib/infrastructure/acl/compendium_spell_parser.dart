@@ -1,4 +1,4 @@
-import '../../infrastructure/mappers/homebrew_ingestor.dart';
+import '../mappers/homebrew_ingestor.dart';
 import '../../domain/models/spellbook_data.dart';
 import 'entry_tag_transformer.dart';
 

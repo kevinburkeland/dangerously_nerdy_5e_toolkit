@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/acl/compendium_generic_entry_parser.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/acl/compendium_generic_entry_parser.dart';
 
 void main() {
   group('CompendiumGenericEntryParser Tests', () {

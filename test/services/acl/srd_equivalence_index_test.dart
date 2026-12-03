@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/acl/srd_equivalence_index.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/acl/srd_equivalence_index.dart';
 
 void main() {
   group('SrdEquivalenceIndex Deduplication Tests', () {

@@ -1,7 +1,7 @@
 import 'package:vtt_engine_core/simulation/combat_rider.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../../domain/models/domain/homebrew_extended_entities.dart';
-import '../ingestion/stat_block_acl_parser.dart';
+import '../../services/ingestion/stat_block_acl_parser.dart';
 import 'entry_tag_transformer.dart';
 
 /// Anti-Corruption Layer (ACL) dedicated transformer for Community Compendium and Homebrew Optional Features, Rewards, Tables, Hazards, and Conditions.

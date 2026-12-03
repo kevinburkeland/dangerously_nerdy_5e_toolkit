@@ -7,8 +7,8 @@ import 'package:vtt_engine_core/homebrew/value_objects/github_repo_source.dart';
 import 'package:vtt_engine_core/homebrew/value_objects/ruleset_version.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart'
     show CatalogNotInstalledError;
-import '../../../services/acl/compendium_class_parser.dart';
-import '../../../services/acl/generic_tag_scrubber.dart';
+import '../../acl/compendium_class_parser.dart';
+import '../../acl/generic_tag_scrubber.dart';
 import '../../dtos/homebrew_entity_dto.dart';
 import '../../modules/dnd5e/dnd5e_ruleset_catalog.dart';
 import 'http_fetcher.dart';

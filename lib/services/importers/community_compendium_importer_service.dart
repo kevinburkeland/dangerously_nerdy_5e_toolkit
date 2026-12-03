@@ -3,8 +3,8 @@ import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../../domain/models/domain/homebrew_extended_entities.dart';
 import '../logging_service.dart';
 import '../persistence/homebrew_persistence_service.dart';
-import '../acl/compendium_class_parser.dart';
-import '../acl/compendium_race_parser.dart';
+import '../../infrastructure/acl/compendium_class_parser.dart';
+import '../../infrastructure/acl/compendium_race_parser.dart';
 import 'community_compendium_adapters.dart';
 
 /// Identified classification of community compendium JSON payloads.
