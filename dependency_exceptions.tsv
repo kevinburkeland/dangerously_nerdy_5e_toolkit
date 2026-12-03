@@ -4,5 +4,5 @@ D4	mutex	3.1.0	2027-02-01	Published by hoylen.com with newest release 3.1.0 on 2
 N4	@grpc/grpc-js	1.14.7	2026-12-31	Reviewed 2026-12-01; scratch audit without override returns GHSA-m9gg-hp2v-232j and GHSA-f596-whhp-79r4 pulled by firebase-tools; newest 1.x is 1.14.7
 N4	@opentelemetry/core	2.12.1	2026-12-31	Reviewed 2026-12-01; scratch audit without override returns GHSA-8988-4f7v-96qf pulled by firebase-tools; newest 2.x is 2.12.1, newer major 3.x (3.1.1) exists
 N4	glob	14.0.7	2026-12-31	Reviewed 2026-12-01; scratch audit without override returns GHSA-3g3m-2fjr-6pw4 pulled by firebase-tools; newest 14.x is 14.0.7
-N4	tar	8.0.4	2026-12-31	Reviewed 2026-12-01; scratch audit without override returns GHSA-25mm-r35j-6hgm pulled by firebase-tools; newest 8.x is 8.0.4
+N4	tar	8.1.2	2026-12-31	Reviewed 2026-12-03; scratch audit without override returns GHSA-25mm-r35j-6hgm pulled by firebase-tools; newest 8.x is 8.1.2
 N4	uuid	11.1.1	2026-12-31	Reviewed 2026-12-01; scratch audit without override returns GHSA-w5hq-g745-h8pq pulled by firebase-tools; newest 11.x is 11.1.1, newer major 14.x (14.0.3) exists

@@ -3,6 +3,9 @@
 One line per slice, newest first. Each line: date, slice name, what changed for a user or a developer.
 Work before Map slice 1.1 (hardening passes 0 to 12) is in the git history.
 
+## 2026-12-03
+- Network slice 1: Step 1 retire 12 cs20 mutation branches and update petitparser (7.2.0), actions/setup-node (v7.2.0), firebase-tools (15.38.1), and tar override (8.1.2) for 14-day dependency look-ahead (Fixes 1.1, 1.2).
+
 ## 2026-12-01
 - Cleanup slice 20: Step 4 implement typed catalog views in AppDnd5eCatalog with contract test, re-pin vtt_ruleset_dnd5e (6fc6746), delete lib/services/rules/skill_trait_resolver.dart, and log skipped malformed subraceRef grants in CharacterFactory (Fixes 4.1, 4.2).
 - Cleanup slice 20: Step 3 record CharacterFactory, SkillTraitResolver, and CharacterActionsResolver fixtures under test/fixtures/character_rules/ with seeded generator and three guard tests (Fixes 3.1-3.3).
