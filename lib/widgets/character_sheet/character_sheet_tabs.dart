@@ -12,7 +12,7 @@ import '../../providers/character_sheet_controller.dart';
 import '../../screens/party_room_screen.dart';
 import '../../services/party/campaign_registry_service.dart';
 import '../../services/rules/inventory_transaction_service.dart';
-import '../../theme/app_theme.dart';
+import '../../presentation/theme/app_theme.dart';
 import '../../services/haptic_service.dart';
 import '../party/campaign_dialogs.dart';
 import 'abilities_and_traits_tab.dart';

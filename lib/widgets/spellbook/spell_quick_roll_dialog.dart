@@ -4,7 +4,7 @@ import '../../models/spellbook_data.dart';
 import '../../presentation/visual/visual_ui.dart';
 import '../../services/a11y_service.dart';
 import '../../services/haptic_service.dart';
-import '../../theme/app_theme.dart';
+import '../../presentation/theme/app_theme.dart';
 import '../glyphs/dnd_glyph.dart';
 
 /// Interactive modal for quick-rolling spells with dynamic upcast slots,

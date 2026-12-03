@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../../providers/character_sheet_controller.dart';
-import '../../theme/app_theme.dart';
+import '../../presentation/theme/app_theme.dart';
 import '../../services/haptic_service.dart';
 import '../glyphs/dnd_glyph.dart';
 import '../glyphs/glyph_tokens.dart';

@@ -4,7 +4,7 @@ import 'package:dangerously_nerdy_5e_toolkit/models/app_settings.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/dm_screen_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/providers/settings_provider.dart';
 import 'package:dangerously_nerdy_5e_toolkit/screens/arena_simulator_screen.dart';
-import 'package:dangerously_nerdy_5e_toolkit/theme/app_theme.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/theme/app_theme.dart';
 
 void main() {
   Widget buildTestableScreen(

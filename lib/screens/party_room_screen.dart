@@ -12,7 +12,7 @@ import '../services/party/party_room_service.dart';
 import '../services/logging_service.dart';
 import '../services/persistence/character_persistence_service.dart';
 import 'dice_roller_screen.dart';
-import '../theme/app_theme.dart';
+import '../presentation/theme/app_theme.dart';
 import '../widgets/party/campaign_dialogs.dart';
 import 'dm_dashboard_screen.dart';
 import '../infrastructure/di/injection_container.dart';

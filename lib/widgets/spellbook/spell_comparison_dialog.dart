@@ -4,7 +4,7 @@ import '../../models/dm_screen_data.dart';
 import '../../models/spellbook_data.dart';
 import '../../services/fluff/entity_fluff_service.dart';
 import '../../services/haptic_service.dart';
-import '../../theme/app_theme.dart';
+import '../../presentation/theme/app_theme.dart';
 import '../common/diff_highlight_banner.dart';
 import '../common/formatted_markdown_text.dart';
 import '../glyphs/dnd_glyph.dart';

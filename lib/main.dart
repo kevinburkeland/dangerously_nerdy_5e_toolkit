@@ -26,7 +26,7 @@ import 'package:vtt_engine_core/storage/models/engine_profile.dart';
 import 'infrastructure/storage/storage_durability_adapter.dart';
 import 'infrastructure/repositories/campaign_storage_migration.dart';
 import 'services/dice_room_service.dart';
-import 'theme/app_theme.dart';
+import 'presentation/theme/app_theme.dart';
 
 /// Runs the startup campaign storage migration using the collaborators registered in [sl]
 /// along with [CharacterPersistenceService] and [CampaignRegistryService].

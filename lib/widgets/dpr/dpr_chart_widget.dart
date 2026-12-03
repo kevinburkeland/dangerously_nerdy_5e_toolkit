@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../models/app_settings.dart';
 import '../../models/dpr/dpr_models.dart';
 import '../../services/haptic_service.dart';
-import '../../theme/app_theme.dart';
+import '../../presentation/theme/app_theme.dart';
 
 /// Highly animated, radiant 5e DPR Canvas Chart with multi-curve comparisons,
 /// continuous glowing pulse effects, smooth Bezier interpolation, touch/mouse scrubbing,

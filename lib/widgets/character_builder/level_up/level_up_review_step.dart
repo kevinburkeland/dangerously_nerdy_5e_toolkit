@@ -3,7 +3,7 @@ import '../../../models/characters/srd_feats_library.dart';
 import '../../../models/dm_screen_data.dart';
 import '../../../models/domain/homebrew_extended_entities.dart';
 import '../../../models/spellbook_data.dart';
-import '../../../theme/app_theme.dart';
+import '../../../presentation/theme/app_theme.dart';
 import 'level_up_proficiency_dialogs.dart';
 import 'level_up_wizard_controller.dart';
 

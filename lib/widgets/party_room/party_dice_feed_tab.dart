@@ -3,7 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:vtt_engine_core/models/room_roll.dart';
 import '../../screens/dice_roller_screen.dart';
 import '../../services/dice_room_service.dart';
-import '../../theme/app_theme.dart';
+import '../../presentation/theme/app_theme.dart';
 
 /// Live Dice Feed tab in the Party Room Screen.
 class PartyDiceFeedTab extends StatelessWidget {

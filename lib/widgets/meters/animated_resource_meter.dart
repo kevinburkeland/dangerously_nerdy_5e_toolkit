@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../providers/settings_provider.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
-import '../../theme/app_theme.dart';
+import '../../presentation/theme/app_theme.dart';
 
 /// Dynamic animated resource meter with fluid width interpolation and low-resource pulse alerts
 class AnimatedResourceMeter extends StatefulWidget {

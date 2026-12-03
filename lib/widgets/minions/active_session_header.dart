@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../../models/spell_session.dart';
-import '../../theme/app_theme.dart';
+import '../../presentation/theme/app_theme.dart';
 import '../meters/animated_resource_meter.dart';
 
 class ActiveSessionHeader extends StatelessWidget {

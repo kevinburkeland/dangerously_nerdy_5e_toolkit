@@ -14,7 +14,7 @@ import '../services/party/party_room_service.dart';
 import '../services/party/shared_room_campaign_opener.dart';
 import '../services/persistence/campaign_profile_service.dart';
 import '../services/logging_service.dart';
-import '../theme/app_theme.dart';
+import '../presentation/theme/app_theme.dart';
 import '../domain/opaque_id.dart';
 import 'dialogs/join_create_room_dialog.dart';
 

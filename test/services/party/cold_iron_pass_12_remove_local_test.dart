@@ -16,7 +16,7 @@ import 'package:dangerously_nerdy_5e_toolkit/services/party/campaign_registry_se
 import 'package:dangerously_nerdy_5e_toolkit/services/party/party_room_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/persistence/app_database_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/persistence/character_persistence_service.dart';
-import 'package:dangerously_nerdy_5e_toolkit/theme/app_theme.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/theme/app_theme.dart';
 
 import '../../test_doubles/fake_room_document_port.dart';
 import '../../test_doubles/fake_blob_store.dart';

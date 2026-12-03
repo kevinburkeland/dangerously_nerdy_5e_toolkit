@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../models/dm_screen_data.dart';
 import '../../providers/settings_provider.dart';
-import '../../theme/app_theme.dart';
+import '../../presentation/theme/app_theme.dart';
 import '../dm_reference/rules_edition_toggle.dart';
 import '../glyphs/dnd_glyph.dart';
 import '../glyphs/glyph_tokens.dart';

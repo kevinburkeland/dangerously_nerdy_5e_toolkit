@@ -3,7 +3,7 @@ import '../../models/arena/arena_condition.dart';
 import '../../models/dm_screen_data.dart';
 import '../../providers/character_sheet_controller.dart';
 import '../../services/haptic_service.dart';
-import '../../theme/app_theme.dart';
+import '../../presentation/theme/app_theme.dart';
 import '../glyphs/dnd_glyph.dart';
 import '../glyphs/glyph_tokens.dart';
 import 'short_rest_dialog.dart';

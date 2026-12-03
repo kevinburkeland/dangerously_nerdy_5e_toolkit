@@ -10,7 +10,7 @@ import '../../services/logging_service.dart';
 import '../../services/persistence/character_persistence_service.dart';
 import '../../services/dice_room_service.dart';
 import '../../services/party/party_room_service.dart';
-import '../../theme/app_theme.dart';
+import '../../presentation/theme/app_theme.dart';
 import '../party/campaign_dialogs.dart';
 import '../party/party_vitality_hud.dart';
 

@@ -4,7 +4,7 @@ import '../../models/party/campaign_membership.dart';
 import '../../models/party/party_loot_item.dart';
 import '../../models/party/party_session_state.dart';
 import '../../services/party/party_room_service.dart';
-import '../../theme/app_theme.dart';
+import '../../presentation/theme/app_theme.dart';
 import '../party/campaign_dialogs.dart';
 import '../party/loot_conflict_resolution_dialog.dart';
 

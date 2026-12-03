@@ -4,7 +4,7 @@ import 'package:dangerously_nerdy_5e_toolkit/models/app_settings.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/dm_screen_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/providers/settings_provider.dart';
 import 'package:dangerously_nerdy_5e_toolkit/screens/table_index_screen.dart';
-import 'package:dangerously_nerdy_5e_toolkit/theme/app_theme.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/theme/app_theme.dart';
 import 'package:dangerously_nerdy_5e_toolkit/widgets/tables/quick_roller_card.dart';
 import 'package:dangerously_nerdy_5e_toolkit/widgets/tables/rollable_table_card.dart';
 import 'package:dangerously_nerdy_5e_toolkit/widgets/tables/treasure_hoard_view.dart';

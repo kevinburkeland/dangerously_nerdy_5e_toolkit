@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../models/dice_roll.dart';
 import '../../services/haptic_service.dart';
-import '../../theme/app_theme.dart';
+import '../../presentation/theme/app_theme.dart';
 
 class LatestRollCard extends StatefulWidget {
   final DiceRollResult? latestResult;

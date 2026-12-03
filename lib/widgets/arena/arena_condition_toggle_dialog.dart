@@ -1,4 +1,4 @@
-import 'package:dangerously_nerdy_5e_toolkit/theme/domain_ui_extensions.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/theme/domain_ui_extensions.dart';
 import 'package:material_ui/material_ui.dart';
 import '../../models/arena/arena_combatant.dart';
 import 'arena_condition_chip.dart';

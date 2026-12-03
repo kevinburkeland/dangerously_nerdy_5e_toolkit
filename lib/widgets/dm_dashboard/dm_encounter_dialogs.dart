@@ -6,7 +6,7 @@ import '../../models/dm_screen_data.dart';
 import '../../models/domain/session_graph_models.dart';
 import '../../providers/dm_dashboard_controller.dart';
 import '../../services/persistence/character_persistence_service.dart';
-import '../../theme/domain_ui_extensions.dart';
+import '../../presentation/theme/domain_ui_extensions.dart';
 
 Future<void> showDmAddCombatantDialog({
   required BuildContext context,

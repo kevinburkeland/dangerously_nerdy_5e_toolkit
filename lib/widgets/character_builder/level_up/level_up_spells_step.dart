@@ -4,7 +4,7 @@ import '../../../models/characters/subclass_spells_library.dart';
 import '../../../models/dm_screen_data.dart';
 import '../../../models/spellbook_data.dart';
 import '../../../services/haptic_service.dart';
-import '../../../theme/app_theme.dart';
+import '../../../presentation/theme/app_theme.dart';
 import '../../glyphs/dnd_glyph.dart';
 import '../../spellbook/spell_comparison_dialog.dart';
 import 'level_up_spells_lists.dart';

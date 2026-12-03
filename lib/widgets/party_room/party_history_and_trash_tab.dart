@@ -4,7 +4,7 @@ import '../../models/party/campaign_membership.dart';
 import 'package:vtt_engine_core/models/party_event.dart';
 import '../../models/party/party_loot_item.dart';
 import '../../services/party/party_room_service.dart';
-import '../../theme/app_theme.dart';
+import '../../presentation/theme/app_theme.dart';
 
 /// History audit log and Host Trash Recovery tab in the Party Room Screen.
 class PartyHistoryAndTrashTab extends StatelessWidget {
