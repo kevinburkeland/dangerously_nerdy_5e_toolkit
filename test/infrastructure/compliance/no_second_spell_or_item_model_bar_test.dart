@@ -79,7 +79,7 @@ const Set<String> _kSharedCombatAndRollerFields = {
 const Map<(String, String), String> kSecondModelExemptions = {
   ('lib/infrastructure/dtos/spell_dto.dart', 'SpellDto'):
       'Wire-format DTO for Spell JSON/database transport, turned into Spell in one place via SpellDto.toDomain() in lib/infrastructure/dtos/spell_dto.dart; matches 11 Spell fields (int level, String school, String range, int rangeDistanceFeet, String rangeType, String damageType, SpellComponents components, String higherLevelsMarkdown, List<EvaluationMath> damageMath, List<EntityReference<DomainEntity>> relatedEntityRefs, List<CombatEffectRider> riders).',
-  ('lib/models/dm_screen_data.dart', 'DmReferenceItem'):
+  ('lib/domain/models/dm_screen_data.dart', 'DmReferenceItem'):
       'DM Screen rules reference card (action-economy cost); kept because type-aware bar still matches 3 EquipmentItem fields (String cost, String cost2014, String cost2024).',
 };
 
@@ -416,7 +416,7 @@ class CustomSpellModel {
 ''';
       expect(
         scanSourceForShadowModels(
-          path: 'lib/models/fake.dart',
+          path: 'lib/domain/models/fake.dart',
           source: bad1,
           spellFields: spellFields,
           itemFields: itemFields,
@@ -427,7 +427,7 @@ class CustomSpellModel {
       );
       expect(
         scanSourceForShadowModels(
-          path: 'lib/models/fake2.dart',
+          path: 'lib/domain/models/fake2.dart',
           source: bad2,
           spellFields: spellFields,
           itemFields: itemFields,
@@ -487,7 +487,7 @@ class SafeHelper {
 
       expect(
         scanSourceForShadowModels(
-          path: 'lib/models/incantation.dart',
+          path: 'lib/domain/models/incantation.dart',
           source: incantation,
           spellFields: spellFields,
           itemFields: itemFields,
@@ -495,11 +495,11 @@ class SafeHelper {
           statBlockFields: statBlockFields,
         ),
         isNotEmpty,
-        reason: 'Incantation must fail naming lib/models/incantation.dart and Incantation',
+        reason: 'Incantation must fail naming lib/domain/models/incantation.dart and Incantation',
       );
       expect(
         scanSourceForShadowModels(
-          path: 'lib/models/spell_entry.dart',
+          path: 'lib/domain/models/spell_entry.dart',
           source: spellEntry,
           spellFields: spellFields,
           itemFields: itemFields,
@@ -511,7 +511,7 @@ class SafeHelper {
       );
       expect(
         scanSourceForShadowModels(
-          path: 'lib/models/foo_details.dart',
+          path: 'lib/domain/models/foo_details.dart',
           source: fooDetails,
           spellFields: spellFields,
           itemFields: itemFields,
@@ -535,7 +535,7 @@ class SafeHelper {
       );
       expect(
         scanSourceForShadowModels(
-          path: 'lib/models/comment_only.dart',
+          path: 'lib/domain/models/comment_only.dart',
           source: commentOnly,
           spellFields: spellFields,
           itemFields: itemFields,
@@ -557,7 +557,7 @@ class DmRefShape {
 ''';
       expect(
         scanSourceForShadowModels(
-          path: 'lib/models/dm_ref_shape.dart',
+          path: 'lib/domain/models/dm_ref_shape.dart',
           source: dmRefShape,
           spellFields: spellFields,
           itemFields: itemFields,
@@ -581,7 +581,7 @@ class Incantation {
 ''';
       expect(
         scanSourceForShadowModels(
-          path: 'lib/models/dynamic_incantation.dart',
+          path: 'lib/domain/models/dynamic_incantation.dart',
           source: dynamicIncantation,
           spellFields: spellFields,
           itemFields: itemFields,
@@ -626,7 +626,7 @@ class SafeMonsterHelper {
 ''';
 
       final r1 = scanSourceForShadowModels(
-        path: 'lib/models/creature_record.dart',
+        path: 'lib/domain/models/creature_record.dart',
         source: creatureRecord,
         spellFields: spellFields,
         itemFields: itemFields,
@@ -634,11 +634,11 @@ class SafeMonsterHelper {
         statBlockFields: statBlockFields,
       );
       expect(r1, isNotEmpty);
-      expect(r1.single, contains('lib/models/creature_record.dart'));
+      expect(r1.single, contains('lib/domain/models/creature_record.dart'));
       expect(r1.single, contains('CreatureRecord'));
 
       final r2 = scanSourceForShadowModels(
-        path: 'lib/models/beast_sheet.dart',
+        path: 'lib/domain/models/beast_sheet.dart',
         source: shadowStatBlock,
         spellFields: spellFields,
         itemFields: itemFields,
@@ -661,7 +661,7 @@ class SafeMonsterHelper {
       );
       expect(
         scanSourceForShadowModels(
-          path: 'lib/models/monster_comment.dart',
+          path: 'lib/domain/models/monster_comment.dart',
           source: monsterComment,
           spellFields: spellFields,
           itemFields: itemFields,
@@ -682,7 +682,7 @@ class SpellCardWidget {
 ''';
       expect(
         scanSourceForShadowModels(
-          path: 'lib/widgets/fake_card.dart',
+          path: 'lib/presentation/widgets/fake_card.dart',
           source: ok,
           spellFields: spellFields,
           itemFields: itemFields,

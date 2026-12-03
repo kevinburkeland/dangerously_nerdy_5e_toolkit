@@ -145,7 +145,7 @@ void main() {
         () {
       final forbiddenFiles = [
         'lib/application/services/combat_encounter_service.dart',
-        'lib/providers/dm_dashboard_controller.dart',
+        'lib/presentation/providers/dm_dashboard_controller.dart',
       ];
       final observeRemotePattern = RegExp(r'\b_?clock\.observeRemote\s*\(');
       final violations = <String>[];
@@ -678,7 +678,7 @@ void main() {
         'party_ledger_legacy_import.dart',
         'room_state_reconciliation_service.dart',
         'campaign_profile_dto.dart',
-        'lib/models/party/party_session_state.dart',
+        'lib/domain/models/party/party_session_state.dart',
       ];
 
       final violations = <String>[];

@@ -177,7 +177,7 @@ void main() {
         'lib/infrastructure/repositories/local_campaign_repository.dart',
         'lib/services/persistence/campaign_profile_service.dart',
         'lib/services/party/party_room_service.dart',
-        'lib/screens/dm_dashboard_screen.dart',
+        'lib/presentation/screens/dm_dashboard_screen.dart',
       };
 
       final libDir = Directory('lib');

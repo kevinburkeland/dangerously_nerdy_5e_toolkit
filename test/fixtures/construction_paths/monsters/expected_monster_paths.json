@@ -1,5 +1,5 @@
 {
-  "lib/widgets/homebrew/monster_builder_dialog.dart": {
+  "lib/presentation/widgets/homebrew/monster_builder_dialog.dart": {
     "form_full_stalker": {
       "domainMonster": {
         "actionsMarkdown": "### Traits\n\n**Shadow Stealth.** While in dim light or darkness, the stalker can take the Hide action as a bonus action.\n\n**Pack Tactics.** The stalker has advantage on an attack roll against a creature if at least one of its allies is within 5 feet.\n\n### Actions\n\n**Multiattack.** The stalker makes two claw attacks.\n\n**Claw.** Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 13 (2d8 + 4) slashing damage.",

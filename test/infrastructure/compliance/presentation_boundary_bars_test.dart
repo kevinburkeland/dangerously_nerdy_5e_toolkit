@@ -443,7 +443,7 @@ class SummonPreset {
   static void Function(Object? sheet)? zzOnExecute;
 }
 ''';
-      final v4 = checkRuleP2('lib/models/srd_summons/summon_preset.dart', c4);
+      final v4 = checkRuleP2('lib/domain/models/srd_summons/summon_preset.dart', c4);
       expect(v4, hasLength(1));
       expect(v4.first, contains('zzOnExecute'));
     });
@@ -454,7 +454,7 @@ typedef ZzMultiCb =
     void Function(Object? sheet);
 ''';
       expect(
-        checkRuleP2('lib/models/zz_multi.dart', multiLineTypedef),
+        checkRuleP2('lib/domain/models/zz_multi.dart', multiLineTypedef),
         hasLength(1),
         reason: 'Multi-line function typedef in models must be flagged',
       );
@@ -464,7 +464,7 @@ typedef ZzGen<T> =
   T Function(T);
 ''';
       expect(
-        checkRuleP2('lib/models/zz_gen.dart', genericMultiLineTypedef),
+        checkRuleP2('lib/domain/models/zz_gen.dart', genericMultiLineTypedef),
         hasLength(1),
         reason: 'Generic multi-line function typedef in models must be flagged',
       );
@@ -474,7 +474,7 @@ typedef ZzMap =
     Map<String, int>;
 ''';
       expect(
-        checkRuleP2('lib/models/zz_map.dart', nonFuncMultiLineTypedef),
+        checkRuleP2('lib/domain/models/zz_map.dart', nonFuncMultiLineTypedef),
         isEmpty,
         reason: 'Non-function multi-line typedef must NOT be flagged',
       );
@@ -491,17 +491,17 @@ class ZzModel2 {
 }
 ''';
       final crossViolations1 = checkRuleP2AcrossFiles(
-        targetPath: 'lib/models/zz_model.dart',
+        targetPath: 'lib/domain/models/zz_model.dart',
         targetSource: modelWithUtilCb,
-        extraSources: {'lib/utils/zz_util.dart': utilFile},
+        extraSources: {'lib/domain/utils/zz_util.dart': utilFile},
       );
       expect(crossViolations1, hasLength(1),
           reason: 'Nullable field using cross-file function typedef must be flagged');
 
       final crossViolations2 = checkRuleP2AcrossFiles(
-        targetPath: 'lib/models/zz_model2.dart',
+        targetPath: 'lib/domain/models/zz_model2.dart',
         targetSource: modelWithMapUtilCb,
-        extraSources: {'lib/utils/zz_util.dart': utilFile},
+        extraSources: {'lib/domain/utils/zz_util.dart': utilFile},
       );
       expect(crossViolations2, hasLength(1),
           reason: 'Map field mentioning cross-file function typedef must be flagged');
@@ -536,7 +536,7 @@ class ZzModel2 {
     test('Rule P2: no class field with function type in lib/models/', () {
       final allTypedefs = collectAllProjectFunctionTypedefs();
       final violations = <String>[];
-      final modelsDir = Directory('lib/models');
+      final modelsDir = Directory('lib/domain/models');
 
       for (final entity in modelsDir.listSync(recursive: true)) {
         if (entity is File && entity.path.endsWith('.dart')) {
@@ -553,7 +553,7 @@ class ZzModel2 {
 
       expect(violations, isEmpty,
           reason:
-              'Rule P2: No function typedef or class field with function type allowed in lib/models/:\n${violations.join('\n')}');
+              'Rule P2: No function typedef or class field with function type allowed in lib/domain/models/:\n${violations.join('\n')}');
     });
 
     test('Rule P3: no Object?/Object/dynamic context variable or parameter in lib/', () {

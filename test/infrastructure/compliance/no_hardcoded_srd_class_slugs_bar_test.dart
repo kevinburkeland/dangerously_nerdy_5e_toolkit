@@ -174,9 +174,9 @@ String foo(String s) {
     test('real bar: lib/screens/character_builder_screen.dart and lib/widgets/character_builder/** hold no 3+ SRD class slug literals',
         () {
       final targets = <File>[
-        File('lib/screens/character_builder_screen.dart'),
+        File('lib/presentation/screens/character_builder_screen.dart'),
       ];
-      final builderDir = Directory('lib/widgets/character_builder');
+      final builderDir = Directory('lib/presentation/widgets/character_builder');
       if (builderDir.existsSync()) {
         targets.addAll(
           builderDir

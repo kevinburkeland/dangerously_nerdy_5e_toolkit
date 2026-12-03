@@ -687,7 +687,7 @@ void main() {
       });
 
       test('15. No unnecessary product-facing "D&D" branding in footer', () {
-        final landingFile = File('lib/screens/landing_screen.dart');
+        final landingFile = File('lib/presentation/screens/landing_screen.dart');
         expect(landingFile.existsSync(), isTrue);
         final content = landingFile.readAsStringSync();
         expect(content.contains('5E / SRD-Compatible Combat System'), isTrue,

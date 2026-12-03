@@ -23,25 +23,25 @@ import '../../support/catalog_golden_serializer.dart';
 import '../../support/dart_directive_reader.dart';
 
 /// Complete inventory of `Spell(` / `Spell.singleEdition(` / `EquipmentItem(` /
-/// `EquipmentItem.singleEdition(` sites under `lib/` outside `lib/models/spells/`
-/// and `lib/models/magic_items/items/`.
+/// `EquipmentItem.singleEdition(` sites under `lib/` outside `lib/domain/models/spells/`
+/// and `lib/domain/models/magic_items/items/`.
 ///
 /// Groups:
 /// - `'path'`: builds a new record from user or import input (pinned by path law).
 /// - `'copy_or_update'`: copies or adapts an existing library record.
 /// - `'other'`: hardcoded sample repository entries.
 const Map<String, String> kConstructionSiteInventory = {
-  'lib/widgets/homebrew/spell_builder_dialog.dart': 'path',
-  'lib/widgets/homebrew/equipment_builder_dialog.dart': 'path',
+  'lib/presentation/widgets/homebrew/spell_builder_dialog.dart': 'path',
+  'lib/presentation/widgets/homebrew/equipment_builder_dialog.dart': 'path',
   'lib/services/acl/compendium_item_parser.dart': 'path',
   'lib/services/acl/compendium_spell_parser.dart': 'path',
   'lib/services/importers/community_compendium_adapters.dart': 'path',
   'lib/infrastructure/modules/dnd5e/ingestion/dnd5e_ingestion_capability.dart':
       'path',
   'lib/infrastructure/dtos/spell_dto.dart': 'path',
-  'lib/widgets/spellbook/spell_card.dart': 'copy_or_update',
-  'lib/widgets/character_sheet/character_sheet_tabs.dart': 'copy_or_update',
-  'lib/widgets/character_builder/views/builder_sample_repository.dart': 'other',
+  'lib/presentation/widgets/spellbook/spell_card.dart': 'copy_or_update',
+  'lib/presentation/widgets/character_sheet/character_sheet_tabs.dart': 'copy_or_update',
+  'lib/presentation/widgets/character_builder/views/builder_sample_repository.dart': 'other',
 };
 
 final RegExp _kSpellOrItemCtorRe = RegExp(
@@ -49,7 +49,7 @@ final RegExp _kSpellOrItemCtorRe = RegExp(
 );
 
 /// Scans in-memory Dart sources for `Spell` / `EquipmentItem` construction
-/// sites outside `lib/models/spells/` and `lib/models/magic_items/items/`
+/// sites outside `lib/domain/models/spells/` and `lib/domain/models/magic_items/items/`
 /// and enforces 1-to-1 parity with [inventory].
 List<String> checkConstructionInventory({
   required Map<String, String> sourcesByPath,
@@ -60,8 +60,8 @@ List<String> checkConstructionInventory({
 
   final sortedPaths = sourcesByPath.keys.toList()..sort();
   for (final path in sortedPaths) {
-    if (path.startsWith('lib/models/spells/') ||
-        path.startsWith('lib/models/magic_items/items/')) {
+    if (path.startsWith('lib/domain/models/spells/') ||
+        path.startsWith('lib/domain/models/magic_items/items/')) {
       continue;
     }
     final stripped =
@@ -335,7 +335,7 @@ const msg = 'EquipmentItem.singleEdition(';
         expect(saved, isNotNull, reason: 'Failed saving $inputId');
         eqRecords[inputId] = _syncAndSerializeItem(saved!);
       }
-      actualAll['lib/widgets/homebrew/equipment_builder_dialog.dart'] = eqRecords;
+      actualAll['lib/presentation/widgets/homebrew/equipment_builder_dialog.dart'] = eqRecords;
 
       // 2. SpellBuilderDialog
       final spellFormRecords = <String, dynamic>{};
@@ -460,7 +460,7 @@ const msg = 'EquipmentItem.singleEdition(';
         expect(saved, isNotNull, reason: 'Failed saving $inputId');
         spellFormRecords[inputId] = _syncAndSerializeSpell(saved!);
       }
-      actualAll['lib/widgets/homebrew/spell_builder_dialog.dart'] = spellFormRecords;
+      actualAll['lib/presentation/widgets/homebrew/spell_builder_dialog.dart'] = spellFormRecords;
 
       // 3. CompendiumItemParser
       final itemParser = CompendiumItemParser();

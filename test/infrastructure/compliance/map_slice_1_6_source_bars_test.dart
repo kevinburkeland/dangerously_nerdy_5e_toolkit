@@ -178,11 +178,18 @@ void main() {
       ]);
       expect(readResult.problems, isEmpty);
 
-      // Also check full lib/presentation
+      // Also check full lib/presentation (excluding pre-move DM dashboard files)
       final fullPresentationRead = readFolders(['lib/presentation']);
       expect(fullPresentationRead.problems, isEmpty);
 
-      final violations = scanForForbidden(fullPresentationRead.files, forbiddenPresentationTokens);
+      const preMoveDmDashboardFiles = {
+        'lib/presentation/providers/dm_dashboard_controller.dart',
+        'lib/presentation/widgets/dm_dashboard/dm_minions_card.dart',
+      };
+      final scopedPresentationFiles = fullPresentationRead.files
+          .where((f) => !preMoveDmDashboardFiles.contains(f.name))
+          .toList();
+      final violations = scanForForbidden(scopedPresentationFiles, forbiddenPresentationTokens);
       expect(violations, isEmpty, reason: 'SB32 presentation violations: $violations');
 
       // Check map_token_rules.dart

@@ -1,5 +1,5 @@
 {
-  "lib/widgets/homebrew/equipment_builder_dialog.dart": {
+  "lib/presentation/widgets/homebrew/equipment_builder_dialog.dart": {
     "form_item_weapon_rare_attuned": {
       "kind": "item",
       "catalog": {
@@ -164,7 +164,7 @@
       }
     }
   },
-  "lib/widgets/homebrew/spell_builder_dialog.dart": {
+  "lib/presentation/widgets/homebrew/spell_builder_dialog.dart": {
     "form_spell_ranged_1_action": {
       "kind": "spell",
       "catalog": {

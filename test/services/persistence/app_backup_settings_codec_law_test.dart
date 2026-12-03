@@ -107,7 +107,7 @@ void main() {
   });
 
   test('SR4: Source bar comparing AppSettings fields against kAppBackupSettingsKeys + exclusion constant', () {
-    final source = File('lib/models/app_settings.dart').readAsStringSync();
+    final source = File('lib/domain/models/app_settings.dart').readAsStringSync();
     final declaredFields = extractAppSettingsFieldNames(source);
     final problems =
         checkAppSettingsKeySetParity(declaredFields, kAppBackupSettingsKeys);
@@ -115,7 +115,7 @@ void main() {
   });
 
   test('SR4c: Control: checkAppSettingsKeySetParity fails on madeUpField and missing oledPitchBlack', () {
-    final source = File('lib/models/app_settings.dart').readAsStringSync();
+    final source = File('lib/domain/models/app_settings.dart').readAsStringSync();
     final declaredFields = extractAppSettingsFieldNames(source);
 
     final withMadeUp = {...declaredFields, 'madeUpField'};

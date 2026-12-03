@@ -25,12 +25,12 @@ import '../../support/monster_golden_serializer.dart';
 /// - `'path'`: builds a new monster from user or import input (pinned by path law).
 /// - `'converter'`: legacy domain-to-codex converter (deleted in Step 6).
 const Map<String, String> kMonsterConstructionSiteInventory = {
-  'lib/widgets/homebrew/monster_builder_dialog.dart': 'path',
+  'lib/presentation/widgets/homebrew/monster_builder_dialog.dart': 'path',
   'lib/services/acl/compendium_monster_parser.dart': 'path',
   'lib/services/importers/community_compendium_adapters.dart': 'path',
   'lib/infrastructure/modules/dnd5e/ingestion/dnd5e_ingestion_capability.dart':
       'path',
-  'lib/models/domain/minion_instance.dart': 'fallback_baseline',
+  'lib/domain/models/domain/minion_instance.dart': 'fallback_baseline',
 };
 
 final RegExp _kMonsterOrStatBlockCtorRe = RegExp(
@@ -71,9 +71,9 @@ List<String> checkMonsterConstructionInventory({
 
   final sortedPaths = sourcesByPath.keys.toList()..sort();
   for (final path in sortedPaths) {
-    if (path.startsWith('lib/models/monster_codex/bestiary/') ||
-        path.startsWith('lib/models/srd_summons/spells/') ||
-        path.startsWith('lib/models/srd_summons/magic_items/')) {
+    if (path.startsWith('lib/domain/models/monster_codex/bestiary/') ||
+        path.startsWith('lib/domain/models/srd_summons/spells/') ||
+        path.startsWith('lib/domain/models/srd_summons/magic_items/')) {
       continue;
     }
     final stripped =
@@ -356,7 +356,7 @@ const msg = 'MinionStatBlock(';
         expect(saved, isNotNull, reason: 'Failed saving form input $inputId');
         formRecords[inputId] = _syncAndSerializeMonster(saved!);
       }
-      actualAll['lib/widgets/homebrew/monster_builder_dialog.dart'] =
+      actualAll['lib/presentation/widgets/homebrew/monster_builder_dialog.dart'] =
           formRecords;
 
       // 2. CompendiumMonsterParser

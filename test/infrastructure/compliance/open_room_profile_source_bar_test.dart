@@ -5,11 +5,11 @@ import 'package:flutter_test/flutter_test.dart';
 /// Exact allowlist of `lib/` files permitted to call `openRoomProfile(`.
 ///
 /// Why a source bar is used instead of a type boundary: `openRoomProfile` must
-/// remain public on `PartyRoomService` for `PartyRoomScreen` in `lib/screens/`,
-/// and Dart has no friend/package-private visibility to hide it from `lib/widgets/`.
+/// remain public on `PartyRoomService` for `PartyRoomScreen` in `lib/presentation/screens/`,
+/// and Dart has no friend/package-private visibility to hide it from `lib/presentation/widgets/`.
 const Set<String> kOpenRoomProfileCallerAllowlist = {
   'lib/services/party/party_room_service.dart',
-  'lib/screens/party_room_screen.dart',
+  'lib/presentation/screens/party_room_screen.dart',
   'lib/services/party/shared_room_campaign_opener.dart',
 };
 
@@ -152,30 +152,30 @@ class SharedRoomCampaignOpener {
       // Control 1: widget file with a call is flagged and named with its line
       final widgetProblems = evaluateOpenRoomProfileSourceBar({
         'lib/services/party/party_room_service.dart': allowedPartyService,
-        'lib/screens/party_room_screen.dart': allowedPartyScreen,
+        'lib/presentation/screens/party_room_screen.dart': allowedPartyScreen,
         'lib/services/party/shared_room_campaign_opener.dart': allowedOpener,
-        'lib/widgets/room_banner_widget.dart': widgetWithCall,
+        'lib/presentation/widgets/room_banner_widget.dart': widgetWithCall,
       });
       expect(
         widgetProblems,
         equals([
-          'lib/widgets/room_banner_widget.dart:3: await PartyRoomService().openRoomProfile(effectiveRoom);',
+          'lib/presentation/widgets/room_banner_widget.dart:3: await PartyRoomService().openRoomProfile(effectiveRoom);',
         ]),
       );
 
       // Control 2: doc/line/block comments mentioning openRoomProfile are not flagged
       final commentProblems = evaluateOpenRoomProfileSourceBar({
         'lib/services/party/party_room_service.dart': allowedPartyService,
-        'lib/screens/party_room_screen.dart': allowedPartyScreen,
+        'lib/presentation/screens/party_room_screen.dart': allowedPartyScreen,
         'lib/services/party/shared_room_campaign_opener.dart': allowedOpener,
-        'lib/widgets/comment_only_widget.dart': fileWithDocCommentOnly,
+        'lib/presentation/widgets/comment_only_widget.dart': fileWithDocCommentOnly,
       });
       expect(commentProblems, isEmpty);
 
       // Control 3: allowlist entry with no call fails as stale
       final staleProblems = evaluateOpenRoomProfileSourceBar({
         'lib/services/party/party_room_service.dart': allowedPartyService,
-        'lib/screens/party_room_screen.dart': allowedPartyScreen,
+        'lib/presentation/screens/party_room_screen.dart': allowedPartyScreen,
         'lib/services/party/shared_room_campaign_opener.dart': fileWithDocCommentOnly,
       });
       expect(

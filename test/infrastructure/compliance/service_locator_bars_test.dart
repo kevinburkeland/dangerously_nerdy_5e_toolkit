@@ -28,19 +28,19 @@ const Map<String, String> kAllowedLocatorImporters = {
       'Resolves token picker asset repositories',
   'lib/presentation/widgets/map/map_view.dart':
       'Resolves map view interactive sync and controllers',
-  'lib/screens/character_builder_screen.dart':
+  'lib/presentation/screens/character_builder_screen.dart':
       'Resolves character builder state and draft persistence',
-  'lib/screens/character_sheet_view.dart':
+  'lib/presentation/screens/character_sheet_view.dart':
       'Resolves character sheet telemetry and rules services',
-  'lib/screens/dm_dashboard_screen.dart':
+  'lib/presentation/screens/dm_dashboard_screen.dart':
       'Resolves DM dashboard replica identity and clock services',
-  'lib/screens/landing_screen.dart':
+  'lib/presentation/screens/landing_screen.dart':
       'Resolves PartyRoomService to sync campaigns on landing screen open',
-  'lib/screens/party_room_screen.dart':
+  'lib/presentation/screens/party_room_screen.dart':
       'Resolves transport, sync orchestrator, and room session starter',
   'lib/services/party/party_room_service.dart':
       'Resolves singleton instance and test unregistration hooks',
-  'lib/widgets/room_banner_widget.dart':
+  'lib/presentation/widgets/room_banner_widget.dart':
       'Resolves P2P transport and sync orchestrator for banner status',
 };
 

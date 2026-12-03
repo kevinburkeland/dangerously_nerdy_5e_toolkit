@@ -281,7 +281,7 @@ class _BetaState extends State<BetaDialog> {
 
     test('real bar: every public dialog in lib/widgets/party/campaign_dialogs/ is covered',
         () {
-      final dir = Directory('lib/widgets/party/campaign_dialogs');
+      final dir = Directory('lib/presentation/widgets/party/campaign_dialogs');
       final problems = checkDialogLawCompleteness(dir, _coveredDialogClasses);
       expect(problems, isEmpty, reason: problems.join('\n'));
     });
