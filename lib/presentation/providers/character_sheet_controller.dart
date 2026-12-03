@@ -1,29 +1,29 @@
 import 'dart:async';
 import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
-import '../models/dice_roll.dart';
-import '../domain/opaque_id.dart';
-import '../models/dm_screen_data.dart' show DmRulesEdition;
+import '../../models/dice_roll.dart';
+import '../../domain/opaque_id.dart';
+import '../../models/dm_screen_data.dart' show DmRulesEdition;
 import 'spell_cast_formula_resolver.dart';
-import '../models/characters/srd_feats_library.dart';
-import '../models/domain/homebrew_extended_entities.dart';
-import '../models/party/campaign_membership.dart';
+import '../../models/characters/srd_feats_library.dart';
+import '../../models/domain/homebrew_extended_entities.dart';
+import '../../models/party/campaign_membership.dart';
 import 'package:vtt_engine_core/models/party_purse.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import 'package:vtt_engine_core/models/room_roll.dart';
-import '../services/dice_room_service.dart';
-import '../services/party/campaign_registry_service.dart';
-import '../services/party/party_room_service.dart';
+import '../../services/dice_room_service.dart';
+import '../../services/party/campaign_registry_service.dart';
+import '../../services/party/party_room_service.dart';
 import 'package:vtt_engine_core/ports/i_character_repository.dart';
 import 'package:vtt_engine_core/crdt/replica_id.dart';
-import '../infrastructure/repositories/local_character_repository.dart';
-import '../services/persistence/campaign_profile_service.dart';
-import '../services/persistence/debounced_storage_service.dart';
-import '../services/repository/reference_resolver.dart';
-import '../services/rules/character_homebrew_validator.dart';
-import '../services/rules/character_reparse_engine.dart';
-import '../services/rules/inventory_transaction_service.dart';
-import '../services/logging_service.dart';
+import '../../infrastructure/repositories/local_character_repository.dart';
+import '../../services/persistence/campaign_profile_service.dart';
+import '../../services/persistence/debounced_storage_service.dart';
+import '../../services/repository/reference_resolver.dart';
+import '../../services/rules/character_homebrew_validator.dart';
+import '../../services/rules/character_reparse_engine.dart';
+import '../../services/rules/inventory_transaction_service.dart';
+import '../../services/logging_service.dart';
 /// State controller for managing an active Character sheet, handling live stat recalculation,
 /// resource management, equipment/attunement toggles, condition management, and debounced persistence.
 class CharacterSheetController extends ChangeNotifier {

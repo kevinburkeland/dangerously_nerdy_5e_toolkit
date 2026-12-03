@@ -8,7 +8,7 @@ import '../../models/party/party_session_state.dart';
 import '../../services/party/party_room_service.dart';
 import '../../models/magic_items/magic_item_library.dart';
 import '../../models/spellbook_data.dart';
-import '../../providers/character_sheet_controller.dart';
+import '../../presentation/providers/character_sheet_controller.dart';
 import '../../screens/party_room_screen.dart';
 import '../../services/party/campaign_registry_service.dart';
 import '../../services/rules/inventory_transaction_service.dart';

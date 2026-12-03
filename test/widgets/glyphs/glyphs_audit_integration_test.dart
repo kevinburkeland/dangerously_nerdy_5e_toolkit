@@ -4,8 +4,8 @@ import 'package:dangerously_nerdy_5e_toolkit/models/characters/srd_classes_libra
 import 'package:dangerously_nerdy_5e_toolkit/models/characters/srd_feats_library.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/characters/srd_species_library.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
-import 'package:dangerously_nerdy_5e_toolkit/providers/character_sheet_controller.dart';
-import 'package:dangerously_nerdy_5e_toolkit/providers/settings_provider.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/providers/character_sheet_controller.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/providers/settings_provider.dart';
 import 'package:vtt_engine_core/crdt/replica_id.dart';
 import 'package:dangerously_nerdy_5e_toolkit/widgets/classes/class_card.dart';
 import 'package:dangerously_nerdy_5e_toolkit/widgets/classes/class_detail_dialog.dart';

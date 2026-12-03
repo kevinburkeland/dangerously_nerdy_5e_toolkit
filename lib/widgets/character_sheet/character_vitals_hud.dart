@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../models/arena/arena_condition.dart';
 import '../../models/dm_screen_data.dart';
-import '../../providers/character_sheet_controller.dart';
+import '../../presentation/providers/character_sheet_controller.dart';
 import '../../services/haptic_service.dart';
 import '../../presentation/theme/app_theme.dart';
 import '../glyphs/dnd_glyph.dart';

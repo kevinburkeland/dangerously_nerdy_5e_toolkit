@@ -4,7 +4,7 @@ import '../models/dm_screen_data.dart';
 import '../presentation/common/landing_tool_item.dart';
 import '../models/party/campaign_membership.dart';
 import '../models/spellbook_data.dart';
-import '../providers/settings_provider.dart';
+import '../presentation/providers/settings_provider.dart';
 import '../models/srd_summons/srd_summons_library.dart';
 import '../services/haptic_service.dart';
 import '../services/party/campaign_registry_service.dart';

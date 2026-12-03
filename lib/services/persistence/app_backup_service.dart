@@ -9,7 +9,7 @@ import '../../models/characters/srd_species_library.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../../models/domain/homebrew_extended_entities.dart';
 import '../../models/dpr/dpr_serialization.dart';
-import '../../providers/settings_provider.dart';
+import '../../presentation/providers/settings_provider.dart';
 import '../fluff/entity_fluff_service.dart';
 import '../logging_service.dart';
 import '../minion_session_service.dart';

@@ -8,7 +8,7 @@ import '../models/arena/arena_simulation_models.dart';
 import '../presentation/visual/visual_ui.dart';
 import '../models/dm_screen_data.dart';
 import '../models/monster_codex_data.dart';
-import '../providers/settings_provider.dart';
+import '../presentation/providers/settings_provider.dart';
 import '../services/haptic_service.dart';
 import '../services/persistence/homebrew_persistence_service.dart';
 import '../services/rules/arena/arena_challenge_rating_validator.dart';

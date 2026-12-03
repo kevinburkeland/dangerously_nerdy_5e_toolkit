@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'glyph_tokens.dart';
 import 'glyph_geometry.dart';
 import 'glyph_motifs.dart';
-import '../../providers/settings_provider.dart';
+import '../../presentation/providers/settings_provider.dart';
 
 /// Universal Dynamic D&D Vector Glyph Widget for Spells, Monsters, Magic Items, Classes, Feats, Species, and Generic UI.
 /// Renders an authentic holographic wireframe techno-rune schematic HUD with

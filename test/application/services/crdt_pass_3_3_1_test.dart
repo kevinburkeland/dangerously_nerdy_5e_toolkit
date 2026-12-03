@@ -13,7 +13,7 @@ import 'package:dangerously_nerdy_5e_toolkit/infrastructure/repositories/local_c
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/mappers/room_sync_payload_mapper.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/domain/minion_instance.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/domain/session_graph_models.dart';
-import 'package:dangerously_nerdy_5e_toolkit/providers/dm_dashboard_controller.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/providers/dm_dashboard_controller.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/party/party_room_service.dart'
     as svc_party;
 

@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/dm_screen_data.dart';
-import 'package:dangerously_nerdy_5e_toolkit/providers/settings_provider.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/providers/settings_provider.dart';
 import 'package:dangerously_nerdy_5e_toolkit/screens/rules_compendium_screen.dart';
 import 'package:dangerously_nerdy_5e_toolkit/screens/table_index_screen.dart';
 import 'package:dangerously_nerdy_5e_toolkit/widgets/dm_reference/dm_interactive_tools.dart';

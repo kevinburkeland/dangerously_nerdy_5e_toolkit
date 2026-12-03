@@ -4,7 +4,7 @@ import '../../models/animated_object.dart';
 import 'package:vtt_engine_core/models/campaign_profile.dart';
 import '../../models/dm_screen_data.dart';
 import '../../models/domain/session_graph_models.dart';
-import '../../providers/dm_dashboard_controller.dart';
+import '../../presentation/providers/dm_dashboard_controller.dart';
 import '../../services/persistence/character_persistence_service.dart';
 import '../../presentation/theme/domain_ui_extensions.dart';
 

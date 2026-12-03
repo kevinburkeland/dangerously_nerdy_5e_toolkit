@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/dm_screen_data.dart';
-import 'package:dangerously_nerdy_5e_toolkit/providers/character_builder_controller.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/providers/character_builder_controller.dart';
 
 void main() {
   group('CharacterBuilderController Invariant & Refund Tests', () {

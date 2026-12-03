@@ -3,8 +3,8 @@ import '../../test_doubles/service_test_configurator.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/dm_screen_data.dart'
     show DmRulesEdition;
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
-import 'package:dangerously_nerdy_5e_toolkit/providers/character_sheet_controller.dart';
-import 'package:dangerously_nerdy_5e_toolkit/providers/character_builder_controller.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/providers/character_sheet_controller.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/providers/character_builder_controller.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vtt_engine_core/crdt/replica_id.dart';
 

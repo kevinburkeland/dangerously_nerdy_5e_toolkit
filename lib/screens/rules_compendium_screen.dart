@@ -1,7 +1,7 @@
 import 'package:dangerously_nerdy_5e_toolkit/presentation/theme/domain_ui_extensions.dart';
 import 'package:material_ui/material_ui.dart';
 import '../models/dm_screen_data.dart';
-import '../providers/settings_provider.dart';
+import '../presentation/providers/settings_provider.dart';
 import '../services/a11y_service.dart';
 import '../services/haptic_service.dart';
 import '../utils/secure_random.dart';

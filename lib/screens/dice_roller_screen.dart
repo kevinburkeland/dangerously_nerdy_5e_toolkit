@@ -3,7 +3,7 @@ import '../domain/opaque_id.dart';
 import '../models/custom_preset.dart';
 import '../models/dice_roll.dart';
 import 'package:vtt_engine_core/models/room_roll.dart';
-import '../providers/settings_provider.dart';
+import '../presentation/providers/settings_provider.dart';
 import '../services/a11y_service.dart';
 import '../services/dice_room_service.dart';
 import '../services/haptic_service.dart';

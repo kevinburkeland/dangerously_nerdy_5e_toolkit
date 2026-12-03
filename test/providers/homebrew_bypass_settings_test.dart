@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:dangerously_nerdy_5e_toolkit/models/app_settings.dart';
-import 'package:dangerously_nerdy_5e_toolkit/providers/settings_provider.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/providers/settings_provider.dart';
 
 void main() {
   group('Homebrew Bypass State Injection & SettingsProvider Tests', () {

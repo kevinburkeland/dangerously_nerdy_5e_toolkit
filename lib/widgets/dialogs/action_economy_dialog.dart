@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import '../../models/dm_screen_data.dart';
-import '../../providers/settings_provider.dart';
+import '../../presentation/providers/settings_provider.dart';
 import '../../presentation/theme/app_theme.dart';
 import '../dm_reference/rules_edition_toggle.dart';
 import '../glyphs/dnd_glyph.dart';

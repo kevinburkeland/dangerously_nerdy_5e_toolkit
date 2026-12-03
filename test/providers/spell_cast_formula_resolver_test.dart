@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
-import 'package:dangerously_nerdy_5e_toolkit/providers/spell_cast_formula_resolver.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/providers/spell_cast_formula_resolver.dart';
 
 EvaluatedCharacterStats _clericStats({
   RulesetEdition edition = RulesetEdition.v2024,

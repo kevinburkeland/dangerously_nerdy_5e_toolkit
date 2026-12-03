@@ -5,7 +5,7 @@ import '../../models/party/campaign_membership.dart';
 import '../../models/party/party_loot_item.dart';
 import 'package:vtt_engine_core/models/party_purse.dart';
 import '../../models/tables/rollable_table.dart';
-import '../../providers/settings_provider.dart';
+import '../../presentation/providers/settings_provider.dart';
 import '../../services/haptic_service.dart';
 import '../../services/party/campaign_registry_service.dart';
 import '../../services/party/party_room_service.dart';

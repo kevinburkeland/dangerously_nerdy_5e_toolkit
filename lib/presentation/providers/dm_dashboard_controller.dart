@@ -1,24 +1,24 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
-import '../domain/opaque_id.dart';
-import '../application/services/combat_encounter_service.dart';
+import '../../domain/opaque_id.dart';
+import '../../application/services/combat_encounter_service.dart';
 import 'package:vtt_engine_core/ports/i_campaign_repository.dart';
 import 'package:vtt_engine_core/ports/i_character_repository.dart';
 import 'package:vtt_engine_core/crdt/replica_id.dart';
 import 'package:vtt_engine_core/crdt/stateful_hlc_clock.dart';
 import 'package:vtt_engine_core/crdt/crdt_lww_register.dart';
-import '../models/animated_object.dart';
+import '../../models/animated_object.dart';
 import 'package:vtt_engine_core/models/campaign_profile.dart';
 import 'package:vtt_engine_core/models/party_event.dart';
-import '../models/dm_screen_data.dart';
-import '../models/domain/session_graph_models.dart';
+import '../../models/dm_screen_data.dart';
+import '../../models/domain/session_graph_models.dart';
 import 'package:vtt_engine_core/models/party_purse.dart';
-import '../infrastructure/dtos/character_telemetry_dto.dart';
-import '../infrastructure/resolvers/character_telemetry_resolver.dart';
-import '../application/services/room_connection_telemetry.dart';
-import '../application/services/room_sync_orchestrator.dart';
-import '../services/logging_service.dart';
-import '../services/party/party_room_service.dart';
+import '../../infrastructure/dtos/character_telemetry_dto.dart';
+import '../../infrastructure/resolvers/character_telemetry_resolver.dart';
+import '../../application/services/room_connection_telemetry.dart';
+import '../../application/services/room_sync_orchestrator.dart';
+import '../../services/logging_service.dart';
+import '../../services/party/party_room_service.dart';
 
 /// State management controller for DM Dashboard.
 /// Refactored to depend on abstract Ports ([ICampaignRepository], [ICharacterRepository])

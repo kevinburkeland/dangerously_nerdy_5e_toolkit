@@ -5,7 +5,7 @@ import '../../../models/characters/srd_feats_library.dart';
 import '../../../models/characters/srd_species_library.dart';
 import '../../../models/domain/homebrew_extended_entities.dart';
 import '../../../models/spellbook_data.dart';
-import '../../../providers/character_builder_controller.dart';
+import '../../../presentation/providers/character_builder_controller.dart';
 
 const List<String> kBuilderSuggestedNames = [
     'Valeros Ironclad',

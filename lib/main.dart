@@ -9,7 +9,7 @@ import 'firebase_options.dart';
 import 'infrastructure/di/injection_container.dart';
 import 'models/app_settings.dart' hide ThemeMode;
 import 'presentation/visual/visual_ui.dart';
-import 'providers/settings_provider.dart';
+import 'presentation/providers/settings_provider.dart';
 import 'screens/landing_screen.dart';
 import 'services/app_services.dart';
 import 'services/logging_service.dart';

@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../../models/dm_screen_data.dart';
-import '../../providers/dm_dashboard_controller.dart';
+import '../../presentation/providers/dm_dashboard_controller.dart';
 import '../party/party_vitality_hud.dart';
 
 /// Party vitality HUD card for the DM Dashboard.

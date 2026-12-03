@@ -2,7 +2,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../models/characters/srd_proficiencies_library.dart';
 import '../../models/dice_roll.dart';
 import 'package:vtt_engine_core/models/room_roll.dart';
-import '../../providers/character_sheet_controller.dart';
+import '../../presentation/providers/character_sheet_controller.dart';
 import '../../services/dice_room_service.dart';
 import '../../services/haptic_service.dart';
 import '../../presentation/theme/app_theme.dart';

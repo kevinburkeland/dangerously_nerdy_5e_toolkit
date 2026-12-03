@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:dangerously_nerdy_5e_toolkit/providers/settings_provider.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/providers/settings_provider.dart';
 import 'package:dangerously_nerdy_5e_toolkit/widgets/interactive/pressable_card.dart';
 import 'package:dangerously_nerdy_5e_toolkit/widgets/meters/animated_resource_meter.dart';
 import 'package:dangerously_nerdy_5e_toolkit/widgets/fx/critical_effect_overlay.dart';

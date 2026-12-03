@@ -35,7 +35,7 @@ const Map<String, int> kBigFileAllowlist = {
   'lib/screens/homebrew_studio_screen.dart': 1911,
   'lib/models/spells/level_5_spells.dart': 1815,
   'lib/models/domain/homebrew_extended_entities.dart': 1840,
-  'lib/providers/character_sheet_controller.dart': 1664,
+  'lib/presentation/providers/character_sheet_controller.dart': 1664,
   'lib/models/characters/srd_classes_library.dart': 1794,
   'lib/infrastructure/modules/dnd5e/ingestion/dnd5e_ingestion_capability.dart': 1658,
   'lib/models/spells/level_4_spells.dart': 1527,

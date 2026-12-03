@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import '../models/app_settings.dart';
-import '../providers/settings_provider.dart';
+import '../presentation/providers/settings_provider.dart';
 
 /// Centralized haptic dispatcher respecting the user's configured HapticFeedbackLevel
 class HapticService {

@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import '../../models/dm_screen_data.dart';
 import '../../models/domain/homebrew_extended_entities.dart';
-import '../../providers/settings_provider.dart';
+import '../../presentation/providers/settings_provider.dart';
 import '../common/edition_diff_badge.dart';
 import '../common/formatted_markdown_text.dart';
 import '../glyphs/dnd_glyph.dart';

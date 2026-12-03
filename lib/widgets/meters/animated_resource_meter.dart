@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import '../../providers/settings_provider.dart';
+import '../../presentation/providers/settings_provider.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../../presentation/theme/app_theme.dart';
 

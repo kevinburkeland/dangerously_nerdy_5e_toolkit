@@ -3,7 +3,7 @@ import '../../models/characters/subclass_spells_library.dart';
 import '../../models/dm_screen_data.dart';
 import '../../models/domain/homebrew_extended_entities.dart';
 import '../../models/spellbook_data.dart';
-import '../../providers/settings_provider.dart';
+import '../../presentation/providers/settings_provider.dart';
 import '../../services/fluff/entity_fluff_service.dart';
 import '../../services/haptic_service.dart';
 import '../common/formatted_markdown_text.dart';

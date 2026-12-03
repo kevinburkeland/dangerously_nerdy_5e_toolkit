@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
-import 'package:dangerously_nerdy_5e_toolkit/providers/character_builder_controller.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/providers/character_builder_controller.dart';
 import 'package:dangerously_nerdy_5e_toolkit/screens/character_builder_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

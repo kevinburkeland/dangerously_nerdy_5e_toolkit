@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import '../../providers/character_sheet_controller.dart';
+import '../../presentation/providers/character_sheet_controller.dart';
 import '../../presentation/theme/app_theme.dart';
 import '../../services/haptic_service.dart';
 import '../glyphs/dnd_glyph.dart';
