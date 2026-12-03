@@ -8,8 +8,8 @@ import 'package:dangerously_nerdy_5e_toolkit/application/services/room_state_rec
 import 'package:dangerously_nerdy_5e_toolkit/application/map/active_map_controller.dart';
 import 'package:dangerously_nerdy_5e_toolkit/application/blob/blob_transfer_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/mappers/room_sync_payload_mapper.dart';
-import '../test_doubles/fake_blob_network.dart';
-import '../test_doubles/fake_blob_store.dart';
+import '../../test_doubles/fake_blob_network.dart';
+import '../../test_doubles/fake_blob_store.dart';
 import 'package:vtt_engine_core/crdt/hybrid_logical_clock.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -29,12 +29,12 @@ import 'package:dangerously_nerdy_5e_toolkit/infrastructure/di/injection_contain
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/repositories/local_campaign_repository.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/repositories/local_character_repository.dart';
 import 'package:dangerously_nerdy_5e_toolkit/application/services/room_document_port.dart';
-import '../test_doubles/fake_room_document_port.dart';
+import '../../test_doubles/fake_room_document_port.dart';
 import 'package:dangerously_nerdy_5e_toolkit/application/services/combat_encounter_service.dart';
 import 'package:vtt_engine_core/ports/i_campaign_repository.dart';
 import 'package:vtt_engine_core/ports/i_character_repository.dart';
-import '../test_doubles/hive_test_harness.dart';
-import '../test_doubles/service_test_configurator.dart';
+import '../../test_doubles/hive_test_harness.dart';
+import '../../test_doubles/service_test_configurator.dart';
 
 
 class _MockDmSheetTransport implements IP2pTransportPort {

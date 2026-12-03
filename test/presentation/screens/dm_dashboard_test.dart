@@ -12,7 +12,7 @@ import 'package:dangerously_nerdy_5e_toolkit/infrastructure/services/app_service
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/persistence/campaign_profile_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/di/injection_container.dart';
 import 'package:vtt_engine_core/crdt/replica_id.dart';
-import '../test_doubles/hive_test_harness.dart';
+import '../../test_doubles/hive_test_harness.dart';
 
 Widget _buildTestApp({Widget? home}) {
   return MaterialApp(

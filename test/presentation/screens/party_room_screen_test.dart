@@ -25,11 +25,11 @@ import 'package:dangerously_nerdy_5e_toolkit/infrastructure/repositories/local_c
 import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/room_connection_badge.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/mappers/room_sync_payload_mapper.dart';
 import 'package:dangerously_nerdy_5e_toolkit/application/services/room_document_port.dart';
-import '../test_doubles/fake_room_document_port.dart';
-import '../test_doubles/hive_test_harness.dart';
-import '../test_doubles/fake_blob_network.dart';
-import '../test_doubles/fake_blob_store.dart';
-import '../test_doubles/service_test_configurator.dart';
+import '../../test_doubles/fake_room_document_port.dart';
+import '../../test_doubles/hive_test_harness.dart';
+import '../../test_doubles/fake_blob_network.dart';
+import '../../test_doubles/fake_blob_store.dart';
+import '../../test_doubles/service_test_configurator.dart';
 import 'package:dangerously_nerdy_5e_toolkit/application/blob/blob_transfer_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/application/map/active_map_controller.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/map/map_screen.dart';

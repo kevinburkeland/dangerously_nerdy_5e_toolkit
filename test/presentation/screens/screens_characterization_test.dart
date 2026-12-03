@@ -24,8 +24,8 @@ import 'package:dangerously_nerdy_5e_toolkit/infrastructure/services/dice_room_s
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/party/party_room_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/room_banner_widget.dart';
 
-import '../test_doubles/fake_room_document_port.dart';
-import '../test_doubles/hive_test_harness.dart';
+import '../../test_doubles/fake_room_document_port.dart';
+import '../../test_doubles/hive_test_harness.dart';
 
 class SpyingPartyRoomService extends Fake implements PartyRoomService {
   int syncCalls = 0;

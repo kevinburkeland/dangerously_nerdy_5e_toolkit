@@ -7,7 +7,7 @@ import 'package:dangerously_nerdy_5e_toolkit/presentation/providers/settings_pro
 import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/character_builder_screen.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/persistence/character_persistence_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/dm_reference/rules_edition_toggle.dart';
-import '../test_doubles/hive_test_harness.dart';
+import '../../test_doubles/hive_test_harness.dart';
 
 Widget createTestApp() {
   return const MaterialApp(
