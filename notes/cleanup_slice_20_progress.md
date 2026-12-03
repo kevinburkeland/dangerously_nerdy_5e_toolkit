@@ -97,6 +97,7 @@ a3670513223b056be213d3983cb665e5ad3f27b8 red run 46986078149
 e774c533c0136e294b5609865e52540a928df31e red run 47158397731
 f790be614e9e8f30ee67c1fbd5594f3c29537045 red run 47159761700
 8320d04402293781cd69103754c1517fb831ab22 red run 47160991191
+a06a585822eeb632b8dedeaa16fe660e8f5d3533 red run 47165450353
 
 ## Resets
 None
@@ -123,6 +124,7 @@ Run 47008003156 cause: 13 compliance/inventory tests and srd_denylist_exceptions
 Run 47158397731 cause: test/domain/utils/secure_random_test.dart held pre-move utils/secure_random.dart path; fixed by eded93986f5672e5fda5dc7302b04b8cd39d6d15
 Run 47159761700 cause: notes/cleanup_slice_20_progress.md named pre-move utils/secure_random.dart with a lib/ prefix, failing DT2; fixed by 8320d04402293781cd69103754c1517fb831ab22
 Run 47160991191 cause: the preceding cause line used prose instead of a 40-char commit SHA; fixed by 1aa6545238b15755247850615bfeea65aebea408
+Run 47165450353 cause: release.yml Chrome test paths, service_locator_bars_test relative control import, and arena_rules_source_bar_test rules path held pre-move paths; fixed by e275215a09fdf4710b73d94a63040d330a21f165
 Run 46984152515 cause: cancelled by push of 0666f1719cd7477d6cf959b0313872c6ad769ad7; fixed by 0666f1719cd7477d6cf959b0313872c6ad769ad7
 Run 46984174515 cause: notes/cleanup_slice_20_progress.md did not yet disclose red 46982711347 cause line and cancelled 46984152515; fixed by a256ff94b39ef9fd1048250524d103b7d68908f2
 Added N4 override and dependency_exceptions.tsv row for tar 8.0.4 (beyond the four existing N4 rows) to eliminate the newly published high-severity tar N2 vulnerability (GHSA-25mm-r35j-6hgm) rather than leaving a vulnerable tar 7.x installed.
