@@ -249,3 +249,5 @@ The Firestore database structure declared in `firestore.rules` enforces capabili
 ## Legacy Data
 
 Pre-CRDT campaign records stored coins in scalar fields, which map to an initial PN-counter slot (`init`). When two replicas that both hold legacy balances merge, identical balances converge to that balance, while differing balances resolve to the per-denomination maximum rather than their sum. This prevents doubling coins across normal two-device baselines of the same campaign; subsequent credits and debits via CRDT operations mutate independent replica slots and add normally.
+
+Missing: `lib/no_such_file.dart`
