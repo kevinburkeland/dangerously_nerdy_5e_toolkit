@@ -68,8 +68,8 @@ Fix 6.3 done: [A stat block's missing scores, speed, senses and languages stay u
 Fix 6.4 done: [The named fixture changes for unknown facts] Updated ruleset character_map_goldens.json and app skill_trait_resolver.json for unknown facts and one ruleset module
 Fix 7.1 done: [A move script and a pure-move check] Added move_folders.py, check_pure_move.py, test_folder_move.py, and folder_move_map.tsv, plus a CI step in .github/workflows/release.yml
 Fix 7.2 done: [The re-export shims go] Added source bar no_reexport_shims_bar_test.dart (failed on 15 shims), rewrote callers to canonical packages, and deleted all 15 re-export shims
-Fix 7.3 done: [Move theme, providers, screens and widgets into presentation] Moved theme, providers, screens, and widgets into lib/presentation/ via move_folders.py (one commit per group), each verified by flutter analyze and check_pure_move.py
-Fix 7.4 done: [Move models and utils into domain] Moved models and utils into lib/domain/ via move_folders.py (one commit per group), verified by check_pure_move.py, layer_import_table_test.dart, domain_purity_test.dart, legacy_load_law_test.dart, docs_truth_test.dart, check_strict_analysis.sh, and build_web.sh
+Fix 7.3 done: [The UI folders move into presentation] Moved theme, providers, screens, and widgets into lib/presentation/ via move_folders.py (one commit per group), each verified by flutter analyze and check_pure_move.py
+Fix 7.4 done: [Models and utils move into domain] Moved models and utils into lib/domain/ via move_folders.py (one commit per group), verified by check_pure_move.py, layer_import_table_test.dart, domain_purity_test.dart, legacy_load_law_test.dart, docs_truth_test.dart, check_strict_analysis.sh, and build_web.sh
 
 ## Mutation branches
 None
@@ -89,6 +89,7 @@ f0a808ff343312236a98f0c820e437d240b45768 red run 46981322754
 a3670513223b056be213d3983cb665e5ad3f27b8 red run 46986078149
 87ec393e0a674a4b743a2d9907c0bd0d52746e32 red run 47004518670
 5008426e2e74b17fe517b2c48da162b57130fee4 red run 47006214046
+83a207570256fea4f5c7502a03fcdcb66316e34c red run 47008003156
 
 ## Resets
 None
@@ -111,6 +112,7 @@ Run 46984174515 cause: notes/cleanup_slice_20_progress.md did not yet disclose r
 Run 46986078149 cause: reachability_law_test failed on now-unused action_economy_models shim; fixed by b493d3ef6495611280643adb974e92736840383b
 Run 47004518670 cause: ArenaCombatant.isAlive treated null strScore as 0 and Step 6 monster, builder, level-up, and Firestore golden fixtures needed regeneration for unknown facts; fixed by a5d5d3097040951df3698e5535f3def9209a891f
 Run 47006214046 cause: ruleset_tests_home_test control string lost core_types import and character_factory_test became ruleset-only after shim removal; fixed by 29933858f9008444e81f6a330343d82ac0fc23f6
+Run 47008003156 cause: 13 compliance/inventory tests and srd_denylist_exceptions.tsv held pre-move paths, check_test_names flagged 2 removed test names, and notes Fix 7.3-7.4 bracket titles did not match prompt; fixed by ab0058fc19735711ad8fa241f7ad6a4f6da819ed
 Run 46984152515 cause: cancelled by push of 0666f1719cd7477d6cf959b0313872c6ad769ad7; fixed by 0666f1719cd7477d6cf959b0313872c6ad769ad7
 Run 46984174515 cause: notes/cleanup_slice_20_progress.md did not yet disclose red 46982711347 cause line and cancelled 46984152515; fixed by a256ff94b39ef9fd1048250524d103b7d68908f2
 Added N4 override and dependency_exceptions.tsv row for tar 8.0.4 (beyond the four existing N4 rows) to eliminate the newly published high-severity tar N2 vulnerability (GHSA-25mm-r35j-6hgm) rather than leaving a vulnerable tar 7.x installed.
