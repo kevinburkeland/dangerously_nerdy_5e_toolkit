@@ -3,8 +3,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/arena/arena_combatant.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/arena/arena_simulation_models.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/dm_screen_data.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/rules/arena/arena_combat_context.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/rules/arena/arena_spellcasting_ai.dart';
+import 'package:dangerously_nerdy_5e_toolkit/application/rules/arena/arena_combat_context.dart';
+import 'package:dangerously_nerdy_5e_toolkit/application/rules/arena/arena_spellcasting_ai.dart';
 
 Monster _makeHealerMonster() {
   const sb = MonsterStatBlock(

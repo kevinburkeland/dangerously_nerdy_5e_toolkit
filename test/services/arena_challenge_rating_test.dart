@@ -4,7 +4,7 @@ import 'package:dangerously_nerdy_5e_toolkit/domain/models/arena/arena_combatant
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/dm_screen_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/monster_codex_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/arena_simulator_screen.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/rules/arena_combat_engine.dart';
+import 'package:dangerously_nerdy_5e_toolkit/application/rules/arena_combat_engine.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 

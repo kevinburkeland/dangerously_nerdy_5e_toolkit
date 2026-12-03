@@ -12,7 +12,7 @@ import 'package:dangerously_nerdy_5e_toolkit/domain/models/spellbook_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/characters/srd_feats_library.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/domain/homebrew_extended_entities.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/modules/dnd5e/dnd5e_ruleset_catalog.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/rules/character_validation_engine.dart';
+import 'package:dangerously_nerdy_5e_toolkit/application/rules/character_validation_engine.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/domain/character_draft.dart';
 
 class _MockP2pTransport implements IP2pTransportPort {

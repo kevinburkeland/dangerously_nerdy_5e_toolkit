@@ -11,7 +11,7 @@ import '../../domain/models/characters/srd_species_library.dart';
 import '../../domain/models/characters/subclass_spells_library.dart';
 import 'package:vtt_engine_core/models/party_purse.dart';
 import '../../domain/models/spellbook_data.dart';
-import '../../services/rules/character_validation_engine.dart';
+import '../../application/rules/character_validation_engine.dart';
 
 /// State manager for 5e Character Builder attribute generation, consumable resource pools,
 /// progression validation, skill overlap refunds, and character draft state.

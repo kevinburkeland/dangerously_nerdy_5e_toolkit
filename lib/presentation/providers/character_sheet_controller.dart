@@ -20,9 +20,9 @@ import '../../infrastructure/repositories/local_character_repository.dart';
 import '../../services/persistence/campaign_profile_service.dart';
 import '../../services/persistence/debounced_storage_service.dart';
 import '../../services/repository/reference_resolver.dart';
-import '../../services/rules/character_homebrew_validator.dart';
-import '../../services/rules/character_reparse_engine.dart';
-import '../../services/rules/inventory_transaction_service.dart';
+import '../../application/rules/character_homebrew_validator.dart';
+import '../../application/rules/character_reparse_engine.dart';
+import '../../application/rules/inventory_transaction_service.dart';
 import '../../services/logging_service.dart';
 /// State controller for managing an active Character sheet, handling live stat recalculation,
 /// resource management, equipment/attunement toggles, condition management, and debounced persistence.

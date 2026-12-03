@@ -7,7 +7,7 @@ import 'package:dangerously_nerdy_5e_toolkit/services/acl/compendium_class_parse
 import 'package:dangerously_nerdy_5e_toolkit/services/ingestion/compendium_json_ingestion_pipeline.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/importers/community_compendium_adapters.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/importers/community_compendium_importer_service.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/rules/character_homebrew_validator.dart';
+import 'package:dangerously_nerdy_5e_toolkit/application/rules/character_homebrew_validator.dart';
 
 
 void main() {

@@ -1,7 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/dpr/dpr_models.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/rules/dpr_calculator_engine.dart';
+import 'package:dangerously_nerdy_5e_toolkit/application/rules/dpr_calculator_engine.dart';
 
 void main() {
   final attackRows = <Map<String, dynamic>>[];

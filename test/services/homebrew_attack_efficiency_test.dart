@@ -5,7 +5,7 @@ import 'package:dangerously_nerdy_5e_toolkit/domain/models/dm_screen_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/dpr/dpr_models.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/monster_codex_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/services/ingestion/compendium_json_ingestion_pipeline.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/rules/arena_combat_engine.dart';
+import 'package:dangerously_nerdy_5e_toolkit/application/rules/arena_combat_engine.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

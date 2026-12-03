@@ -4,7 +4,7 @@ import 'package:dangerously_nerdy_5e_toolkit/domain/models/dm_screen_data.dart'
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/domain/character_draft.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/domain/homebrew_extended_entities.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/rules/character_validation_engine.dart';
+import 'package:dangerously_nerdy_5e_toolkit/application/rules/character_validation_engine.dart';
 
 void main() {
   group('Subrace Flexible ASI Selection & Pool Constraints', () {

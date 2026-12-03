@@ -9,8 +9,8 @@ import 'package:dangerously_nerdy_5e_toolkit/domain/models/arena/arena_preset_ma
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/arena/arena_simulation_models.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/dm_screen_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/monster_codex_data.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/rules/aoe_resolver.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/rules/arena_combat_engine.dart';
+import 'package:dangerously_nerdy_5e_toolkit/application/rules/aoe_resolver.dart';
+import 'package:dangerously_nerdy_5e_toolkit/application/rules/arena_combat_engine.dart';
 
 void main() {
   group('ArenaCombatEngine Tests', () {

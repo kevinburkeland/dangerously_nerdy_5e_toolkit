@@ -22,7 +22,7 @@ import 'package:dangerously_nerdy_5e_toolkit/services/persistence/campaign_profi
 import 'package:dangerously_nerdy_5e_toolkit/application/services/room_sync_orchestrator.dart';
 import 'package:dangerously_nerdy_5e_toolkit/application/services/room_state_reconciliation_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/application/services/clock_sync_service.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/rules/inventory_transaction_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/application/rules/inventory_transaction_service.dart';
 import 'package:vtt_engine_core/models/loot_models.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/repositories/local_campaign_repository.dart';
 import 'package:vtt_engine_core/ports/i_p2p_transport_port.dart';

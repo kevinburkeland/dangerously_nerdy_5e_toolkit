@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/dm_screen_data.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/rules/inventory_transaction_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/application/rules/inventory_transaction_service.dart';
 
 void main() {
   group('Armor Class Engine & Inventory Propagation Tests', () {

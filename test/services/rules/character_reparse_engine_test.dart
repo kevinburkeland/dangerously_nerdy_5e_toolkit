@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vtt_engine_core/models/party_purse.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/rules/character_reparse_engine.dart';
+import 'package:dangerously_nerdy_5e_toolkit/application/rules/character_reparse_engine.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/characters/srd_feats_library.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/characters/srd_backgrounds_library.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/dm_screen_data.dart';

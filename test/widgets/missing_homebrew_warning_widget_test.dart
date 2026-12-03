@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
-import 'package:dangerously_nerdy_5e_toolkit/services/rules/character_homebrew_validator.dart';
+import 'package:dangerously_nerdy_5e_toolkit/application/rules/character_homebrew_validator.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/character_sheet/missing_homebrew_warning_widget.dart';
 
 void main() {

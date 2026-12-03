@@ -5,7 +5,7 @@ import '../../domain/models/characters/srd_equipment_library.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../../services/logging_service.dart';
 import '../../services/persistence/app_database_service.dart';
-import '../../services/rules/character_reparse_engine.dart';
+import '../../application/rules/character_reparse_engine.dart';
 import '../dtos/character_dto.dart';
 
 /// Concrete infrastructure adapter implementing [ICharacterRepository]
