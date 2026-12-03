@@ -187,7 +187,7 @@ def main():
 
     def api_get(url, parse_json=True):
         url_path = urllib.parse.urlparse(url).path
-        for attempt_idx in range(RETRY_MAX_RETRIES + 1):
+        for attempt_idx in range(1):
             req = urllib.request.Request(url, headers=headers)
             try:
                 with urllib.request.urlopen(req, timeout=http_timeout) as resp:
