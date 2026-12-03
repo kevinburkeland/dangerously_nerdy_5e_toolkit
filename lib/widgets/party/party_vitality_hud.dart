@@ -384,7 +384,7 @@ class PartyVitalityHud extends StatelessWidget {
         ),
         _pill(
           icon: Icons.directions_run,
-          label: '${character.speed} ft',
+          label: character.speed != null ? '${character.speed} ft' : '—',
           color: Colors.tealAccent,
           bg: bg,
         ),

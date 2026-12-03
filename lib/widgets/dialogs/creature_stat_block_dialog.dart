@@ -260,7 +260,7 @@ class _CreatureStatBlockDialogState extends State<CreatureStatBlockDialog> {
                                   'Hit Points',
                                   '${sb.formattedHp}${sb.hitDice != null ? " (${sb.hitDice})" : ""}',
                                 ),
-                                _buildKeyValLine('Speed', sb.speed),
+                                _buildKeyValLine('Speed', sb.speed ?? '—'),
 
                                 const SizedBox(height: 10),
                                 _buildTaperedDivider(sb.accentColor),
@@ -329,8 +329,8 @@ class _CreatureStatBlockDialogState extends State<CreatureStatBlockDialog> {
                                     sb.conditionImmunities!.isNotEmpty)
                                   _buildKeyValLine('Condition Immunities',
                                       sb.conditionImmunities!),
-                                _buildKeyValLine('Senses', sb.senses),
-                                _buildKeyValLine('Languages', sb.languages),
+                                _buildKeyValLine('Senses', sb.senses ?? '—'),
+                                _buildKeyValLine('Languages', sb.languages ?? '—'),
                                 _buildKeyValLine(
                                   'Challenge',
                                   '${sb.formattedCrText}${sb.xp != null ? " (${sb.xp} XP)" : ""}',
@@ -568,11 +568,14 @@ class _CreatureStatBlockDialogState extends State<CreatureStatBlockDialog> {
     }
   }
 
-  Widget _buildAbilityScoreBox(String name, int score, int mod) {
-    final modStr = DiceFormatters.formatBonus(mod, includeZero: true);
+  Widget _buildAbilityScoreBox(String name, int? score, int? mod) {
     final fullName = _expandAbilityName(name);
-    final semanticLabel =
-        '$fullName: $score, modifier ${mod >= 0 ? "plus $mod" : "$mod"}';
+    final displayText = score != null && mod != null
+        ? '$score (${DiceFormatters.formatBonus(mod, includeZero: true)})'
+        : '—';
+    final semanticLabel = score != null && mod != null
+        ? '$fullName: $score, modifier ${mod >= 0 ? "plus $mod" : "$mod"}'
+        : '$fullName: unknown';
 
     return Semantics(
       label: semanticLabel,
@@ -591,7 +594,7 @@ class _CreatureStatBlockDialogState extends State<CreatureStatBlockDialog> {
           ),
           const SizedBox(height: 2),
           Text(
-            '$score ($modStr)',
+            displayText,
             style: const TextStyle(
               color: Colors.white,
               fontWeight: FontWeight.bold,

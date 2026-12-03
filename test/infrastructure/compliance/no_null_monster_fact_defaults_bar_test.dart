@@ -107,8 +107,8 @@ String _stripCommentsPreservingLines(String source) {
 /// `.maxHp`) followed by `?? <numeric or string literal>`.
 final _kNullMonsterFactDefaultPattern = RegExp(
   r'\b(?:'
-  r'(?:[A-Za-z_]\w*\??\.(?:sizeDisplay|typeDisplay|crDisplay|hitDice|armorClass|hitPoints|hitDieFormula|challengeRating|monsterType|challengeRatingValue|crValue|alignment))'
-  r'|(?:(?:monster|sb|statBlock|statBlock2014|statBlock2024|sourceStatBlock|init|entry)\??\.(?:size|type|ac|hp|maxHp))'
+  r'(?:[A-Za-z_]\w*\??\.(?:sizeDisplay|typeDisplay|crDisplay|hitDice|armorClass|hitPoints|hitDieFormula|challengeRating|monsterType|challengeRatingValue|crValue|alignment|strScore|dexScore|conScore|intScore|wisScore|chaScore|strMod|dexMod|conMod|intMod|wisMod|chaMod|senses|languages|baseSpeedFeet|speedFeet))'
+  r'|(?:(?:monster|sb|statBlock|statBlock2014|statBlock2024|sourceStatBlock|init|entry)\??\.(?:size|type|ac|hp|maxHp|speed))'
   r')\s*\?\?\s*(-?\d+(?:\.\d+)?|'
   r"'(?:[^'\\]|\\.)*'"
   r'|"(?:[^"\\]|\\.)*")',
@@ -160,6 +160,13 @@ void main() {
             "final label = sb.sizeDisplay ?? '—';\n",
       });
       expect(nonDisplayDash, hasLength(1));
+
+      // Step 6: scores, speed, senses, languages, baseSpeedFeet are also barred.
+      final step6Bad = scanNullMonsterFactDefaultViolations({
+        'lib/sample_step6.dart':
+            "final s = sb.strScore ?? 10;\nfinal sp = sb.speed ?? '30 ft.';\nfinal se = sb.senses ?? 'passive Perception 10';\nfinal lg = sb.languages ?? 'Common';\nfinal cs = ch.baseSpeedFeet ?? 30;\n",
+      });
+      expect(step6Bad, hasLength(5));
     });
 
     test('real bar: lib/ contains zero null-to-literal monster fact defaults', () {

@@ -268,7 +268,8 @@ class ArenaCombatContext {
     final cr = attacker.monster.challengeRatingValue;
     final pb = cr == null ? 2 : proficiencyBonusForChallengeRating(cr);
     final sb = attacker.getStatBlock(edition);
-    final mod = max(sb.conMod, max(sb.strMod, sb.chaMod));
+    final mods = [sb.conMod, sb.strMod, sb.chaMod].whereType<int>();
+    final mod = mods.isEmpty ? 0 : mods.reduce(max);
     return computeSaveDc(proficiencyBonus: pb, abilityModifier: mod);
   }
 

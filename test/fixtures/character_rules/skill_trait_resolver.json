@@ -1921,7 +1921,7 @@
       }
     },
     "traits_unknown": {
-      "baseSpeedFeet": 30,
+      "baseSpeedFeet": null,
       "darkvisionFeet": 0,
       "hpPerLevelBonus": 0,
       "powerfulBuild": false

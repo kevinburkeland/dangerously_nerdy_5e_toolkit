@@ -114,7 +114,7 @@ class _MinionToolScreenState extends State<MinionToolScreen>
     String minionName = widget.preset.name;
     if (_session.activeObjects.isNotEmpty) {
       final first = _session.activeObjects.first;
-      dexMod = first.size.dexScore.dndModifier;
+      dexMod = first.size.dexScore?.dndModifier ?? 0;
       minionName = first.name;
     }
     final natRoll = secureRandom.nextInt(20) + 1;

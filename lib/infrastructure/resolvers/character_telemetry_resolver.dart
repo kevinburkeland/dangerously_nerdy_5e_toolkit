@@ -51,7 +51,7 @@ class ResolvedCharacterDisplay {
   final int maxHp;
   final int tempHp;
   final int armorClass;
-  final int speed;
+  final int? speed;
   final int totalLevel;
   final int passivePerception;
   final int exhaustionLevel;
@@ -79,7 +79,7 @@ class ResolvedCharacterDisplay {
     required this.maxHp,
     required this.tempHp,
     required this.armorClass,
-    required this.speed,
+    this.speed,
     required this.totalLevel,
     required this.passivePerception,
     required this.exhaustionLevel,

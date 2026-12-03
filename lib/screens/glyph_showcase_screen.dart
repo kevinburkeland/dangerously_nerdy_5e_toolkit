@@ -3089,7 +3089,7 @@ class _GlyphShowcaseScreenState extends State<GlyphShowcaseScreen>
             _buildDetailRow('Challenge Rating', 'CR ${creature.cr}'),
             _buildDetailRow('Armor Class', '${creature.ac}'),
             _buildDetailRow('Hit Points', '${creature.hp} HP'),
-            _buildDetailRow('Speed', creature.speed),
+            _buildDetailRow('Speed', creature.speed ?? '—'),
             _buildDetailRow('Attack', creature.primaryAttack),
           ],
         ),

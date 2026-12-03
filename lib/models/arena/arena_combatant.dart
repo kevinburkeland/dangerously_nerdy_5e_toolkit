@@ -278,7 +278,8 @@ class ArenaCombatant {
     int? acOverride,
   }) {
     final sb = monster.getStatBlock(edition);
-    final initBonus = sb.dexMod;
+    final rawDexMod = sb.dexMod;
+    final initBonus = rawDexMod ?? 0;
     final rawMaxHp = hpOverride ?? sb.maxHp;
     final rawAc = acOverride ?? sb.ac;
     final effectiveHp = (rawMaxHp != null && rawMaxHp > 0) ? rawMaxHp : 0;
@@ -705,6 +706,7 @@ class ArenaCombatant {
       AbilityType.wisdom => sb.wisScore,
       AbilityType.charisma => sb.chaScore,
     };
+    if (base == null) return 0;
     final drain = drainedAbilityScores[ability.shortName.toLowerCase()] ?? 0;
     return base - drain;
   }
@@ -719,6 +721,7 @@ class ArenaCombatant {
   int getMeleeAttackBonus([DmRulesEdition edition = DmRulesEdition.v2024]) {
     final sb = getStatBlock(edition);
     final baseMod = sb.strMod;
+    if (baseMod == null) return sb.attackBonus;
     final currentMod = getAbilityModifier(AbilityType.strength, edition);
     final modDelta = currentMod - baseMod;
     return sb.attackBonus + modDelta;
@@ -895,14 +898,14 @@ class ArenaCombatant {
       AbilityType.charisma => sb.chaMod,
     };
     final currentMod = getAbilityModifier(ability, edition);
-    final modDelta = currentMod - baseMod;
+    final modDelta = baseMod == null ? 0 : currentMod - baseMod;
 
     final cached = savingThrowBonuses[key];
     if (cached != null) return cached + modDelta;
     final profileBonus =
         monster.getCombatProfile(edition).savingThrowBonuses[key];
     if (profileBonus != null) return profileBonus + modDelta;
-    return baseMod + modDelta;
+    return (baseMod ?? 0) + modDelta;
   }
 
   /// Calculates saving throw modifier for a given ability (e.g. 'dex', 'str', 'con', 'wis', 'int', 'cha').

@@ -170,7 +170,8 @@ class StatBlockAclParser {
       final val = int.tryParse(dcMatch.group(1) ?? '');
       if (val != null) dc = val;
     } else {
-      final castingMod = math.max(sb.intMod, math.max(sb.wisMod, sb.chaMod));
+      final mods = [sb.intMod, sb.wisMod, sb.chaMod].whereType<int>();
+      final castingMod = mods.isEmpty ? 0 : mods.reduce(math.max);
       dc = computeSaveDc(proficiencyBonus: effectivePb, abilityModifier: castingMod);
     }
 
@@ -182,7 +183,8 @@ class StatBlockAclParser {
       final val = int.tryParse(clean);
       if (val != null) attackBonus = val;
     } else {
-      final castingMod = math.max(sb.intMod, math.max(sb.wisMod, sb.chaMod));
+      final mods = [sb.intMod, sb.wisMod, sb.chaMod].whereType<int>();
+      final castingMod = mods.isEmpty ? 0 : mods.reduce(math.max);
       attackBonus = effectivePb + castingMod;
     }
 
@@ -197,7 +199,8 @@ class StatBlockAclParser {
     }
 
     // 6. Mobility & Aerial
-    final speedLower = sb.speed.toLowerCase();
+    final rawSpeed = sb.speed;
+    final speedLower = rawSpeed == null ? '' : rawSpeed.toLowerCase();
     final traitsText = sb.traits
         .map((t) => '${t.name} ${t.description}')
         .join(' ')
@@ -249,14 +252,19 @@ class StatBlockAclParser {
     // 8. Saving Throw Bonuses
     final savingThrows = <AbilityType, int>{};
     for (final ab in AbilityType.values) {
-      savingThrows[ab] = _computeSavingThrowBonus(sb, ab);
+      final bonus = _computeSavingThrowBonus(sb, ab);
+      if (bonus != null) {
+        savingThrows[ab] = bonus;
+      }
     }
 
     // 9. Executable Attacks & Action Riders
     final attacks = <String, PrecomputedAttack>{};
+    final physMods = [sb.strMod, sb.dexMod].whereType<int>();
+    final physMod = physMods.isEmpty ? 0 : physMods.reduce(math.max);
     final fallbackDc = computeSaveDc(
       proficiencyBonus: effectivePb,
-      abilityModifier: math.max(sb.strMod, sb.dexMod),
+      abilityModifier: physMod,
     );
     final allActions = [
       ...sb.actions,
@@ -276,7 +284,7 @@ class StatBlockAclParser {
         if (parsed != null) atkBonus = parsed;
       } else if (a.attackBonus == null &&
           (desc.contains('Attack:') || desc.contains('Hit:'))) {
-        atkBonus = effectivePb + math.max(sb.strMod, sb.dexMod);
+        atkBonus = effectivePb + physMod;
       }
 
       final groups = <DamageDieGroup>[];
@@ -379,7 +387,7 @@ class StatBlockAclParser {
         .replaceAll('*', ' ');
   }
 
-  static int _computeSavingThrowBonus(MonsterStatBlock sb, AbilityType ab) {
+  static int? _computeSavingThrowBonus(MonsterStatBlock sb, AbilityType ab) {
     final rawSaves = sb.savingThrows;
     if (rawSaves != null && rawSaves.isNotEmpty) {
       final pattern = _staticAbilitySavePatterns[ab];

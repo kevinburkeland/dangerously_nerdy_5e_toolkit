@@ -64,15 +64,15 @@ extension MonsterCodexItemExt on Monster {
   }
   int? get ac => sourceStatBlock.ac;
   int? get hp => sourceStatBlock.maxHp;
-  String get speed => sourceStatBlock.speed;
-  int get strScore => sourceStatBlock.strScore;
-  int get dexScore => sourceStatBlock.dexScore;
-  int get conScore => sourceStatBlock.conScore;
-  int get intScore => sourceStatBlock.intScore;
-  int get wisScore => sourceStatBlock.wisScore;
-  int get chaScore => sourceStatBlock.chaScore;
-  String get senses => sourceStatBlock.senses;
-  String get languages => sourceStatBlock.languages;
+  String? get speed => sourceStatBlock.speed;
+  int? get strScore => sourceStatBlock.strScore;
+  int? get dexScore => sourceStatBlock.dexScore;
+  int? get conScore => sourceStatBlock.conScore;
+  int? get intScore => sourceStatBlock.intScore;
+  int? get wisScore => sourceStatBlock.wisScore;
+  int? get chaScore => sourceStatBlock.chaScore;
+  String? get senses => sourceStatBlock.senses;
+  String? get languages => sourceStatBlock.languages;
   String? get savingThrows => sourceStatBlock.savingThrows;
   String? get skills => sourceStatBlock.skills;
   String? get damageVulnerabilities => sourceStatBlock.damageVulnerabilities;

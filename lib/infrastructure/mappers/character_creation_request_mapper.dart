@@ -51,7 +51,7 @@ CharacterCreationRequest toCharacterCreationRequest(CharacterDraft draft) {
     spellsKnown: List.unmodifiable(draft.spellsKnown),
     spellsPrepared: List.unmodifiable(draft.spellsPrepared),
     originFeats: List.unmodifiable(draft.originFeats),
-    baseSpeedFeet: draft.baseSpeedFeet,
+    baseSpeedFeet: null,
     startingSubclassRef: draft.startingSubclassRef,
     selectedFeatureOptions: Map.unmodifiable(draft.selectedFeatureOptions),
   );

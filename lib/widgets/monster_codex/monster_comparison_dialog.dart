@@ -361,9 +361,10 @@ class _MonsterComparisonDialogState extends State<MonsterComparisonDialog> {
         const SizedBox(height: 12),
 
         // Senses / Languages / Immunities
-        if (sb.senses.isNotEmpty) _buildInfoRow('Senses', sb.senses, theme),
-        if (sb.languages.isNotEmpty)
-          _buildInfoRow('Languages', sb.languages, theme),
+        if (sb.senses != null && sb.senses!.isNotEmpty)
+          _buildInfoRow('Senses', sb.senses!, theme),
+        if (sb.languages != null && sb.languages!.isNotEmpty)
+          _buildInfoRow('Languages', sb.languages!, theme),
         if (sb.damageResistances != null)
           _buildInfoRow('Resistances', sb.damageResistances!, theme),
         if (sb.damageImmunities != null)
@@ -485,13 +486,15 @@ class _MonsterComparisonDialogState extends State<MonsterComparisonDialog> {
     );
   }
 
-  Widget _buildAbilityScore(String name, int score) {
+  Widget _buildAbilityScore(String name, int? score) {
     return Column(
       children: [
         Text(name,
             style: const TextStyle(fontSize: 10, fontWeight: FontWeight.bold)),
-        Text(Dnd5eScoreMath.formatScoreWithModifier(score),
-            style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600)),
+        Text(
+          score != null ? Dnd5eScoreMath.formatScoreWithModifier(score) : '—',
+          style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600),
+        ),
       ],
     );
   }

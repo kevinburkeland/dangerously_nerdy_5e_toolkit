@@ -1145,7 +1145,7 @@ class DprCombatantProfile {
       name: statBlock.name,
       description: 'CR ${rawCr ?? '—'} ${statBlock.sizeDisplay ?? '—'} ${statBlock.typeDisplay ?? '—'}',
       level: math.max(1, (rawCr == null || rawCr.contains('/')) ? 1 : int.tryParse(rawCr) ?? 1),
-      abilityScore: math.max(statBlock.strScore, statBlock.dexScore),
+      abilityScore: [statBlock.strScore, statBlock.dexScore].whereType<int>().fold<int?>(null, (a, b) => a == null || b > a ? b : a) ?? 10,
       proficiencyBonus: 2,
       defaultAdvantage: adv,
       attacks: actions,
@@ -1194,7 +1194,7 @@ class DprCombatantProfile {
       description:
           'CR ${sb.crDisplay ?? '—'} ${sb.sizeDisplay ?? '—'} ${sb.typeDisplay ?? '—'}',
       level: crLevel,
-      abilityScore: math.max(sb.strScore, sb.dexScore),
+      abilityScore: [sb.strScore, sb.dexScore].whereType<int>().fold<int?>(null, (a, b) => a == null || b > a ? b : a) ?? 10,
       proficiencyBonus: ((crLevel - 1) ~/ 4) + 2,
       defaultAdvantage: adv,
       attacks: finalAttacks,

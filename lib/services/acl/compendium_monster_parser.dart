@@ -188,19 +188,13 @@ class CompendiumMonsterParser {
     });
 
     // Explicitly preserve speed & ability scores in standard & suffixed forms
-    customProperties['speed'] = speedStr;
-    customProperties['str'] = raw['str'] ?? 10;
-    customProperties['dex'] = raw['dex'] ?? 10;
-    customProperties['con'] = raw['con'] ?? 10;
-    customProperties['int'] = raw['int'] ?? 10;
-    customProperties['wis'] = raw['wis'] ?? 10;
-    customProperties['cha'] = raw['cha'] ?? 10;
-    customProperties['strScore'] = customProperties['str'];
-    customProperties['dexScore'] = customProperties['dex'];
-    customProperties['conScore'] = customProperties['con'];
-    customProperties['intScore'] = customProperties['int'];
-    customProperties['wisScore'] = customProperties['wis'];
-    customProperties['chaScore'] = customProperties['cha'];
+    if (speedStr != null) customProperties['speed'] = speedStr;
+    for (final key in ['str', 'dex', 'con', 'int', 'wis', 'cha']) {
+      if (raw[key] != null) {
+        customProperties[key] = raw[key];
+        customProperties['${key}Score'] = raw[key];
+      }
+    }
 
     // Preserved friendly formatted strings for defenses, senses, skills, languages
     if (raw['save'] is Map) {
@@ -517,7 +511,7 @@ class CompendiumMonsterParser {
     return null;
   }
 
-  String _parseSpeed(dynamic speedData) {
+  String? _parseSpeed(dynamic speedData) {
     if (speedData is num) {
       return 'walk ${speedData}ft.';
     }
@@ -558,25 +552,26 @@ class CompendiumMonsterParser {
       }
       return str.isNotEmpty ? str : '30 ft.';
     }
-    return '30 ft.';
+    return null;
   }
 
   String _formatAbilityScores(Map<String, dynamic> raw) {
-    final str = raw['str'] ?? 10;
-    final dex = raw['dex'] ?? 10;
-    final con = raw['con'] ?? 10;
-    final intScore = raw['int'] ?? 10;
-    final wis = raw['wis'] ?? 10;
-    final cha = raw['cha'] ?? 10;
+    final str = raw['str'] as num?;
+    final dex = raw['dex'] as num?;
+    final con = raw['con'] as num?;
+    final intScore = raw['int'] as num?;
+    final wis = raw['wis'] as num?;
+    final cha = raw['cha'] as num?;
 
-    String mod(num score) {
+    String fmt(num? score) {
+      if (score == null) return '—';
       final m = ((score - 10) / 2).floor();
-      return m >= 0 ? '+$m' : '$m';
+      return '$score (${m >= 0 ? '+$m' : '$m'})';
     }
 
     return '| STR | DEX | CON | INT | WIS | CHA |\n'
         '|:---:|:---:|:---:|:---:|:---:|:---:|\n'
-        '| $str (${mod(str as num)}) | $dex (${mod(dex as num)}) | $con (${mod(con as num)}) | $intScore (${mod(intScore as num)}) | $wis (${mod(wis as num)}) | $cha (${mod(cha as num)}) |';
+        '| ${fmt(str)} | ${fmt(dex)} | ${fmt(con)} | ${fmt(intScore)} | ${fmt(wis)} | ${fmt(cha)} |';
   }
 
   void _appendDefensesAndSenses(Map<String, dynamic> raw, StringBuffer buffer) {

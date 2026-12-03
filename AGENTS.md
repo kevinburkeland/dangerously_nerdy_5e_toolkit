@@ -43,7 +43,7 @@ dangerously_nerdy_5e_toolkit/
 │   │   ├── dtos/                       # Wire/disk serialization: CharacterDto, CampaignProfileDto, AnimatedObjectDto, HomebrewEntityDto
 │   │   │   └── crdt/                   # HybridLogicalClockDto, CrdtLwwRegisterDto, CrdtOrSetDto
 │   │   ├── mappers/                    # Anti-Corruption Layer: HomebrewIngestor, RoomSyncPayloadMapper
-│   │   ├── modules/dnd5e/              # Concrete D&D 5e engine plug-ins: Dnd5e2014Module, Dnd5e2024Module,
+│   │   ├── modules/dnd5e/              # Concrete D&D 5e engine plug-ins: Dnd5eRulesetModule,
 │   │   │                               # Dnd5eCombatResolver, Dnd5eCurrencySystem, Dnd5eAnimatedObjectAdapter
 │   │   ├── repositories/               # LocalCampaignRepository, LocalCharacterRepository
 │   │   ├── resolvers/                  # CharacterTelemetryResolver
@@ -88,7 +88,7 @@ The following components reside in `../vtt-engine-core` and are consumed via `pa
 
 ### External Ruleset Ownership (`vtt_ruleset_dnd5e`)
 The following components reside in `../vtt-ruleset-dnd5e` and are consumed via `package:vtt_ruleset_dnd5e`:
-- **Ruleset Module & Capabilities:** `Dnd5eRulesetModule`, `Dnd5e2014Module`, `Dnd5e2024Module`
+- **Ruleset Module & Capabilities:** `Dnd5eRulesetModule`
 - **Combat Resolution:** `Dnd5eCombatResolver`, attack declaration & hit/damage resolution
 - **Currency & Attributes:** `Dnd5eCurrencySystem`, `Dnd5eAttributeSystem`, `Dnd5eScoreMath`
 - **Character Progression & Evaluation:** `CharacterProgressionEngine`, `CharacterEvaluationEngine`, `CharacterStatCalculator`

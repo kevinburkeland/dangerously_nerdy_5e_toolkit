@@ -52,7 +52,7 @@
 
 ### 1.4. Infrastructure Layer (`lib/infrastructure/`)
 - Implements engine and toolkit ports.
-- **Pluggable D&D 5e Ruleset Module (`lib/infrastructure/modules/dnd5e/`):** Implements `vtt_engine_core`'s `IRulesetModule` and `ICombatResolver` (`Dnd5e2014Module`, `Dnd5e2024Module`, `Dnd5eCombatResolver`, `Dnd5eCurrencySystem`).
+- **Pluggable D&D 5e Ruleset Module (`lib/infrastructure/modules/dnd5e/`):** Implements `vtt_engine_core`'s `IRulesetModule` and `ICombatResolver` (`Dnd5eRulesetModule`, `Dnd5eRulesetModule`, `Dnd5eCombatResolver`, `Dnd5eCurrencySystem`).
 - **Repositories (`lib/infrastructure/repositories/`):** Persistence implementations (`LocalCampaignRepository`, `LocalCharacterRepository`) satisfying `ICampaignRepository` and `ICharacterRepository`.
 - **Adapters (`lib/infrastructure/adapters/`):** Transport (`LocalWifiAdapter`, `WebRtcMeshAdapter`, `FirebaseFallbackAdapter`), signaling (`FirebaseSignalingAdapter`), storage serializers (`CampaignSnapshotSerializerAdapter`), and remote ingestors (`GithubIngestorAdapter`).
 - **DTOs (`lib/infrastructure/dtos/`):** Translate wire/disk JSON to domain models and vice versa. Files in `lib/infrastructure/dtos/` must not import Flutter; use `package:meta/meta.dart` for `@immutable` (enforced by `test/infrastructure/dtos/dto_purity_test.dart`).

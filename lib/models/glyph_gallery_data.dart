@@ -74,7 +74,7 @@ class GlyphCreatureEntry implements GlyphRenderable {
   final ActionBadge? actionBadge;
   final int? ac;
   final int? hp;
-  final String speed;
+  final String? speed;
   final String primaryAttack;
 
   const GlyphCreatureEntry({

@@ -88,11 +88,12 @@ class MonsterCombatProfile {
     final maxReach = math.max(sb.explicitMeleeReachFt ?? 5, parsed.maxReachFt);
     final canFly = parsed.canFly || (sb.canFly ?? false);
     final hasHover = parsed.hasHover || (sb.hasHover ?? false);
-    final canSwim = parsed.canSwim || sb.speed.toLowerCase().contains('swim');
+    final canSwim =
+        parsed.canSwim || (sb.speed?.toLowerCase().contains('swim') ?? false);
     final canBurrow =
-        parsed.canBurrow || sb.speed.toLowerCase().contains('burrow');
+        parsed.canBurrow || (sb.speed?.toLowerCase().contains('burrow') ?? false);
     final canClimb =
-        parsed.canClimb || sb.speed.toLowerCase().contains('climb');
+        parsed.canClimb || (sb.speed?.toLowerCase().contains('climb') ?? false);
     final maxLegendaryActions = math.max(
         sb.legendaryActions.isNotEmpty ? 3 : 0, parsed.maxLegendaryActions);
     final maxLegendaryResistances = math.max(

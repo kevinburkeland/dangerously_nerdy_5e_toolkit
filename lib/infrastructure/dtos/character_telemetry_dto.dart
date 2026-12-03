@@ -69,7 +69,7 @@ class CharacterTelemetryDto {
   final int maxHp;
   final int tempHp;
   final int armorClass;
-  final int speed;
+  final int? speed;
   final int level;
   final int passivePerception;
   final int exhaustionLevel;
@@ -93,7 +93,7 @@ class CharacterTelemetryDto {
     int maxHp = 10,
     int tempHp = 0,
     int armorClass = 10,
-    int speed = 30,
+    int? speed,
     int level = 1,
     this.passivePerception = 10,
     int exhaustionLevel = 0,
@@ -116,7 +116,7 @@ class CharacterTelemetryDto {
         maxHp = maxHp.clamp(1, 999),
         tempHp = tempHp.clamp(0, 999),
         armorClass = armorClass.clamp(1, 50),
-        speed = speed.clamp(0, 300),
+        speed = speed?.clamp(0, 300),
         level = level.clamp(1, 20),
         exhaustionLevel = exhaustionLevel.clamp(0, 6),
         deathSaveSuccesses = deathSaveSuccesses.clamp(0, 3),
@@ -181,8 +181,10 @@ class CharacterTelemetryDto {
         _asInt(map['thp'] ?? map['tempHp'], fallback: 0).clamp(0, 999);
     final armorClass =
         _asInt(map['ac'] ?? map['armorClass'], fallback: 10).clamp(1, 50);
-    final speed =
-        _asInt(map['spd'] ?? map['speed'], fallback: 30).clamp(0, 300);
+    final rawSpeed = map['spd'] ?? map['speed'];
+    final int? speed = rawSpeed is num
+        ? rawSpeed.toInt().clamp(0, 300)
+        : (rawSpeed is String ? int.tryParse(rawSpeed)?.clamp(0, 300) : null);
     final level = _asInt(map['lvl'] ?? map['level'], fallback: 1).clamp(1, 20);
     final passivePerception =
         _asInt(map['pp'] ?? map['passivePerception'], fallback: 10)
@@ -361,7 +363,12 @@ class CharacterTelemetryDto {
             fallback: 0)
         .clamp(0, 3);
 
-    final speed = _asInt(map['baseSpeedFeet'], fallback: 30).clamp(0, 300);
+    final rawBaseSpeed = map['baseSpeedFeet'] ?? map['baseSpeed'];
+    final int? speed = rawBaseSpeed is num
+        ? rawBaseSpeed.toInt().clamp(0, 300)
+        : (rawBaseSpeed is String
+            ? int.tryParse(rawBaseSpeed)?.clamp(0, 300)
+            : null);
 
     final conditions = <String>[];
     if (map['conditions'] is List) {
@@ -434,7 +441,7 @@ class CharacterTelemetryDto {
       'mhp': maxHp.clamp(1, 999),
       'thp': tempHp.clamp(0, 999),
       'ac': armorClass.clamp(1, 50),
-      'spd': speed.clamp(0, 300),
+      if (speed != null) 'spd': speed!.clamp(0, 300),
       'lvl': level.clamp(1, 20),
       'pp': passivePerception.clamp(1, 35),
       'exh': exhaustionLevel.clamp(0, 6),

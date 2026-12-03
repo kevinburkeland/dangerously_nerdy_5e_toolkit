@@ -50,8 +50,8 @@ enum EntitySize {
   int get damageDiceCount => stats.damageDiceCount;
   int get damageDiceSides => stats.damageDiceSides;
   int get damageBonus => stats.damageBonus;
-  int get strScore => stats.strScore;
-  int get dexScore => stats.dexScore;
+  int? get strScore => stats.strScore;
+  int? get dexScore => stats.dexScore;
   String get defaultExample => stats.defaultExample;
   String get damageFormula => stats.damageFormula;
 }
@@ -76,8 +76,8 @@ class MinionStats {
   int get damageDiceCount => statBlock.damageDiceCount;
   int get damageDiceSides => statBlock.damageDiceSides;
   int get damageBonus => statBlock.damageBonus;
-  int get strScore => statBlock.strScore;
-  int get dexScore => statBlock.dexScore;
+  int? get strScore => statBlock.strScore;
+  int? get dexScore => statBlock.dexScore;
 
   String get damageFormula {
     final bonusStr = damageBonus == 0
