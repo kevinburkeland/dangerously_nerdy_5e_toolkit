@@ -1,3 +1,4 @@
+import '../../infrastructure/services/logging_service.dart';
 import 'dart:math' as math;
 import 'package:meta/meta.dart';
 import '../../domain/models/arena/arena_combatant.dart';
