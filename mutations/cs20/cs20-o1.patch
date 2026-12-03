@@ -1,0 +1,27 @@
+From 18567aee4b579c54bc4b4521fbead5527c671a64 Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Thu, 3 Dec 2026 12:43:26 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20O1?=
+ =?UTF-8?q?=20add=20missing=20repo=20path=20in=20docs/ARCHITECTURE.md?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ docs/ARCHITECTURE.md | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/docs/ARCHITECTURE.md b/docs/ARCHITECTURE.md
+index f6aa9295..f42d6bb7 100644
+--- a/docs/ARCHITECTURE.md
++++ b/docs/ARCHITECTURE.md
+@@ -249,3 +249,5 @@ The Firestore database structure declared in `firestore.rules` enforces capabili
+ ## Legacy Data
+ 
+ Pre-CRDT campaign records stored coins in scalar fields, which map to an initial PN-counter slot (`init`). When two replicas that both hold legacy balances merge, identical balances converge to that balance, while differing balances resolve to the per-denomination maximum rather than their sum. This prevents doubling coins across normal two-device baselines of the same campaign; subsequent credits and debits via CRDT operations mutate independent replica slots and add normally.
++
++Missing: `lib/no_such_file.dart`
+-- 
+2.53.0
+

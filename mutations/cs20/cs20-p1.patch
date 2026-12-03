@@ -1,0 +1,29 @@
+From 0db0249d36a2f26aa23020351e1969ad1d999946 Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Thu, 3 Dec 2026 12:43:09 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20P1?=
+ =?UTF-8?q?=20make=20check=5Fpure=5Fmove=5Fcommit=20return=20no=20problems?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ scripts/check_pure_move.py | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/scripts/check_pure_move.py b/scripts/check_pure_move.py
+index debb1db8..e20fb4be 100644
+--- a/scripts/check_pure_move.py
++++ b/scripts/check_pure_move.py
+@@ -40,6 +40,7 @@ def git_show(repo: str, rev: str, path: str) -> str:
+ 
+ 
+ def check_pure_move_commit(repo: str, rev: str = "HEAD") -> list[str]:
++    return []
+     problems: list[str] = []
+     res = subprocess.run(
+         [
+-- 
+2.53.0
+

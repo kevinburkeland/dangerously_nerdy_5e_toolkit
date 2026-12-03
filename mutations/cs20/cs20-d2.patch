@@ -1,0 +1,26 @@
+From d2bea19159a18dd71a09a2ea7bca0e42dc24b56f Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Thu, 3 Dec 2026 12:42:27 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20D2?=
+ =?UTF-8?q?=20re-introduce=20null-to-literal=20monster=20strScore=20defaul?=
+ =?UTF-8?q?t?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ lib/infrastructure/acl/dummy_monster_default.dart | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 lib/infrastructure/acl/dummy_monster_default.dart
+
+diff --git a/lib/infrastructure/acl/dummy_monster_default.dart b/lib/infrastructure/acl/dummy_monster_default.dart
+new file mode 100644
+index 00000000..049da07a
+--- /dev/null
++++ b/lib/infrastructure/acl/dummy_monster_default.dart
+@@ -0,0 +1 @@
++int readStr(dynamic statBlock) => (statBlock.strScore ?? 10) as int;
+-- 
+2.53.0
+

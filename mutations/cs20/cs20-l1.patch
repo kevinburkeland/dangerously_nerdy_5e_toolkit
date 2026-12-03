@@ -1,0 +1,27 @@
+From 67d28b25e886a1f5a84a781076a9b99067ea5ed8 Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Thu, 3 Dec 2026 12:43:16 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20L1?=
+ =?UTF-8?q?=20add=20unallowlisted=20application=20->=20infrastructure=20im?=
+ =?UTF-8?q?port?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ lib/application/rules/aoe_resolver.dart | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/lib/application/rules/aoe_resolver.dart b/lib/application/rules/aoe_resolver.dart
+index 6051486f..ad6fd991 100644
+--- a/lib/application/rules/aoe_resolver.dart
++++ b/lib/application/rules/aoe_resolver.dart
+@@ -1,3 +1,4 @@
++import '../../infrastructure/services/logging_service.dart';
+ import 'dart:math' as math;
+ import 'package:meta/meta.dart';
+ import '../../domain/models/arena/arena_combatant.dart';
+-- 
+2.53.0
+

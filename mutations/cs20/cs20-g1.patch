@@ -1,0 +1,26 @@
+From 74ec21eec2d9d11a6616d95a72da471b4a270e65 Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Thu, 3 Dec 2026 12:40:47 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20G1?=
+ =?UTF-8?q?=20re-add=20local=20CharacterFactory=20class=20in=20lib/applica?=
+ =?UTF-8?q?tion/rules?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ lib/application/rules/dummy_character_factory.dart | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 lib/application/rules/dummy_character_factory.dart
+
+diff --git a/lib/application/rules/dummy_character_factory.dart b/lib/application/rules/dummy_character_factory.dart
+new file mode 100644
+index 00000000..8700be5a
+--- /dev/null
++++ b/lib/application/rules/dummy_character_factory.dart
+@@ -0,0 +1 @@
++class CharacterFactory {}
+-- 
+2.53.0
+
