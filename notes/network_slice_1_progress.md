@@ -75,6 +75,7 @@ None
 e2e0ad024217cb0655f977b5fb81b4fe4228c0ce cancelled run 47239542395
 e2e0ad024217cb0655f977b5fb81b4fe4228c0ce red run 47240129193
 a7210f97d48541c871cc54c19057167ac4a4755a red run 47243703649
+dbb842e9e4b9d1bb7fcead0a423887fd5f32708a red run 47420111618
 
 ## Resets
 None
@@ -90,3 +91,4 @@ Run 47236079340 cause: Step 6 Trigger C orchestrator guard test mutated mockWebR
 Run 47239542395 cause: workflow_dispatch on e2e0ad024217cb0655f977b5fb81b4fe4228c0ce was cancelled by the delayed GitHub push webhook on the same commit; fixed by a4819f77189c867b2404be4585565e5e9c9b275d
 Run 47240129193 cause: Notes SHA Verification failed on e2e0ad024217cb0655f977b5fb81b4fe4228c0ce because the earlier guard failures were not yet disclosed in progress notes; fixed by a4819f77189c867b2404be4585565e5e9c9b275d
 Run 47243703649 cause: DT4 in docs_truth_test.dart failed because .agents/rules/codebase_map.md was not regenerated after adding MeshTransportPort and TransportTimings; fixed by 6e1cbf2e03fd6e34c6bbc5e78c9184ddff66ef2d
+Run 47420111618 cause: DR1 in dynamic_ratchet_test.dart required lowering kDynamicCeiling from 1007 to 1006 after removing List<dynamic> in WebRtcMeshAdapter.broadcastPayload; fixed by 2dc4ddbb4033c1cbf887a2eddd007b0b48f829da
