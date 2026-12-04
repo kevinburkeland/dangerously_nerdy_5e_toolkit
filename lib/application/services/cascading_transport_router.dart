@@ -437,7 +437,7 @@ class CascadingTransportRouter implements IP2pTransportPort {
     }
 
     // Relay writing is on iff WebRTC couldn't start OR at least one known peer is unreachable
-    final shouldWriteRelay = !_webRtcStarted || unreachablePeers.isNotEmpty;
+    final shouldWriteRelay = !_webRtcStarted || unreachablePeers.isNotEmpty || _knownPeerLastHeard.isEmpty;
     _setRelayWriting(shouldWriteRelay);
 
     // State reflects relay writing vs WebRTC
