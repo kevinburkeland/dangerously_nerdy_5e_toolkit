@@ -9,7 +9,10 @@ class LoopbackSignalingHub {
   void register(LoopbackSignaling signaling) {
     final room = signaling.currentRoomCode;
     if (room != null) {
-      _rooms.putIfAbsent(room, () => []).add(signaling);
+      final list = _rooms.putIfAbsent(room, () => []);
+      if (!list.contains(signaling)) {
+        list.add(signaling);
+      }
     }
   }
 
@@ -75,7 +78,6 @@ class LoopbackSignaling extends FirebaseSignalingAdapter {
     _loopbackRoomCode = roomCode.trim().toUpperCase();
     _loopbackLocalNodeId = localNodeId;
     hub.register(this);
-    await broadcastJoin();
   }
 
   @override

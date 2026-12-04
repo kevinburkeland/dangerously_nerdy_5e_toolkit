@@ -145,14 +145,6 @@ class FirebaseSignalingAdapter {
         LoggingService().logNonFatal(e, st,
             reason: 'Failed to ensure signaling room document');
       }
-
-      // Broadcast join presence for late-joiner detection
-      try {
-        await broadcastJoin();
-      } catch (e, st) {
-        LoggingService().logNonFatal(e, st,
-            reason: 'Failed to broadcast join presence in signaling adapter');
-      }
     }
   }
 

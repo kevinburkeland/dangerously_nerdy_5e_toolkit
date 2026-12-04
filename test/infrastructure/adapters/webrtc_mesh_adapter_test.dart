@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:typed_data';
 import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -31,6 +32,7 @@ class FakeRTCDataChannel implements RTCDataChannel {
 
   final List<RTCDataChannelMessage> sentMessages = [];
   bool isClosed = false;
+  bool throwOnSend = false;
 
   @override
   RTCDataChannelState? state = RTCDataChannelState.RTCDataChannelConnecting;
@@ -47,6 +49,7 @@ class FakeRTCDataChannel implements RTCDataChannel {
   @override
   Future<void> send(RTCDataChannelMessage message) async {
     if (isClosed) throw StateError('Channel closed');
+    if (throwOnSend) throw StateError('Simulated send failure');
     sentMessages.add(message);
   }
 
@@ -82,6 +85,8 @@ class FakeRTCPeerConnection implements RTCPeerConnection {
   final List<ChannelCreationRecord> createdChannels = [];
   final Map<String, FakeRTCDataChannel> channelsByLabel = {};
   final List<String> operationOrder = [];
+  final List<RTCIceCandidate> addedCandidates = [];
+  Future<void>? setRemoteDescriptionGate;
   bool isClosed = false;
   RTCSessionDescription? localDescription;
   RTCSessionDescription? remoteDescription;
@@ -156,8 +161,18 @@ class FakeRTCPeerConnection implements RTCPeerConnection {
 
   @override
   Future<void> setRemoteDescription(RTCSessionDescription description) async {
+    operationOrder.add('setRemoteDescription:${description.type}:start');
+    if (setRemoteDescriptionGate != null) {
+      await setRemoteDescriptionGate;
+    }
     operationOrder.add('setRemoteDescription:${description.type}');
     remoteDescription = description;
+  }
+
+  @override
+  Future<void> addCandidate(RTCIceCandidate candidate) async {
+    operationOrder.add('addCandidate:${candidate.candidate}');
+    addedCandidates.add(candidate);
   }
 
   @override
@@ -213,8 +228,10 @@ void main() {
     test('Broadcasts payload across all connected data channels', () async {
       await adapter.initializeRoom('ROOM-MESH', 'local-node');
 
-      final channel1 = FakeRTCDataChannel();
-      final channel2 = FakeRTCDataChannel();
+      final channel1 = FakeRTCDataChannel()
+        ..state = RTCDataChannelState.RTCDataChannelOpen;
+      final channel2 = FakeRTCDataChannel()
+        ..state = RTCDataChannelState.RTCDataChannelOpen;
       adapter.registerMockDataChannel('peer-1', channel1);
       adapter.registerMockDataChannel('peer-2', channel2);
 
@@ -268,8 +285,7 @@ void main() {
       await fakeChannel.close();
 
       expect(adapter.connectedPeers.contains('peer-to-close'), isFalse);
-      expect(adapter.peerLastActiveTimestamps.containsKey('peer-to-close'),
-          isFalse);
+      expect(adapter.peerLastHeard.containsKey('peer-to-close'), isTrue);
     });
 
     test(
@@ -334,19 +350,6 @@ void main() {
           contains('rooms/ROOM-REJOIN/nodes/*/signals/join-signal-node-b'));
 
       await adapterWithFactory.disconnect();
-    });
-
-    test(
-        'broadcastPayload throws StateError when data channels are empty to signal failover cascade',
-        () async {
-      await adapter.initializeRoom('ROOM-EMPTY', 'local-node');
-      expect(adapter.connectedPeers, isEmpty);
-
-      // Must throw StateError so CascadingTransportRouter steps down to cloud relay
-      await expectLater(
-        adapter.broadcastPayload('{"type":"dice_roll","total":18}'),
-        throwsA(isA<StateError>()),
-      );
     });
 
     test(
@@ -1440,7 +1443,499 @@ void main() {
 
       await testAdapter.disconnect();
     });
+
+    test(
+        'Fix 7.1: handshake messages for one peer run in order while different peers run concurrently',
+        () async {
+      final gateA = Completer<void>();
+      final pcA = FakeRTCPeerConnection()
+        ..setRemoteDescriptionGate = gateA.future;
+      final pcB = FakeRTCPeerConnection();
+      var count = 0;
+      final factory = _DynamicFactory((_) {
+        count++;
+        return count == 1 ? pcA : pcB;
+      });
+      final testAdapter = WebRtcMeshAdapter(
+        signalingAdapter: signalingAdapter,
+        connectionFactory: factory,
+      );
+      await testAdapter.initializeRoom('ROOM-71', 'node-local');
+
+      final now = DateTime.now().millisecondsSinceEpoch;
+      signalingAdapter.emitIncomingSignal(SignalingMessage(
+        id: 'offer-a',
+        roomCode: 'ROOM-71',
+        fromNodeId: 'peer-A',
+        toNodeId: 'node-local',
+        type: SignalingType.offer,
+        sdp: 'sdp-a',
+        timestamp: now,
+      ));
+      signalingAdapter.emitIncomingSignal(SignalingMessage(
+        id: 'cand-a',
+        roomCode: 'ROOM-71',
+        fromNodeId: 'peer-A',
+        toNodeId: 'node-local',
+        type: SignalingType.candidate,
+        candidate: const {
+          'candidate': 'cand-for-a',
+          'sdpMid': '0',
+          'sdpMLineIndex': 0,
+        },
+        timestamp: now,
+      ));
+      signalingAdapter.emitIncomingSignal(SignalingMessage(
+        id: 'offer-b',
+        roomCode: 'ROOM-71',
+        fromNodeId: 'peer-B',
+        toNodeId: 'node-local',
+        type: SignalingType.offer,
+        sdp: 'sdp-b',
+        timestamp: now,
+      ));
+
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+
+      // Peer B finished concurrently while Peer A is still gated in setRemoteDescription.
+      expect(pcB.remoteDescription?.sdp, 'sdp-b');
+      expect(pcB.localDescription?.type, 'answer');
+      // Peer A's candidate must NOT have been applied before setRemoteDescription finished.
+      expect(pcA.addedCandidates, isEmpty);
+
+      gateA.complete();
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+
+      expect(pcA.remoteDescription?.sdp, 'sdp-a');
+      expect(pcA.addedCandidates.map((c) => c.candidate), ['cand-for-a']);
+      final setIdx = pcA.operationOrder.indexOf('setRemoteDescription:offer');
+      final candIdx = pcA.operationOrder.indexOf('addCandidate:cand-for-a');
+      expect(setIdx, greaterThanOrEqualTo(0));
+      expect(candIdx, greaterThan(setIdx));
+
+      await testAdapter.disconnect();
+    });
+
+    test(
+        'Fix 7.2: early ICE candidate before offer is queued and applied after offer',
+        () async {
+      final pc = FakeRTCPeerConnection();
+      final factory = FakeRtcPeerConnectionFactory()..nextConnection = pc;
+      final testAdapter = WebRtcMeshAdapter(
+        signalingAdapter: signalingAdapter,
+        connectionFactory: factory,
+      );
+      await testAdapter.initializeRoom('ROOM-72-OFFER', 'node-local');
+
+      final now = DateTime.now().millisecondsSinceEpoch;
+      signalingAdapter.emitIncomingSignal(SignalingMessage(
+        id: 'early-cand-1',
+        roomCode: 'ROOM-72-OFFER',
+        fromNodeId: 'peer-1',
+        toNodeId: 'node-local',
+        type: SignalingType.candidate,
+        candidate: const {
+          'candidate': 'candidate:early-1',
+          'sdpMid': '0',
+          'sdpMLineIndex': 0,
+        },
+        timestamp: now,
+      ));
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+      expect(pc.addedCandidates, isEmpty);
+
+      signalingAdapter.emitIncomingSignal(SignalingMessage(
+        id: 'offer-1',
+        roomCode: 'ROOM-72-OFFER',
+        fromNodeId: 'peer-1',
+        toNodeId: 'node-local',
+        type: SignalingType.offer,
+        sdp: 'sdp-offer-1',
+        timestamp: now,
+      ));
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+
+      expect(pc.addedCandidates.map((c) => c.candidate), ['candidate:early-1']);
+      final setIdx = pc.operationOrder.indexOf('setRemoteDescription:offer');
+      final candIdx = pc.operationOrder.indexOf('addCandidate:candidate:early-1');
+      expect(setIdx, greaterThanOrEqualTo(0));
+      expect(candIdx, greaterThan(setIdx));
+      expect(
+        deletedSignalingDocs,
+        contains('rooms/ROOM-72-OFFER/nodes/node-local/signals/early-cand-1'),
+      );
+
+      await testAdapter.disconnect();
+    });
+
+    test(
+        'Fix 7.2: early ICE candidate before answer is queued and applied after answer',
+        () async {
+      final pc = FakeRTCPeerConnection();
+      final factory = FakeRtcPeerConnectionFactory()..nextConnection = pc;
+      final testAdapter = WebRtcMeshAdapter(
+        signalingAdapter: signalingAdapter,
+        connectionFactory: factory,
+      );
+      await testAdapter.initializeRoom('ROOM-72-ANS', 'node-local');
+      await testAdapter.connectToPeer('peer-1');
+
+      final now = DateTime.now().millisecondsSinceEpoch;
+      signalingAdapter.emitIncomingSignal(SignalingMessage(
+        id: 'early-cand-ans',
+        roomCode: 'ROOM-72-ANS',
+        fromNodeId: 'peer-1',
+        toNodeId: 'node-local',
+        type: SignalingType.candidate,
+        candidate: const {
+          'candidate': 'candidate:before-answer',
+          'sdpMid': '0',
+          'sdpMLineIndex': 0,
+        },
+        timestamp: now,
+      ));
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+      // PC exists, but remote description is not set yet -> must be queued, not added.
+      expect(pc.addedCandidates, isEmpty);
+
+      signalingAdapter.emitIncomingSignal(SignalingMessage(
+        id: 'ans-1',
+        roomCode: 'ROOM-72-ANS',
+        fromNodeId: 'peer-1',
+        toNodeId: 'node-local',
+        type: SignalingType.answer,
+        sdp: 'sdp-answer-1',
+        timestamp: now,
+      ));
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+
+      expect(
+        pc.addedCandidates.map((c) => c.candidate),
+        ['candidate:before-answer'],
+      );
+      final setIdx = pc.operationOrder.indexOf('setRemoteDescription:answer');
+      final candIdx =
+          pc.operationOrder.indexOf('addCandidate:candidate:before-answer');
+      expect(setIdx, greaterThanOrEqualTo(0));
+      expect(candIdx, greaterThan(setIdx));
+
+      await testAdapter.disconnect();
+    });
+
+    test(
+        'Fix 7.2: early ICE candidate queue is capped at 50 and 51st is dropped',
+        () async {
+      final pc = FakeRTCPeerConnection();
+      final factory = FakeRtcPeerConnectionFactory()..nextConnection = pc;
+      final testAdapter = WebRtcMeshAdapter(
+        signalingAdapter: signalingAdapter,
+        connectionFactory: factory,
+      );
+      await testAdapter.initializeRoom('ROOM-72-CAP', 'node-local');
+
+      final now = DateTime.now().millisecondsSinceEpoch;
+      for (var i = 0; i < 51; i++) {
+        signalingAdapter.emitIncomingSignal(SignalingMessage(
+          id: 'cand-$i',
+          roomCode: 'ROOM-72-CAP',
+          fromNodeId: 'peer-cap',
+          toNodeId: 'node-local',
+          type: SignalingType.candidate,
+          candidate: {
+            'candidate': 'candidate:$i',
+            'sdpMid': '0',
+            'sdpMLineIndex': 0,
+          },
+          timestamp: now,
+        ));
+      }
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      // 51st candidate doc was dropped and deleted immediately.
+      expect(
+        deletedSignalingDocs,
+        contains('rooms/ROOM-72-CAP/nodes/node-local/signals/cand-50'),
+      );
+
+      signalingAdapter.emitIncomingSignal(SignalingMessage(
+        id: 'offer-cap',
+        roomCode: 'ROOM-72-CAP',
+        fromNodeId: 'peer-cap',
+        toNodeId: 'node-local',
+        type: SignalingType.offer,
+        sdp: 'sdp-cap',
+        timestamp: now,
+      ));
+      await Future<void>.delayed(const Duration(milliseconds: 30));
+
+      expect(pc.addedCandidates, hasLength(50));
+      expect(pc.addedCandidates.first.candidate, 'candidate:0');
+      expect(pc.addedCandidates.last.candidate, 'candidate:49');
+
+      await testAdapter.disconnect();
+    });
+
+    test(
+        'Fix 7.2: prunePeer clears queued early ICE candidates and deletes their signal docs',
+        () async {
+      final pc = FakeRTCPeerConnection();
+      final factory = FakeRtcPeerConnectionFactory()..nextConnection = pc;
+      final testAdapter = WebRtcMeshAdapter(
+        signalingAdapter: signalingAdapter,
+        connectionFactory: factory,
+      );
+      await testAdapter.initializeRoom('ROOM-72-PRUNE', 'node-local');
+
+      final now = DateTime.now().millisecondsSinceEpoch;
+      signalingAdapter.emitIncomingSignal(SignalingMessage(
+        id: 'stale-early-cand',
+        roomCode: 'ROOM-72-PRUNE',
+        fromNodeId: 'peer-p',
+        toNodeId: 'node-local',
+        type: SignalingType.candidate,
+        candidate: const {
+          'candidate': 'candidate:stale',
+          'sdpMid': '0',
+          'sdpMLineIndex': 0,
+        },
+        timestamp: now,
+      ));
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+
+      testAdapter.prunePeer('peer-p');
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+
+      expect(
+        deletedSignalingDocs,
+        contains('rooms/ROOM-72-PRUNE/nodes/node-local/signals/stale-early-cand'),
+      );
+
+      signalingAdapter.emitIncomingSignal(SignalingMessage(
+        id: 'fresh-offer',
+        roomCode: 'ROOM-72-PRUNE',
+        fromNodeId: 'peer-p',
+        toNodeId: 'node-local',
+        type: SignalingType.offer,
+        sdp: 'sdp-fresh',
+        timestamp: now,
+      ));
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+      expect(pc.addedCandidates, isEmpty);
+
+      await testAdapter.disconnect();
+    });
+
+    test(
+        'Fix 7.3: two initializeRoom calls leave one listener and send one join per start',
+        () async {
+      final recordingSignaling = _RecordingSignalingAdapter(
+        onDeleteDocument: (path) async => deletedSignalingDocs.add(path),
+      );
+      final factory = FakeRtcPeerConnectionFactory();
+      final testAdapter = WebRtcMeshAdapter(
+        signalingAdapter: recordingSignaling,
+        connectionFactory: factory,
+      );
+
+      await testAdapter.initializeRoom('ROOM-73', 'node-local');
+      expect(recordingSignaling.broadcastJoinCalls, 1);
+
+      await testAdapter.initializeRoom('ROOM-73', 'node-local');
+      expect(recordingSignaling.broadcastJoinCalls, 2);
+
+      final now = DateTime.now().millisecondsSinceEpoch;
+      recordingSignaling.emitIncomingSignal(SignalingMessage(
+        id: 'offer-once',
+        roomCode: 'ROOM-73',
+        fromNodeId: 'peer-x',
+        toNodeId: 'node-local',
+        type: SignalingType.offer,
+        sdp: 'sdp-once',
+        timestamp: now,
+      ));
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+
+      expect(recordingSignaling.sendAnswerCalls, 1);
+
+      await testAdapter.disconnect();
+      await recordingSignaling.dispose();
+    });
+
+    test(
+        'Fix 7.3: initializeRoom subscribes to incoming signals before broadcasting join',
+        () async {
+      final recordingSignaling = _RecordingSignalingAdapter(
+        onDeleteDocument: (path) async => deletedSignalingDocs.add(path),
+      );
+      final testAdapter = WebRtcMeshAdapter(
+        signalingAdapter: recordingSignaling,
+        connectionFactory: FakeRtcPeerConnectionFactory(),
+      );
+
+      await testAdapter.initializeRoom('ROOM-73-ORD', 'node-local');
+
+      final listenIdx = recordingSignaling.events.indexOf('watchIncomingSignals');
+      final joinIdx = recordingSignaling.events.indexOf('broadcastJoin');
+      expect(listenIdx, greaterThanOrEqualTo(0));
+      expect(joinIdx, greaterThan(listenIdx));
+      expect(recordingSignaling.hadListenerOnJoin, isTrue);
+
+      await testAdapter.disconnect();
+      await recordingSignaling.dispose();
+    });
+
+    test(
+        'Fix 7.4: broadcastPayload sends only on open channels, does not throw when none open, and prunes on send error',
+        () async {
+      await adapter.initializeRoom('ROOM-74', 'node-local');
+
+      // No channels: does not throw.
+      await adapter.broadcastPayload('{"msg":"alone"}');
+
+      final openCh = FakeRTCDataChannel(label: 'dn5e_mesh')
+        ..state = RTCDataChannelState.RTCDataChannelOpen;
+      final connectingCh = FakeRTCDataChannel(label: 'dn5e_mesh')
+        ..state = RTCDataChannelState.RTCDataChannelConnecting;
+      adapter.registerMockDataChannel('peer-open', openCh);
+      adapter.registerMockDataChannel('peer-conn', connectingCh);
+
+      await adapter.broadcastPayload('{"msg":"hello"}');
+      expect(openCh.sentMessages.map((m) => m.text), ['{"msg":"hello"}']);
+      expect(connectingCh.sentMessages, isEmpty);
+      expect(adapter.openPeers, {'peer-open'});
+
+      // Send error logs and prunes peer without throwing.
+      openCh.throwOnSend = true;
+      await adapter.broadcastPayload('{"msg":"boom"}');
+      expect(adapter.openPeers, isEmpty);
+      expect(adapter.connectedPeers.contains('peer-open'), isFalse);
+    });
+
+    test(
+        'Fix 7.4: offer-only peerLastHeard is recorded and kept after prunePeer',
+        () async {
+      final pc = FakeRTCPeerConnection();
+      final factory = FakeRtcPeerConnectionFactory()..nextConnection = pc;
+      final testAdapter = WebRtcMeshAdapter(
+        signalingAdapter: signalingAdapter,
+        connectionFactory: factory,
+      );
+      await testAdapter.initializeRoom('ROOM-74-HEARD', 'node-local');
+
+      final now = DateTime.now().millisecondsSinceEpoch;
+      signalingAdapter.emitIncomingSignal(SignalingMessage(
+        id: 'offer-heard',
+        roomCode: 'ROOM-74-HEARD',
+        fromNodeId: 'peer-heard',
+        toNodeId: 'node-local',
+        type: SignalingType.offer,
+        sdp: 'sdp-heard',
+        timestamp: now,
+      ));
+      await Future<void>.delayed(const Duration(milliseconds: 20));
+
+      expect(testAdapter.peerLastHeard.containsKey('peer-heard'), isTrue);
+      final heardBeforePrune = testAdapter.peerLastHeard['peer-heard'];
+
+      testAdapter.prunePeer('peer-heard');
+      expect(testAdapter.connectedPeers.contains('peer-heard'), isFalse);
+      expect(testAdapter.peerLastHeard['peer-heard'], heardBeforePrune);
+
+      await testAdapter.disconnect();
+    });
+
+    test(
+        'Fix 7.4: connectToPeer is idempotent while a connection is already being set up',
+        () async {
+      final gate = Completer<void>();
+      var createCalls = 0;
+      final slowFactory = _AsyncFactory((_) async {
+        createCalls++;
+        await gate.future;
+        return FakeRTCPeerConnection();
+      });
+      final recordingSignaling = _RecordingSignalingAdapter(
+        onDeleteDocument: (path) async => deletedSignalingDocs.add(path),
+      );
+      final testAdapter = WebRtcMeshAdapter(
+        signalingAdapter: recordingSignaling,
+        connectionFactory: slowFactory,
+      );
+      await testAdapter.initializeRoom('ROOM-74-IDEM', 'node-local');
+
+      final f1 = testAdapter.connectToPeer('peer-dup');
+      final f2 = testAdapter.connectToPeer('peer-dup');
+      gate.complete();
+      await Future.wait([f1, f2]);
+
+      expect(createCalls, 1);
+      expect(recordingSignaling.sendOfferCalls, 1);
+
+      await testAdapter.disconnect();
+      await recordingSignaling.dispose();
+    });
   });
+}
+
+class _AsyncFactory implements IRtcPeerConnectionFactory {
+  final Future<RTCPeerConnection> Function(Map<String, dynamic> config) _builder;
+  _AsyncFactory(this._builder);
+
+  @override
+  Future<RTCPeerConnection> createConnection(
+      Map<String, dynamic> configuration) {
+    return _builder(configuration);
+  }
+}
+
+class _RecordingSignalingAdapter extends FirebaseSignalingAdapter {
+  int broadcastJoinCalls = 0;
+  int sendOfferCalls = 0;
+  int sendAnswerCalls = 0;
+  bool hadListenerOnJoin = false;
+  int _activeListeners = 0;
+  final List<String> events = [];
+
+  _RecordingSignalingAdapter({super.onDeleteDocument});
+
+  @override
+  Stream<SignalingMessage> watchIncomingSignals() {
+    events.add('watchIncomingSignals');
+    final base = super.watchIncomingSignals();
+    return Stream<SignalingMessage>.multi((controller) {
+      _activeListeners++;
+      final sub = base.listen(
+        controller.add,
+        onError: controller.addError,
+        onDone: controller.close,
+      );
+      controller.onCancel = () {
+        _activeListeners--;
+        return sub.cancel();
+      };
+    });
+  }
+
+  @override
+  Future<String> broadcastJoin() {
+    events.add('broadcastJoin');
+    broadcastJoinCalls++;
+    hadListenerOnJoin = _activeListeners > 0;
+    return super.broadcastJoin();
+  }
+
+  @override
+  Future<String> sendOffer({required String toNodeId, required String sdp}) {
+    events.add('sendOffer:$toNodeId');
+    sendOfferCalls++;
+    return super.sendOffer(toNodeId: toNodeId, sdp: sdp);
+  }
+
+  @override
+  Future<String> sendAnswer({required String toNodeId, required String sdp}) {
+    events.add('sendAnswer:$toNodeId');
+    sendAnswerCalls++;
+    return super.sendAnswer(toNodeId: toNodeId, sdp: sdp);
+  }
 }
 
 class _DynamicFactory implements IRtcPeerConnectionFactory {

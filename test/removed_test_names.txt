@@ -164,3 +164,4 @@ Broadcast failure on WebRTC steps down to Firebase Relay after reaching sequenti
 Transient broadcast failure followed by success resets consecutive failure count without step down | asserted the permanent relay fallback replaced in Network slice 1
 Broadcast failure on Firebase relay steps down to total offline after reaching threshold | asserted the permanent relay fallback replaced in Network slice 1
 Prunes dead peer nodes exceeding TTL and cascades waterfall when all peers expire | asserted the permanent relay fallback replaced in Network slice 1
+broadcastPayload throws StateError when data channels are empty to signal failover cascade | asserted broadcastPayload throwing on empty channels replaced in Network slice 1

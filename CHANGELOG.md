@@ -3,6 +3,9 @@
 One line per slice, newest first. Each line: date, slice name, what changed for a user or a developer.
 Work before Map slice 1.1 (hardening passes 0 to 12) is in the git history.
 
+## 2026-12-04
+- Network slice 1: Step 7 serialize per-peer WebRTC signaling, queue early ICE candidates (capped at 50) until remote description is set, cancel old signaling subscription on re-init and send one join after subscribing, send only on open channels without throwing when empty, retain peerLastHeard across prunePeer, and make connectToPeer idempotent (Fixes 7.1-7.4).
+
 ## 2026-12-03
 - Network slice 1: Step 6 keep WebRTC primary while room is open, add MeshTransportPort and TransportTimings.production, listen to relay always while writing only for unreachable known peers with 15s heartbeats and lower-id backoff reconnects, and add 200-seed router law (Fixes 6.1-6.7).
 - Network slice 1: Step 5 commit tool/mutations/network_slice_1.tsv and add scripts/check_mutation_outputs.py with MO1-MO21 self-tests and CI step (Fixes 5.1, 5.2).

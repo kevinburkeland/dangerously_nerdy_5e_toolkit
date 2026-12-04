@@ -300,6 +300,8 @@ void main() {
       expect(writes.length, 1);
       expect(writes.first.action, 'update');
       expect(writes.first.data['isStateless'], true);
+      expect(testAdapter.trackedDocPaths, isEmpty,
+          reason: 'initialize must not broadcast a join signal; WebRtcMeshAdapter sends it after subscribing');
       await testAdapter.dispose();
     });
 
