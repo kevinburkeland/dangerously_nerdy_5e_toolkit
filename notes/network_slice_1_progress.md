@@ -1,7 +1,7 @@
 # Network slice 1 progress notes
 Status: IN PROGRESS
 Start heads: core 68c0f5c77e5eb47990296d7f99b2f7b70ec58e60, ruleset a8888fcf8b7100a29d24aa4d8b62ee8be670fab2, app 0d97a16c387c59ab484d2dcb07a36a679ea92232
-Last pushed heads (CI green): core b410cdf3c846beffbe5a30d2879aa0501ea8c44b, ruleset 044a6989977f3a626ad4de5bc9c0c9dd453c16c8, app 21b60e1f8da7ffd724f27c9823c6bf807e128d7a
+Last pushed heads (CI green): core b410cdf3c846beffbe5a30d2879aa0501ea8c44b, ruleset 044a6989977f3a626ad4de5bc9c0c9dd453c16c8, app 94d3378cb964eb1f606055b6ce148319013555d7
 Pins now: ruleset -> core ec9f155cbdce8315b0d84213842ddf8a22e46a66; app -> core ec9f155cbdce8315b0d84213842ddf8a22e46a66, ruleset 044a6989977f3a626ad4de5bc9c0c9dd453c16c8
 Fix ids: 1.1 1.2 2.1 2.2 2.3 3.1 3.2 3.3 4.1 4.2 4.3 5.1 5.2 6.1 6.2 6.3 6.4 6.5 6.6 6.7 7.1 7.2 7.3 7.4 8.1 8.2
 Mutation ids: RK1 RS1 RC1 RA1 RM1 RD2 RB1 RL1 RL2 RE1 RN1 RN2 RN3 A1 A2 L1 X1 X2 W1 W2 W3 W4 W5 W6 W7 W8
@@ -42,7 +42,7 @@ Fix 8.2: The docs say how the transport works now
 - [x] Step 5 Mutation output checker: app 21e34e7e253141a28a00632c88d3925f4b4c2a4f run 47233614499
 - [x] Step 6 The router: app 3b41c4adf58a3206e090e643f55d6332a286bdd9 run 47244928884
 - [x] Step 7 The WebRTC adapter: app 21b60e1f8da7ffd724f27c9823c6bf807e128d7a run 47421288574
-- [ ] Step 8 Real-browser tests and docs
+- [x] Step 8 Real-browser tests and docs: app 94d3378cb964eb1f606055b6ce148319013555d7 run 47424159156
 - [ ] Step 9 Mutations and report
 
 ## Fix checklist
@@ -70,6 +70,8 @@ Fix 7.1 done: [Handshake messages for one peer are handled in order] Serialized 
 Fix 7.2 done: [Early ICE candidates are queued, not dropped] Queued early ICE candidates per peer (capped at maxPendingIceCandidatesPerPeer = 50) until remote description is set in _handleOffer and _handleAnswer, draining on setRemoteDescription and clearing/deleting on prunePeer.
 Fix 7.3 done: [Starting the WebRTC adapter twice leaves one listener and sends one join] Cancelled any prior signaling subscription in WebRtcMeshAdapter.initializeRoom, removed duplicate broadcastJoin calls from FirebaseSignalingAdapter.initialize and LoopbackSignaling.initialize, and subscribed before broadcasting join.
 Fix 7.4 done: [The WebRTC adapter sends only on open channels and reports its peers] Restricted broadcastPayload to open data channels without throwing when none are open, retained peerLastHeard across prunePeer, recorded peerLastHeard on handshake signals, made connectToPeer idempotent, and lowered kDynamicCeiling to 1006.
+Fix 8.1 done: [Real-browser tests for alone, recovery, a mixed room and a restart] Added test/test_doubles/in_memory_relay_hub.dart and test/infrastructure/adapters/transport_fallback_browser_test.dart (TB0-TB4), fixed peerJoin stale half-open PC recovery caught by TB2, and added the file to the Chrome CI step in .github/workflows/release.yml.
+Fix 8.2 done: [The docs say how the transport works now] Updated docs/ARCHITECTURE.md to document WebRTC-primary transport, TransportTimings.production constants, conditional relay writing, lower-id backoff reconnects, and WebRtcMeshAdapter signaling/ICE/restart guarantees.
 
 ## Mutation branches
 None
@@ -85,7 +87,7 @@ dbb842e9e4b9d1bb7fcead0a423887fd5f32708a red run 47420111618
 None
 
 ## Next
-Begin Step 8 (Real-browser tests and docs): add in_memory_relay_hub.dart and transport_fallback_browser_test.dart (TB0-TB4) with short TransportTimings, add the browser test file to .github/workflows/release.yml, and update docs/ARCHITECTURE.md.
+Begin Step 9 (Mutations, exit check, and final report): run all 25 real mutations (record Deviation: RM1), verify with check_mutation_branches.sh 30 and check_mutation_outputs.py, run the exit check and dependencies.yml dispatches, mark Status: COMPLETE, and write ../network_slice_1_outputs/report.md.
 
 ## Open issues and deviations
 Fix 2.2 and Fix 2.3 deviation (approved by Kevin 2026-12-03): Restoring the four backup/export stored-format inputs from 310438e6f9ae002522c5167dbab66eeaecbafe9d initially failed against the slice 20 regenerated expected file, and the Fix 2.3 per-field diff found out-of-scope F-16 changes in the exported and backed-up section. Stopped and reported; Kevin approved Option 1: "Keep all 5 stored-format inputs at their 310438e bytes. Do not run generate_step4_monster_fixtures.dart in a way that writes any input file. Rebuild expected_loaded_monsters.json from what the current loader produces for the restored inputs. Don't edit it by hand. Rerun the Fix 2.3 per-field script, comparing the new expected file with 310438e." Added the approved allowlist row for test/fixtures/stored_formats/expected_loaded_monsters.json in its own commit before the Fix 2.2 fixture-change commit, and verified zero out-of-scope differences remain.
