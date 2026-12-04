@@ -505,6 +505,9 @@ class CascadingTransportRouter implements IP2pTransportPort {
   void _setRelayWriting(bool on) {
     if (_relayWritingOn == on) return;
     _relayWritingOn = on;
+    if (on && _webRtcStarted) {
+      unawaited(webRtcAdapter.disconnect());
+    }
     if (on && _relayStarted) {
       _startRelayHeartbeats();
     } else {
