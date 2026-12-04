@@ -175,7 +175,7 @@ class MonsterCard extends StatelessWidget {
               _buildStatChip(
                 context,
                 icon: Icons.directions_run_outlined,
-                label: statBlock.speed ?? '—',
+                label: statBlock.speed ?? '30 ft.',
                 color:
                     isDark ? const Color(0xFF4ADE80) : const Color(0xFF15803D),
               ),
