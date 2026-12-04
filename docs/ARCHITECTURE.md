@@ -38,7 +38,7 @@ Files in pure Dart folders MUST NOT import Flutter-bound packages (decided from 
 | `lib/application` | Top-level application workflows and use-case coordination. |
 | `lib/application/blob` | Large asset transfer protocol, chunking, verification, and data channel messaging. |
 | `lib/application/map` | Battle map intake, grid manipulation, token rules, candidate resolution, and view states. |
-| `lib/application/ports` | Pure Dart application ports (`LogSink`, `IRemoteRollIngestor`) decoupling pure layers from platform sinks and services. |
+| `lib/application/ports` | Pure Dart application ports (`LogSink`, `IRemoteRollIngestor`, `MeshTransportPort`) decoupling pure layers from platform sinks and services. |
 | `lib/application/repository` | Layered priority repository and reference resolver. |
 | `lib/application/rules` | Pure Dart rules orchestration engines (arena, DPR, AoE, validation, treasure, inventory transactions). |
 | `lib/application/rules/arena` | Arena combat simulation resolvers, context, and AI. |
@@ -205,15 +205,19 @@ DM Image Pick ──> MapIntakeService ──> WebBlobStoreAdapter (IndexedDB)
 
 ## Synchronization & Transport Topology
 
-Party synchronization operates without central authority using a multi-tier transport architecture:
+Party synchronization operates without central authority using a WebRTC-primary transport architecture managed by `CascadingTransportRouter` (`lib/application/services/cascading_transport_router.dart`) with timing constants in `TransportTimings.production` (`lib/application/services/transport_timings.dart`):
 
-1. **WebRTC Mesh (`WebRtcMeshAdapter`):**
-   - Direct peer-to-peer data channels established via polite peer glare handling.
+1. **WebRTC Mesh (`WebRtcMeshAdapter` implementing `MeshTransportPort`):**
+   - Primary transport kept running for the entire lifetime of the room; the router never disconnects WebRTC when relay writing turns on.
+   - Being alone in a room is not a network failure: a device with no known peers stays in `TransportState.webRtc` with zero relay writes.
+   - Direct peer-to-peer data channels (`dn5e_mesh` and `dn5e_blob`) established via polite peer glare handling. Incoming signaling messages are serialized per peer on a Future chain while different peers run concurrently, early ICE candidates are queued per peer (up to `maxPendingIceCandidatesPerPeer = 50`) until `setRemoteDescription` completes, repeated `initializeRoom` calls cancel any prior signaling subscription and send one join after subscribing, `broadcastPayload` sends only on open channels without throwing when empty, and `peerLastHeard` is retained across `prunePeer` so the router can retry lost peers.
    - Carries bidirectional CvRDT state deltas and high-throughput blob transfer.
 2. **Cloud Firestore Fallback Relay (`FirebaseFallbackAdapter`):**
-   - Activated automatically when symmetric NATs or restrictive firewalls prevent direct WebRTC negotiation.
-   - Relays JSON state payloads with an upper bound limit (`maxRelayPayloadLength = 999999` characters).
-   - Inbound frames undergo SHA-256 LRU deduplication and sliding lookback filtering to prevent reflection loops.
+   - Subscribed for the entire room lifetime on every device so direct-only and relay-writing devices never split a mixed room.
+   - Writes to the relay only when at least one known peer (heard within the 45-second `knownPeerWindow`) has no open WebRTC channel past `unreachableGrace` (20 seconds), and stops writing as soon as every known peer has an open WebRTC channel again.
+   - While relay writing is active, emits relay heartbeats every 15 seconds (`relayHeartbeatInterval`); writes zero heartbeats when not writing to the relay.
+   - While a known peer lacks an open channel, the peer whose node ID sorts lower requests reconnection via `MeshTransportPort.connectToPeer` on a `[2s, 4s, 8s, 16s, 32s]` backoff schedule (`reconnectBackoffSchedule`), then every 60 seconds (`reconnectSteadyInterval`), evaluated every 1 second (`evaluationInterval`).
+   - Relays JSON state payloads with an upper bound limit (`maxRelayPayloadLength = 999999` characters); inbound frames undergo SHA-256 LRU deduplication and sliding lookback filtering to prevent reflection loops.
 3. **Offline Persistence & Anti-Entropy:**
    - When disconnected from all network transports, changes persist locally in IndexedDB / Hive.
    - Upon reconnecting, convergence executes via anti-entropy mechanisms (sync on start, transport activation, new peer connection, reply when behind, and periodic 30-second sweeps).

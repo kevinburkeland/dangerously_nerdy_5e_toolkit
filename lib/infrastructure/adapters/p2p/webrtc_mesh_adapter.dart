@@ -239,8 +239,13 @@ class WebRtcMeshAdapter implements MeshTransportPort, BlobChannelPort {
     switch (message.type) {
       case SignalingType.peerJoin:
         if (peerId != _localNodeId) {
-          if (!_dataChannels.containsKey(peerId) &&
-              !_peerConnections.containsKey(peerId)) {
+          final isOpen = _dataChannels[peerId]?.state ==
+              RTCDataChannelState.RTCDataChannelOpen;
+          if (!isOpen) {
+            if (_peerConnections.containsKey(peerId) ||
+                _dataChannels.containsKey(peerId)) {
+              prunePeer(peerId);
+            }
             await connectToPeer(peerId);
           }
         }
