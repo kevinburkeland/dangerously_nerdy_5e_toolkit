@@ -1,7 +1,7 @@
 # Network slice 1 progress notes
 Status: IN PROGRESS
 Start heads: core 68c0f5c77e5eb47990296d7f99b2f7b70ec58e60, ruleset a8888fcf8b7100a29d24aa4d8b62ee8be670fab2, app 0d97a16c387c59ab484d2dcb07a36a679ea92232
-Last pushed heads (CI green): core b410cdf3c846beffbe5a30d2879aa0501ea8c44b, ruleset 044a6989977f3a626ad4de5bc9c0c9dd453c16c8, app 21e34e7e253141a28a00632c88d3925f4b4c2a4f
+Last pushed heads (CI green): core b410cdf3c846beffbe5a30d2879aa0501ea8c44b, ruleset 044a6989977f3a626ad4de5bc9c0c9dd453c16c8, app 3b41c4adf58a3206e090e643f55d6332a286bdd9
 Pins now: ruleset -> core ec9f155cbdce8315b0d84213842ddf8a22e46a66; app -> core ec9f155cbdce8315b0d84213842ddf8a22e46a66, ruleset 044a6989977f3a626ad4de5bc9c0c9dd453c16c8
 Fix ids: 1.1 1.2 2.1 2.2 2.3 3.1 3.2 3.3 4.1 4.2 4.3 5.1 5.2 6.1 6.2 6.3 6.4 6.5 6.6 6.7 7.1 7.2 7.3 7.4 8.1 8.2
 Mutation ids: RK1 RS1 RC1 RA1 RM1 RD2 RB1 RL1 RL2 RE1 RN1 RN2 RN3 A1 A2 L1 X1 X2 W1 W2 W3 W4 W5 W6 W7 W8
@@ -40,7 +40,7 @@ Fix 8.2: The docs say how the transport works now
 - [x] Step 3 Unknown ability scores in the arena: app e80699253def355df55b91ae04b85f1d8a13b657 run 47228749249
 - [x] Step 4 Required languages and speed: ruleset 044a6989977f3a626ad4de5bc9c0c9dd453c16c8 run 47230071296, app 7d968cf3b2f16b46c104f0aff24f56c696bd7d3a run 47231318264
 - [x] Step 5 Mutation output checker: app 21e34e7e253141a28a00632c88d3925f4b4c2a4f run 47233614499
-- [ ] Step 6 The router
+- [x] Step 6 The router: app 3b41c4adf58a3206e090e643f55d6332a286bdd9 run 47244928884
 - [ ] Step 7 The WebRTC adapter
 - [ ] Step 8 Real-browser tests and docs
 - [ ] Step 9 Mutations and report
@@ -59,6 +59,13 @@ Fix 4.2 done: [A seeded law for reading characters] Added 200-seed Character.fro
 Fix 4.3 done: [The level-up goldens, the lobby payload and the trait guard go back to their recorded bytes] Restored test/fixtures/level_up_goldens/level_up_goldens.json and test/fixtures/firestore_payloads/lobby_hosted.json from 310438e6f9ae002522c5167dbab66eeaecbafe9d in an allowlisted Fixture change (Fix 4.3) commit; left test/fixtures/character_rules/skill_trait_resolver.json at HEAD bytes per Kevin's approved deviation.
 Fix 5.1 done: [A mutation output checker] Added scripts/check_mutation_outputs.py, scripts/test_check_mutation_outputs.sh (MO1-MO21), and the CI self-test step in .github/workflows/release.yml.
 Fix 5.2 done: [The mutation table for this slice is committed] Committed tool/mutations/network_slice_1.tsv with all 26 slice mutation rows.
+Fix 6.1 done: [The router keeps WebRTC running while the room is open] Rewrote CascadingTransportRouter with MeshTransportPort and TransportTimings so WebRTC stays initialized and is never disconnected while the room is open.
+Fix 6.2 done: [Being alone is not a network failure] Removed the peer-count viability failure trigger so an alone device stays in webRtc state with zero relay writes.
+Fix 6.3 done: [The relay carries traffic only for known peers without a direct channel] Added known-peer tracking from peerLastHeard and relay traffic, turning relay writing on only after unreachableGrace for known peers not in openPeers and off once every known peer is reachable.
+Fix 6.4 done: [Every device listens to the relay while the room is open] Kept the cloud relay listener subscribed for the entire room lifetime so direct-only and relay-writing devices never split the room.
+Fix 6.5 done: [The relay heartbeat is every 15 seconds and only while writing] Configured relayHeartbeatInterval to 15 seconds in TransportTimings.production and gated heartbeat writes on relay writing being active.
+Fix 6.6 done: [A known peer without a channel is retried with backoff] Added lower-node-id backoff reconnect requests via MeshTransportPort.connectToPeer using TransportTimings.reconnectBackoff.
+Fix 6.7 done: [A router law with fakes whose viability follows their own state] Added 200-seed 110-event router law in test/application/cascading_transport_router_law_test.dart and updated test/application/cascading_transport_router_test.dart and orchestrator tests.
 
 ## Mutation branches
 None
@@ -73,7 +80,7 @@ a7210f97d48541c871cc54c19057167ac4a4755a red run 47243703649
 None
 
 ## Next
-Begin Step 6 by capturing the failing real-browser fallback tests at the Step 6 start head, adding the orchestrator guard, and updating the cascading transport router with MeshTransportPort, TransportTimings, and the 200-seed router law.
+Begin Step 7 (The WebRTC adapter): write failing example tests in test/infrastructure/adapters/webrtc_mesh_adapter_test.dart, then implement Fixes 7.1-7.4 in WebRtcMeshAdapter, FirebaseSignalingAdapter, and LoopbackSignaling.
 
 ## Open issues and deviations
 Fix 2.2 and Fix 2.3 deviation (approved by Kevin 2026-12-03): Restoring the four backup/export stored-format inputs from 310438e6f9ae002522c5167dbab66eeaecbafe9d initially failed against the slice 20 regenerated expected file, and the Fix 2.3 per-field diff found out-of-scope F-16 changes in the exported and backed-up section. Stopped and reported; Kevin approved Option 1: "Keep all 5 stored-format inputs at their 310438e bytes. Do not run generate_step4_monster_fixtures.dart in a way that writes any input file. Rebuild expected_loaded_monsters.json from what the current loader produces for the restored inputs. Don't edit it by hand. Rerun the Fix 2.3 per-field script, comparing the new expected file with 310438e." Added the approved allowlist row for test/fixtures/stored_formats/expected_loaded_monsters.json in its own commit before the Fix 2.2 fixture-change commit, and verified zero out-of-scope differences remain.
