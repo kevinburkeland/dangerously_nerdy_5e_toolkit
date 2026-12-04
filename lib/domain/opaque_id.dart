@@ -1,3 +1,4 @@
+import '../presentation/theme/app_theme.dart';
 import 'package:uuid/data.dart';
 import 'package:uuid/rng.dart';
 import 'package:uuid/uuid.dart';
@@ -11,3 +12,5 @@ String newOpaqueId([String prefix = '']) {
   final id = _uuid.v4(config: _cryptoV4Options);
   return prefix.isEmpty ? id : '$prefix$id';
 }
+
+Type mutationRl2Ref() => AppTheme;
