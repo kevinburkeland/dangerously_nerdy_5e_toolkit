@@ -1,0 +1,29 @@
+From 6ebbcfebae94a5256d25dcd427d4d8ce2b4c90e2 Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Fri, 4 Dec 2026 13:13:14 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20RN3?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ scripts/check_notes_shas.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/scripts/check_notes_shas.py b/scripts/check_notes_shas.py
+index d2ffb224..f7398b23 100755
+--- a/scripts/check_notes_shas.py
++++ b/scripts/check_notes_shas.py
+@@ -755,7 +755,7 @@ def main():
+                                                     f"{file_path}: undisclosed cancelled run {r_id} (run number {r_num}) on {h_sha} in {owner_repo}"
+                                                 )
+                                         run_attempt = int(run.get('run_attempt') or 1)
+-                                        if run_attempt > 1 and not is_frozen_for_failed_attempts(base_name):
++                                        if False and run_attempt > 1 and not is_frozen_for_failed_attempts(base_name):
+                                             for att in range(1, run_attempt):
+                                                 att_st, att_data, att_url = fetch_run_attempt(owner_repo, r_id, att)
+                                                 if att_st != 200 or not isinstance(att_data, dict):
+-- 
+2.53.0
+

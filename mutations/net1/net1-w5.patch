@@ -1,0 +1,29 @@
+From 137f60c90bcc0ff2a9a6f0d836ad777181bbcc5b Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Fri, 4 Dec 2026 13:14:08 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20W5?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ lib/infrastructure/adapters/p2p/webrtc_mesh_adapter.dart | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/infrastructure/adapters/p2p/webrtc_mesh_adapter.dart b/lib/infrastructure/adapters/p2p/webrtc_mesh_adapter.dart
+index 7c4dac90..b81249ea 100644
+--- a/lib/infrastructure/adapters/p2p/webrtc_mesh_adapter.dart
++++ b/lib/infrastructure/adapters/p2p/webrtc_mesh_adapter.dart
+@@ -434,7 +434,7 @@ class WebRtcMeshAdapter implements MeshTransportPort, BlobChannelPort {
+         }
+         return;
+       }
+-      queue.add((candidate: candidate, signalId: signalId));
++      // mutation W5: drop early candidate instead of queueing
+       return;
+     }
+ 
+-- 
+2.53.0
+

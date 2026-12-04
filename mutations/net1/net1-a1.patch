@@ -1,0 +1,29 @@
+From 2e8286d9ddff4ff4bb2385338f1fa53b054dd988 Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Fri, 4 Dec 2026 13:13:16 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20A1?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ .../rules/arena/arena_challenge_rating_validator.dart           | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/application/rules/arena/arena_challenge_rating_validator.dart b/lib/application/rules/arena/arena_challenge_rating_validator.dart
+index 5af94d04..c6647774 100644
+--- a/lib/application/rules/arena/arena_challenge_rating_validator.dart
++++ b/lib/application/rules/arena/arena_challenge_rating_validator.dart
+@@ -58,7 +58,7 @@ void validateArenaCombatantsChallengeRatings(
+       if (sb.wisScore == null) 'WIS',
+       if (sb.chaScore == null) 'CHA',
+     ];
+-    if (unknownScores.isNotEmpty) {
++    if (unknownScores.length > 99) {
+       missing.add('unknown ${unknownScores.join(', ')}');
+     }
+     if (missing.isNotEmpty) {
+-- 
+2.53.0
+

@@ -1,0 +1,31 @@
+From f8a8ca9e04f4dc008ba398cad97de3427d552307 Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Fri, 4 Dec 2026 13:18:58 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20W7?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ lib/application/services/cascading_transport_router.dart | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/lib/application/services/cascading_transport_router.dart b/lib/application/services/cascading_transport_router.dart
+index 9482226d..2b7a8381 100644
+--- a/lib/application/services/cascading_transport_router.dart
++++ b/lib/application/services/cascading_transport_router.dart
+@@ -464,10 +464,8 @@ class CascadingTransportRouter implements IP2pTransportPort {
+ 
+     // Backoff reconnects for known peers without an open channel (lower node id only)
+     if (_webRtcStarted && _localNodeId != null) {
+-      final localId = _localNodeId!;
+       for (final peerId in _knownPeerLastHeard.keys) {
+         if (openPeers.contains(peerId)) continue;
+-        if (localId.compareTo(peerId) >= 0) continue;
+ 
+         final schedule = timings.reconnectBackoffSchedule;
+         final withoutSince = _peerWithoutChannelSince[peerId] ?? now;
+-- 
+2.53.0
+

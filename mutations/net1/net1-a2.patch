@@ -1,0 +1,31 @@
+From 210ed49b185694a08af70d67825c5b129f15c1d4 Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Fri, 4 Dec 2026 13:18:35 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20A2?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ lib/domain/models/arena/arena_combatant.dart | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/lib/domain/models/arena/arena_combatant.dart b/lib/domain/models/arena/arena_combatant.dart
+index 85395007..890f4db0 100644
+--- a/lib/domain/models/arena/arena_combatant.dart
++++ b/lib/domain/models/arena/arena_combatant.dart
+@@ -321,8 +321,8 @@ class ArenaCombatant {
+ 
+   int get effectiveMaxHp => (maxHp - maxHpReduction).clamp(0, maxHp);
+   bool get isAlive {
+-    final str = getAbilityScoreOrNull(AbilityType.strength);
+-    return currentHp > 0 && effectiveMaxHp > 0 && (str == null || str > 0);
++    final str = getAbilityScoreOrNull(AbilityType.strength) ?? 0;
++    return currentHp > 0 && effectiveMaxHp > 0 && str > 0;
+   }
+   bool get isDefeated => !isAlive;
+   double get hpPercent =>
+-- 
+2.53.0
+

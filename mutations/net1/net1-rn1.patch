@@ -1,0 +1,29 @@
+From 18a3785a91ccf1f59d5a3656ed2610f447870ae3 Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Fri, 4 Dec 2026 13:18:30 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20RN1?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ scripts/check_notes_shas.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/scripts/check_notes_shas.py b/scripts/check_notes_shas.py
+index d2ffb224..f2a4b0b1 100755
+--- a/scripts/check_notes_shas.py
++++ b/scripts/check_notes_shas.py
+@@ -494,7 +494,7 @@ def main():
+                     elif conclusion != 'success':
+                         problems.append(f"{file_path}:{line_idx}: run {run_id}: conclusion is {conclusion}")
+                     else:
+-                        wf_ok, has_scope_job = commit_has_scope_job(repo['path'], sha)
++                        wf_ok, has_scope_job = True, True
+                         if not wf_ok:
+                             problems.append(f"{file_path}:{line_idx}: run {run_id}: could not read workflow at {sha}: {has_scope_job}")
+                         elif has_scope_job:
+-- 
+2.53.0
+

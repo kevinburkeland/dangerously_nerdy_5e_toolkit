@@ -1,0 +1,31 @@
+From b505a12ec013b3b743f189ee217d40e6449d1230 Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Fri, 4 Dec 2026 13:12:53 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20RL2?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ lib/domain/opaque_id.dart | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/lib/domain/opaque_id.dart b/lib/domain/opaque_id.dart
+index cac7ad4d..21150819 100644
+--- a/lib/domain/opaque_id.dart
++++ b/lib/domain/opaque_id.dart
+@@ -1,3 +1,4 @@
++import '../presentation/theme/app_theme.dart';
+ import 'package:uuid/data.dart';
+ import 'package:uuid/rng.dart';
+ import 'package:uuid/uuid.dart';
+@@ -11,3 +12,5 @@ String newOpaqueId([String prefix = '']) {
+   final id = _uuid.v4(config: _cryptoV4Options);
+   return prefix.isEmpty ? id : '$prefix$id';
+ }
++
++Type mutationRl2Ref() => AppTheme;
+-- 
+2.53.0
+

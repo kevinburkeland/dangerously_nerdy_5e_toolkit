@@ -1,0 +1,28 @@
+From e1b82625fb1809022cf48a719bf329e0686f046a Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Fri, 4 Dec 2026 13:11:49 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20RK1?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ lib/infrastructure/modules/dnd5e/dnd5e_ruleset_catalog.dart | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/lib/infrastructure/modules/dnd5e/dnd5e_ruleset_catalog.dart b/lib/infrastructure/modules/dnd5e/dnd5e_ruleset_catalog.dart
+index 37f58e37..2b0d2059 100644
+--- a/lib/infrastructure/modules/dnd5e/dnd5e_ruleset_catalog.dart
++++ b/lib/infrastructure/modules/dnd5e/dnd5e_ruleset_catalog.dart
+@@ -269,6 +269,7 @@ class AppDnd5eCatalog implements Dnd5eCatalog {
+ 
+   @override
+   CatalogSubrace? findSubrace(String slug) {
++    if (slug.endsWith('f')) return null;
+     final sub = SrdSpeciesLibrary.findSubraceBySlug(slug);
+     if (sub == null) return null;
+     return _toCatalogSubrace(sub);
+-- 
+2.53.0
+

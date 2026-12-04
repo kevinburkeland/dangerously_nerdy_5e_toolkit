@@ -1,0 +1,29 @@
+From fc5a7f28ef6ac9839e4f820d65e3a5b62f97e582 Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Fri, 4 Dec 2026 13:13:53 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20W3?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ lib/application/services/cascading_transport_router.dart | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/application/services/cascading_transport_router.dart b/lib/application/services/cascading_transport_router.dart
+index 9482226d..e8be86f4 100644
+--- a/lib/application/services/cascading_transport_router.dart
++++ b/lib/application/services/cascading_transport_router.dart
+@@ -334,7 +334,7 @@ class CascadingTransportRouter implements IP2pTransportPort {
+       }
+     }
+ 
+-    if (_relayWritingOn && _relayStarted) {
++    if (_relayWritingOn && !_relayWritingOn && _relayStarted) {
+       try {
+         await firebaseFallbackAdapter.broadcastPayload(jsonPayload);
+       } catch (e, st) {
+-- 
+2.53.0
+

@@ -1,0 +1,29 @@
+From a52a36381d6d30f863c9e4fd34909747c3c15f67 Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Fri, 4 Dec 2026 13:13:46 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20W2?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ lib/application/services/cascading_transport_router.dart | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/application/services/cascading_transport_router.dart b/lib/application/services/cascading_transport_router.dart
+index 9482226d..ba3c4d61 100644
+--- a/lib/application/services/cascading_transport_router.dart
++++ b/lib/application/services/cascading_transport_router.dart
+@@ -437,7 +437,7 @@ class CascadingTransportRouter implements IP2pTransportPort {
+     }
+ 
+     // Relay writing is on iff WebRTC couldn't start OR at least one known peer is unreachable
+-    final shouldWriteRelay = !_webRtcStarted || unreachablePeers.isNotEmpty;
++    final shouldWriteRelay = !_webRtcStarted || unreachablePeers.isNotEmpty || _knownPeerLastHeard.isEmpty;
+     _setRelayWriting(shouldWriteRelay);
+ 
+     // State reflects relay writing vs WebRTC
+-- 
+2.53.0
+

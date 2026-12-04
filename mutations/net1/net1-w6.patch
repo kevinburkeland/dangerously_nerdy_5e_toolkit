@@ -1,0 +1,30 @@
+From 3e65d79b969fd5a5050be0d68b45c2b6f75182d3 Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Fri, 4 Dec 2026 13:18:52 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20W6?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ lib/infrastructure/adapters/p2p/webrtc_mesh_adapter.dart | 3 ---
+ 1 file changed, 3 deletions(-)
+
+diff --git a/lib/infrastructure/adapters/p2p/webrtc_mesh_adapter.dart b/lib/infrastructure/adapters/p2p/webrtc_mesh_adapter.dart
+index 7c4dac90..9130d814 100644
+--- a/lib/infrastructure/adapters/p2p/webrtc_mesh_adapter.dart
++++ b/lib/infrastructure/adapters/p2p/webrtc_mesh_adapter.dart
+@@ -161,9 +161,6 @@ class WebRtcMeshAdapter implements MeshTransportPort, BlobChannelPort {
+       _peersChangedController = StreamController<Set<String>>.broadcast();
+     }
+ 
+-    await _signalingSubscription?.cancel();
+-    _signalingSubscription = null;
+-
+     final signaling = _signalingAdapter;
+     if (signaling != null) {
+       await signaling.initialize(
+-- 
+2.53.0
+

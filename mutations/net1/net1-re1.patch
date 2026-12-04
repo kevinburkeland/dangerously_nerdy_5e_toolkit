@@ -1,0 +1,24 @@
+From df9884d2a99350988353c4e8e722598f5d3cb20f Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Fri, 4 Dec 2026 13:13:03 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20RE1?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ lib/domain/mutation_re1_shim.dart | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 lib/domain/mutation_re1_shim.dart
+
+diff --git a/lib/domain/mutation_re1_shim.dart b/lib/domain/mutation_re1_shim.dart
+new file mode 100644
+index 00000000..cc0de264
+--- /dev/null
++++ b/lib/domain/mutation_re1_shim.dart
+@@ -0,0 +1 @@
++export 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
+-- 
+2.53.0
+
