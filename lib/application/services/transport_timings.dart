@@ -38,7 +38,7 @@ class TransportTimings {
   static const TransportTimings production = TransportTimings(
     knownPeerWindow: Duration(seconds: 45),
     unreachableGrace: Duration(seconds: 20),
-    relayHeartbeatInterval: Duration(seconds: 15),
+    relayHeartbeatInterval: Duration(seconds: 3),
     evaluationInterval: Duration(seconds: 1),
     reconnectBackoffSchedule: [
       Duration(seconds: 2),
