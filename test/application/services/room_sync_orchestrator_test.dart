@@ -1118,6 +1118,28 @@ void main() {
         equals('Missing required nodeId in HLC payload'),
       );
     });
+
+    test(
+        'Step 6 guard (Trigger C): new peer appearing in peerLastSeen sends exactly one full profile',
+        () async {
+      mockWebRtc.currentState = TransportState.webRtc;
+      mockWebRtc.peerLastSeen = {};
+      orchestrator.startSynchronization(isHost: true);
+      await Future<void>.delayed(const Duration(milliseconds: 50));
+      mockWebRtc.broadcastedPayloads.clear();
+
+      // Add a new reachable peer id to peerLastSeen
+      mockWebRtc.peerLastSeen = {'peer-c': 1700000005000};
+
+      // Wait for Trigger C poll (1s interval) to fire
+      await Future<void>.delayed(const Duration(milliseconds: 1200));
+
+      final fullProfiles = mockWebRtc.broadcastedPayloads
+          .map((p) => jsonDecode(p) as Map<String, dynamic>)
+          .where((m) => m['type'] == 'room_sync_full')
+          .toList();
+      expect(fullProfiles.length, equals(1));
+    });
   });
 }
 
