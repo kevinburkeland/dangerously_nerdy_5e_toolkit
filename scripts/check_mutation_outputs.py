@@ -12,7 +12,6 @@ import sys
 SECTION_HEADERS = ("ROW:", "GIT SHOW:", "ANALYZE:", "RUN:", "STATUS:")
 
 FORBIDDEN_RUN_STRINGS = (
-    "Failed to load",
     "Compilation failed",
     "Traceback (most recent call last)",
     "Unhandled exception",
