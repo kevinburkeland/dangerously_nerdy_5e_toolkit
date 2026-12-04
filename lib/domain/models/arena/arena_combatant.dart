@@ -321,8 +321,8 @@ class ArenaCombatant {
 
   int get effectiveMaxHp => (maxHp - maxHpReduction).clamp(0, maxHp);
   bool get isAlive {
-    final str = getAbilityScoreOrNull(AbilityType.strength);
-    return currentHp > 0 && effectiveMaxHp > 0 && (str == null || str > 0);
+    final str = getAbilityScoreOrNull(AbilityType.strength) ?? 0;
+    return currentHp > 0 && effectiveMaxHp > 0 && str > 0;
   }
   bool get isDefeated => !isAlive;
   double get hpPercent =>
