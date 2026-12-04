@@ -1,0 +1,57 @@
+# Network slice 2 progress notes
+Status: IN PROGRESS
+Start heads: core b410cdf3c846beffbe5a30d2879aa0501ea8c44b, ruleset 89bd99ffde4f6f31687a117e90f469cd141c63d7, app ff040eec98d03282906adc06ddcfbc9c6a847742
+Last pushed heads (CI green): core 4ab3e7ad37e1920b57daaf754a8116e3651d9fae, ruleset f92d228748f801b71dc11b5a3f945fe059ec6cfc, app 7aa5fb5c690e81d3e1c83695c22ea64f5379649b
+Pins now: ruleset -> core ec9f155cbdce8315b0d84213842ddf8a22e46a66; app -> core ec9f155cbdce8315b0d84213842ddf8a22e46a66, ruleset 044a6989977f3a626ad4de5bc9c0c9dd453c16c8
+Fix ids: 1.1 1.2 2.1 2.2 2.3 3.1 3.2 3.3 4.1 4.2 4.3 4.4 5.1 5.2 5.3 5.4 6.1 6.2 6.3 6.4
+Mutation ids: O1 O2 X1 X2 A1 A2 A3 H1 H2 H3
+
+## Fix titles
+Fix 1.1: Retire net1
+Fix 1.2: A look-ahead run of the dependency check
+Fix 2.1: Allowlist rows and fixture change subjects name their slice
+Fix 2.2: An allowlist row can be used by one commit only
+Fix 2.3: CI checks this slice's commits from its start head
+Fix 3.1: An unanswered offer is dropped after a named timeout
+Fix 3.2: The WebRTC adapter's clock is required
+Fix 3.3: A real-browser test for a pair whose signaling was lost without a rejoin
+Fix 4.1: A remote roll is accepted only if its raw fields pass a check
+Fix 4.2: A remote roll for another room, from the future or too old is refused
+Fix 4.3: Dice rolls no longer read or write the Firestore rolls collection
+Fix 4.4: The dice service reads time through a clock it is given
+Fix 5.1: A roll history message in core
+Fix 5.2: The ruleset and the app pin the new core
+Fix 5.3: Each device sends its recent rolls when a new peer becomes reachable
+Fix 5.4: A received roll history is checked roll by roll and shown once
+Fix 6.1: Real-browser tests for rolls over WebRTC, a late joiner and the relay
+Fix 6.2: The docs say where dice rolls travel now
+Fix 6.3: The privacy page says dice rolls are no longer stored in Firestore
+Fix 6.4: The mutation table for this slice is committed
+
+## Steps
+- [x] Step 1 Retire and look-ahead: core 4ab3e7ad37e1920b57daaf754a8116e3651d9fae run 47441598489, ruleset f92d228748f801b71dc11b5a3f945fe059ec6cfc run 47441602582, app 7aa5fb5c690e81d3e1c83695c22ea64f5379649b run 47442274231
+- [ ] Step 2 Fixture allowlist rows name their slice
+- [ ] Step 3 Stale offers and the WebRTC clock
+- [ ] Step 4 Dice rolls leave Firestore
+- [ ] Step 5 Roll history for late joiners
+- [ ] Step 6 Real-browser tests, docs, privacy page and mutation table
+- [ ] Step 7 Mutations and report
+
+## Fix checklist
+Fix 1.1 done: [Retire net1] Retired all net1 mutation branches across core (0), ruleset (4), and app (20) with archive tags and CHANGELOG.md updates.
+Fix 1.2 done: [A look-ahead run of the dependency check] Ran 14-day look-ahead (2026-12-18), upgraded local pub resolutions in core and ruleset (shelf_packages_handler 3.0.3, shelf_static 1.2.1), and upgraded pubspec.lock in app (url_launcher_windows 3.1.7, xml 7.2.0).
+
+## Mutation branches
+None
+
+## Red runs on main
+None
+
+## Resets
+None
+
+## Next
+Execute Step 2 to update fixture allowlist rows and fixture commit checks across core, ruleset, and app.
+
+## Open issues and deviations
+None
