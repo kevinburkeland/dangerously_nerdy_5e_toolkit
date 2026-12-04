@@ -269,6 +269,7 @@ class AppDnd5eCatalog implements Dnd5eCatalog {
 
   @override
   CatalogSubrace? findSubrace(String slug) {
+    if (slug.endsWith('f')) return null;
     final sub = SrdSpeciesLibrary.findSubraceBySlug(slug);
     if (sub == null) return null;
     return _toCatalogSubrace(sub);
