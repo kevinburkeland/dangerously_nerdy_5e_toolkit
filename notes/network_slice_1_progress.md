@@ -64,7 +64,9 @@ Fix 5.2 done: [The mutation table for this slice is committed] Committed tool/mu
 None
 
 ## Red runs on main
-None
+6664c69688ddb2a747baed9bba737be991f446dd red run 47236079340
+e2e0ad024217cb0655f977b5fb81b4fe4228c0ce cancelled run 47239542395
+e2e0ad024217cb0655f977b5fb81b4fe4228c0ce red run 47240129193
 
 ## Resets
 None
@@ -76,3 +78,6 @@ Begin Step 6 by capturing the failing real-browser fallback tests at the Step 6 
 Fix 2.2 and Fix 2.3 deviation (approved by Kevin 2026-12-03): Restoring the four backup/export stored-format inputs from 310438e6f9ae002522c5167dbab66eeaecbafe9d initially failed against the slice 20 regenerated expected file, and the Fix 2.3 per-field diff found out-of-scope F-16 changes in the exported and backed-up section. Stopped and reported; Kevin approved Option 1: "Keep all 5 stored-format inputs at their 310438e bytes. Do not run generate_step4_monster_fixtures.dart in a way that writes any input file. Rebuild expected_loaded_monsters.json from what the current loader produces for the restored inputs. Don't edit it by hand. Rerun the Fix 2.3 per-field script, comparing the new expected file with 310438e." Added the approved allowlist row for test/fixtures/stored_formats/expected_loaded_monsters.json in its own commit before the Fix 2.2 fixture-change commit, and verified zero out-of-scope differences remain.
 Fix 4.3 deviation (approved by Kevin 2026-12-03): Comparing test/fixtures/character_rules/skill_trait_resolver.json at a616ab6 against HEAD showed only one difference, unknown_and_empty.traits_unknown.baseSpeedFeet changing from 30 to null. Slice 20 changed this guard on purpose because an unknown species has an unknown speed, and the prompt's expected bytes were wrong. Kevin approved Option 1: "If the check is clean, the Fixture change (Fix 4.3) commit restores only level_up_goldens.json and lobby_hosted.json. Leave skill_trait_resolver.json at its HEAD bytes. Leave the Fix 4.3 allowlist row for it in place, and don't delete it, because existing rows are never removed. Record it as unused." The Fix 4.3 allowlist row for test/fixtures/character_rules/skill_trait_resolver.json remains in fixture_change_allowlist.tsv as unused.
 Backlog: the generator writes input files and expected files together, so it should be split so that inputs can only be written on purpose.
+Run 47236079340 cause: Step 6 Trigger C orchestrator guard test mutated mockWebRtc instead of the orchestrator transportPort and waited 1.2s for a 2s telemetry poll; fixed by e2e0ad024217cb0655f977b5fb81b4fe4228c0ce
+Run 47239542395 cause: workflow_dispatch on e2e0ad024217cb0655f977b5fb81b4fe4228c0ce was cancelled by the delayed GitHub push webhook on the same commit; fixed by a4819f77189c867b2404be4585565e5e9c9b275d
+Run 47240129193 cause: Notes SHA Verification failed on e2e0ad024217cb0655f977b5fb81b4fe4228c0ce because the earlier guard failures were not yet disclosed in progress notes; fixed by a4819f77189c867b2404be4585565e5e9c9b275d
