@@ -315,6 +315,9 @@ jobs:
       - name: 🧪 Run Mutation Branch Script Self-Tests
         run: ./scripts/test_check_mutation_branches.sh
 
+      - name: 🧪 Run Mutation Output Checker Script Self-Tests
+        run: ./scripts/test_check_mutation_outputs.sh
+
       - name: 🧪 Run Retire Mutation Branches Script Self-Tests
         run: ./scripts/test_retire_mutation_branches.sh
 
