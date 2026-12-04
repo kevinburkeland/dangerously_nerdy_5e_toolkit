@@ -1105,10 +1105,15 @@ def main():
 
                 expected_m_ids_lower = [mid.lower() for mid in expected_m_ids]
                 seen_branch_ids = [b_id.lower() for (_, _, _, b_id, _) in parsed_branches]
+                deviation_m_ids = set()
+                for _dl_idx, raw_dl in deviation_lines:
+                    m_dev = re.match(r'^\s*(?:-\s*)?Deviation:\s*([A-Za-z0-9_]+)\b', raw_dl)
+                    if m_dev:
+                        deviation_m_ids.add(m_dev.group(1).lower())
 
                 if file_status == 'COMPLETE':
                     for mid in expected_m_ids:
-                        if mid.lower() not in seen_branch_ids:
+                        if mid.lower() not in seen_branch_ids and mid.lower() not in deviation_m_ids:
                             problems.append(f"{file_path}: missing mutation branch for id '{mid}'")
                     for l_idx, branch_name, prefix, b_id, sha in parsed_branches:
                         if b_id.lower() not in expected_m_ids_lower:
