@@ -5,6 +5,30 @@ import 'package:dangerously_nerdy_5e_toolkit/infrastructure/adapters/p2p/signali
 
 class LoopbackSignalingHub {
   final Map<String, List<LoopbackSignaling>> _rooms = {};
+  final Set<String> _blockedNodes = {};
+  final List<({String fromNodeId, String toNodeId, SignalingType type})>
+      _droppedSignals = [];
+
+  void blockNode(String nodeId) {
+    _blockedNodes.add(nodeId);
+  }
+
+  void unblockNode(String nodeId) {
+    _blockedNodes.remove(nodeId);
+  }
+
+  int droppedCount({
+    String? fromNodeId,
+    String? toNodeId,
+    SignalingType? type,
+  }) {
+    return _droppedSignals.where((entry) {
+      if (fromNodeId != null && entry.fromNodeId != fromNodeId) return false;
+      if (toNodeId != null && entry.toNodeId != toNodeId) return false;
+      if (type != null && entry.type != type) return false;
+      return true;
+    }).length;
+  }
 
   void register(LoopbackSignaling signaling) {
     final room = signaling.currentRoomCode;
@@ -31,10 +55,22 @@ class LoopbackSignalingHub {
     String? sdp,
     Map<String, dynamic>? candidate,
   }) {
+    if (_blockedNodes.contains(fromNodeId)) {
+      _droppedSignals.add(
+        (fromNodeId: fromNodeId, toNodeId: toNodeId, type: type),
+      );
+      return;
+    }
     final peers = _rooms[roomCode] ?? [];
     for (final peer in List<LoopbackSignaling>.from(peers)) {
       if (peer.localNodeId == fromNodeId) continue;
       if (toNodeId == '*' || peer.localNodeId == toNodeId) {
+        if (_blockedNodes.contains(peer.localNodeId)) {
+          _droppedSignals.add(
+            (fromNodeId: fromNodeId, toNodeId: peer.localNodeId!, type: type),
+          );
+          continue;
+        }
         final signalId = const Uuid().v4();
         final message = SignalingMessage(
           id: signalId,

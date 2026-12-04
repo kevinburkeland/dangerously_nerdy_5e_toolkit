@@ -70,8 +70,8 @@ void main() {
       final signalingA = LoopbackSignaling(hub);
       final signalingB = LoopbackSignaling(hub);
 
-      final adapterA = WebRtcMeshAdapter(signalingAdapter: signalingA);
-      final adapterB = WebRtcMeshAdapter(signalingAdapter: signalingB);
+      final adapterA = WebRtcMeshAdapter(signalingAdapter: signalingA, nowMs: () => DateTime.now().millisecondsSinceEpoch);
+      final adapterB = WebRtcMeshAdapter(signalingAdapter: signalingB, nowMs: () => DateTime.now().millisecondsSinceEpoch);
 
       final dbNameA = 'db_rt0_a_${DateTime.now().microsecondsSinceEpoch}';
       final dbNameB = 'db_rt0_b_${DateTime.now().microsecondsSinceEpoch}';
@@ -122,8 +122,8 @@ void main() {
       final signalingA = LoopbackSignaling(hub);
       final signalingB = LoopbackSignaling(hub);
 
-      final adapterA = WebRtcMeshAdapter(signalingAdapter: signalingA);
-      final adapterB = WebRtcMeshAdapter(signalingAdapter: signalingB);
+      final adapterA = WebRtcMeshAdapter(signalingAdapter: signalingA, nowMs: () => DateTime.now().millisecondsSinceEpoch);
+      final adapterB = WebRtcMeshAdapter(signalingAdapter: signalingB, nowMs: () => DateTime.now().millisecondsSinceEpoch);
 
       final dbNameA = 'db_rt1_a_${DateTime.now().microsecondsSinceEpoch}';
       final dbNameB = 'db_rt1_b_${DateTime.now().microsecondsSinceEpoch}';
@@ -208,9 +208,9 @@ void main() {
       final signalingB = LoopbackSignaling(hub);
       final signalingC = LoopbackSignaling(hub);
 
-      final adapterA = WebRtcMeshAdapter(signalingAdapter: signalingA);
-      final adapterB = WebRtcMeshAdapter(signalingAdapter: signalingB);
-      final adapterC = WebRtcMeshAdapter(signalingAdapter: signalingC);
+      final adapterA = WebRtcMeshAdapter(signalingAdapter: signalingA, nowMs: () => DateTime.now().millisecondsSinceEpoch);
+      final adapterB = WebRtcMeshAdapter(signalingAdapter: signalingB, nowMs: () => DateTime.now().millisecondsSinceEpoch);
+      final adapterC = WebRtcMeshAdapter(signalingAdapter: signalingC, nowMs: () => DateTime.now().millisecondsSinceEpoch);
 
       final dbNameA = 'db_rt2_a_${DateTime.now().microsecondsSinceEpoch}';
       final dbNameB = 'db_rt2_b_${DateTime.now().microsecondsSinceEpoch}';
@@ -314,8 +314,8 @@ void main() {
       final signalingDm = LoopbackSignaling(hub);
       final signalingPlayer = LoopbackSignaling(hub);
 
-      final adapterDm = WebRtcMeshAdapter(signalingAdapter: signalingDm);
-      final adapterPlayer = WebRtcMeshAdapter(signalingAdapter: signalingPlayer);
+      final adapterDm = WebRtcMeshAdapter(signalingAdapter: signalingDm, nowMs: () => DateTime.now().millisecondsSinceEpoch);
+      final adapterPlayer = WebRtcMeshAdapter(signalingAdapter: signalingPlayer, nowMs: () => DateTime.now().millisecondsSinceEpoch);
 
       final dbNameDm = 'db_rt3_dm_${DateTime.now().microsecondsSinceEpoch}';
       final dbNamePlayer = 'db_rt3_player_${DateTime.now().microsecondsSinceEpoch}';

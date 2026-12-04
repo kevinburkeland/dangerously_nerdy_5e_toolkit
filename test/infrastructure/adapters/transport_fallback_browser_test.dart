@@ -7,6 +7,7 @@ import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:dangerously_nerdy_5e_toolkit/application/services/cascading_transport_router.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/adapters/p2p/local_wifi_adapter.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/adapters/p2p/signaling_message.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/adapters/p2p/webrtc_mesh_adapter.dart';
 
 import '../../test_doubles/in_memory_relay_hub.dart';
@@ -52,6 +53,7 @@ const _testTimings = TransportTimings(
   evaluationInterval: Duration(milliseconds: 250),
   reconnectBackoffSchedule: [Duration(seconds: 1), Duration(seconds: 2)],
   reconnectSteadyInterval: Duration(seconds: 4),
+  offerTimeout: Duration(seconds: 3),
 );
 
 CascadingTransportRouter _buildRouter({
@@ -73,8 +75,8 @@ void main() {
     test('TB0 (control): two devices connect over WebRTC and exchange 5 sends each way with 0 relay writes', () async {
       final sigHub = LoopbackSignalingHub();
       final relayHub = InMemoryRelayHub();
-      final rtcA = WebRtcMeshAdapter(signalingAdapter: LoopbackSignaling(sigHub));
-      final rtcB = WebRtcMeshAdapter(signalingAdapter: LoopbackSignaling(sigHub));
+      final rtcA = WebRtcMeshAdapter(signalingAdapter: LoopbackSignaling(sigHub), nowMs: () => DateTime.now().millisecondsSinceEpoch, offerTimeout: _testTimings.offerTimeout);
+      final rtcB = WebRtcMeshAdapter(signalingAdapter: LoopbackSignaling(sigHub), nowMs: () => DateTime.now().millisecondsSinceEpoch, offerTimeout: _testTimings.offerTimeout);
       final routerA = _buildRouter(webRtc: rtcA, relayHub: relayHub, nodeId: 'node-a');
       final routerB = _buildRouter(webRtc: rtcB, relayHub: relayHub, nodeId: 'node-b');
 
@@ -113,8 +115,8 @@ void main() {
     test('TB1 alone, then a player: 5 sends alone stay on webRtc with 0 relay writes, then player receives over WebRTC', () async {
       final sigHub = LoopbackSignalingHub();
       final relayHub = InMemoryRelayHub();
-      final rtcDm = WebRtcMeshAdapter(signalingAdapter: LoopbackSignaling(sigHub));
-      final rtcPl = WebRtcMeshAdapter(signalingAdapter: LoopbackSignaling(sigHub));
+      final rtcDm = WebRtcMeshAdapter(signalingAdapter: LoopbackSignaling(sigHub), nowMs: () => DateTime.now().millisecondsSinceEpoch, offerTimeout: _testTimings.offerTimeout);
+      final rtcPl = WebRtcMeshAdapter(signalingAdapter: LoopbackSignaling(sigHub), nowMs: () => DateTime.now().millisecondsSinceEpoch, offerTimeout: _testTimings.offerTimeout);
       final routerDm = _buildRouter(webRtc: rtcDm, relayHub: relayHub, nodeId: 'node-dm');
       final routerPl = _buildRouter(webRtc: rtcPl, relayHub: relayHub, nodeId: 'node-pl');
 
@@ -150,9 +152,9 @@ void main() {
     test('TB2 recovery: DM drops to relay when player leaves, then recovers to webRtc when player returns', () async {
       final sigHub = LoopbackSignalingHub();
       final relayHub = InMemoryRelayHub();
-      final rtcDm = WebRtcMeshAdapter(signalingAdapter: LoopbackSignaling(sigHub));
+      final rtcDm = WebRtcMeshAdapter(signalingAdapter: LoopbackSignaling(sigHub), nowMs: () => DateTime.now().millisecondsSinceEpoch, offerTimeout: _testTimings.offerTimeout);
       final sigPl1 = LoopbackSignaling(sigHub);
-      final rtcPl1 = WebRtcMeshAdapter(signalingAdapter: sigPl1);
+      final rtcPl1 = WebRtcMeshAdapter(signalingAdapter: sigPl1, nowMs: () => DateTime.now().millisecondsSinceEpoch, offerTimeout: _testTimings.offerTimeout);
       final routerDm = _buildRouter(webRtc: rtcDm, relayHub: relayHub, nodeId: 'node-dm');
       final routerPl1 = _buildRouter(webRtc: rtcPl1, relayHub: relayHub, nodeId: 'node-pl');
       CascadingTransportRouter? routerPl2;
@@ -175,7 +177,7 @@ void main() {
         final writesDuring = relayHub.totalWrites(byNodeId: 'node-dm');
 
         // Player rejoins with same node id
-        final rtcPl2 = WebRtcMeshAdapter(signalingAdapter: LoopbackSignaling(sigHub));
+        final rtcPl2 = WebRtcMeshAdapter(signalingAdapter: LoopbackSignaling(sigHub), nowMs: () => DateTime.now().millisecondsSinceEpoch, offerTimeout: _testTimings.offerTimeout);
         routerPl2 = _buildRouter(webRtc: rtcPl2, relayHub: relayHub, nodeId: 'node-pl');
         await routerPl2.initializeRoom('ROOM-TB2', 'node-pl');
 
@@ -206,10 +208,12 @@ void main() {
     test('TB3 mixed room: A and B connect via WebRTC while blocked C communicates via relay without splitting room', () async {
       final sigHub = LoopbackSignalingHub();
       final relayHub = InMemoryRelayHub();
-      final rtcA = WebRtcMeshAdapter(signalingAdapter: LoopbackSignaling(sigHub));
-      final rtcB = WebRtcMeshAdapter(signalingAdapter: LoopbackSignaling(sigHub));
+      final rtcA = WebRtcMeshAdapter(signalingAdapter: LoopbackSignaling(sigHub), nowMs: () => DateTime.now().millisecondsSinceEpoch, offerTimeout: _testTimings.offerTimeout);
+      final rtcB = WebRtcMeshAdapter(signalingAdapter: LoopbackSignaling(sigHub), nowMs: () => DateTime.now().millisecondsSinceEpoch, offerTimeout: _testTimings.offerTimeout);
       final rtcC = WebRtcMeshAdapter(
         signalingAdapter: LoopbackSignaling(sigHub),
+        nowMs: () => DateTime.now().millisecondsSinceEpoch,
+        offerTimeout: _testTimings.offerTimeout,
         rtcConfiguration: const {
           'iceServers': <Map<String, dynamic>>[],
           'iceTransportPolicy': 'relay',
@@ -272,8 +276,8 @@ void main() {
       final sigHub = LoopbackSignalingHub();
       final sigA = _CountingLoopbackSignaling(sigHub);
       final sigB = _CountingLoopbackSignaling(sigHub);
-      final rtcA = WebRtcMeshAdapter(signalingAdapter: sigA);
-      final rtcB = WebRtcMeshAdapter(signalingAdapter: sigB);
+      final rtcA = WebRtcMeshAdapter(signalingAdapter: sigA, nowMs: () => DateTime.now().millisecondsSinceEpoch, offerTimeout: _testTimings.offerTimeout);
+      final rtcB = WebRtcMeshAdapter(signalingAdapter: sigB, nowMs: () => DateTime.now().millisecondsSinceEpoch, offerTimeout: _testTimings.offerTimeout);
 
       try {
         await rtcA.initializeRoom('ROOM-TB4', 'node-a');
@@ -297,5 +301,93 @@ void main() {
         await rtcB.disconnect();
       }
     }, timeout: const Timeout(Duration(seconds: 45)));
+
+    test('TB5 stale offer recovery: DM drops unanswered offer after signaling block and recovers to webRtc without rejoin', () async {
+      final sigHub = LoopbackSignalingHub();
+      final relayHub = InMemoryRelayHub();
+      // 'node-dm' sorts before 'node-pl', so DM initiates reconnect retries.
+      const dmId = 'node-dm';
+      const plId = 'node-pl';
+      final rtcDm = WebRtcMeshAdapter(signalingAdapter: LoopbackSignaling(sigHub), nowMs: () => DateTime.now().millisecondsSinceEpoch, offerTimeout: _testTimings.offerTimeout);
+      final rtcPl = WebRtcMeshAdapter(signalingAdapter: LoopbackSignaling(sigHub), nowMs: () => DateTime.now().millisecondsSinceEpoch, offerTimeout: _testTimings.offerTimeout);
+      final routerDm = _buildRouter(webRtc: rtcDm, relayHub: relayHub, nodeId: dmId);
+      final routerPl = _buildRouter(webRtc: rtcPl, relayHub: relayHub, nodeId: plId);
+
+      try {
+        await routerDm.initializeRoom('ROOM-TB5', dmId);
+        await routerPl.initializeRoom('ROOM-TB5', plId);
+
+        await _waitFor(() =>
+            rtcDm.openPeers.contains(plId) &&
+            rtcPl.openPeers.contains(dmId));
+        final writesBeforeBlock = relayHub.totalWrites(byNodeId: dmId);
+        expect(writesBeforeBlock, equals(0));
+
+        // Simulate player laptop sleeping: block signaling and close player's peer connection.
+        sigHub.blockNode(plId);
+        rtcPl.prunePeer(dmId);
+
+        // Wait until DM observes the channel close.
+        await _waitFor(
+          () => !rtcDm.openPeers.contains(plId),
+          timeout: const Duration(seconds: 10),
+        );
+
+        // Wait longer than offerTimeout (3s) + two retries (1s, 2s) so DM falls back to relay
+        // and sends at least one offer that the block drops.
+        await Future<void>.delayed(const Duration(seconds: 7));
+        await routerDm.broadcastPayload(
+          jsonEncode({'from': dmId, 'phase': 'while-blocked'}),
+        );
+        final writesWhileBlocked = relayHub.totalWrites(byNodeId: dmId);
+        final droppedDmOffers = sigHub.droppedCount(
+          fromNodeId: dmId,
+          toNodeId: plId,
+          type: SignalingType.offer,
+        );
+        expect(routerDm.currentState, equals(TransportState.fallbackRelay));
+        expect(writesWhileBlocked, greaterThan(0));
+        expect(droppedDmOffers, greaterThan(0));
+
+        // Unblock signaling without calling initializeRoom on either side.
+        sigHub.unblockNode(plId);
+
+        // Poll up to offerTimeout (3s) + longest retry (4s) + eval (0.25s) + margin = 12s.
+        final deadline = DateTime.now().add(const Duration(seconds: 12));
+        while (DateTime.now().isBefore(deadline)) {
+          if (routerDm.currentState == TransportState.webRtc &&
+              routerPl.currentState == TransportState.webRtc &&
+              rtcDm.openPeers.contains(plId) &&
+              rtcPl.openPeers.contains(dmId)) {
+            break;
+          }
+          await Future<void>.delayed(const Duration(milliseconds: 100));
+        }
+
+        expect(routerDm.currentState, equals(TransportState.webRtc));
+        expect(routerPl.currentState, equals(TransportState.webRtc));
+        expect(rtcDm.openPeers, contains(plId));
+        expect(rtcPl.openPeers, contains(dmId));
+
+        final writesAtRecovery = relayHub.totalWrites(byNodeId: dmId);
+        await Future<void>.delayed(const Duration(seconds: 5));
+        await routerDm.broadcastPayload(
+          jsonEncode({'from': dmId, 'phase': 'after-recovery'}),
+        );
+        await Future<void>.delayed(const Duration(milliseconds: 500));
+        final writesAfter5s = relayHub.totalWrites(byNodeId: dmId);
+
+        // ignore: avoid_print
+        print(
+          'TB5: ids=($dmId,$plId) droppedOffers=$droppedDmOffers '
+          'writesBeforeBlock=$writesBeforeBlock writesWhileBlocked=$writesWhileBlocked '
+          'writesAtRecovery=$writesAtRecovery writesAfter5s=$writesAfter5s',
+        );
+        expect(writesAfter5s, equals(writesAtRecovery));
+      } finally {
+        await routerDm.disconnect();
+        await routerPl.disconnect();
+      }
+    }, timeout: const Timeout(Duration(seconds: 60)));
   });
 }

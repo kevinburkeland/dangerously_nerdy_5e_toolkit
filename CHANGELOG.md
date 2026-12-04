@@ -4,6 +4,7 @@ One line per slice, newest first. Each line: date, slice name, what changed for 
 Work before Map slice 1.1 (hardening passes 0 to 12) is in the git history.
 
 ## 2026-12-04
+- Network slice 2: Step 3 drop unanswered local WebRTC offers after TransportTimings.offerTimeout (15s), make WebRtcMeshAdapter.nowMs required via DI, add FirebaseSignalingAdapter.defaultSlidingTtlMs, and add real-browser stale-offer recovery test TB5 (Fixes 3.1-3.3).
 - Network slice 2: Step 2 require --slice and single-use allowlist rows in check_fixture_commits.py (FC1-FC17), migrate fixture_change_allowlist.tsv rows to net1, and advance CI baseline to Network slice 2 start head (Fixes 2.1-2.3).
 - Network slice 2: Step 1 retire 20 net1 mutation branches and update pubspec.lock (url_launcher_windows 3.1.7, xml 7.2.0) for 14-day dependency look-ahead (Fixes 1.1, 1.2).
 - Network slice 1: Step 8 add real-browser transport fallback and recovery tests (TB0-TB4) with InMemoryRelayHub to Chrome CI, prune stale half-open peer connections on peerJoin, and update docs/ARCHITECTURE.md for WebRTC-primary transport (Fixes 8.1, 8.2).

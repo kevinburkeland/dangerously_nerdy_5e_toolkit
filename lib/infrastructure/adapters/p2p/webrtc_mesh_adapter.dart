@@ -6,6 +6,7 @@ import 'package:vtt_engine_core/ports/i_p2p_transport_port.dart';
 import '../../../application/blob/blob_channel_port.dart';
 import '../../../application/blob/blob_transfer_protocol.dart';
 import '../../../application/ports/mesh_transport_port.dart';
+import '../../../application/services/transport_timings.dart';
 import '../../services/logging_service.dart';
 import 'firebase_signaling_adapter.dart';
 import 'signaling_message.dart';
@@ -34,12 +35,11 @@ class WebRtcMeshAdapter implements MeshTransportPort, BlobChannelPort {
   /// Maximum early ICE candidates buffered per peer before a remote description is set.
   static const int maxPendingIceCandidatesPerPeer = 50;
 
-  static int _defaultNowMs() => DateTime.now().millisecondsSinceEpoch;
-
   final FirebaseSignalingAdapter? _signalingAdapter;
   final IRtcPeerConnectionFactory _connectionFactory;
   final Map<String, dynamic> _rtcConfiguration;
-  final int Function() _nowMs;
+  final int Function() nowMs;
+  final Duration offerTimeout;
 
   String? _roomCode;
   String? _localNodeId;
@@ -48,6 +48,7 @@ class WebRtcMeshAdapter implements MeshTransportPort, BlobChannelPort {
   final Map<String, RTCPeerConnection> _peerConnections = {};
   final Set<String> _connectingPeers = {};
   final Set<String> _remoteDescriptionSet = {};
+  final Map<String, int> _localOfferSentAtMs = {};
   final Map<String, List<({RTCIceCandidate candidate, String signalId})>>
       _pendingIceCandidates = {};
   final Map<String, Future<void>> _peerSignalChains = {};
@@ -68,13 +69,13 @@ class WebRtcMeshAdapter implements MeshTransportPort, BlobChannelPort {
   Timer? _heartbeatTimer;
 
   WebRtcMeshAdapter({
+    required this.nowMs,
     this._signalingAdapter,
     this._connectionFactory =
         const DefaultRtcPeerConnectionFactory(),
     Map<String, dynamic>? rtcConfiguration,
-    int Function()? nowMs,
-  })  : _nowMs = nowMs ?? _defaultNowMs,
-        _rtcConfiguration = rtcConfiguration ??
+    this.offerTimeout = TransportTimings.defaultOfferTimeout,
+  }) : _rtcConfiguration = rtcConfiguration ??
             {
               'iceServers': [
                 {'urls': 'stun:stun.l.google.com:19302'},
@@ -200,7 +201,7 @@ class WebRtcMeshAdapter implements MeshTransportPort, BlobChannelPort {
     final pingPayload = jsonEncode({
       '_protocol': 'heartbeat_ping',
       'from': _localNodeId,
-      'timestamp': _nowMs(),
+      'timestamp': nowMs(),
     });
 
     for (final entry in _dataChannels.entries) {
@@ -234,7 +235,7 @@ class WebRtcMeshAdapter implements MeshTransportPort, BlobChannelPort {
     if (_isDisposed || message.fromNodeId == _localNodeId) return;
 
     final peerId = message.fromNodeId;
-    _peerLastActiveTimestamps[peerId] = _nowMs();
+    _peerLastActiveTimestamps[peerId] = nowMs();
 
     switch (message.type) {
       case SignalingType.peerJoin:
@@ -271,15 +272,24 @@ class WebRtcMeshAdapter implements MeshTransportPort, BlobChannelPort {
   /// Initiates connection to a new peer by creating an offer.
   @override
   Future<void> connectToPeer(String peerNodeId) async {
-    if (_isDisposed ||
-        _peerConnections.containsKey(peerNodeId) ||
-        _connectingPeers.contains(peerNodeId)) {
+    if (_isDisposed || _connectingPeers.contains(peerNodeId)) {
       return;
+    }
+    if (_peerConnections.containsKey(peerNodeId)) {
+      final offerSentAt = _localOfferSentAtMs[peerNodeId];
+      final isExpiredUnansweredOffer = offerSentAt != null &&
+          !_remoteDescriptionSet.contains(peerNodeId) &&
+          (nowMs() - offerSentAt) >= offerTimeout.inMilliseconds;
+      if (!isExpiredUnansweredOffer) {
+        return;
+      }
+      prunePeer(peerNodeId);
     }
 
     _connectingPeers.add(peerNodeId);
     try {
       _remoteDescriptionSet.remove(peerNodeId);
+      _localOfferSentAtMs.remove(peerNodeId);
       final pc = await _createPeerConnectionWithBlobChannel(peerNodeId);
       if (_isDisposed) {
         await pc.close();
@@ -306,6 +316,7 @@ class WebRtcMeshAdapter implements MeshTransportPort, BlobChannelPort {
           sdp: offer.sdp!,
         );
       }
+      _localOfferSentAtMs[peerNodeId] = nowMs();
     } finally {
       _connectingPeers.remove(peerNodeId);
     }
@@ -369,6 +380,7 @@ class WebRtcMeshAdapter implements MeshTransportPort, BlobChannelPort {
 
     await pc.setRemoteDescription(RTCSessionDescription(sdp, 'offer'));
     _remoteDescriptionSet.add(peerId);
+    _localOfferSentAtMs.remove(peerId);
     await _drainPendingIceCandidates(peerId, pc);
     final answer = await pc.createAnswer();
     await pc.setLocalDescription(answer);
@@ -390,6 +402,7 @@ class WebRtcMeshAdapter implements MeshTransportPort, BlobChannelPort {
       try {
         await pc.setRemoteDescription(RTCSessionDescription(sdp, 'answer'));
         _remoteDescriptionSet.add(peerId);
+        _localOfferSentAtMs.remove(peerId);
         await _drainPendingIceCandidates(peerId, pc);
       } catch (e, st) {
         LoggingService().logNonFatal(e, st,
@@ -498,10 +511,10 @@ class WebRtcMeshAdapter implements MeshTransportPort, BlobChannelPort {
 
   void _registerDataChannel(String peerId, RTCDataChannel dc) {
     _dataChannels[peerId] = dc;
-    _peerLastActiveTimestamps[peerId] = _nowMs();
+    _peerLastActiveTimestamps[peerId] = nowMs();
 
     dc.onMessage = (RTCDataChannelMessage message) {
-      _peerLastActiveTimestamps[peerId] = _nowMs();
+      _peerLastActiveTimestamps[peerId] = nowMs();
 
       if (message.isBinary) return;
 
@@ -511,7 +524,7 @@ class WebRtcMeshAdapter implements MeshTransportPort, BlobChannelPort {
         final pong = jsonEncode({
           '_protocol': 'heartbeat_pong',
           'from': _localNodeId,
-          'timestamp': _nowMs(),
+          'timestamp': nowMs(),
         });
         try {
           dc.send(RTCDataChannelMessage(pong));
@@ -535,7 +548,7 @@ class WebRtcMeshAdapter implements MeshTransportPort, BlobChannelPort {
     dc.onDataChannelState = (state) {
       if (!identical(_dataChannels[peerId], dc)) return;
       if (state == RTCDataChannelState.RTCDataChannelOpen) {
-        _peerLastActiveTimestamps[peerId] = _nowMs();
+        _peerLastActiveTimestamps[peerId] = nowMs();
         if (!_peersChangedController.isClosed) {
           _peersChangedController.add(connectedPeers);
         }
@@ -549,7 +562,7 @@ class WebRtcMeshAdapter implements MeshTransportPort, BlobChannelPort {
 
   /// Injects or updates a peer's heartbeat (useful for simulation/testing).
   void recordPeerActivity(String peerId, {int? timestamp}) {
-    _peerLastActiveTimestamps[peerId] = timestamp ?? _nowMs();
+    _peerLastActiveTimestamps[peerId] = timestamp ?? nowMs();
   }
 
   /// Manually registers an active channel (for mocking/testing).
@@ -628,6 +641,7 @@ class WebRtcMeshAdapter implements MeshTransportPort, BlobChannelPort {
     blobDc?.close();
     _peerConnections.remove(peerId)?.close();
     _remoteDescriptionSet.remove(peerId);
+    _localOfferSentAtMs.remove(peerId);
     final queuedCandidates = _pendingIceCandidates.remove(peerId);
     if (queuedCandidates != null && _signalingAdapter != null) {
       for (final item in queuedCandidates) {
@@ -783,6 +797,7 @@ class WebRtcMeshAdapter implements MeshTransportPort, BlobChannelPort {
     _peerConnections.clear();
     _connectingPeers.clear();
     _remoteDescriptionSet.clear();
+    _localOfferSentAtMs.clear();
     _pendingIceCandidates.clear();
     _peerSignalChains.clear();
     for (final pc in pcs) {

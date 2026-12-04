@@ -176,6 +176,7 @@ void main() {
             Duration(seconds: 4),
           ],
           reconnectSteadyInterval: Duration(seconds: 10),
+          offerTimeout: Duration(seconds: 5),
         ),
         nowMs: () => fakeNowMs,
       );
@@ -257,7 +258,7 @@ void main() {
         expect(deletedDocPaths, isEmpty);
 
         final realWebRtcAdapter =
-            WebRtcMeshAdapter(signalingAdapter: signalingAdapter);
+            WebRtcMeshAdapter(signalingAdapter: signalingAdapter, nowMs: () => fakeNowMs);
         mockLocalWifi.initializeShouldThrow = true; // Cascade to WebRTC
 
         final sigRouter = CascadingTransportRouter(
@@ -416,6 +417,7 @@ void main() {
           evaluationInterval: Duration(milliseconds: 20),
           reconnectBackoffSchedule: [Duration(seconds: 2)],
           reconnectSteadyInterval: Duration(seconds: 60),
+          offerTimeout: Duration(seconds: 15),
         ),
         nowMs: () => fakeNowMs,
         peerTimestampProvider: () {
@@ -608,12 +610,32 @@ void main() {
     group('Network Slice 1 Step 6: WebRTC Primary & Conditional Relay', () {
       test('Fix 6.1: TransportTimings.production satisfies window > 2*heartbeat and grace < window', () {
         const t = TransportTimings.production;
+        const signalingStaleWindow = Duration(
+          milliseconds: FirebaseSignalingAdapter.defaultSlidingTtlMs,
+        );
         expect(t.knownPeerWindow, greaterThan(t.relayHeartbeatInterval * 2));
         expect(t.unreachableGrace, lessThan(t.knownPeerWindow));
         expect(t.knownPeerWindow, equals(const Duration(seconds: 45)));
         expect(t.unreachableGrace, equals(const Duration(seconds: 20)));
         expect(t.relayHeartbeatInterval, equals(const Duration(seconds: 15)));
         expect(t.evaluationInterval, equals(const Duration(seconds: 1)));
+        expect(
+          t.offerTimeout,
+          greaterThan(Duration.zero),
+          reason: 'offerTimeout must be positive',
+        );
+        expect(
+          t.offerTimeout,
+          lessThan(signalingStaleWindow),
+          reason:
+              'offerTimeout (${t.offerTimeout}) must be less than the signaling stale window ($signalingStaleWindow)',
+        );
+        expect(
+          t.offerTimeout,
+          lessThan(t.reconnectSteadyInterval),
+          reason: 'offerTimeout must be less than reconnectSteadyInterval',
+        );
+        expect(t.offerTimeout, equals(const Duration(seconds: 15)));
       });
 
       test('Fix 6.1: DM recovers to webRtc when peer channel opens with 0 WebRTC disconnects', () {

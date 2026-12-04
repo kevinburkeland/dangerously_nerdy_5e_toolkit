@@ -31,13 +31,16 @@ class FirebaseSignalingAdapter {
   /// Tracks active in-flight deletions to prevent simultaneous double-deletion races.
   final Set<String> _deletingDocPaths = {};
 
+  /// Default sliding TTL window (ms) after which signaling documents are skipped as stale.
+  static const int defaultSlidingTtlMs = 60000;
+
   final int slidingTtlMs;
   int? _lastPruningThreshold;
 
   FirebaseSignalingAdapter({
     this._firestore,
     this._onDeleteDocument,
-    this.slidingTtlMs = 60000,
+    this.slidingTtlMs = defaultSlidingTtlMs,
   });
 
   bool get isFirebaseAvailable =>

@@ -25,6 +25,10 @@ class TransportTimings {
   /// Steady-state retry interval after [reconnectBackoffSchedule] is exhausted.
   final Duration reconnectSteadyInterval;
 
+  /// Timeout after which an unanswered local WebRTC offer is dropped so the
+  /// next reconnect retry creates a fresh connection and sends a new offer.
+  final Duration offerTimeout;
+
   const TransportTimings({
     required this.knownPeerWindow,
     required this.unreachableGrace,
@@ -32,7 +36,11 @@ class TransportTimings {
     required this.evaluationInterval,
     required this.reconnectBackoffSchedule,
     required this.reconnectSteadyInterval,
+    required this.offerTimeout,
   });
+
+  /// Default offer timeout shared by production timings and WebRtcMeshAdapter.
+  static const Duration defaultOfferTimeout = Duration(seconds: 15);
 
   /// Canonical production timing values.
   static const TransportTimings production = TransportTimings(
@@ -48,5 +56,6 @@ class TransportTimings {
       Duration(seconds: 32),
     ],
     reconnectSteadyInterval: Duration(seconds: 60),
+    offerTimeout: defaultOfferTimeout,
   );
 }

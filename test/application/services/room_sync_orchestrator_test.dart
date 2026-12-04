@@ -606,6 +606,7 @@ void main() {
           evaluationInterval: Duration(seconds: 1),
           reconnectBackoffSchedule: [Duration(seconds: 2)],
           reconnectSteadyInterval: Duration(seconds: 60),
+          offerTimeout: Duration(seconds: 15),
         ),
         nowMs: () => DateTime.now().millisecondsSinceEpoch,
       );

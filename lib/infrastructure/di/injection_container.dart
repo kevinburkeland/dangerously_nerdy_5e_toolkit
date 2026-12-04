@@ -173,8 +173,12 @@ Future<void> initServiceLocator({
   if (p2pTransport != null) {
     sl.registerSingleton<IP2pTransportPort>(p2pTransport);
   } else {
-    final webRtcAdapter =
-        WebRtcMeshAdapter(signalingAdapter: FirebaseSignalingAdapter());
+    int transportNowMs() => DateTime.now().millisecondsSinceEpoch;
+    final webRtcAdapter = WebRtcMeshAdapter(
+      signalingAdapter: FirebaseSignalingAdapter(),
+      nowMs: transportNowMs,
+      offerTimeout: TransportTimings.production.offerTimeout,
+    );
     sl.registerSingleton<WebRtcMeshAdapter>(webRtcAdapter);
     if (blobChannel == null) {
       sl.registerLazySingleton<BlobChannelPort>(() => sl<WebRtcMeshAdapter>());
@@ -185,7 +189,7 @@ Future<void> initServiceLocator({
           webRtcAdapter: sl<WebRtcMeshAdapter>(),
           firebaseFallbackAdapter: FirebaseFallbackAdapter(),
           timings: TransportTimings.production,
-          nowMs: () => DateTime.now().millisecondsSinceEpoch,
+          nowMs: transportNowMs,
         ));
     sl.registerLazySingleton<IP2pTransportPort>(
         () => sl<CascadingTransportRouter>());
