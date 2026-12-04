@@ -51,7 +51,8 @@ Fix 3.3 done: [A real-browser test for a pair whose signaling was lost without a
 None
 
 ## Red runs on main
-None
+b2bcd2aa64757812b8ed8b10c3e1c07a43a10db5 red run 47448310984
+be80f70aceb970f7e1458a3dccf8de9edf9795ac red run 47449277199
 
 ## Resets
 None
@@ -60,4 +61,5 @@ None
 Execute Step 4 in the app repo to write the Step 6 browser tests first at the Step 4 start head, add the wire-format guard, add remote roll raw validation and orchestrator room/time checks, remove Firestore rolls reads/writes, and inject the dice service clock.
 
 ## Open issues and deviations
-None
+Run 47448310984 cause: removing Firestore Map<String, dynamic> from dice_room_service.dart lowered kDynamicCeiling from 1006 to 1004, and adding lib/application/rules/dice required updating docs/ARCHITECTURE.md and .agents/rules/codebase_map.md; fixed by be80f70aceb970f7e1458a3dccf8de9edf9795ac
+Run 47449277199 cause: Notes SHA Verification failed because the prior Step 4 red run was not yet disclosed in notes/network_slice_2_progress.md; fixed by 4dcda290be8653a789a60a3ec8d0e1dcffbca0ab
