@@ -1,7 +1,7 @@
 # Network slice 1 progress notes
-Status: IN PROGRESS
+Status: COMPLETE
 Start heads: core 68c0f5c77e5eb47990296d7f99b2f7b70ec58e60, ruleset a8888fcf8b7100a29d24aa4d8b62ee8be670fab2, app 0d97a16c387c59ab484d2dcb07a36a679ea92232
-Last pushed heads (CI green): core b410cdf3c846beffbe5a30d2879aa0501ea8c44b, ruleset 044a6989977f3a626ad4de5bc9c0c9dd453c16c8, app 94d3378cb964eb1f606055b6ce148319013555d7
+Last pushed heads (CI green): core b410cdf3c846beffbe5a30d2879aa0501ea8c44b, ruleset 89bd99ffde4f6f31687a117e90f469cd141c63d7, app 8c43594a3cd437738a51ce05256ad017bc8c8ca5
 Pins now: ruleset -> core ec9f155cbdce8315b0d84213842ddf8a22e46a66; app -> core ec9f155cbdce8315b0d84213842ddf8a22e46a66, ruleset 044a6989977f3a626ad4de5bc9c0c9dd453c16c8
 Fix ids: 1.1 1.2 2.1 2.2 2.3 3.1 3.2 3.3 4.1 4.2 4.3 5.1 5.2 6.1 6.2 6.3 6.4 6.5 6.6 6.7 7.1 7.2 7.3 7.4 8.1 8.2
 Mutation ids: RK1 RS1 RC1 RA1 RM1 RD2 RB1 RL1 RL2 RE1 RN1 RN2 RN3 A1 A2 L1 X1 X2 W1 W2 W3 W4 W5 W6 W7 W8
@@ -43,7 +43,7 @@ Fix 8.2: The docs say how the transport works now
 - [x] Step 6 The router: app 3b41c4adf58a3206e090e643f55d6332a286bdd9 run 47244928884
 - [x] Step 7 The WebRTC adapter: app 21b60e1f8da7ffd724f27c9823c6bf807e128d7a run 47421288574
 - [x] Step 8 Real-browser tests and docs: app 94d3378cb964eb1f606055b6ce148319013555d7 run 47424159156
-- [ ] Step 9 Mutations and report
+- [x] Step 9 Mutations and report: ruleset 89bd99ffde4f6f31687a117e90f469cd141c63d7 run 47426967156, app 8c43594a3cd437738a51ce05256ad017bc8c8ca5 run 47428881049, 24 net1 mutation branches verified (ruleset 4, app 20; RM1 and RA1 recorded as deviations), exit check and dependencies.yml green across all 3 repos
 
 ## Fix checklist
 Fix 1.1 done: [Retire cs20] Retired cs20 mutation branches in ruleset and app, verified zero remaining mutation branches across all three repos, and updated CHANGELOG.md in all three repos.
@@ -74,7 +74,30 @@ Fix 8.1 done: [Real-browser tests for alone, recovery, a mixed room and a restar
 Fix 8.2 done: [The docs say how the transport works now] Updated docs/ARCHITECTURE.md to document WebRTC-primary transport, TransportTimings.production constants, conditional relay writing, lower-id backoff reconnects, and WebRtcMeshAdapter signaling/ICE/restart guarantees.
 
 ## Mutation branches
-None
+mutation/net1-rk1 e1b82625fb1809022cf48a719bf329e0686f046a
+mutation/net1-rs1 0ec7044479571ecbcdce34dfc1bbbe68d6745aee
+mutation/net1-rc1 4b23df454d9fa34e5e8e0ac2906007e7918d2658
+mutation/net1-rd2 73f24db1cdac910b8497eb85d5d296c86586ecab
+mutation/net1-rb1 3a5a74b51bccc7a36f9163b15584c514e41c28c0
+mutation/net1-rl1 9074e44c1e4200f1cab5635b43b38f146726eab1
+mutation/net1-rl2 b505a12ec013b3b743f189ee217d40e6449d1230
+mutation/net1-re1 df9884d2a99350988353c4e8e722598f5d3cb20f
+mutation/net1-rn1 18a3785a91ccf1f59d5a3656ed2610f447870ae3
+mutation/net1-rn2 f4e668a99d12a7138d0ea31fa573f203269dec4e
+mutation/net1-rn3 6ebbcfebae94a5256d25dcd427d4d8ce2b4c90e2
+mutation/net1-a1 2e8286d9ddff4ff4bb2385338f1fa53b054dd988
+mutation/net1-a2 210ed49b185694a08af70d67825c5b129f15c1d4
+mutation/net1-l1 9fd0e43d343d5426f6cdb2f5739c8c6bcd499f90
+mutation/net1-x1 4f9bfae8b1e12d3edc04fdedcb7a30353e831430
+mutation/net1-x2 051b3de111192c99b9dec43a0744b43537a8f8e9
+mutation/net1-w1 0ebbe1de5f5a0b9fea7b490d3891fbe9f09ce14a
+mutation/net1-w2 a52a36381d6d30f863c9e4fd34909747c3c15f67
+mutation/net1-w3 fc5a7f28ef6ac9839e4f820d65e3a5b62f97e582
+mutation/net1-w4 b350b7cfb54ce946a2199a965a074b44361fdfb9
+mutation/net1-w5 137f60c90bcc0ff2a9a6f0d836ad777181bbcc5b
+mutation/net1-w6 3e65d79b969fd5a5050be0d68b45c2b6f75182d3
+mutation/net1-w7 f8a8ca9e04f4dc008ba398cad97de3427d552307
+mutation/net1-w8 00bc70b7889192dbb619daf16fca537274d3f1fe
 
 ## Red runs on main
 6664c69688ddb2a747baed9bba737be991f446dd red run 47236079340
@@ -87,7 +110,7 @@ dbb842e9e4b9d1bb7fcead0a423887fd5f32708a red run 47420111618
 None
 
 ## Next
-Begin Step 9 (Mutations, exit check, and final report): run all 25 real mutations (record Deviation: RM1), verify with check_mutation_branches.sh 30 and check_mutation_outputs.py, run the exit check and dependencies.yml dispatches, mark Status: COMPLETE, and write ../network_slice_1_outputs/report.md.
+None — Network slice 1 complete.
 
 ## Open issues and deviations
 Fix 2.2 and Fix 2.3 deviation (approved by Kevin 2026-12-03): Restoring the four backup/export stored-format inputs from 310438e6f9ae002522c5167dbab66eeaecbafe9d initially failed against the slice 20 regenerated expected file, and the Fix 2.3 per-field diff found out-of-scope F-16 changes in the exported and backed-up section. Stopped and reported; Kevin approved Option 1: "Keep all 5 stored-format inputs at their 310438e bytes. Do not run generate_step4_monster_fixtures.dart in a way that writes any input file. Rebuild expected_loaded_monsters.json from what the current loader produces for the restored inputs. Don't edit it by hand. Rerun the Fix 2.3 per-field script, comparing the new expected file with 310438e." Added the approved allowlist row for test/fixtures/stored_formats/expected_loaded_monsters.json in its own commit before the Fix 2.2 fixture-change commit, and verified zero out-of-scope differences remain.
@@ -98,3 +121,5 @@ Run 47239542395 cause: workflow_dispatch on e2e0ad024217cb0655f977b5fb81b4fe4228
 Run 47240129193 cause: Notes SHA Verification failed on e2e0ad024217cb0655f977b5fb81b4fe4228c0ce because the earlier guard failures were not yet disclosed in progress notes; fixed by a4819f77189c867b2404be4585565e5e9c9b275d
 Run 47243703649 cause: DT4 in docs_truth_test.dart failed because .agents/rules/codebase_map.md was not regenerated after adding MeshTransportPort and TransportTimings; fixed by 6e1cbf2e03fd6e34c6bbc5e78c9184ddff66ef2d
 Run 47420111618 cause: DR1 in dynamic_ratchet_test.dart required lowering kDynamicCeiling from 1007 to 1006 after removing List<dynamic> in WebRtcMeshAdapter.broadcastPayload; fixed by 2dc4ddbb4033c1cbf887a2eddd007b0b48f829da
+Deviation: RM1 — slice 20 never built a one-module bar test in vtt-ruleset-dnd5e; no branch pushed
+Deviation: RA1 — slice 20 seeded generator checked meta.cantripSlugs.contains('eldritch-blast') instead of 'spell_eldritch_blast', so all 12 Eldritch Blast cases in test/fixtures/character_rules/character_actions.json are odd indices (agonizingBlast=false) and none exercise Agonizing Blast; fixture is frozen without an allowlist row; no branch pushed
