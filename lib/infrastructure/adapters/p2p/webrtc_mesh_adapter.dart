@@ -434,7 +434,7 @@ class WebRtcMeshAdapter implements MeshTransportPort, BlobChannelPort {
         }
         return;
       }
-      queue.add((candidate: candidate, signalId: signalId));
+      // mutation W5: drop early candidate instead of queueing
       return;
     }
 
