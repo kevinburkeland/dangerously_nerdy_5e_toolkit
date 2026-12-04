@@ -13,7 +13,7 @@ import socket
 import http.client
 from datetime import datetime, timezone
 
-RETRY_MAX_RETRIES = 3
+RETRY_MAX_RETRIES = 0
 RETRY_DELAY_1_SECONDS = 2
 RETRY_DELAY_2_SECONDS = 4
 RETRY_DELAY_3_SECONDS = 8
