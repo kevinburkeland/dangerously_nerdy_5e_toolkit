@@ -42,6 +42,7 @@ Files in pure Dart folders MUST NOT import Flutter-bound packages (decided from 
 | `lib/application/repository` | Layered priority repository and reference resolver. |
 | `lib/application/rules` | Pure Dart rules orchestration engines (arena, DPR, AoE, validation, treasure, inventory transactions). |
 | `lib/application/rules/arena` | Arena combat simulation resolvers, context, and AI. |
+| `lib/application/rules/dice` | Remote dice roll raw field validation and named limits. |
 | `lib/application/services` | Replicated room state reconciliation, encounter lifecycles, and clock synchronization. |
 | `lib/application/storage` | Durability coordination, atomic physical snapshot import/export, and checksum verification. |
 | `lib/domain` | Pure Dart tabletop domain logic with zero platform dependencies. |
