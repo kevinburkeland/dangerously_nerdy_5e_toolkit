@@ -1122,19 +1122,32 @@ void main() {
     test(
         'Step 6 guard (Trigger C): new peer appearing in peerLastSeen sends exactly one full profile',
         () async {
-      mockWebRtc.currentState = TransportState.webRtc;
-      mockWebRtc.peerLastSeen = {};
-      orchestrator.startSynchronization(isHost: true);
-      await Future<void>.delayed(const Duration(milliseconds: 50));
-      mockWebRtc.broadcastedPayloads.clear();
+      final fakeTransport = MockTransportPort()
+        ..currentState = TransportState.webRtc
+        ..peerLastSeen = {};
+      final guardOrchestrator = RoomSyncOrchestrator(
+        payloadMapper: const RoomSyncPayloadMapper(),
+        transportPort: fakeTransport,
+        campaignRepo: mockRepo,
+        reconciliationService: reconciliationService,
+        clockSyncService: clockSyncService,
+        clock: StatefulHlcClock(replicaId: ReplicaId('guard-node-local')),
+        replicaId: ReplicaId('guard-node-local'),
+        telemetryInterval: const Duration(milliseconds: 50),
+      );
+      addTearDown(guardOrchestrator.dispose);
+
+      guardOrchestrator.startSynchronization(isHost: true);
+      await Future<void>.delayed(const Duration(milliseconds: 120));
+      fakeTransport.broadcastedPayloads.clear();
 
       // Add a new reachable peer id to peerLastSeen
-      mockWebRtc.peerLastSeen = {'peer-c': 1700000005000};
+      fakeTransport.peerLastSeen = {'peer-c': 1700000005000};
 
-      // Wait for Trigger C poll (1s interval) to fire
-      await Future<void>.delayed(const Duration(milliseconds: 1200));
+      // Wait for Trigger C poll (50ms interval) to fire
+      await Future<void>.delayed(const Duration(milliseconds: 150));
 
-      final fullProfiles = mockWebRtc.broadcastedPayloads
+      final fullProfiles = fakeTransport.broadcastedPayloads
           .map((p) => jsonDecode(p) as Map<String, dynamic>)
           .where((m) => m['type'] == 'room_sync_full')
           .toList();
