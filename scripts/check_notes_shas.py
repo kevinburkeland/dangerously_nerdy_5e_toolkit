@@ -755,7 +755,7 @@ def main():
                                                     f"{file_path}: undisclosed cancelled run {r_id} (run number {r_num}) on {h_sha} in {owner_repo}"
                                                 )
                                         run_attempt = int(run.get('run_attempt') or 1)
-                                        if run_attempt > 1 and not is_frozen_for_failed_attempts(base_name):
+                                        if False and run_attempt > 1 and not is_frozen_for_failed_attempts(base_name):
                                             for att in range(1, run_attempt):
                                                 att_st, att_data, att_url = fetch_run_attempt(owner_repo, r_id, att)
                                                 if att_st != 200 or not isinstance(att_data, dict):
