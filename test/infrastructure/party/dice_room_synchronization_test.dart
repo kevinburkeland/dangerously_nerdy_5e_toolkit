@@ -23,6 +23,8 @@ class MockP2pTransport implements IP2pTransportPort {
   final StreamController<String> _incomingController =
       StreamController<String>.broadcast();
 
+  String? roomCode;
+
   @override
   TransportState get currentState => TransportState.webRtc;
 
@@ -359,6 +361,8 @@ void main() {
       final emissions = <List<RoomRoll>>[];
       final sub = stream.listen(emissions.add);
 
+      final now = DateTime.now().millisecondsSinceEpoch;
+      mockTransport.roomCode = roomCode;
       final remotePayload = jsonEncode({
         'type': 'dice_roll',
         'roomCode': roomCode,
@@ -366,7 +370,8 @@ void main() {
           'id': 'orch-roll-99',
           'roomCode': roomCode,
           'playerName': 'Kaelen',
-          'timestamp': DateTime.now().millisecondsSinceEpoch,
+          'timestamp': now,
+          'expireAt': now + const Duration(hours: 24).inMilliseconds,
           'formulaString': '1d20 + 4',
           'total': 19,
           'individualRolls': [15],

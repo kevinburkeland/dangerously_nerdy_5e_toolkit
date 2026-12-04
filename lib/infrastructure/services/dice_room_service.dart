@@ -6,6 +6,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../application/ports/remote_roll_ingestor.dart';
+import '../../application/rules/dice/dice_roll_limits.dart';
 import '../../application/services/room_sync_orchestrator.dart';
 import '../../application/services/room_session_starter.dart';
 import 'package:vtt_engine_core/ports/i_p2p_transport_port.dart';
@@ -42,16 +43,19 @@ class DiceRoomService implements IRemoteRollIngestor {
   IP2pTransportPort? _transport;
   RoomSyncOrchestrator? _orchestrator;
   RoomSessionStarter? _sessionStarter;
+  int Function()? _nowMs;
 
   /// Binds runtime collaborators on this instance.
   void bind({
     required IP2pTransportPort transport,
     required RoomSyncOrchestrator orchestrator,
     required RoomSessionStarter sessionStarter,
+    required int Function() nowMs,
   }) {
     _transport = transport;
     _orchestrator = orchestrator;
     _sessionStarter = sessionStarter;
+    _nowMs = nowMs;
   }
 
   /// Binds runtime collaborators established during container bootstrap.
@@ -59,11 +63,13 @@ class DiceRoomService implements IRemoteRollIngestor {
     required IP2pTransportPort transport,
     required RoomSyncOrchestrator orchestrator,
     required RoomSessionStarter sessionStarter,
+    required int Function() nowMs,
   }) {
     _instance.bind(
       transport: transport,
       orchestrator: orchestrator,
       sessionStarter: sessionStarter,
+      nowMs: nowMs,
     );
   }
 
@@ -72,6 +78,23 @@ class DiceRoomService implements IRemoteRollIngestor {
     _instance._transport = null;
     _instance._orchestrator = null;
     _instance._sessionStarter = null;
+    _instance._nowMs = null;
+  }
+
+  int Function() _requireNowMs() {
+    final clock = _nowMs;
+    if (clock != null) return clock;
+    throw StateError(
+      'DiceRoomService has no nowMs clock bound. '
+      'Call initServiceLocator() before using it, or configure it in test setup.',
+    );
+  }
+
+  DateTime _cutoffTime() {
+    final nowMs = _requireNowMs()();
+    return DateTime.fromMillisecondsSinceEpoch(
+      nowMs - DiceRollLimits.rollHistoryWindow.inMilliseconds,
+    );
   }
 
   IP2pTransportPort _requireTransport() {
@@ -241,7 +264,7 @@ class DiceRoomService implements IRemoteRollIngestor {
       final docRef =
           FirebaseFirestore.instance.collection('rooms').doc(roomCode);
       final snapshot = await docRef.get();
-      final now = DateTime.now();
+      final now = DateTime.fromMillisecondsSinceEpoch(_requireNowMs()());
       if (snapshot.exists && snapshot.data() != null) {
         // Document already exists (e.g. campaign created with DM's custom campaignName) -> preserve campaignName!
         await docRef.update({
@@ -345,11 +368,9 @@ class DiceRoomService implements IRemoteRollIngestor {
     }
   }
 
-  // Unified in-memory room rolls cache, broadcast stream controllers & Firestore subscriptions
+  // Unified in-memory room rolls cache & broadcast stream controllers
   final Map<String, List<RoomRoll>> _localRooms = {};
   final Map<String, StreamController<List<RoomRoll>>> _localControllers = {};
-  final Map<String, StreamSubscription<QuerySnapshot<Map<String, dynamic>>>>
-      _firestoreSubscriptions = {};
 
   /// Deterministically checks if Firebase Core has been initialized with active apps.
   bool get isFirebaseAvailable => Firebase.apps.isNotEmpty;
@@ -357,10 +378,10 @@ class DiceRoomService implements IRemoteRollIngestor {
   /// Returns a synchronous unmodifiable list of all currently cached rolls for the room (last 24 hours, up to 100).
   List<RoomRoll> getCachedRolls(String roomCode) {
     final cleanCode = roomCode.trim().toUpperCase();
-    final cutoff24h = DateTime.now().subtract(const Duration(hours: 24));
+    final cutoff = _cutoffTime();
     final rolls = _localRooms[cleanCode] ?? [];
     return List.unmodifiable(
-      rolls.where((r) => r.timestamp.isAfter(cutoff24h)),
+      rolls.where((r) => r.timestamp.isAfter(cutoff)),
     );
   }
 
@@ -371,11 +392,11 @@ class DiceRoomService implements IRemoteRollIngestor {
       final raw = prefs.getString('$_kPersistedRoomRollsPrefix$cleanCode');
       if (raw != null && raw.isNotEmpty) {
         final decoded = jsonDecode(raw) as List<dynamic>;
-        final cutoff24h = DateTime.now().subtract(const Duration(hours: 24));
+        final cutoff = _cutoffTime();
         final loaded = decoded
             .map((item) =>
                 RoomRoll.fromMap(Map<String, dynamic>.from(item as Map)))
-            .where((r) => r.timestamp.isAfter(cutoff24h))
+            .where((r) => r.timestamp.isAfter(cutoff))
             .toList();
 
         final current = _localRooms[cleanCode] ?? [];
@@ -388,7 +409,8 @@ class DiceRoomService implements IRemoteRollIngestor {
         }
         final merged = map.values.toList()
           ..sort((a, b) => b.timestamp.compareTo(a.timestamp));
-        _localRooms[cleanCode] = merged.take(100).toList();
+        _localRooms[cleanCode] =
+            merged.take(DiceRollLimits.maxRollsKept).toList();
 
         if (_localControllers.containsKey(cleanCode) &&
             !_localControllers[cleanCode]!.isClosed) {
@@ -427,7 +449,6 @@ class DiceRoomService implements IRemoteRollIngestor {
   /// Every new subscriber immediately receives the latest cached rolls on subscription, followed by live broadcasts.
   Stream<List<RoomRoll>> streamRoomRolls(String roomCode) {
     final cleanCode = roomCode.trim().toUpperCase();
-    final cutoff24h = DateTime.now().subtract(const Duration(hours: 24));
 
     // Ensure unified broadcast controller exists for this room
     if (!_localControllers.containsKey(cleanCode) ||
@@ -440,58 +461,6 @@ class DiceRoomService implements IRemoteRollIngestor {
     // If local room is empty, attempt to load persisted rolls from local storage
     if ((_localRooms[cleanCode] ?? []).isEmpty) {
       _loadPersistedRolls(cleanCode);
-    }
-
-    // Connect Firestore real-time listener if available and not already listening
-    if (isFirebaseAvailable &&
-        !_firestoreSubscriptions.containsKey(cleanCode)) {
-      try {
-        _firestoreSubscriptions[cleanCode] = FirebaseFirestore.instance
-            .collection('rooms')
-            .doc(cleanCode)
-            .collection('rolls')
-            .orderBy('timestamp', descending: true)
-            .limit(100)
-            .snapshots()
-            .listen((snapshot) {
-          final remoteRolls = snapshot.docs
-              .map((doc) => RoomRoll.fromMap(doc.data()))
-              .where((r) => r.timestamp.isAfter(cutoff24h))
-              .toList();
-
-          final localList = _localRooms[cleanCode] ?? [];
-          final rollMap = <String, RoomRoll>{};
-          for (final r in remoteRolls) {
-            rollMap[r.id] = r;
-          }
-          for (final r in localList) {
-            rollMap.putIfAbsent(r.id, () => r);
-          }
-          final merged = rollMap.values.toList()
-            ..sort((a, b) => b.timestamp.compareTo(a.timestamp));
-          _localRooms[cleanCode] = merged.take(100).toList();
-
-          if (_localControllers.containsKey(cleanCode) &&
-              !_localControllers[cleanCode]!.isClosed) {
-            _localControllers[cleanCode]!.add(getCachedRolls(cleanCode));
-          }
-          _persistRolls(cleanCode);
-        }, onError: (Object error, StackTrace stackTrace) {
-          LoggingService().logNonFatal(
-            error,
-            stackTrace,
-            reason:
-                'Firestore streamRoomRolls error for room $cleanCode; falling back to local rolls',
-          );
-        });
-      } catch (e, stackTrace) {
-        LoggingService().logNonFatal(
-          e,
-          stackTrace,
-          reason:
-              'Firestore stream initialization failed for room $cleanCode; falling back to in-memory',
-        );
-      }
     }
 
     final roomBroadcast = _localControllers[cleanCode]!;
@@ -544,10 +513,10 @@ class DiceRoomService implements IRemoteRollIngestor {
       _localRooms[cleanCode]!.insert(0, roll);
       _localRooms[cleanCode]!
           .sort((a, b) => b.timestamp.compareTo(a.timestamp));
-      final cutoff24h = DateTime.now().subtract(const Duration(hours: 24));
+      final cutoff = _cutoffTime();
       _localRooms[cleanCode] = _localRooms[cleanCode]!
-          .where((r) => r.timestamp.isAfter(cutoff24h))
-          .take(100)
+          .where((r) => r.timestamp.isAfter(cutoff))
+          .take(DiceRollLimits.maxRollsKept)
           .toList();
       if (!_localControllers[cleanCode]!.isClosed) {
         _localControllers[cleanCode]!.add(getCachedRolls(cleanCode));
@@ -556,9 +525,10 @@ class DiceRoomService implements IRemoteRollIngestor {
     }
   }
 
-  /// Broadcasts a roll to the specified room across local cache, P2P mesh, and cloud Firestore
+  /// Broadcasts a roll to the specified room across local cache and P2P/relay transport.
   Future<void> broadcastRoll(RoomRoll roll) async {
     final transport = _requireTransport();
+    final nowMs = _requireNowMs()();
     final cleanCode = roll.roomCode.trim().toUpperCase();
 
     // 1. Immediately cache in local room list and notify local listeners for instant 0ms latency UI
@@ -573,10 +543,12 @@ class DiceRoomService implements IRemoteRollIngestor {
 
     if (!_localRooms[cleanCode]!.any((r) => r.id == roll.id)) {
       _localRooms[cleanCode]!.insert(0, roll);
-      final cutoff24h = DateTime.now().subtract(const Duration(hours: 24));
+      final cutoff = DateTime.fromMillisecondsSinceEpoch(
+        nowMs - DiceRollLimits.rollHistoryWindow.inMilliseconds,
+      );
       _localRooms[cleanCode] = _localRooms[cleanCode]!
-          .where((r) => r.timestamp.isAfter(cutoff24h))
-          .take(100)
+          .where((r) => r.timestamp.isAfter(cutoff))
+          .take(DiceRollLimits.maxRollsKept)
           .toList();
       if (!_localControllers[cleanCode]!.isClosed) {
         _localControllers[cleanCode]!.add(getCachedRolls(cleanCode));
@@ -584,41 +556,21 @@ class DiceRoomService implements IRemoteRollIngestor {
       _persistRolls(cleanCode);
     }
 
-    // 2. Broadcast via P2P transport mesh
+    // 2. Broadcast via P2P transport mesh (with conditional relay fallback)
     try {
       final p2pPayload = jsonEncode({
         'type': 'dice_roll',
         'roomCode': cleanCode,
         'payload': roll.toJsonMap(),
-        'timestamp': DateTime.now().millisecondsSinceEpoch,
+        'timestamp': nowMs,
       });
       unawaited(transport.broadcastPayload(p2pPayload));
     } catch (e, stackTrace) {
       LoggingService().logNonFatal(
         e,
         stackTrace,
-        reason:
-            'P2P broadcastRoll failed for room $cleanCode; cloud transport preserved',
+        reason: 'P2P broadcastRoll failed for room $cleanCode',
       );
-    }
-
-    // 3. Broadcast to Firestore if available
-    if (isFirebaseAvailable) {
-      try {
-        await FirebaseFirestore.instance
-            .collection('rooms')
-            .doc(cleanCode)
-            .collection('rolls')
-            .doc(roll.id)
-            .set(roll.toFirestoreMap(Timestamp.fromDate));
-      } catch (e, stackTrace) {
-        LoggingService().logNonFatal(
-          e,
-          stackTrace,
-          reason:
-              'Firestore broadcastRoll failed for room $cleanCode; local fallback preserved',
-        );
-      }
     }
   }
 
@@ -634,10 +586,6 @@ class DiceRoomService implements IRemoteRollIngestor {
 
   void disposeRoomStream(String roomCode) {
     final cleanCode = roomCode.trim().toUpperCase();
-    if (_firestoreSubscriptions.containsKey(cleanCode)) {
-      _firestoreSubscriptions[cleanCode]?.cancel();
-      _firestoreSubscriptions.remove(cleanCode);
-    }
     if (_localControllers.containsKey(cleanCode)) {
       _localControllers[cleanCode]?.close();
       _localControllers.remove(cleanCode);

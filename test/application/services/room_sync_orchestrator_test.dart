@@ -21,6 +21,8 @@ import 'package:dangerously_nerdy_5e_toolkit/infrastructure/mappers/room_sync_pa
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/dm_screen_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/domain/session_graph_models.dart';
 import 'package:vtt_engine_core/models/party_purse.dart';
+import 'package:vtt_engine_core/models/room_roll.dart';
+import 'package:dangerously_nerdy_5e_toolkit/application/ports/remote_roll_ingestor.dart';
 
 class MockTransportPort implements MeshTransportPort {
   final List<String> broadcastedPayloads = [];
@@ -31,6 +33,7 @@ class MockTransportPort implements MeshTransportPort {
   bool broadcastShouldThrow = false;
   bool initializeShouldThrow = false;
   bool isDisconnected = false;
+  String? roomCode;
   void Function(String payload)? onBroadcast;
 
   @override
@@ -1193,7 +1196,187 @@ void main() {
           .toList();
       expect(fullProfiles.length, equals(1));
     });
+
+    group('Fix 4.2: Remote roll room and time window checks', () {
+      RoomRoll makeRoll({
+        required String id,
+        required String roomCode,
+        required int timestampMs,
+      }) {
+        return RoomRoll(
+          id: id,
+          roomCode: roomCode,
+          playerName: 'Tester',
+          timestamp: DateTime.fromMillisecondsSinceEpoch(timestampMs),
+          formulaString: '1d20',
+          total: 15,
+          individualRolls: const [15],
+          isCrit: false,
+          isFumble: false,
+        );
+      }
+
+      String wrapRoll(RoomRoll roll) {
+        return jsonEncode({
+          'type': 'dice_roll',
+          'roomCode': roll.roomCode,
+          'payload': roll.toJsonMap(),
+          'timestamp': roll.timestamp.millisecondsSinceEpoch,
+        });
+      }
+
+      test('Fix 4.2 control: valid roll for current room within window is ingested', () async {
+        const nowMs = 1700000000000;
+        final fakeTransport = MockTransportPort()
+          ..currentState = TransportState.webRtc
+          ..roomCode = 'ROOM-42';
+        final ingestor = _RecordingRollIngestor();
+        final orch = RoomSyncOrchestrator(
+          payloadMapper: const RoomSyncPayloadMapper(),
+          transportPort: fakeTransport,
+          campaignRepo: mockRepo,
+          reconciliationService: reconciliationService,
+          clockSyncService: clockSyncService,
+          diceRoomService: ingestor,
+          localTimeProvider: () => nowMs,
+          clock: StatefulHlcClock(replicaId: ReplicaId('fix42-ctrl')),
+          replicaId: ReplicaId('fix42-ctrl'),
+        );
+        addTearDown(orch.dispose);
+
+        await orch.handleIncomingPayload(wrapRoll(makeRoll(
+          id: 'r-ok',
+          roomCode: 'ROOM-42',
+          timestampMs: nowMs,
+        )));
+        expect(ingestor.ingested.map((r) => r.id), equals(['r-ok']));
+
+        // Exactly at future skew (+5 min) and history window (-24 h) limits are accepted.
+        await orch.handleIncomingPayload(wrapRoll(makeRoll(
+          id: 'r-future-edge',
+          roomCode: 'ROOM-42',
+          timestampMs: nowMs + const Duration(minutes: 5).inMilliseconds,
+        )));
+        await orch.handleIncomingPayload(wrapRoll(makeRoll(
+          id: 'r-old-edge',
+          roomCode: 'ROOM-42',
+          timestampMs: nowMs - const Duration(hours: 24).inMilliseconds,
+        )));
+        expect(
+          ingestor.ingested.map((r) => r.id),
+          equals(['r-ok', 'r-future-edge', 'r-old-edge']),
+        );
+      });
+
+      test('Fix 4.2: roll for another room is refused and reported to deadLetterStream', () async {
+        const nowMs = 1700000000000;
+        final fakeTransport = MockTransportPort()
+          ..currentState = TransportState.webRtc
+          ..roomCode = 'ROOM-42';
+        final ingestor = _RecordingRollIngestor();
+        final orch = RoomSyncOrchestrator(
+          payloadMapper: const RoomSyncPayloadMapper(),
+          transportPort: fakeTransport,
+          campaignRepo: mockRepo,
+          reconciliationService: reconciliationService,
+          clockSyncService: clockSyncService,
+          diceRoomService: ingestor,
+          localTimeProvider: () => nowMs,
+          clock: StatefulHlcClock(replicaId: ReplicaId('fix42-room')),
+          replicaId: ReplicaId('fix42-room'),
+        );
+        addTearDown(orch.dispose);
+
+        final deadLetters = <SyncErrorEvent>[];
+        final sub = orch.deadLetterStream.listen(deadLetters.add);
+        addTearDown(sub.cancel);
+
+        await orch.handleIncomingPayload(wrapRoll(makeRoll(
+          id: 'r-wrong-room',
+          roomCode: 'ROOM-OTHER',
+          timestampMs: nowMs,
+        )));
+        expect(ingestor.ingested, isEmpty);
+        expect(deadLetters, hasLength(1));
+        expect(deadLetters.single.error.toString(), contains('room'));
+      });
+
+      test('Fix 4.2: roll more than maxRollFutureSkew in the future is refused', () async {
+        const nowMs = 1700000000000;
+        final fakeTransport = MockTransportPort()
+          ..currentState = TransportState.webRtc
+          ..roomCode = 'ROOM-42';
+        final ingestor = _RecordingRollIngestor();
+        final orch = RoomSyncOrchestrator(
+          payloadMapper: const RoomSyncPayloadMapper(),
+          transportPort: fakeTransport,
+          campaignRepo: mockRepo,
+          reconciliationService: reconciliationService,
+          clockSyncService: clockSyncService,
+          diceRoomService: ingestor,
+          localTimeProvider: () => nowMs,
+          clock: StatefulHlcClock(replicaId: ReplicaId('fix42-future')),
+          replicaId: ReplicaId('fix42-future'),
+        );
+        addTearDown(orch.dispose);
+
+        final deadLetters = <SyncErrorEvent>[];
+        final sub = orch.deadLetterStream.listen(deadLetters.add);
+        addTearDown(sub.cancel);
+
+        await orch.handleIncomingPayload(wrapRoll(makeRoll(
+          id: 'r-future',
+          roomCode: 'ROOM-42',
+          timestampMs: nowMs + const Duration(minutes: 5).inMilliseconds + 1,
+        )));
+        expect(ingestor.ingested, isEmpty);
+        expect(deadLetters, hasLength(1));
+        expect(deadLetters.single.error.toString(), contains('future'));
+      });
+
+      test('Fix 4.2: roll older than rollHistoryWindow is refused', () async {
+        const nowMs = 1700000000000;
+        final fakeTransport = MockTransportPort()
+          ..currentState = TransportState.webRtc
+          ..roomCode = 'ROOM-42';
+        final ingestor = _RecordingRollIngestor();
+        final orch = RoomSyncOrchestrator(
+          payloadMapper: const RoomSyncPayloadMapper(),
+          transportPort: fakeTransport,
+          campaignRepo: mockRepo,
+          reconciliationService: reconciliationService,
+          clockSyncService: clockSyncService,
+          diceRoomService: ingestor,
+          localTimeProvider: () => nowMs,
+          clock: StatefulHlcClock(replicaId: ReplicaId('fix42-old')),
+          replicaId: ReplicaId('fix42-old'),
+        );
+        addTearDown(orch.dispose);
+
+        final deadLetters = <SyncErrorEvent>[];
+        final sub = orch.deadLetterStream.listen(deadLetters.add);
+        addTearDown(sub.cancel);
+
+        await orch.handleIncomingPayload(wrapRoll(makeRoll(
+          id: 'r-old',
+          roomCode: 'ROOM-42',
+          timestampMs: nowMs - const Duration(hours: 24).inMilliseconds - 1,
+        )));
+        expect(ingestor.ingested, isEmpty);
+        expect(deadLetters, hasLength(1));
+        expect(deadLetters.single.error.toString(), contains('old'));
+      });
+    });
   });
+}
+
+class _RecordingRollIngestor implements IRemoteRollIngestor {
+  final List<RoomRoll> ingested = [];
+
+  @override
+  void ingestRemoteRoll(RoomRoll roll) {
+    ingested.add(roll);
+  }
 }
 
 class _ThrowingHlcReconciliationService extends RoomStateReconciliationService {

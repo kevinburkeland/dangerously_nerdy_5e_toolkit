@@ -166,6 +166,7 @@ void bindTestDiceRoomInstance(
   IP2pTransportPort? transport,
   RoomSyncOrchestrator? orchestrator,
   RoomSessionStarter? sessionStarter,
+  int Function()? nowMs,
 }) {
   final effectiveTransport = transport ?? NoOpP2pTransportPort();
   final effectiveOrchestrator = orchestrator ?? NoOpRoomSyncOrchestrator();
@@ -175,6 +176,7 @@ void bindTestDiceRoomInstance(
     transport: effectiveTransport,
     orchestrator: effectiveOrchestrator,
     sessionStarter: effectiveStarter,
+    nowMs: nowMs ?? () => DateTime.now().millisecondsSinceEpoch,
   );
 }
 
@@ -183,6 +185,7 @@ void configureTestDiceRoomService({
   IP2pTransportPort? transport,
   RoomSyncOrchestrator? orchestrator,
   RoomSessionStarter? sessionStarter,
+  int Function()? nowMs,
 }) {
   final effectiveTransport = transport ?? NoOpP2pTransportPort();
   final effectiveOrchestrator = orchestrator ?? NoOpRoomSyncOrchestrator();
@@ -192,6 +195,7 @@ void configureTestDiceRoomService({
     transport: effectiveTransport,
     orchestrator: effectiveOrchestrator,
     sessionStarter: effectiveStarter,
+    nowMs: nowMs ?? () => DateTime.now().millisecondsSinceEpoch,
   );
 }
 
@@ -200,6 +204,7 @@ DiceRoomService createBoundTestDiceRoomService({
   IP2pTransportPort? transport,
   RoomSyncOrchestrator? orchestrator,
   RoomSessionStarter? sessionStarter,
+  int Function()? nowMs,
 }) {
   final effectiveTransport = transport ?? NoOpP2pTransportPort();
   final effectiveOrchestrator = orchestrator ?? NoOpRoomSyncOrchestrator();
@@ -210,6 +215,7 @@ DiceRoomService createBoundTestDiceRoomService({
       transport: effectiveTransport,
       orchestrator: effectiveOrchestrator,
       sessionStarter: effectiveStarter,
+      nowMs: nowMs ?? () => DateTime.now().millisecondsSinceEpoch,
     );
 }
 

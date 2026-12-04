@@ -26,6 +26,7 @@ class _TrackingDiceRoomService extends DiceRoomService {
       transport: NoOpP2pTransportPort(),
       orchestrator: orch,
       sessionStarter: NoOpRoomSessionStarter(orch),
+      nowMs: () => DateTime.now().millisecondsSinceEpoch,
     );
   }
 

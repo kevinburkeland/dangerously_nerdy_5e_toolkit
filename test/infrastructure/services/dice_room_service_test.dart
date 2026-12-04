@@ -1,8 +1,19 @@
+import 'dart:convert';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vtt_engine_core/models/room_roll.dart';
+import 'package:dangerously_nerdy_5e_toolkit/application/rules/dice/dice_roll_limits.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/services/dice_room_service.dart';
 import '../../test_doubles/service_test_configurator.dart';
+
+class _RecordingDiceTransport extends NoOpP2pTransportPort {
+  final List<String> sentPayloads = [];
+
+  @override
+  Future<void> broadcastPayload(String jsonPayload) async {
+    sentPayloads.add(jsonPayload);
+  }
+}
 
 void main() {
   setUp(() {
@@ -76,7 +87,7 @@ void main() {
     test(
         'getCachedRolls returns rolls and streamRoomRolls immediately yields cached rolls',
         () async {
-      final service = DiceRoomService.newInstance();
+      final service = createBoundTestDiceRoomService();
       const roomCode = 'ROOM-CACHE-1';
 
       final roll = RoomRoll(
@@ -153,5 +164,164 @@ void main() {
       expect(restored.first.playerName, 'Corin');
       expect(restored.first.total, 3);
     });
+
+    test(
+      'Step 4 guard: broadcastRoll sends exactly one dice_roll wire payload matching RoomRoll.toJsonMap',
+      () async {
+        final transport = _RecordingDiceTransport();
+        final service = createBoundTestDiceRoomService(transport: transport);
+        const roomCode = 'ROOM-WIRE-1';
+
+        final roll = RoomRoll(
+          id: 'wire-1',
+          roomCode: roomCode,
+          playerName: 'Mira',
+          timestamp: DateTime.fromMillisecondsSinceEpoch(1700000000000),
+          formulaString: '2d6+4',
+          total: 12,
+          individualRolls: const [5, 3],
+          details: const ['Slash'],
+          isCrit: false,
+          isFumble: false,
+        );
+
+        await service.broadcastRoll(roll);
+        await pumpEventQueue();
+
+        expect(transport.sentPayloads.length, equals(1));
+        final decoded =
+            jsonDecode(transport.sentPayloads.single) as Map<String, dynamic>;
+        expect(
+          decoded.keys.toSet(),
+          equals({'type', 'roomCode', 'payload', 'timestamp'}),
+        );
+        expect(decoded['type'], equals('dice_roll'));
+        expect(decoded['roomCode'], equals(roomCode));
+        expect(decoded['payload'], equals(roll.toJsonMap()));
+        expect(decoded['timestamp'], isA<int>());
+      },
+    );
+
+    test(
+      'Fix 4.3: broadcastRoll appears at once, ingestRemoteRoll deduplicates by id, persisted rolls appear on stream open',
+      () async {
+        final transport = _RecordingDiceTransport();
+        final service = createBoundTestDiceRoomService(transport: transport);
+        const roomCode = 'ROOM-43-P2P';
+
+        final emissions = <List<RoomRoll>>[];
+        final sub = service.streamRoomRolls(roomCode).listen(emissions.add);
+        addTearDown(sub.cancel);
+
+        final localRoll = RoomRoll(
+          id: 'local-43-1',
+          roomCode: roomCode,
+          playerName: 'Bram',
+          timestamp: DateTime.now(),
+          formulaString: '1d20',
+          total: 14,
+          individualRolls: const [14],
+          isCrit: false,
+          isFumble: false,
+        );
+        await service.broadcastRoll(localRoll);
+        await pumpEventQueue();
+        expect(emissions.last.map((r) => r.id), contains('local-43-1'));
+
+        final remoteRoll = RoomRoll(
+          id: 'remote-43-1',
+          roomCode: roomCode,
+          playerName: 'Nyx',
+          timestamp: DateTime.now().add(const Duration(seconds: 1)),
+          formulaString: '1d8+2',
+          total: 9,
+          individualRolls: const [7],
+          isCrit: false,
+          isFumble: false,
+        );
+        final countBefore = emissions.length;
+        service.ingestRemoteRoll(remoteRoll);
+        await pumpEventQueue();
+        expect(emissions.length, equals(countBefore + 1));
+        expect(emissions.last.map((r) => r.id), contains('remote-43-1'));
+
+        // Ingesting the same id again adds nothing and emits nothing.
+        final countAfterFirst = emissions.length;
+        service.ingestRemoteRoll(remoteRoll);
+        await pumpEventQueue();
+        expect(emissions.length, equals(countAfterFirst));
+        expect(
+          service.getCachedRolls(roomCode).where((r) => r.id == 'remote-43-1').length,
+          equals(1),
+        );
+
+        // Persisted rolls for the room appear when a fresh service opens streamRoomRolls.
+        final freshService = createBoundTestDiceRoomService(transport: transport);
+        final freshEmissions = <List<RoomRoll>>[];
+        final freshSub =
+            freshService.streamRoomRolls(roomCode).listen(freshEmissions.add);
+        addTearDown(freshSub.cancel);
+        await pumpEventQueue();
+        expect(freshEmissions, isNotEmpty);
+        expect(
+          freshEmissions.last.map((r) => r.id),
+          containsAll(['local-43-1', 'remote-43-1']),
+        );
+      },
+    );
+
+    test(
+      'Fix 4.4: DiceRoomService uses injected nowMs clock for 24h cache cutoff and dice_roll envelope timestamp',
+      () async {
+        const fakeNowMs = 1750000000000;
+        final transport = _RecordingDiceTransport();
+        final service = createBoundTestDiceRoomService(
+          transport: transport,
+          nowMs: () => fakeNowMs,
+        );
+        const roomCode = 'ROOM-CLOCK-44';
+
+        final insideWindow = RoomRoll(
+          id: 'in-window',
+          roomCode: roomCode,
+          playerName: 'ClockTester',
+          timestamp: DateTime.fromMillisecondsSinceEpoch(
+            fakeNowMs - DiceRollLimits.rollHistoryWindow.inMilliseconds + 1,
+          ),
+          formulaString: '1d20',
+          total: 10,
+          individualRolls: const [10],
+          isCrit: false,
+          isFumble: false,
+        );
+        final outsideWindow = RoomRoll(
+          id: 'out-window',
+          roomCode: roomCode,
+          playerName: 'ClockTester',
+          timestamp: DateTime.fromMillisecondsSinceEpoch(
+            fakeNowMs - DiceRollLimits.rollHistoryWindow.inMilliseconds - 1,
+          ),
+          formulaString: '1d20',
+          total: 9,
+          individualRolls: const [9],
+          isCrit: false,
+          isFumble: false,
+        );
+
+        service.ingestRemoteRoll(outsideWindow);
+        service.ingestRemoteRoll(insideWindow);
+        final cachedIds =
+            service.getCachedRolls(roomCode).map((r) => r.id).toList();
+        expect(cachedIds, contains('in-window'));
+        expect(cachedIds, isNot(contains('out-window')));
+
+        await service.broadcastRoll(insideWindow);
+        await pumpEventQueue();
+        expect(transport.sentPayloads.length, equals(1));
+        final envelope =
+            jsonDecode(transport.sentPayloads.single) as Map<String, dynamic>;
+        expect(envelope['timestamp'], equals(fakeNowMs));
+      },
+    );
   });
 }

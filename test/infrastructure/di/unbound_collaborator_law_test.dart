@@ -750,12 +750,14 @@ class SampleService {
               transport: fakeTransport,
               orchestrator: fakeOrch,
               sessionStarter: fakeStarter,
+              nowMs: () => DateTime.now().millisecondsSinceEpoch,
             );
         } else {
           DiceRoomService.configure(
             transport: fakeTransport,
             orchestrator: fakeOrch,
             sessionStarter: fakeStarter,
+            nowMs: () => DateTime.now().millisecondsSinceEpoch,
           );
         }
 

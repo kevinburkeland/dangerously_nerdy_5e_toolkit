@@ -223,6 +223,7 @@ void main() {
         transport: transport,
         orchestrator: orchestrator,
         sessionStarter: starter,
+        nowMs: () => DateTime.now().millisecondsSinceEpoch,
       );
 
     realParty = PartyRoomService(

@@ -266,5 +266,6 @@ Future<void> initServiceLocator({
     transport: sl<IP2pTransportPort>(),
     orchestrator: sl<RoomSyncOrchestrator>(),
     sessionStarter: sl<RoomSessionStarter>(),
+    nowMs: () => DateTime.now().millisecondsSinceEpoch,
   );
 }

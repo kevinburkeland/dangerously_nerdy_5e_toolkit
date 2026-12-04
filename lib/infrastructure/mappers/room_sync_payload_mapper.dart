@@ -5,8 +5,8 @@ import 'package:vtt_engine_core/models/party_purse.dart';
 import 'package:vtt_engine_core/ports/i_room_sync_payload_port.dart';
 import 'package:vtt_engine_core/rules/ruleset_edition.dart';
 import '../../domain/models/domain/session_graph_models.dart';
-import 'package:vtt_engine_core/models/room_roll.dart';
 import '../../domain/utils/crypto_utils.dart';
+import '../../application/rules/dice/remote_roll_validator.dart';
 import '../dtos/campaign_profile_dto.dart';
 import '../dtos/crdt/crdt_or_set_dto.dart';
 import '../services/logging_service.dart';
@@ -151,16 +151,31 @@ class RoomSyncPayloadMapper implements IRoomSyncPayloadPort {
         case 'dice_roll':
           final payloadData = decoded['payload'];
           if (payloadData is! Map) return const UnknownSyncMessage();
+          final rawMap = <String, Object?>{};
+          for (final entry in payloadData.entries) {
+            if (entry.key is! String) return const UnknownSyncMessage();
+            rawMap[entry.key as String] = entry.value;
+          }
 
-          final roll = RoomRoll.fromMap(
-            Map<String, dynamic>.from(payloadData),
-          );
-          return DiceRollSyncMessage(
-            originNodeId: originNodeId,
-            originSeq: originSeq,
-            timestamp: timestamp,
-            roll: roll,
-          );
+          final check = checkRemoteRoll(rawMap);
+          switch (check) {
+            case RemoteRollAccepted(:final roll):
+              return DiceRollSyncMessage(
+                originNodeId: originNodeId,
+                originSeq: originSeq,
+                timestamp: timestamp,
+                roll: roll,
+              );
+            case RemoteRollRefused(:final field, :final reason):
+              LoggingService().logNonFatal(
+                FormatException(
+                  'Refused remote dice_roll ($field): $reason',
+                ),
+                StackTrace.current,
+                reason: 'Refused remote dice_roll ($field): $reason',
+              );
+              return const UnknownSyncMessage();
+          }
 
         default:
           return const UnknownSyncMessage();

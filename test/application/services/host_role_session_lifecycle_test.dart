@@ -372,6 +372,7 @@ void main() {
         transport: noOpTransport,
         orchestrator: noOpOrch,
         sessionStarter: spyStarter,
+        nowMs: () => DateTime.now().millisecondsSinceEpoch,
       );
 
       stubPartyService = _StubPartyRoomService(

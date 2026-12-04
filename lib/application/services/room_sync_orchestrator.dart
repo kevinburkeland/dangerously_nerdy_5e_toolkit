@@ -17,6 +17,8 @@ import 'package:vtt_engine_core/crdt/replica_id.dart';
 import 'package:vtt_engine_core/crdt/stateful_hlc_clock.dart';
 import 'package:vtt_engine_core/models/aggregate_hlc_extractor.dart';
 import '../ports/remote_roll_ingestor.dart';
+import '../rules/dice/dice_roll_limits.dart';
+import 'package:vtt_engine_core/models/room_roll.dart';
 import '../../infrastructure/services/logging_service.dart';
 
 /// Application service orchestrating bidirectional synchronization between
@@ -630,7 +632,24 @@ class RoomSyncOrchestrator {
             };
 
           case DiceRollSyncMessage msg:
-            diceRoomService?.ingestRemoteRoll(msg.roll);
+            final refusal = _checkRemoteRollContext(msg.roll);
+            if (refusal != null) {
+              LoggingService().logNonFatal(
+                FormatException(refusal),
+                StackTrace.current,
+                reason: refusal,
+              );
+              if (!_deadLetterController.isClosed) {
+                _deadLetterController.add(SyncErrorEvent(
+                  error: FormatException(refusal),
+                  stackTrace: StackTrace.current,
+                  rawPayload: jsonPayload,
+                  parsedMessage: message,
+                ));
+              }
+            } else {
+              diceRoomService?.ingestRemoteRoll(msg.roll);
+            }
 
           case UnknownSyncMessage():
             break;
@@ -694,6 +713,26 @@ class RoomSyncOrchestrator {
         }
       }
     }
+  }
+
+  /// Checks whether an incoming validated [RoomRoll] belongs to the active
+  /// transport room and falls within the accepted time window.
+  /// Returns `null` if accepted, or a human-readable refusal reason.
+  String? _checkRemoteRollContext(RoomRoll roll) {
+    final activeRoom = currentTransportRoomCode?.trim().toUpperCase();
+    final rollRoom = roll.roomCode.trim().toUpperCase();
+    if (activeRoom == null || activeRoom.isEmpty || rollRoom != activeRoom) {
+      return 'Refused remote roll ${roll.id}: roomCode $rollRoom does not match active room ${activeRoom ?? "<none>"}';
+    }
+    final nowMs = _localTimeProvider();
+    final rollMs = roll.timestamp.millisecondsSinceEpoch;
+    if (rollMs > nowMs + DiceRollLimits.maxRollFutureSkew.inMilliseconds) {
+      return 'Refused remote roll ${roll.id}: timestamp is too far in the future (${rollMs - nowMs}ms)';
+    }
+    if (rollMs < nowMs - DiceRollLimits.rollHistoryWindow.inMilliseconds) {
+      return 'Refused remote roll ${roll.id}: timestamp is too old (${nowMs - rollMs}ms)';
+    }
+    return null;
   }
 
   /// Retrieves the active room code associated with the underlying transport port, if any.
