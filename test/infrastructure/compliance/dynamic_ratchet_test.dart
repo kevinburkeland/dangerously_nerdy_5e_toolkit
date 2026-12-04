@@ -138,8 +138,8 @@ int countDynamic(String source) {
   return count;
 }
 
-// Cleanup slice 18 Step 6: dynamic ceiling lowered to 1025 (2 removed when MonsterHomebrewExt deleted)
-const kDynamicCeiling = 1007;
+// Network slice 1 Step 7: dynamic ceiling lowered to 1006 (1 removed in WebRtcMeshAdapter.broadcastPayload)
+const kDynamicCeiling = 1006;
 
 void main() {
   group('dynamic ratchet', () {
