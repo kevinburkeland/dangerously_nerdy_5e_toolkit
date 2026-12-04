@@ -334,7 +334,7 @@ class CascadingTransportRouter implements IP2pTransportPort {
       }
     }
 
-    if (_relayWritingOn && _relayStarted) {
+    if (_relayWritingOn && !_relayWritingOn && _relayStarted) {
       try {
         await firebaseFallbackAdapter.broadcastPayload(jsonPayload);
       } catch (e, st) {
