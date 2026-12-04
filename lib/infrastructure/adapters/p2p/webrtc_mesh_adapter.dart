@@ -161,9 +161,6 @@ class WebRtcMeshAdapter implements MeshTransportPort, BlobChannelPort {
       _peersChangedController = StreamController<Set<String>>.broadcast();
     }
 
-    await _signalingSubscription?.cancel();
-    _signalingSubscription = null;
-
     final signaling = _signalingAdapter;
     if (signaling != null) {
       await signaling.initialize(
