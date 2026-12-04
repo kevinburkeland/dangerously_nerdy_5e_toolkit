@@ -1,7 +1,7 @@
 # Network slice 2 progress notes
 Status: IN PROGRESS
 Start heads: core b410cdf3c846beffbe5a30d2879aa0501ea8c44b, ruleset 89bd99ffde4f6f31687a117e90f469cd141c63d7, app ff040eec98d03282906adc06ddcfbc9c6a847742
-Last pushed heads (CI green): core 55e93950a3bee3127c4fe0b7e77c15c6efb12f93, ruleset 34a05621d32c8749cfb996ee9ad456f071011e69, app 576fec459273977c7764808b823a1e163a05dda0
+Last pushed heads (CI green): core 55e93950a3bee3127c4fe0b7e77c15c6efb12f93, ruleset 34a05621d32c8749cfb996ee9ad456f071011e69, app 34d9bf65ef4f78dfff5878065d33a56063203a58
 Pins now: ruleset -> core ec9f155cbdce8315b0d84213842ddf8a22e46a66; app -> core ec9f155cbdce8315b0d84213842ddf8a22e46a66, ruleset 044a6989977f3a626ad4de5bc9c0c9dd453c16c8
 Fix ids: 1.1 1.2 2.1 2.2 2.3 3.1 3.2 3.3 4.1 4.2 4.3 4.4 5.1 5.2 5.3 5.4 6.1 6.2 6.3 6.4
 Mutation ids: O1 O2 X1 X2 A1 A2 A3 H1 H2 H3
@@ -31,7 +31,7 @@ Fix 6.4: The mutation table for this slice is committed
 ## Steps
 - [x] Step 1 Retire and look-ahead: core 4ab3e7ad37e1920b57daaf754a8116e3651d9fae run 47441598489, ruleset f92d228748f801b71dc11b5a3f945fe059ec6cfc run 47441602582, app 7aa5fb5c690e81d3e1c83695c22ea64f5379649b run 47442274231
 - [x] Step 2 Fixture allowlist rows name their slice: core 55e93950a3bee3127c4fe0b7e77c15c6efb12f93 run 47444328979, ruleset 34a05621d32c8749cfb996ee9ad456f071011e69 run 47444332678, app 576fec459273977c7764808b823a1e163a05dda0 run 47444340316
-- [ ] Step 3 Stale offers and the WebRTC clock
+- [x] Step 3 Stale offers and the WebRTC clock: app 34d9bf65ef4f78dfff5878065d33a56063203a58 run 47446363641
 - [ ] Step 4 Dice rolls leave Firestore
 - [ ] Step 5 Roll history for late joiners
 - [ ] Step 6 Real-browser tests, docs, privacy page and mutation table
@@ -43,6 +43,9 @@ Fix 1.2 done: [A look-ahead run of the dependency check] Ran 14-day look-ahead (
 Fix 2.1 done: [Allowlist rows and fixture change subjects name their slice] Updated scripts/check_fixture_commits.py and scripts/test_check_fixture_commits.sh (FC1-FC17) across all three repos for 4-column slice rows, slice-scoped subjects, and --slice enforcement, and migrated fixture_change_allowlist.tsv.
 Fix 2.2 done: [An allowlist row can be used by one commit only] Added rule 8 single-use allowlist row tracking in scripts/check_fixture_commits.py with FC13 self-test across all three repos.
 Fix 2.3 done: [CI checks this slice's commits from its start head] Updated Verify Fixture Commits workflow steps in core, ruleset, and app to --slice net2 from each repo's Network slice 2 start head.
+Fix 3.1 done: [An unanswered offer is dropped after a named timeout] Added TransportTimings.offerTimeout (15s) and FirebaseSignalingAdapter.defaultSlidingTtlMs (60000ms), dropped unanswered local offers after offerTimeout in lib/infrastructure/adapters/p2p/webrtc_mesh_adapter.dart, and added timings and example tests.
+Fix 3.2 done: [The WebRTC adapter's clock is required] Made WebRtcMeshAdapter.nowMs required with no DateTime.now fallback, injected it via lib/infrastructure/di/injection_container.dart, and updated all test constructions.
+Fix 3.3 done: [A real-browser test for a pair whose signaling was lost without a rejoin] Added node blocking to test/test_doubles/loopback_signaling.dart and browser test TB5 to test/infrastructure/adapters/transport_fallback_browser_test.dart.
 
 ## Mutation branches
 None
@@ -54,7 +57,7 @@ None
 None
 
 ## Next
-Execute Step 3 in the app repo to drop stale unanswered WebRTC offers after offerTimeout, require the WebRTC adapter clock, and add browser test TB5.
+Execute Step 4 in the app repo to write the Step 6 browser tests first at the Step 4 start head, add the wire-format guard, add remote roll raw validation and orchestrator room/time checks, remove Firestore rolls reads/writes, and inject the dice service clock.
 
 ## Open issues and deviations
 None
