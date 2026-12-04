@@ -184,6 +184,8 @@ Future<void> initServiceLocator({
           localWifiAdapter: LocalWifiTransportAdapter(),
           webRtcAdapter: sl<WebRtcMeshAdapter>(),
           firebaseFallbackAdapter: FirebaseFallbackAdapter(),
+          timings: TransportTimings.production,
+          nowMs: () => DateTime.now().millisecondsSinceEpoch,
         ));
     sl.registerLazySingleton<IP2pTransportPort>(
         () => sl<CascadingTransportRouter>());

@@ -4,6 +4,7 @@ One line per slice, newest first. Each line: date, slice name, what changed for 
 Work before Map slice 1.1 (hardening passes 0 to 12) is in the git history.
 
 ## 2026-12-03
+- Network slice 1: Step 6 keep WebRTC primary while room is open, add MeshTransportPort and TransportTimings.production, listen to relay always while writing only for unreachable known peers with 15s heartbeats and lower-id backoff reconnects, and add 200-seed router law (Fixes 6.1-6.7).
 - Network slice 1: Step 5 commit tool/mutations/network_slice_1.tsv and add scripts/check_mutation_outputs.py with MO1-MO21 self-tests and CI step (Fixes 5.1, 5.2).
 - Network slice 1: Step 4 re-pin vtt_ruleset_dnd5e (044a698), pass explicit languages and baseSpeedFeet at all lib/ and test/ Character callers, and restore level_up_goldens.json and lobby_hosted.json from 310438e (Fixes 4.1-4.3).
 - Network slice 1: Step 3 make arena ability score/modifier/save getters nullable with zero invented defaults, refuse monsters with unknown ability scores in validateArenaCombatantsChallengeRatings with 200-seed law and screen test, and extend no_null_monster_fact_defaults_bar_test.dart to ban any literal or collection after ?? on facts and arena getters (Fixes 3.1-3.3).

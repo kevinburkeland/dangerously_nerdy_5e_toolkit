@@ -1,29 +1,71 @@
 import 'dart:async';
+import 'dart:convert';
+import 'package:fake_async/fake_async.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_webrtc/flutter_webrtc.dart';
 import 'package:dangerously_nerdy_5e_toolkit/application/services/cascading_transport_router.dart';
-import 'package:vtt_engine_core/ports/i_p2p_transport_port.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/adapters/p2p/firebase_signaling_adapter.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/adapters/p2p/webrtc_mesh_adapter.dart';
 
-/// Mock transport adapter implementing [IP2pTransportPort] for deterministic testing.
-class MockTransportAdapter implements IP2pTransportPort {
+/// Mock transport adapter implementing [MeshTransportPort] for deterministic testing.
+class MockTransportAdapter implements MeshTransportPort {
   bool initializeShouldThrow = false;
   bool broadcastShouldThrow = false;
   bool isInitialized = false;
   bool isDisconnected = false;
+  int disconnectCount = 0;
   String? currentRoomCode;
   String? currentLocalNodeId;
 
   final List<String> broadcastedPayloads = [];
+  final List<String> connectRequests = [];
+  final Set<String> _openPeers = <String>{};
+  final Map<String, int> _peerLastHeard = <String, int>{};
+
   final StreamController<String> _payloadController =
       StreamController<String>.broadcast();
+  final StreamController<Set<String>> _peersChangedController =
+      StreamController<Set<String>>.broadcast();
 
   @override
   TransportState currentState = TransportState.connecting;
 
   @override
   Map<String, int> peerLastSeen = const {};
+
+  @override
+  Set<String> get openPeers => Set.unmodifiable(_openPeers);
+
+  @override
+  Map<String, int> get peerLastHeard =>
+      Map.unmodifiable({...peerLastSeen, ..._peerLastHeard});
+
+  @override
+  Stream<Set<String>> get onPeersChanged => _peersChangedController.stream;
+
+  void openChannel(String peerId, int nowMs) {
+    _openPeers.add(peerId);
+    _peerLastHeard[peerId] = nowMs;
+    if (!_peersChangedController.isClosed) {
+      _peersChangedController.add(Set.unmodifiable(_openPeers));
+    }
+  }
+
+  void closeChannel(String peerId) {
+    _openPeers.remove(peerId);
+    if (!_peersChangedController.isClosed) {
+      _peersChangedController.add(Set.unmodifiable(_openPeers));
+    }
+  }
+
+  void hearPeer(String peerId, int nowMs) {
+    _peerLastHeard[peerId] = nowMs;
+  }
+
+  @override
+  Future<void> connectToPeer(String peerId) async {
+    connectRequests.add(peerId);
+  }
 
   @override
   Duration get heartbeatTtl => const Duration(seconds: 15);
@@ -68,8 +110,15 @@ class MockTransportAdapter implements IP2pTransportPort {
 
   @override
   Future<void> disconnect() async {
+    disconnectCount++;
     isDisconnected = true;
-    await _payloadController.close();
+    _openPeers.clear();
+    if (!_payloadController.isClosed) {
+      await _payloadController.close();
+    }
+    if (!_peersChangedController.isClosed) {
+      await _peersChangedController.close();
+    }
   }
 }
 
@@ -105,18 +154,30 @@ void main() {
     late MockTransportAdapter mockWebRtc;
     late MockTransportAdapter mockFirebase;
     late CascadingTransportRouter router;
+    late int fakeNowMs;
 
     setUp(() {
       mockLocalWifi = MockTransportAdapter();
       mockWebRtc = MockTransportAdapter();
       mockFirebase = MockTransportAdapter();
+      fakeNowMs = DateTime(2026, 9, 9, 12, 0, 0).millisecondsSinceEpoch;
 
       router = CascadingTransportRouter(
         localWifiAdapter: mockLocalWifi,
         webRtcAdapter: mockWebRtc,
         firebaseFallbackAdapter: mockFirebase,
-        heartbeatTtl: const Duration(seconds: 6),
-        checkInterval: const Duration(milliseconds: 100),
+        timings: const TransportTimings(
+          knownPeerWindow: Duration(seconds: 6),
+          unreachableGrace: Duration(seconds: 3),
+          relayHeartbeatInterval: Duration(seconds: 2),
+          evaluationInterval: Duration(milliseconds: 100),
+          reconnectBackoffSchedule: [
+            Duration(seconds: 2),
+            Duration(seconds: 4),
+          ],
+          reconnectSteadyInterval: Duration(seconds: 10),
+        ),
+        nowMs: () => fakeNowMs,
       );
     });
 
@@ -144,9 +205,9 @@ void main() {
 
       expect(mockLocalWifi.isInitialized, isFalse);
       expect(mockWebRtc.isInitialized, isTrue);
-      expect(mockFirebase.isInitialized, isFalse);
-      expect(router.currentState, TransportState.webRtc);
-      // Deprecated alias compatibility
+      // Fix 6.4: relay is started in listen mode so rooms never split, with 0 writes.
+      expect(mockFirebase.isInitialized, isTrue);
+      expect(mockFirebase.broadcastedPayloads, isEmpty);
       expect(router.currentState, TransportState.webRtc);
     });
 
@@ -203,6 +264,8 @@ void main() {
           localWifiAdapter: mockLocalWifi,
           webRtcAdapter: realWebRtcAdapter,
           firebaseFallbackAdapter: mockFirebase,
+          timings: TransportTimings.production,
+          nowMs: () => fakeNowMs,
         );
 
         await sigRouter.initializeRoom('ROOM-SIG', 'local-node');
@@ -246,143 +309,9 @@ void main() {
 
         await sub.cancel();
       });
-
-      test(
-          'Broadcast failure on WebRTC steps down to Firebase Relay after reaching sequential failure threshold',
-          () async {
-        mockLocalWifi.initializeShouldThrow = true; // Start in WebRTC tier
-        await router.initializeRoom('ROOM-1234', 'node-player-1');
-        expect(router.currentState, TransportState.webRtc);
-        expect(mockFirebase.isInitialized, isFalse);
-
-        // Make WebRTC fail on sending
-        mockWebRtc.broadcastShouldThrow = true;
-
-        const payload = '{"type":"save_throw","stat":"DEX","val":15}';
-
-        // 1st failure: does NOT immediately step down (resilience against single packet drop)
-        await router.broadcastPayload(payload);
-        expect(router.currentState, TransportState.webRtc);
-        expect(router.consecutiveFailureCount, 1);
-
-        // 2nd failure: still resilient
-        await router.broadcastPayload(payload);
-        expect(router.currentState, TransportState.webRtc);
-        expect(router.consecutiveFailureCount, 2);
-
-        // 3rd failure: reaches sequentialFailureThreshold (3) and steps down to Firebase Relay
-        await router.broadcastPayload(payload);
-        expect(router.currentState, TransportState.fallbackRelay);
-        expect(mockFirebase.isInitialized, isTrue);
-        expect(mockFirebase.broadcastedPayloads, [payload]);
-
-        // Subsequent broadcasts route through Firebase relay without WebRTC
-        mockFirebase.broadcastedPayloads.clear();
-        mockWebRtc.broadcastedPayloads.clear();
-
-        const followUpPayload = '{"type":"chat","text":"fallover succeeded"}';
-        await router.broadcastPayload(followUpPayload);
-
-        expect(mockFirebase.broadcastedPayloads, [followUpPayload]);
-        expect(mockWebRtc.broadcastedPayloads, isEmpty);
-      });
-
-      test(
-          'Transient broadcast failure followed by success resets consecutive failure count without step down',
-          () async {
-        mockLocalWifi.initializeShouldThrow = true;
-        await router.initializeRoom('ROOM-TRANSIENT', 'node-player-1');
-        expect(router.currentState, TransportState.webRtc);
-
-        // 1 transient failure
-        mockWebRtc.broadcastShouldThrow = true;
-        await router.broadcastPayload('{"type":"temp_fail"}');
-        expect(router.currentState, TransportState.webRtc);
-        expect(router.consecutiveFailureCount, 1);
-
-        // Subsequent success resets failure count
-        mockWebRtc.broadcastShouldThrow = false;
-        await router.broadcastPayload('{"type":"success"}');
-        expect(router.currentState, TransportState.webRtc);
-        expect(router.consecutiveFailureCount, 0);
-      });
-
-      test(
-          'Broadcast failure on Firebase relay steps down to total offline after reaching threshold',
-          () async {
-        mockLocalWifi.initializeShouldThrow = true;
-        mockWebRtc.initializeShouldThrow = true;
-        await router.initializeRoom('ROOM-1234', 'node-player-1');
-        expect(router.currentState, TransportState.fallbackRelay);
-
-        // Firebase broadcast fails
-        mockFirebase.broadcastShouldThrow = true;
-        for (int i = 0; i < router.sequentialFailureThreshold; i++) {
-          await router.broadcastPayload('{"type":"fail"}');
-        }
-
-        expect(router.currentState, TransportState.offline);
-      });
     });
 
     group('Zombie Node Pruning & Heartbeat Cascade Test', () {
-      test(
-          'Prunes dead peer nodes exceeding TTL and cascades waterfall when all peers expire',
-          () async {
-        final prunedPeers = <String>[];
-        mockLocalWifi.initializeShouldThrow = true; // Start in WebRTC
-
-        final testRouter = CascadingTransportRouter(
-          localWifiAdapter: mockLocalWifi,
-          webRtcAdapter: mockWebRtc,
-          firebaseFallbackAdapter: mockFirebase,
-          heartbeatTtl: const Duration(seconds: 6),
-          checkInterval: const Duration(milliseconds: 50),
-          onPeerPruned: prunedPeers.add,
-        );
-
-        await testRouter.initializeRoom('ROOM-ZOMBIE', 'node-local');
-        expect(testRouter.currentState, TransportState.webRtc);
-
-        final initialTime = DateTime(2026, 9, 9, 12, 0, 0);
-
-        // Record active peer heartbeats at t = 0s
-        testRouter.recordPeerHeartbeat('peer-fighter',
-            timestamp: initialTime.millisecondsSinceEpoch);
-        testRouter.recordPeerHeartbeat('peer-wizard',
-            timestamp: initialTime.millisecondsSinceEpoch);
-        expect(testRouter.peerLastSeen.length, 2);
-
-        // Simulate t = 5s (within TTL)
-        final at5Seconds = initialTime.add(const Duration(seconds: 5));
-        await testRouter.checkHeartbeats(at5Seconds);
-        expect(testRouter.peerLastSeen.containsKey('peer-fighter'), isTrue);
-        expect(testRouter.peerLastSeen.containsKey('peer-wizard'), isTrue);
-        expect(prunedPeers, isEmpty);
-        expect(testRouter.currentState, TransportState.webRtc);
-
-        // Wizard sends a fresh heartbeat at 5s
-        testRouter.recordPeerHeartbeat('peer-wizard',
-            timestamp: at5Seconds.millisecondsSinceEpoch);
-
-        // Advance to 6.0s: fighter pruned, wizard stays active
-        final at6Seconds = initialTime.add(const Duration(seconds: 6));
-        await testRouter.checkHeartbeats(at6Seconds);
-        expect(prunedPeers, contains('peer-fighter'));
-        expect(testRouter.peerLastSeen.containsKey('peer-fighter'), isFalse);
-        expect(testRouter.peerLastSeen.containsKey('peer-wizard'), isTrue);
-        expect(testRouter.currentState, TransportState.webRtc);
-
-        // Advance to 11.0s: wizard pruned, all peers dead -> cascades to fallbackRelay
-        final at11Seconds = initialTime.add(const Duration(seconds: 11));
-        await testRouter.checkHeartbeats(at11Seconds);
-        expect(prunedPeers, contains('peer-wizard'));
-        expect(testRouter.peerLastSeen.isEmpty, isTrue);
-        expect(testRouter.currentState, TransportState.fallbackRelay);
-
-        await testRouter.disconnect();
-      });
-
       test(
           'Synchronizes peerLastSeen from active adapter preventing premature eviction during silent ping/pongs',
           () async {
@@ -391,32 +320,32 @@ void main() {
         expect(router.currentState, TransportState.webRtc);
 
         final initialTime = DateTime(2026, 9, 9, 12, 0, 0);
+        fakeNowMs = initialTime.millisecondsSinceEpoch;
 
-        // Record peer heartbeat initially at t = 0s
-        router.recordPeerHeartbeat('peer-silent',
-            timestamp: initialTime.millisecondsSinceEpoch);
-        expect(router.peerLastSeen['peer-silent'],
-            initialTime.millisecondsSinceEpoch);
+        // Open channel for peer-silent at t = 0s
+        mockWebRtc.openChannel('peer-silent', fakeNowMs);
+        await router.checkHeartbeats(initialTime);
+        expect(router.peerLastSeen['peer-silent'], fakeNowMs);
 
-        // Simulate active WebRtcMeshAdapter updating its internal peerLastSeen at t = 5s via silent ping/pong
+        // Close channel at t = 5s but peer was heard at t = 5s
         final at5Seconds = initialTime.add(const Duration(seconds: 5));
-        mockWebRtc.peerLastSeen = {
-          'peer-silent': at5Seconds.millisecondsSinceEpoch,
-        };
+        fakeNowMs = at5Seconds.millisecondsSinceEpoch;
+        mockWebRtc.hearPeer('peer-silent', fakeNowMs);
+        await router.checkHeartbeats(at5Seconds);
 
-        // Advance to t = 7s (past initial 6s TTL from t = 0s)
+        // At t = 7s (past initial 6s window from t = 0s), peer is still open & heard
         final at7Seconds = initialTime.add(const Duration(seconds: 7));
+        fakeNowMs = at7Seconds.millisecondsSinceEpoch;
         await router.checkHeartbeats(at7Seconds);
 
-        // Verify router synced the timestamp from active adapter and did NOT prune the peer
         expect(router.peerLastSeen.containsKey('peer-silent'), isTrue);
-        expect(router.peerLastSeen['peer-silent'],
-            at5Seconds.millisecondsSinceEpoch);
         expect(router.currentState, TransportState.webRtc);
 
-        // Advance to t = 12s (> 6s after the 5s update): peer should now be pruned
-        final at12Seconds = initialTime.add(const Duration(seconds: 12));
-        await router.checkHeartbeats(at12Seconds);
+        // Close channel and advance past 6s window from last heard (t = 14s): peer forgotten
+        mockWebRtc.closeChannel('peer-silent');
+        final at14Seconds = initialTime.add(const Duration(seconds: 14));
+        fakeNowMs = at14Seconds.millisecondsSinceEpoch;
+        await router.checkHeartbeats(at14Seconds);
         expect(router.peerLastSeen.containsKey('peer-silent'), isFalse);
       });
 
@@ -427,6 +356,8 @@ void main() {
           localWifiAdapter: mockLocalWifi,
           webRtcAdapter: mockWebRtc,
           firebaseFallbackAdapter: mockFirebase,
+          timings: TransportTimings.production,
+          nowMs: () => fakeNowMs,
         );
         expect(defaultRouter.heartbeatTtl, const Duration(seconds: 15));
       });
@@ -438,30 +369,30 @@ void main() {
           localWifiAdapter: mockLocalWifi,
           webRtcAdapter: mockWebRtc,
           firebaseFallbackAdapter: mockFirebase,
-          heartbeatTtl: const Duration(seconds: 15),
+          timings: TransportTimings.production,
+          nowMs: () => fakeNowMs,
         );
         mockLocalWifi.initializeShouldThrow = true;
         await archRouter.initializeRoom('ROOM-ARCH-IDLE', 'node-local');
 
         final initialTime = DateTime(2026, 9, 9, 12, 0, 0);
-        archRouter.recordPeerHeartbeat('peer-party-member',
-            timestamp: initialTime.millisecondsSinceEpoch);
+        fakeNowMs = initialTime.millisecondsSinceEpoch;
+        mockWebRtc.openChannel('peer-party-member', fakeNowMs);
+        await archRouter.checkHeartbeats(initialTime);
         expect(archRouter.peerLastSeen.length, 1);
 
         // Simulate 15 seconds passing with silent adapter heartbeats every 4 seconds
         for (int sec = 4; sec <= 15; sec += 4) {
           final checkpoint = initialTime.add(Duration(seconds: sec));
-          mockWebRtc.peerLastSeen = {
-            'peer-party-member': checkpoint.millisecondsSinceEpoch,
-          };
+          fakeNowMs = checkpoint.millisecondsSinceEpoch;
+          mockWebRtc.hearPeer('peer-party-member', fakeNowMs);
           await archRouter.checkHeartbeats(checkpoint);
-          // UI state stays locked at 1 peer
           expect(archRouter.peerLastSeen.length, 1);
           expect(archRouter.currentState, TransportState.webRtc);
         }
 
-        // Final evaluation at 15.0 seconds
         final at15Seconds = initialTime.add(const Duration(seconds: 15));
+        fakeNowMs = at15Seconds.millisecondsSinceEpoch;
         await archRouter.checkHeartbeats(at15Seconds);
         expect(archRouter.peerLastSeen.length, 1);
         expect(archRouter.currentState, TransportState.webRtc);
@@ -478,24 +409,28 @@ void main() {
         localWifiAdapter: mockLocalWifi,
         webRtcAdapter: mockWebRtc,
         firebaseFallbackAdapter: mockFirebase,
-        checkInterval: const Duration(milliseconds: 20),
+        timings: const TransportTimings(
+          knownPeerWindow: Duration(seconds: 45),
+          unreachableGrace: Duration(seconds: 20),
+          relayHeartbeatInterval: Duration(seconds: 15),
+          evaluationInterval: Duration(milliseconds: 20),
+          reconnectBackoffSchedule: [Duration(seconds: 2)],
+          reconnectSteadyInterval: Duration(seconds: 60),
+        ),
+        nowMs: () => fakeNowMs,
         peerTimestampProvider: () {
           providerInvocations++;
           return {};
         },
       );
 
-      // Initialize room 1
       await testRouter.initializeRoom('ROOM-A', 'node-local');
-      // Re-initialize with different room codes
       await testRouter.initializeRoom('ROOM-B', 'node-local');
       await testRouter.initializeRoom('ROOM-C', 'node-local');
 
       providerInvocations = 0;
       await Future<void>.delayed(const Duration(milliseconds: 70));
 
-      // If previous timers were not cancelled, we would accumulate callbacks (3x invocations ~9-12).
-      // With proper timer cancellation and nullification, only 1 active cycle exists (~3 invocations).
       expect(providerInvocations, inInclusiveRange(2, 4));
 
       await testRouter.disconnect();
@@ -511,12 +446,10 @@ void main() {
 
       mockLocalWifi.emitPayload('{"msg": "async_delivery"}');
 
-      // Synchronously right after emit, the microtask has NOT executed yet
       expect(received, isEmpty,
           reason:
               'Payload must not arrive synchronously in the same call frame');
 
-      // Drain event queue and microtasks
       await pumpEventQueue();
 
       expect(received, equals(['{"msg": "async_delivery"}']),
@@ -529,7 +462,6 @@ void main() {
     test(
         'Bi-directional Waterfall Recovery: steps up from fallbackRelay to localWifi when probe succeeds',
         () async {
-      // Start in fallbackRelay by failing localWifi and webRtc initialization
       mockLocalWifi.initializeShouldThrow = true;
       mockWebRtc.initializeShouldThrow = true;
       mockFirebase.currentState = TransportState.fallbackRelay;
@@ -538,12 +470,10 @@ void main() {
       expect(router.currentState, equals(TransportState.fallbackRelay));
       expect(router.activeAdapter, equals(mockFirebase));
 
-      // Network improves: localWifi becomes viable again
       mockLocalWifi.initializeShouldThrow = false;
       mockLocalWifi.probeViabilityResult = true;
       mockLocalWifi.currentState = TransportState.localWifi;
 
-      // Probe higher tiers
       await router.probeHigherTiers();
 
       expect(router.currentState, equals(TransportState.localWifi));
@@ -597,14 +527,11 @@ void main() {
         expect(receivedPayloads, equals([payloadA, payloadB]));
         expect(router.processedPayloadHashes.length, equals(2));
 
-        // Duplicate payloadA arrives: should be dropped and moved to most recent LRU position
         mockLocalWifi.emitPayload(payloadA);
         await pumpEventQueue();
 
-        // Still only 2 emissions received
         expect(receivedPayloads, equals([payloadA, payloadB]));
         expect(router.processedPayloadHashes.length, equals(2));
-        // payloadA should now be the last (most recent) item in the LRU set
         final hashes = router.processedPayloadHashes.toList();
         expect(hashes.last, equals(router.payloadHasher(payloadA)));
 
@@ -619,7 +546,6 @@ void main() {
         final receivedPayloads = <String>[];
         final sub = router.watchIncomingPayloads().listen(receivedPayloads.add);
 
-        // Emit 500 unique payloads
         for (int i = 0; i < 500; i++) {
           mockLocalWifi.emitPayload('{"id":"msg-$i"}');
         }
@@ -630,16 +556,13 @@ void main() {
         final firstHash = router.payloadHasher('{"id":"msg-0"}');
         expect(router.processedPayloadHashes.first, equals(firstHash));
 
-        // Emit 501st payload
         mockLocalWifi.emitPayload('{"id":"msg-500"}');
         await pumpEventQueue();
 
         expect(receivedPayloads.length, equals(501));
         expect(router.processedPayloadHashes.length, equals(500));
-        // First hash should have been evicted
         expect(router.processedPayloadHashes.contains(firstHash), isFalse);
 
-        // Now msg-0 can be accepted again since it was evicted
         mockLocalWifi.emitPayload('{"id":"msg-0"}');
         await pumpEventQueue();
 
@@ -657,6 +580,8 @@ void main() {
           localWifiAdapter: mockLocalWifi,
           webRtcAdapter: mockWebRtc,
           firebaseFallbackAdapter: mockFirebase,
+          timings: TransportTimings.production,
+          nowMs: () => fakeNowMs,
           payloadHasher: (p) {
             hashCallCount++;
             return 'custom_hash_${p.length}';
@@ -670,7 +595,6 @@ void main() {
         expect(hashCallCount, equals(1));
         expect(customRouter.processedPayloadHashes, contains('custom_hash_12'));
 
-        // Emitting payload of same length results in same hash key and drops
         mockLocalWifi.emitPayload('diff-payload');
         await pumpEventQueue();
 
@@ -678,6 +602,302 @@ void main() {
         expect(customRouter.processedPayloadHashes.length, equals(1));
 
         await customRouter.disconnect();
+      });
+    });
+
+    group('Network Slice 1 Step 6: WebRTC Primary & Conditional Relay', () {
+      test('Fix 6.1: TransportTimings.production satisfies window > 2*heartbeat and grace < window', () {
+        const t = TransportTimings.production;
+        expect(t.knownPeerWindow, greaterThan(t.relayHeartbeatInterval * 2));
+        expect(t.unreachableGrace, lessThan(t.knownPeerWindow));
+        expect(t.knownPeerWindow, equals(const Duration(seconds: 45)));
+        expect(t.unreachableGrace, equals(const Duration(seconds: 20)));
+        expect(t.relayHeartbeatInterval, equals(const Duration(seconds: 15)));
+        expect(t.evaluationInterval, equals(const Duration(seconds: 1)));
+      });
+
+      test('Fix 6.1: DM recovers to webRtc when peer channel opens with 0 WebRTC disconnects', () {
+        fakeAsync((async) {
+          final wifi = MockTransportAdapter()..initializeShouldThrow = true;
+          final rtc = MockTransportAdapter();
+          final relay = MockTransportAdapter();
+          final clockStart = DateTime(2026, 12, 3, 12, 0, 0);
+          int clockMs() =>
+              clockStart.millisecondsSinceEpoch + async.elapsed.inMilliseconds;
+
+          final r = CascadingTransportRouter(
+            localWifiAdapter: wifi,
+            webRtcAdapter: rtc,
+            firebaseFallbackAdapter: relay,
+            timings: TransportTimings.production,
+            nowMs: clockMs,
+          );
+          r.initializeRoom('ROOM-F61', 'node-dm');
+          async.flushMicrotasks();
+
+          // Hear peer-pl without an open channel
+          rtc.hearPeer('node-pl', clockMs());
+          async.elapse(const Duration(seconds: 21));
+          expect(r.currentState, equals(TransportState.fallbackRelay));
+          expect(rtc.disconnectCount, equals(0));
+
+          // Peer channel opens -> within 1 evaluation interval returns to webRtc and relay writes stop
+          rtc.openChannel('node-pl', clockMs());
+          async.elapse(const Duration(seconds: 1));
+          expect(r.currentState, equals(TransportState.webRtc));
+          expect(rtc.disconnectCount, equals(0));
+
+          final writesAtRecovery = relay.broadcastedPayloads.length;
+          r.broadcastPayload('{"seq":1}');
+          async.elapse(const Duration(seconds: 30));
+          expect(relay.broadcastedPayloads.length, equals(writesAtRecovery));
+          expect(rtc.disconnectCount, equals(0));
+        });
+      });
+
+      test('Fix 6.2: alone sends stay webRtc with 0 relay writes; silent peer stops relay after window', () {
+        fakeAsync((async) {
+          final wifi = MockTransportAdapter()..initializeShouldThrow = true;
+          final rtc = MockTransportAdapter();
+          final relay = MockTransportAdapter();
+          final clockStart = DateTime(2026, 12, 3, 12, 0, 0);
+          int clockMs() =>
+              clockStart.millisecondsSinceEpoch + async.elapsed.inMilliseconds;
+
+          final r = CascadingTransportRouter(
+            localWifiAdapter: wifi,
+            webRtcAdapter: rtc,
+            firebaseFallbackAdapter: relay,
+            timings: TransportTimings.production,
+            nowMs: clockMs,
+          );
+          r.initializeRoom('ROOM-F62', 'node-dm');
+          async.flushMicrotasks();
+
+          // 5 sends alone: stays webRtc, 0 relay writes, no error
+          for (var i = 0; i < 5; i++) {
+            r.broadcastPayload('{"alone":$i}');
+            async.flushMicrotasks();
+          }
+          expect(r.currentState, equals(TransportState.webRtc));
+          expect(relay.broadcastedPayloads, isEmpty);
+
+          // Peer joins and then closes channel and goes silent
+          rtc.openChannel('node-pl', clockMs());
+          async.elapse(const Duration(seconds: 1));
+          rtc.closeChannel('node-pl');
+
+          // Before grace (19s): 0 relay writes
+          async.elapse(const Duration(seconds: 19));
+          expect(r.currentState, equals(TransportState.webRtc));
+          expect(relay.broadcastedPayloads, isEmpty);
+
+          // Between grace (20s) and window (45s): relay writing is on
+          async.elapse(const Duration(seconds: 2));
+          expect(r.currentState, equals(TransportState.fallbackRelay));
+          r.broadcastPayload('{"during":1}');
+          async.flushMicrotasks();
+          final writesDuring = relay.broadcastedPayloads.length;
+          expect(writesDuring, greaterThan(0));
+
+          // Past window (45s after last heard): peer forgotten, relay writes stop
+          async.elapse(const Duration(seconds: 30));
+          expect(r.currentState, equals(TransportState.webRtc));
+          final writesAfterWindow = relay.broadcastedPayloads.length;
+          r.broadcastPayload('{"after":1}');
+          async.elapse(const Duration(seconds: 30));
+          expect(relay.broadcastedPayloads.length, equals(writesAfterWindow));
+        });
+      });
+
+      test('Fix 6.3: before grace sends go over WebRTC only; after grace also relay', () {
+        fakeAsync((async) {
+          final wifi = MockTransportAdapter()..initializeShouldThrow = true;
+          final rtc = MockTransportAdapter();
+          final relay = MockTransportAdapter();
+          final clockStart = DateTime(2026, 12, 3, 12, 0, 0);
+          int clockMs() =>
+              clockStart.millisecondsSinceEpoch + async.elapsed.inMilliseconds;
+
+          final r = CascadingTransportRouter(
+            localWifiAdapter: wifi,
+            webRtcAdapter: rtc,
+            firebaseFallbackAdapter: relay,
+            timings: TransportTimings.production,
+            nowMs: clockMs,
+          );
+          r.initializeRoom('ROOM-F63', 'node-a');
+          async.flushMicrotasks();
+
+          rtc.openChannel('node-b', clockMs());
+          rtc.hearPeer('node-c', clockMs());
+          async.elapse(const Duration(seconds: 1));
+
+          // Before grace: WebRTC only, 0 relay writes, peerLastSeen has B only
+          r.broadcastPayload('{"msg":"before-grace"}');
+          async.flushMicrotasks();
+          expect(rtc.broadcastedPayloads, contains('{"msg":"before-grace"}'));
+          expect(relay.broadcastedPayloads, isEmpty);
+          expect(r.peerLastSeen.containsKey('node-b'), isTrue);
+          expect(r.peerLastSeen.containsKey('node-c'), isFalse);
+
+          // Advance past grace (20s total since C heard)
+          async.elapse(const Duration(seconds: 20));
+          expect(r.currentState, equals(TransportState.fallbackRelay));
+          expect(r.peerLastSeen.containsKey('node-c'), isTrue);
+
+          final relayBefore = relay.broadcastedPayloads.length;
+          r.broadcastPayload('{"msg":"after-grace"}');
+          async.flushMicrotasks();
+          expect(rtc.broadcastedPayloads, contains('{"msg":"after-grace"}'));
+          expect(relay.broadcastedPayloads.length, equals(relayBefore + 1));
+
+          // C's channel opens -> next send has no relay write
+          rtc.openChannel('node-c', clockMs());
+          async.elapse(const Duration(seconds: 1));
+          expect(r.currentState, equals(TransportState.webRtc));
+          final relayAfterOpen = relay.broadcastedPayloads.length;
+          r.broadcastPayload('{"msg":"after-open"}');
+          async.flushMicrotasks();
+          expect(relay.broadcastedPayloads.length, equals(relayAfterOpen));
+        });
+      });
+
+      test('Fix 6.4: device with relay writing off still receives relay payload once and dedups WebRTC duplicate', () async {
+        mockLocalWifi.initializeShouldThrow = true;
+        await router.initializeRoom('ROOM-F64', 'node-a');
+        expect(router.currentState, equals(TransportState.webRtc));
+        expect(router.isRelayWritingOn, isFalse);
+
+        final received = <String>[];
+        final sub = router.watchIncomingPayloads().listen(received.add);
+
+        const payload = '{"from":"node-c","edit":42}';
+        mockFirebase.emitPayload(payload);
+        await pumpEventQueue();
+        expect(received, equals([payload]));
+
+        // Duplicate over WebRTC is dropped by dedup cache
+        mockWebRtc.emitPayload(payload);
+        await pumpEventQueue();
+        expect(received, equals([payload]));
+
+        await sub.cancel();
+      });
+
+      test('Fix 6.5: relay heartbeat writes every 15s only while writing', () {
+        fakeAsync((async) {
+          final wifi = MockTransportAdapter()..initializeShouldThrow = true;
+          final rtc = MockTransportAdapter();
+          final relay = MockTransportAdapter();
+          final clockStart = DateTime(2026, 12, 3, 12, 0, 0);
+          int clockMs() =>
+              clockStart.millisecondsSinceEpoch + async.elapsed.inMilliseconds;
+
+          final r = CascadingTransportRouter(
+            localWifiAdapter: wifi,
+            webRtcAdapter: rtc,
+            firebaseFallbackAdapter: relay,
+            timings: TransportTimings.production,
+            nowMs: clockMs,
+          );
+          r.initializeRoom('ROOM-F65', 'node-a');
+          async.flushMicrotasks();
+
+          // 60s with relay writing off -> 0 heartbeats
+          async.elapse(const Duration(seconds: 60));
+          expect(relay.broadcastedPayloads, isEmpty);
+
+          // Turn relay writing on via unreachable peer kept heard by relay heartbeats
+          rtc.hearPeer('node-c', clockMs());
+          r.checkHeartbeats();
+          async.elapse(const Duration(seconds: 20));
+          expect(r.currentState, equals(TransportState.fallbackRelay));
+          relay.broadcastedPayloads.clear();
+
+          // Keep node-c heard during 60s window so relay writing stays on continuously
+          for (var sec = 1; sec <= 60; sec++) {
+            if (sec % 20 == 0) {
+              rtc.hearPeer('node-c', clockMs());
+            }
+            async.elapse(const Duration(seconds: 1));
+          }
+          final hbWrites = relay.broadcastedPayloads
+              .where((p) => (jsonDecode(p) as Map)['_protocol'] == 'relay_heartbeat')
+              .length;
+          expect(hbWrites, equals(4));
+        });
+      });
+
+      test('Fix 6.6: known peer without channel is retried with backoff only by lower node id', () {
+        fakeAsync((async) {
+          final wifiA = MockTransportAdapter()..initializeShouldThrow = true;
+          final rtcA = MockTransportAdapter();
+          final relayA = MockTransportAdapter();
+          final wifiB = MockTransportAdapter()..initializeShouldThrow = true;
+          final rtcB = MockTransportAdapter();
+          final relayB = MockTransportAdapter();
+          final clockStart = DateTime(2026, 12, 3, 12, 0, 0);
+          int clockMs() =>
+              clockStart.millisecondsSinceEpoch + async.elapsed.inMilliseconds;
+
+          final routerA = CascadingTransportRouter(
+            localWifiAdapter: wifiA,
+            webRtcAdapter: rtcA,
+            firebaseFallbackAdapter: relayA,
+            timings: TransportTimings.production,
+            nowMs: clockMs,
+          );
+          final routerB = CascadingTransportRouter(
+            localWifiAdapter: wifiB,
+            webRtcAdapter: rtcB,
+            firebaseFallbackAdapter: relayB,
+            timings: TransportTimings.production,
+            nowMs: clockMs,
+          );
+
+          routerA.initializeRoom('ROOM-F66', 'node-a');
+          routerB.initializeRoom('ROOM-F66', 'node-b');
+          async.flushMicrotasks();
+
+          // Both hear each other at t = 0
+          rtcA.hearPeer('node-b', clockMs());
+          rtcB.hearPeer('node-a', clockMs());
+          routerA.checkHeartbeats();
+          routerB.checkHeartbeats();
+
+          final attemptSecondsA = <int>[];
+          var prevCountA = 0;
+
+          for (var sec = 1; sec <= 130; sec++) {
+            // Keep peers known so we can observe the full 2, 6, 14, 30, 62, 122s schedule
+            if (sec % 30 == 0) {
+              rtcA.hearPeer('node-b', clockMs());
+              rtcB.hearPeer('node-a', clockMs());
+            }
+            async.elapse(const Duration(seconds: 1));
+            if (rtcA.connectRequests.length > prevCountA) {
+              attemptSecondsA.add(sec);
+              prevCountA = rtcA.connectRequests.length;
+            }
+          }
+
+          expect(attemptSecondsA, equals([2, 6, 14, 30, 62, 122]));
+          expect(
+            rtcB.connectRequests,
+            isEmpty,
+            reason: 'Higher node id (node-b) must never request reconnect to node-a',
+          );
+
+          // Stop hearing node-b -> after 45s it is forgotten and no more reconnects fire
+          final countBeforeForget = rtcA.connectRequests.length;
+          async.elapse(const Duration(seconds: 120));
+          // At most 1 retry could fire before forgetting; once forgotten (<=45s), none after
+          final countAtForget = rtcA.connectRequests.length;
+          async.elapse(const Duration(seconds: 120));
+          expect(rtcA.connectRequests.length, equals(countAtForget));
+          expect(countAtForget, greaterThanOrEqualTo(countBeforeForget));
+        });
       });
     });
   });

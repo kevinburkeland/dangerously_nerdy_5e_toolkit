@@ -113,6 +113,8 @@ void main() {
         final router = CascadingTransportRouter(
           localWifiAdapter: h.MockTransportPort()..initializeShouldThrow = true,
           webRtcAdapter: h.MockTransportPort(),
+          timings: TransportTimings.production,
+          nowMs: () => DateTime.now().millisecondsSinceEpoch,
           firebaseFallbackAdapter: h.MockTransportPort(),
         );
         await router.initializeRoom('CR-1', 'me');
@@ -198,6 +200,8 @@ void main() {
         final router = CascadingTransportRouter(
           localWifiAdapter: h.MockTransportPort()..initializeShouldThrow = true,
           webRtcAdapter: h.MockTransportPort(),
+          timings: TransportTimings.production,
+          nowMs: () => DateTime.now().millisecondsSinceEpoch,
           firebaseFallbackAdapter: h.MockTransportPort(),
         );
         await router.initializeRoom('CR-1', 'me');
@@ -269,6 +273,8 @@ void main() {
         final router = CascadingTransportRouter(
           localWifiAdapter: h.MockTransportPort()..initializeShouldThrow = true,
           webRtcAdapter: mockTransport,
+          timings: TransportTimings.production,
+          nowMs: () => DateTime.now().millisecondsSinceEpoch,
           firebaseFallbackAdapter: h.MockTransportPort(),
         );
         await router.initializeRoom('CR-1', 'me');
@@ -308,6 +314,8 @@ void main() {
         await controller.loadData();
 
         orchestrator.startSynchronization(isHost: false);
+      await Future<void>.delayed(Duration.zero);
+      mockTransport.broadcastedPayloads.clear();
 
         if (inboundPending) {
           // Slow down DB to simulate in-flight save window

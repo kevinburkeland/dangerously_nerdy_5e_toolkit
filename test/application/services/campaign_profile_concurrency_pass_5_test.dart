@@ -158,7 +158,9 @@ void main() {
       final router = CascadingTransportRouter(
         localWifiAdapter: h.MockTransportPort()..initializeShouldThrow = true,
         webRtcAdapter: mockTransport,
-        firebaseFallbackAdapter: h.MockTransportPort(),
+        timings: TransportTimings.production,
+          nowMs: () => DateTime.now().millisecondsSinceEpoch,
+          firebaseFallbackAdapter: h.MockTransportPort(),
       );
       await router.initializeRoom('CR-DRIFT', 'local_node');
 
@@ -185,6 +187,8 @@ void main() {
         telemetryInterval: const Duration(seconds: 5),
       );
       orchestrator.startSynchronization(isHost: false);
+      await Future<void>.delayed(Duration.zero);
+      mockTransport.broadcastedPayloads.clear();
 
       // Dead letter stream observation
       final errors = <SyncErrorEvent>[];
@@ -332,7 +336,9 @@ void main() {
       final router = CascadingTransportRouter(
         localWifiAdapter: h.MockTransportPort()..initializeShouldThrow = true,
         webRtcAdapter: mockTransport,
-        firebaseFallbackAdapter: h.MockTransportPort(),
+        timings: TransportTimings.production,
+          nowMs: () => DateTime.now().millisecondsSinceEpoch,
+          firebaseFallbackAdapter: h.MockTransportPort(),
       );
       await router.initializeRoom('CR-M', 'host_node');
 
@@ -368,11 +374,14 @@ void main() {
       );
       await controller.loadData();
       orchestrator.startSynchronization(isHost: true);
+      await Future<void>.delayed(Duration.zero);
+      mockTransport.broadcastedPayloads.clear();
 
       // Control: genuine local change broadcasts 1 payload
       await controller.modifyPartyPurseCoin('gp', 10);
       await Future<void>.delayed(const Duration(milliseconds: 20));
       expect(mockTransport.broadcastedPayloads.length, equals(1));
+      await Future<void>.delayed(Duration.zero);
       mockTransport.broadcastedPayloads.clear();
 
       // Test: host calls executeHostMilestoneFlush() -> 0 broadcasts
@@ -441,6 +450,8 @@ void main() {
         final router = CascadingTransportRouter(
           localWifiAdapter: h.MockTransportPort()..initializeShouldThrow = true,
           webRtcAdapter: mockTransport,
+          timings: TransportTimings.production,
+          nowMs: () => DateTime.now().millisecondsSinceEpoch,
           firebaseFallbackAdapter: h.MockTransportPort(),
         );
         await router.initializeRoom('CR-L$s', 'local_dm');
@@ -490,6 +501,8 @@ void main() {
         );
         await controller.loadData();
         orchestrator.startSynchronization(isHost: false);
+      await Future<void>.delayed(Duration.zero);
+      mockTransport.broadcastedPayloads.clear();
 
         // 2 to 4 remote replicas
         final replicaCount = 2 + rng.nextInt(3);

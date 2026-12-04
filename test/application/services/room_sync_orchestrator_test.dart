@@ -12,7 +12,6 @@ import 'package:vtt_engine_core/crdt/hybrid_logical_clock.dart';
 import 'package:vtt_engine_core/models/campaign_profile.dart';
 import 'package:vtt_engine_core/ports/i_campaign_repository.dart';
 import 'package:vtt_engine_core/ports/i_network_time_port.dart';
-import 'package:vtt_engine_core/ports/i_p2p_transport_port.dart';
 import 'package:vtt_engine_core/crdt/replica_id.dart';
 import 'package:vtt_engine_core/crdt/stateful_hlc_clock.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/di/injection_container.dart';
@@ -23,10 +22,12 @@ import 'package:dangerously_nerdy_5e_toolkit/domain/models/dm_screen_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/domain/session_graph_models.dart';
 import 'package:vtt_engine_core/models/party_purse.dart';
 
-class MockTransportPort implements IP2pTransportPort {
+class MockTransportPort implements MeshTransportPort {
   final List<String> broadcastedPayloads = [];
   final StreamController<String> _incomingController =
       StreamController<String>.broadcast();
+  final StreamController<Set<String>> _peersChangedController =
+      StreamController<Set<String>>.broadcast();
   bool broadcastShouldThrow = false;
   bool initializeShouldThrow = false;
   bool isDisconnected = false;
@@ -37,6 +38,22 @@ class MockTransportPort implements IP2pTransportPort {
 
   @override
   Map<String, int> peerLastSeen = {};
+
+  Set<String> openPeersSet = {'mock-peer'};
+  Map<String, int> peerLastHeardMap = {};
+
+  @override
+  Set<String> get openPeers => Set.unmodifiable(openPeersSet);
+
+  @override
+  Map<String, int> get peerLastHeard =>
+      Map.unmodifiable({...peerLastSeen, ...peerLastHeardMap});
+
+  @override
+  Stream<Set<String>> get onPeersChanged => _peersChangedController.stream;
+
+  @override
+  Future<void> connectToPeer(String peerId) async {}
 
   @override
   Duration get heartbeatTtl => const Duration(seconds: 15);
@@ -223,6 +240,8 @@ void main() {
         localWifiAdapter: mockWifi,
         webRtcAdapter: mockWebRtc,
         firebaseFallbackAdapter: mockFallback,
+        timings: TransportTimings.production,
+        nowMs: () => DateTime.now().millisecondsSinceEpoch,
       );
       await router.initializeRoom('CR-101', 'localNode1');
 
@@ -264,6 +283,8 @@ void main() {
         () async {
       mockRepo.emitOnSaveImmediate = true;
       orchestrator.startSynchronization(isHost: false);
+      await Future<void>.delayed(Duration.zero);
+      mockWebRtc.broadcastedPayloads.clear();
 
       // Remote profile update
       final remoteProfile = initialProfile.copyWith(
@@ -299,6 +320,8 @@ void main() {
         'Outbound Sync Test: genuine local UI mutation triggers mesh broadcast',
         () async {
       orchestrator.startSynchronization(isHost: false);
+      await Future<void>.delayed(Duration.zero);
+      mockWebRtc.broadcastedPayloads.clear();
 
       final updatedProfile = initialProfile.copyWith(
         name: 'Locally Mutated Campaign Title',
@@ -329,6 +352,8 @@ void main() {
         () async {
       mockRepo.emitOnSaveImmediate = true;
       orchestrator.startSynchronization(isHost: false);
+      await Future<void>.delayed(Duration.zero);
+      mockWebRtc.broadcastedPayloads.clear();
 
       final remoteProfile = initialProfile.copyWith(
         name: 'Inbound Remote Update',
@@ -468,6 +493,7 @@ void main() {
     test(
         'Telemetry Stream Test: watchTelemetry emits periodic telemetry reflecting router state and peerCount',
         () async {
+      mockWebRtc.openPeersSet = {'peer-1', 'peer-2'};
       router.recordPeerHeartbeat('peer-1');
       router.recordPeerHeartbeat('peer-2');
 
@@ -564,12 +590,24 @@ void main() {
     test(
         'Deadlock Prevention Test: broadcast failure steps down to fallbackRelay while fallback adapter emits inbound packet without deadlock',
         () async {
-      // Re-initialize router with sequentialFailureThreshold: 1 to simulate immediate step-down failover
+      // Re-initialize router with unreachableGrace: zero and an unreachable peer to activate fallbackRelay
+      mockWebRtc.openPeersSet = {};
+      mockWebRtc.peerLastHeardMap = {
+        'fallback-node': DateTime.now().millisecondsSinceEpoch,
+      };
       router = CascadingTransportRouter(
         localWifiAdapter: mockWifi,
         webRtcAdapter: mockWebRtc,
         firebaseFallbackAdapter: mockFallback,
-        sequentialFailureThreshold: 1,
+        timings: const TransportTimings(
+          knownPeerWindow: Duration(seconds: 45),
+          unreachableGrace: Duration.zero,
+          relayHeartbeatInterval: Duration(seconds: 15),
+          evaluationInterval: Duration(seconds: 1),
+          reconnectBackoffSchedule: [Duration(seconds: 2)],
+          reconnectSteadyInterval: Duration(seconds: 60),
+        ),
+        nowMs: () => DateTime.now().millisecondsSinceEpoch,
       );
       await router.initializeRoom('CR-101', 'localNode1');
 
@@ -588,7 +626,7 @@ void main() {
       mockRepo.emitOnSaveImmediate = false;
       orchestrator.startSynchronization(isHost: false);
 
-      expect(router.currentState, equals(TransportState.webRtc));
+      expect(router.currentState, equals(TransportState.fallbackRelay));
 
       // Force WebRTC adapter broadcast to fail, triggering waterfall failover to fallbackRelay
       mockWebRtc.broadcastShouldThrow = true;
@@ -1139,6 +1177,7 @@ void main() {
 
       guardOrchestrator.startSynchronization(isHost: true);
       await Future<void>.delayed(const Duration(milliseconds: 120));
+      await Future<void>.delayed(Duration.zero);
       fakeTransport.broadcastedPayloads.clear();
 
       // Add a new reachable peer id to peerLastSeen

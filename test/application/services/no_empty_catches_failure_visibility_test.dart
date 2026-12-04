@@ -17,9 +17,12 @@ import 'package:vtt_engine_core/models/campaign_profile.dart';
 import 'package:vtt_engine_core/ports/i_campaign_repository.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vtt_engine_core/ports/i_network_time_port.dart';
-import 'package:vtt_engine_core/ports/i_p2p_transport_port.dart';
 
-class _FailingTransportPort implements IP2pTransportPort {
+class _FailingTransportPort implements MeshTransportPort {
+  @override Set<String> get openPeers => const {};
+  @override Map<String, int> get peerLastHeard => const {};
+  @override Stream<Set<String>> get onPeersChanged => const Stream.empty();
+  @override Future<void> connectToPeer(String peerId) async {}
   bool broadcastShouldThrow = true;
   final StreamController<String> _incomingController =
       StreamController<String>.broadcast();
@@ -176,7 +179,9 @@ void main() {
       final router = CascadingTransportRouter(
         localWifiAdapter: failingPort,
         webRtcAdapter: _FailingTransportPort()..broadcastShouldThrow = false,
-        firebaseFallbackAdapter: _FailingTransportPort()..broadcastShouldThrow = false,
+        timings: TransportTimings.production,
+          nowMs: () => DateTime.now().millisecondsSinceEpoch,
+          firebaseFallbackAdapter: _FailingTransportPort()..broadcastShouldThrow = false,
       );
       await router.initializeRoom('ROOM-R7TEST', 'node_test_r7');
 

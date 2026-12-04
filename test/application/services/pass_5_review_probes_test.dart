@@ -124,6 +124,8 @@ void main() {
         final router = CascadingTransportRouter(
           localWifiAdapter: h.MockTransportPort()..initializeShouldThrow = true,
           webRtcAdapter: h.MockTransportPort(),
+          timings: TransportTimings.production,
+          nowMs: () => DateTime.now().millisecondsSinceEpoch,
           firebaseFallbackAdapter: h.MockTransportPort(),
         );
         await router.initializeRoom('CR-1', 'me');
@@ -199,7 +201,9 @@ void main() {
       final router = CascadingTransportRouter(
         localWifiAdapter: h.MockTransportPort()..initializeShouldThrow = true,
         webRtcAdapter: mockTransport,
-        firebaseFallbackAdapter: h.MockTransportPort(),
+        timings: TransportTimings.production,
+          nowMs: () => DateTime.now().millisecondsSinceEpoch,
+          firebaseFallbackAdapter: h.MockTransportPort(),
       );
       await router.initializeRoom('CR-1', 'me');
 
@@ -235,6 +239,8 @@ void main() {
       );
       await controller.loadData();
       orchestrator.startSynchronization(isHost: false);
+      await Future<void>.delayed(Duration.zero);
+      mockTransport.broadcastedPayloads.clear();
 
       // Inbound delta: must not echo
       await orchestrator.handleIncomingPayload(purseDelta('peerA', 100));
@@ -286,7 +292,9 @@ void main() {
       final router = CascadingTransportRouter(
         localWifiAdapter: h.MockTransportPort()..initializeShouldThrow = true,
         webRtcAdapter: mockTransport,
-        firebaseFallbackAdapter: h.MockTransportPort(),
+        timings: TransportTimings.production,
+          nowMs: () => DateTime.now().millisecondsSinceEpoch,
+          firebaseFallbackAdapter: h.MockTransportPort(),
       );
       await router.initializeRoom('CR-1', 'host');
 
@@ -308,6 +316,8 @@ void main() {
       );
 
       orchestrator.startSynchronization(isHost: true);
+      await Future<void>.delayed(Duration.zero);
+      mockTransport.broadcastedPayloads.clear();
 
       await orchestrator.executeHostMilestoneFlush();
       await Future<void>.delayed(const Duration(milliseconds: 15));

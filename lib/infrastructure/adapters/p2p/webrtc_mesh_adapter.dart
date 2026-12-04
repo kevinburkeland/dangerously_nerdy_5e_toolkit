@@ -5,6 +5,7 @@ import 'package:flutter_webrtc/flutter_webrtc.dart';
 import 'package:vtt_engine_core/ports/i_p2p_transport_port.dart';
 import '../../../application/blob/blob_channel_port.dart';
 import '../../../application/blob/blob_transfer_protocol.dart';
+import '../../../application/ports/mesh_transport_port.dart';
 import '../../services/logging_service.dart';
 import 'firebase_signaling_adapter.dart';
 import 'signaling_message.dart';
@@ -29,7 +30,7 @@ class DefaultRtcPeerConnectionFactory implements IRtcPeerConnectionFactory {
 /// WebRTC P2P DataChannel Mesh adapter implementing [IP2pTransportPort] and [BlobChannelPort].
 /// Maintains full mesh DataChannels between all peers in the room, handles
 /// heartbeat ping/pong keepalives, and tracks peer activity timestamps.
-class WebRtcMeshAdapter implements IP2pTransportPort, BlobChannelPort {
+class WebRtcMeshAdapter implements MeshTransportPort, BlobChannelPort {
   final FirebaseSignalingAdapter? _signalingAdapter;
   final IRtcPeerConnectionFactory _connectionFactory;
   final Map<String, dynamic> _rtcConfiguration;
@@ -91,7 +92,17 @@ class WebRtcMeshAdapter implements IP2pTransportPort, BlobChannelPort {
   /// Currently connected peer node IDs.
   Set<String> get connectedPeers => Set.unmodifiable(_dataChannels.keys);
 
+  @override
+  Set<String> get openPeers => _dataChannels.entries
+      .where((e) => e.value.state == RTCDataChannelState.RTCDataChannelOpen)
+      .map((e) => e.key)
+      .toSet();
+
+  @override
+  Map<String, int> get peerLastHeard => peerLastActiveTimestamps;
+
   /// Reactive stream emitting the active set of connected peers on connection changes.
+  @override
   Stream<Set<String>> get onPeersChanged => _peersChangedController.stream;
 
   @override
@@ -219,6 +230,7 @@ class WebRtcMeshAdapter implements IP2pTransportPort, BlobChannelPort {
   }
 
   /// Initiates connection to a new peer by creating an offer.
+  @override
   Future<void> connectToPeer(String peerNodeId) async {
     if (_isDisposed || _peerConnections.containsKey(peerNodeId)) return;
 

@@ -160,3 +160,7 @@ converts domain Monster into MinionStatBlock and Monster accurately | Restored o
 12 named packages: 4 Flutter-bound, 8 pure | renamed to 11 named packages: 4 Flutter-bound, 7 pure after removing fast_immutable_collections in Cleanup slice 19 Step 6
 control: in-memory test importing core_types.dart barrel and ruleset is flagged | removed when core_types.dart shim was deleted in Cleanup slice 20 Step 7
 lib/models has zero Flutter imports with zero allowlist | renamed to lib/domain/models has zero Flutter imports with zero allowlist when models moved to domain in Cleanup slice 20 Step 7
+Broadcast failure on WebRTC steps down to Firebase Relay after reaching sequential failure threshold | asserted the permanent relay fallback replaced in Network slice 1
+Transient broadcast failure followed by success resets consecutive failure count without step down | asserted the permanent relay fallback replaced in Network slice 1
+Broadcast failure on Firebase relay steps down to total offline after reaching threshold | asserted the permanent relay fallback replaced in Network slice 1
+Prunes dead peer nodes exceeding TTL and cascades waterfall when all peers expire | asserted the permanent relay fallback replaced in Network slice 1
