@@ -464,10 +464,8 @@ class CascadingTransportRouter implements IP2pTransportPort {
 
     // Backoff reconnects for known peers without an open channel (lower node id only)
     if (_webRtcStarted && _localNodeId != null) {
-      final localId = _localNodeId!;
       for (final peerId in _knownPeerLastHeard.keys) {
         if (openPeers.contains(peerId)) continue;
-        if (localId.compareTo(peerId) >= 0) continue;
 
         final schedule = timings.reconnectBackoffSchedule;
         final withoutSince = _peerWithoutChannelSince[peerId] ?? now;
