@@ -1,10 +1,10 @@
-# fix_id	path	reason
-2.2	test/fixtures/stored_formats/homebrew_monsters_stored.json	restore input bytes from 310438e (slice 20 review F2)
-2.2	test/fixtures/stored_formats/monster_app_backup.json	restore input bytes from 310438e
-2.2	test/fixtures/stored_formats/monster_dm_backup.json	restore input bytes from 310438e
-2.2	test/fixtures/stored_formats/monster_exported_bundle.json	restore input bytes from 310438e
-2.2	test/fixtures/stored_formats/monster_exported_homebrew_bundle.json	restore input bytes from 310438e
-2.2	test/fixtures/stored_formats/expected_loaded_monsters.json	loader output for the restored 310438e inputs (approved by Kevin 2026-12-03)
-4.3	test/fixtures/level_up_goldens/level_up_goldens.json	restore bytes from 310438e after required languages and speed
-4.3	test/fixtures/firestore_payloads/lobby_hosted.json	restore bytes from 310438e after required languages and speed
-4.3	test/fixtures/character_rules/skill_trait_resolver.json	restore bytes from a616ab6 after required languages and speed
+# slice	fix_id	path	reason
+net1	2.2	test/fixtures/stored_formats/homebrew_monsters_stored.json	restore input bytes from 310438e (slice 20 review F2)
+net1	2.2	test/fixtures/stored_formats/monster_app_backup.json	restore input bytes from 310438e
+net1	2.2	test/fixtures/stored_formats/monster_dm_backup.json	restore input bytes from 310438e
+net1	2.2	test/fixtures/stored_formats/monster_exported_bundle.json	restore input bytes from 310438e
+net1	2.2	test/fixtures/stored_formats/monster_exported_homebrew_bundle.json	restore input bytes from 310438e
+net1	2.2	test/fixtures/stored_formats/expected_loaded_monsters.json	loader output for the restored 310438e inputs (approved by Kevin 2026-12-03)
+net1	4.3	test/fixtures/level_up_goldens/level_up_goldens.json	restore bytes from 310438e after required languages and speed
+net1	4.3	test/fixtures/firestore_payloads/lobby_hosted.json	restore bytes from 310438e after required languages and speed
+net1	4.3	test/fixtures/character_rules/skill_trait_resolver.json	restore bytes from a616ab6 after required languages and speed
