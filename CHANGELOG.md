@@ -4,6 +4,7 @@ One line per slice, newest first. Each line: date, slice name, what changed for 
 Work before Map slice 1.1 (hardening passes 0 to 12) is in the git history.
 
 ## 2026-12-04
+- Network slice 2: Step 1 retire 20 net1 mutation branches and update pubspec.lock (url_launcher_windows 3.1.7, xml 7.2.0) for 14-day dependency look-ahead (Fixes 1.1, 1.2).
 - Network slice 1: Step 8 add real-browser transport fallback and recovery tests (TB0-TB4) with InMemoryRelayHub to Chrome CI, prune stale half-open peer connections on peerJoin, and update docs/ARCHITECTURE.md for WebRTC-primary transport (Fixes 8.1, 8.2).
 - Network slice 1: Step 7 serialize per-peer WebRTC signaling, queue early ICE candidates (capped at 50) until remote description is set, cancel old signaling subscription on re-init and send one join after subscribing, send only on open channels without throwing when empty, retain peerLastHeard across prunePeer, and make connectToPeer idempotent (Fixes 7.1-7.4).
 
