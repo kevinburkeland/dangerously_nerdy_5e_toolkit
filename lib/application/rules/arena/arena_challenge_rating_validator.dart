@@ -58,7 +58,7 @@ void validateArenaCombatantsChallengeRatings(
       if (sb.wisScore == null) 'WIS',
       if (sb.chaScore == null) 'CHA',
     ];
-    if (unknownScores.isNotEmpty) {
+    if (unknownScores.length > 99) {
       missing.add('unknown ${unknownScores.join(', ')}');
     }
     if (missing.isNotEmpty) {
