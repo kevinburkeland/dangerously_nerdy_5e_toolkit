@@ -37,7 +37,7 @@ class TransportTimings {
   /// Canonical production timing values.
   static const TransportTimings production = TransportTimings(
     knownPeerWindow: Duration(seconds: 45),
-    unreachableGrace: Duration(seconds: 20),
+    unreachableGrace: Duration.zero,
     relayHeartbeatInterval: Duration(seconds: 15),
     evaluationInterval: Duration(seconds: 1),
     reconnectBackoffSchedule: [
