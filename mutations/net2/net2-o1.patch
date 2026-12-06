@@ -1,0 +1,36 @@
+From 1667749c445f518ad1bdf51af93407fbae4b0bc4 Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Sun, 6 Dec 2026 13:52:48 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20O1?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ lib/infrastructure/adapters/p2p/webrtc_mesh_adapter.dart | 9 +--------
+ 1 file changed, 1 insertion(+), 8 deletions(-)
+
+diff --git a/lib/infrastructure/adapters/p2p/webrtc_mesh_adapter.dart b/lib/infrastructure/adapters/p2p/webrtc_mesh_adapter.dart
+index 92c2296e..df4c1992 100644
+--- a/lib/infrastructure/adapters/p2p/webrtc_mesh_adapter.dart
++++ b/lib/infrastructure/adapters/p2p/webrtc_mesh_adapter.dart
+@@ -276,14 +276,7 @@ class WebRtcMeshAdapter implements MeshTransportPort, BlobChannelPort {
+       return;
+     }
+     if (_peerConnections.containsKey(peerNodeId)) {
+-      final offerSentAt = _localOfferSentAtMs[peerNodeId];
+-      final isExpiredUnansweredOffer = offerSentAt != null &&
+-          !_remoteDescriptionSet.contains(peerNodeId) &&
+-          (nowMs() - offerSentAt) >= offerTimeout.inMilliseconds;
+-      if (!isExpiredUnansweredOffer) {
+-        return;
+-      }
+-      prunePeer(peerNodeId);
++      return;
+     }
+ 
+     _connectingPeers.add(peerNodeId);
+-- 
+2.53.0
+

@@ -1,0 +1,30 @@
+From 993373dde824a45736215e1306cef1c7096f013a Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Sun, 6 Dec 2026 13:53:59 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20H2?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ lib/application/services/room_sync_orchestrator.dart | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/application/services/room_sync_orchestrator.dart b/lib/application/services/room_sync_orchestrator.dart
+index 1ccd26de..f35bdfcd 100644
+--- a/lib/application/services/room_sync_orchestrator.dart
++++ b/lib/application/services/room_sync_orchestrator.dart
+@@ -249,8 +249,8 @@ class RoomSyncOrchestrator {
+       final activeProfile = campaignRepo.activeProfile;
+       if (activeProfile != null) {
+         unawaited(_sendFullProfile(activeProfile));
++        unawaited(_sendRollHistory());
+       }
+-      unawaited(_sendRollHistory());
+     }
+   }
+ 
+-- 
+2.53.0
+

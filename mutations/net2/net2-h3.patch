@@ -1,0 +1,40 @@
+From cedd58c0ae4abe4b0a1751fac2172ef37477ca3a Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Sun, 6 Dec 2026 13:54:05 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20H3?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ lib/infrastructure/services/dice_room_service.dart | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/lib/infrastructure/services/dice_room_service.dart b/lib/infrastructure/services/dice_room_service.dart
+index 92ec0e52..ea527379 100644
+--- a/lib/infrastructure/services/dice_room_service.dart
++++ b/lib/infrastructure/services/dice_room_service.dart
+@@ -527,6 +527,9 @@ class DiceRoomService implements IRemoteRollIngestor {
+         if (seenIds.add(roll.id)) {
+           existingList.add(roll);
+           addedAny = true;
++          if (!_localControllers[cleanCode]!.isClosed) {
++            _localControllers[cleanCode]!.add(getCachedRolls(cleanCode));
++          }
+         }
+       }
+ 
+@@ -540,9 +543,6 @@ class DiceRoomService implements IRemoteRollIngestor {
+           .take(DiceRollLimits.maxRollsKept)
+           .toList();
+ 
+-      if (!_localControllers[cleanCode]!.isClosed) {
+-        _localControllers[cleanCode]!.add(getCachedRolls(cleanCode));
+-      }
+       _persistRolls(cleanCode);
+     }
+   }
+-- 
+2.53.0
+

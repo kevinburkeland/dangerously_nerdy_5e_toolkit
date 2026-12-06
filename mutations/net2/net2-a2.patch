@@ -1,0 +1,31 @@
+From 877415ccdac9a735bcceaae71fb6321afa9d5794 Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Sun, 6 Dec 2026 13:53:15 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20A2?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ lib/application/services/room_sync_orchestrator.dart | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/lib/application/services/room_sync_orchestrator.dart b/lib/application/services/room_sync_orchestrator.dart
+index 1ccd26de..05e9c920 100644
+--- a/lib/application/services/room_sync_orchestrator.dart
++++ b/lib/application/services/room_sync_orchestrator.dart
+@@ -809,8 +809,8 @@ class RoomSyncOrchestrator {
+   String? _checkRemoteRollContext(RoomRoll roll) {
+     final activeRoom = currentTransportRoomCode?.trim().toUpperCase();
+     final rollRoom = roll.roomCode.trim().toUpperCase();
+-    if (activeRoom == null || activeRoom.isEmpty || rollRoom != activeRoom) {
+-      return 'Refused remote roll ${roll.id}: roomCode $rollRoom does not match active room ${activeRoom ?? "<none>"}';
++    if (activeRoom == 'NEVER_MATCH_MUTATION_A2' && rollRoom != activeRoom) {
++      return 'Refused remote roll ${roll.id}: roomCode $rollRoom does not match active room $activeRoom';
+     }
+     final nowMs = _localTimeProvider();
+     final rollMs = roll.timestamp.millisecondsSinceEpoch;
+-- 
+2.53.0
+
