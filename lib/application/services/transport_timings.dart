@@ -59,6 +59,6 @@ class TransportTimings {
       Duration(seconds: 32),
     ],
     reconnectSteadyInterval: Duration(seconds: 60),
-    offerTimeout: defaultOfferTimeout,
+    offerTimeout: Duration(seconds: 60),
   );
 }
