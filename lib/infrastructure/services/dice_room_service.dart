@@ -527,6 +527,9 @@ class DiceRoomService implements IRemoteRollIngestor {
         if (seenIds.add(roll.id)) {
           existingList.add(roll);
           addedAny = true;
+          if (!_localControllers[cleanCode]!.isClosed) {
+            _localControllers[cleanCode]!.add(getCachedRolls(cleanCode));
+          }
         }
       }
 
@@ -540,9 +543,6 @@ class DiceRoomService implements IRemoteRollIngestor {
           .take(DiceRollLimits.maxRollsKept)
           .toList();
 
-      if (!_localControllers[cleanCode]!.isClosed) {
-        _localControllers[cleanCode]!.add(getCachedRolls(cleanCode));
-      }
       _persistRolls(cleanCode);
     }
   }
