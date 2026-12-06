@@ -238,8 +238,26 @@ Deviation: T1 — bar was never built in slice 20, no branch pushed.
 EOF
 run_case "MO21" "$D21" 0 "Checked 1 mutation"
 
+# MO22: non-net1 slice prefix (mutation/net2-*) table passes
+D22="$TMPDIR_ROOT/mo22"
+setup_env "$D22"
+SHA22="$(make_mutation_branch "$D22" app mutation/net2-t1 T1)"
+ROW_NET2="${ROW_T1/mutation\/net1-t1/mutation\/net2-t1}"
+write_table "$D22/table.tsv" "$ROW_NET2"
+write_valid_output "$D22/outputs/mutation_T1.txt" "$ROW_NET2" "$D22/repos/app" "$SHA22" "$GOOD_ANALYZE" "$GOOD_RUN" "$CLEAN_STATUS"
+run_case "MO22" "$D22" 0 "Checked 1 mutation"
+
+# MO23: extra mutation/net2-* branch with no table row fails rule 7
+D23="$TMPDIR_ROOT/mo23"
+setup_env "$D23"
+SHA23="$(make_mutation_branch "$D23" app mutation/net2-t1 T1)"
+make_mutation_branch "$D23" core mutation/net2-extra EXTRA > /dev/null
+write_table "$D23/table.tsv" "$ROW_NET2"
+write_valid_output "$D23/outputs/mutation_T1.txt" "$ROW_NET2" "$D23/repos/app" "$SHA23" "$GOOD_ANALYZE" "$GOOD_RUN" "$CLEAN_STATUS"
+run_case "MO23" "$D23" 1 "mutation/net2-extra.*rule 7"
+
 if [ "$FAIL_COUNT" -ne 0 ]; then
   echo "Mutation output checker self-tests FAILED: $PASS_COUNT passed, $FAIL_COUNT failed."
   exit 1
 fi
-echo "All mutation output checker self-tests passed (MO1 - MO21)."
+echo "All mutation output checker self-tests passed (MO1 - MO23)."

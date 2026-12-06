@@ -143,7 +143,19 @@ def main(argv: list[str]) -> int:
     deviations = parse_deviations(args.notes)
     errors: list[str] = []
 
-    # Fetch origin in all three repos and collect remote mutation/net1-* branches
+    # Derive slice branch patterns from table (e.g. mutation/net2-*); fallback to mutation/*
+    slice_patterns: list[str] = []
+    seen_patterns: set[str] = set()
+    for _raw_row, row in rows:
+        m_pref = re.match(r"^(mutation/[a-z0-9]+-)", row["branch"])
+        pat = f"{m_pref.group(1)}*" if m_pref else "mutation/*"
+        if pat not in seen_patterns:
+            seen_patterns.add(pat)
+            slice_patterns.append(pat)
+    if not slice_patterns:
+        slice_patterns = ["mutation/*"]
+
+    # Fetch origin in all three repos and collect remote mutation branches for this slice
     remote_branches: dict[str, dict[str, str]] = {}
     for rname, rpath in repos.items():
         fetch = run_git(rpath, ["fetch", "origin", "--prune"])
@@ -153,7 +165,7 @@ def main(argv: list[str]) -> int:
             )
             remote_branches[rname] = {}
             continue
-        ls = run_git(rpath, ["ls-remote", "--heads", "origin", "mutation/net1-*"])
+        ls = run_git(rpath, ["ls-remote", "--heads", "origin", *slice_patterns])
         if ls.returncode != 0:
             errors.append(
                 f"{rname}: git ls-remote failed: {ls.stderr.strip()} (rule 2)"
