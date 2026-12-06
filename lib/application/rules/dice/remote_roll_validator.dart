@@ -82,18 +82,23 @@ RemoteRollCheckResult checkRemoteRoll(Map<String, Object?> raw) {
     );
   }
 
-  final timestamp = raw['timestamp'];
-  if (timestamp is! int || timestamp <= 0) {
-    return const RemoteRollRefused(
-      field: 'timestamp',
-      reason: 'must be a positive int (epoch ms)',
-    );
+  final rawTimestamp = raw['timestamp'];
+  final int timestamp;
+  final bool skipExpireCheck;
+  if (rawTimestamp is int && rawTimestamp > 0) {
+    timestamp = rawTimestamp;
+    skipExpireCheck = false;
+  } else {
+    timestamp = RoomRoll.fromMap(Map<String, dynamic>.from(raw))
+        .timestamp
+        .millisecondsSinceEpoch;
+    skipExpireCheck = true;
   }
 
   final expireAt = raw['expireAt'];
   final expectedExpireAt =
       timestamp + DiceRollLimits.rollHistoryWindow.inMilliseconds;
-  if (expireAt is! int || expireAt != expectedExpireAt) {
+  if (!skipExpireCheck && (expireAt is! int || expireAt != expectedExpireAt)) {
     return const RemoteRollRefused(
       field: 'expireAt',
       reason: 'must be an int equal to timestamp + 24h',
