@@ -62,6 +62,7 @@ None
 b2bcd2aa64757812b8ed8b10c3e1c07a43a10db5 red run 47448310984
 be80f70aceb970f7e1458a3dccf8de9edf9795ac red run 47449277199
 a78d3e4791db92eaabd315663f13c5d52ebb4613 red run 47702124223 attempt 1
+b94695a1e826dac59ad994076d6578d84d7ed5b9 red run 47703911773
 
 ## Resets
 None
@@ -73,3 +74,4 @@ Execute Step 6 in the app repo to commit dice_p2p_browser_test.dart (TD0-TD2) an
 Run 47448310984 cause: removing Firestore Map<String, dynamic> from dice_room_service.dart lowered kDynamicCeiling from 1006 to 1004, and adding lib/application/rules/dice required updating docs/ARCHITECTURE.md and .agents/rules/codebase_map.md; fixed by be80f70aceb970f7e1458a3dccf8de9edf9795ac
 Run 47449277199 cause: Notes SHA Verification failed because the prior Step 4 red run was not yet disclosed in notes/network_slice_2_progress.md; fixed by 4dcda290be8653a789a60a3ec8d0e1dcffbca0ab
 Run 47702124223 attempt 1 cause: transient async timing flake in EntityFluffService SharedPreferences write during legacy_load_law_test.dart LB1 E6 under runner load (unrelated to Step 5); fixed by a78d3e4791db92eaabd315663f13c5d52ebb4613
+Run 47703911773 cause: privacy_policy_truth_test.dart compared PRIVACY_POLICY.md (which dropped rolls per Fix 6.3) against firestore.rules (which keeps the rolls rule until Network slice 5); fixed by 81b27fe7efb492c27922fb9336f5a4a90656cf58
