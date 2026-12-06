@@ -250,7 +250,6 @@ class RoomSyncOrchestrator {
       if (activeProfile != null) {
         unawaited(_sendFullProfile(activeProfile));
       }
-      unawaited(_sendRollHistory());
     }
   }
 
