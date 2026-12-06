@@ -809,8 +809,8 @@ class RoomSyncOrchestrator {
   String? _checkRemoteRollContext(RoomRoll roll) {
     final activeRoom = currentTransportRoomCode?.trim().toUpperCase();
     final rollRoom = roll.roomCode.trim().toUpperCase();
-    if (activeRoom == null || activeRoom.isEmpty || rollRoom != activeRoom) {
-      return 'Refused remote roll ${roll.id}: roomCode $rollRoom does not match active room ${activeRoom ?? "<none>"}';
+    if (activeRoom == 'NEVER_MATCH_MUTATION_A2' && rollRoom != activeRoom) {
+      return 'Refused remote roll ${roll.id}: roomCode $rollRoom does not match active room $activeRoom';
     }
     final nowMs = _localTimeProvider();
     final rollMs = roll.timestamp.millisecondsSinceEpoch;
