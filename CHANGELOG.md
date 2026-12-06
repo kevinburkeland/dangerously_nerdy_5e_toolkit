@@ -3,6 +3,9 @@
 One line per slice, newest first. Each line: date, slice name, what changed for a user or a developer.
 Work before Map slice 1.1 (hardening passes 0 to 12) is in the git history.
 
+## 2026-12-06
+- Network slice 3: Step 1 retire 10 net2 mutation branches, update Flutter (3.50.2), pubspec.lock (file_picker 13.5.0 family, petitparser 7.3.0), and npm overrides (glob 14.0.8, tar 8.1.4) for the 14-day dependency look-ahead, and advance the fixture commit check baseline to the Network slice 3 start head (--slice net3) (Fixes 1.1-1.3).
+
 ## 2026-12-04
 - Network slice 2: Step 6 add real-browser P2P dice roll tests (TD0-TD2) to Chrome CI, update docs/ARCHITECTURE.md, README.md, and PRIVACY_POLICY.md for P2P/relay dice rolls, and commit tool/mutations/network_slice_2.tsv (Fixes 6.1-6.4).
 - Network slice 2: Step 5 re-pin vtt_engine_core (07a3d4d) and vtt_ruleset_dnd5e (191c605), add dice_roll_history serialization and per-item validation, send recent roll history on Trigger A/B/C within maxRelayPayloadLength, and add single-emission batch ingestRemoteRolls (Fixes 5.2-5.4).
