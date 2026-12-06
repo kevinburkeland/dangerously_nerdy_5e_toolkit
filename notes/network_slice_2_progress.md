@@ -1,8 +1,8 @@
 # Network slice 2 progress notes
 Status: IN PROGRESS
 Start heads: core b410cdf3c846beffbe5a30d2879aa0501ea8c44b, ruleset 89bd99ffde4f6f31687a117e90f469cd141c63d7, app ff040eec98d03282906adc06ddcfbc9c6a847742
-Last pushed heads (CI green): core 55e93950a3bee3127c4fe0b7e77c15c6efb12f93, ruleset 34a05621d32c8749cfb996ee9ad456f071011e69, app 7591408c7891b7b52473eae53eb5ed1221970412
-Pins now: ruleset -> core ec9f155cbdce8315b0d84213842ddf8a22e46a66; app -> core ec9f155cbdce8315b0d84213842ddf8a22e46a66, ruleset 044a6989977f3a626ad4de5bc9c0c9dd453c16c8
+Last pushed heads (CI green): core 07a3d4db0bef763b059453d79ae3d8d69e66f4ce, ruleset 191c60595814eb320b199871d11bd0d598f8418b, app a78d3e4791db92eaabd315663f13c5d52ebb4613
+Pins now: ruleset -> core 07a3d4db0bef763b059453d79ae3d8d69e66f4ce; app -> core 07a3d4db0bef763b059453d79ae3d8d69e66f4ce, ruleset 191c60595814eb320b199871d11bd0d598f8418b
 Fix ids: 1.1 1.2 2.1 2.2 2.3 3.1 3.2 3.3 4.1 4.2 4.3 4.4 5.1 5.2 5.3 5.4 6.1 6.2 6.3 6.4
 Mutation ids: O1 O2 X1 X2 A1 A2 A3 H1 H2 H3
 
@@ -33,7 +33,7 @@ Fix 6.4: The mutation table for this slice is committed
 - [x] Step 2 Fixture allowlist rows name their slice: core 55e93950a3bee3127c4fe0b7e77c15c6efb12f93 run 47444328979, ruleset 34a05621d32c8749cfb996ee9ad456f071011e69 run 47444332678, app 576fec459273977c7764808b823a1e163a05dda0 run 47444340316
 - [x] Step 3 Stale offers and the WebRTC clock: app 34d9bf65ef4f78dfff5878065d33a56063203a58 run 47446363641
 - [x] Step 4 Dice rolls leave Firestore: app 7591408c7891b7b52473eae53eb5ed1221970412 run 47450374344
-- [ ] Step 5 Roll history for late joiners
+- [x] Step 5 Roll history for late joiners: core 07a3d4db0bef763b059453d79ae3d8d69e66f4ce run 47449509249, ruleset 191c60595814eb320b199871d11bd0d598f8418b run 47449842133, app a78d3e4791db92eaabd315663f13c5d52ebb4613 run 47702124223
 - [ ] Step 6 Real-browser tests, docs, privacy page and mutation table
 - [ ] Step 7 Mutations and report
 
@@ -50,6 +50,10 @@ Fix 4.1 done: [A remote roll is accepted only if its raw fields pass a check] Ad
 Fix 4.2 done: [A remote roll for another room, from the future or too old is refused] Added roomCode, maxRollFutureSkew, and rollHistoryWindow checks with dead-letter reporting in lib/application/services/room_sync_orchestrator.dart and example tests.
 Fix 4.3 done: [Dice rolls no longer read or write the Firestore rolls collection] Removed Firestore rolls write and snapshot listener from lib/infrastructure/services/dice_room_service.dart, lowered kDynamicCeiling to 1004, and added P2P/cache tests.
 Fix 4.4 done: [The dice service reads time through a clock it is given] Made nowMs required on DiceRoomService.bind and DiceRoomService.configure, injected it in lib/infrastructure/di/injection_container.dart, and removed all DateTime.now() calls from dice_room_service.dart.
+Fix 5.1 done: [A roll history message in core] Added DiceRollHistorySyncMessage (with unmodifiable rolls copy and refusedCount) and IRoomSyncPayloadPort.serializeDiceRollHistory in core lib/ports/i_room_sync_payload_port.dart with unit tests and coverage floor update.
+Fix 5.2 done: [The ruleset and the app pin the new core] Re-pinned vtt_engine_core (07a3d4db0bef763b059453d79ae3d8d69e66f4ce) in ruleset and both vtt_engine_core and vtt_ruleset_dnd5e (191c60595814eb320b199871d11bd0d598f8418b) in app pubspec.yaml.
+Fix 5.3 done: [Each device sends its recent rolls when a new peer becomes reachable] Added IRemoteRollIngestor.recentRolls, RoomSyncPayloadMapper.serializeDiceRollHistory, and Trigger A/B/C roll history broadcast in lib/application/services/room_sync_orchestrator.dart capped to maxRelayPayloadLength with tests (a)-(f).
+Fix 5.4 done: [A received roll history is checked roll by roll and shown once] Added per-item checkRemoteRoll parsing in RoomSyncPayloadMapper, context checks in RoomSyncOrchestrator, and single-emission batch DiceRoomService.ingestRemoteRolls with 200-seed law and unit tests.
 
 ## Mutation branches
 None
@@ -57,13 +61,15 @@ None
 ## Red runs on main
 b2bcd2aa64757812b8ed8b10c3e1c07a43a10db5 red run 47448310984
 be80f70aceb970f7e1458a3dccf8de9edf9795ac red run 47449277199
+a78d3e4791db92eaabd315663f13c5d52ebb4613 red run 47702124223 attempt 1
 
 ## Resets
 None
 
 ## Next
-Finish Step 5 in the app repo by re-pinning core and ruleset, implementing dice_roll_history serialization, parsing, Trigger A/B/C history sends with relay size cap, and batch roll ingestion.
+Execute Step 6 in the app repo to commit dice_p2p_browser_test.dart (TD0-TD2) and add it to Chrome CI, update docs/ARCHITECTURE.md, README.md, and PRIVACY_POLICY.md, and commit tool/mutations/network_slice_2.tsv.
 
 ## Open issues and deviations
 Run 47448310984 cause: removing Firestore Map<String, dynamic> from dice_room_service.dart lowered kDynamicCeiling from 1006 to 1004, and adding lib/application/rules/dice required updating docs/ARCHITECTURE.md and .agents/rules/codebase_map.md; fixed by be80f70aceb970f7e1458a3dccf8de9edf9795ac
 Run 47449277199 cause: Notes SHA Verification failed because the prior Step 4 red run was not yet disclosed in notes/network_slice_2_progress.md; fixed by 4dcda290be8653a789a60a3ec8d0e1dcffbca0ab
+Run 47702124223 attempt 1 cause: transient async timing flake in EntityFluffService SharedPreferences write during legacy_load_law_test.dart LB1 E6 under runner load (unrelated to Step 5); fixed by a78d3e4791db92eaabd315663f13c5d52ebb4613
