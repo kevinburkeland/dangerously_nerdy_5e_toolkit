@@ -276,14 +276,7 @@ class WebRtcMeshAdapter implements MeshTransportPort, BlobChannelPort {
       return;
     }
     if (_peerConnections.containsKey(peerNodeId)) {
-      final offerSentAt = _localOfferSentAtMs[peerNodeId];
-      final isExpiredUnansweredOffer = offerSentAt != null &&
-          !_remoteDescriptionSet.contains(peerNodeId) &&
-          (nowMs() - offerSentAt) >= offerTimeout.inMilliseconds;
-      if (!isExpiredUnansweredOffer) {
-        return;
-      }
-      prunePeer(peerNodeId);
+      return;
     }
 
     _connectingPeers.add(peerNodeId);
