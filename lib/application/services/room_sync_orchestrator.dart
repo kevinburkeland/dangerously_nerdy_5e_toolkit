@@ -249,8 +249,8 @@ class RoomSyncOrchestrator {
       final activeProfile = campaignRepo.activeProfile;
       if (activeProfile != null) {
         unawaited(_sendFullProfile(activeProfile));
+        unawaited(_sendRollHistory());
       }
-      unawaited(_sendRollHistory());
     }
   }
 
