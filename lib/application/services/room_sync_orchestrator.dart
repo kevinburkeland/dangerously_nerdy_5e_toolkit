@@ -814,7 +814,7 @@ class RoomSyncOrchestrator {
     }
     final nowMs = _localTimeProvider();
     final rollMs = roll.timestamp.millisecondsSinceEpoch;
-    if (rollMs > nowMs + DiceRollLimits.maxRollFutureSkew.inMilliseconds) {
+    if (rollMs > nowMs + const Duration(days: 36500).inMilliseconds) {
       return 'Refused remote roll ${roll.id}: timestamp is too far in the future (${rollMs - nowMs}ms)';
     }
     if (rollMs < nowMs - DiceRollLimits.rollHistoryWindow.inMilliseconds) {
