@@ -8,7 +8,10 @@ import '../../../domain/opaque_id.dart';
 
 /// Maximum allowed character length for a relay payload document in Firestore.
 /// Matches firestore.rules: request.resource.data.payload.size() < 1000000.
-const int maxRelayPayloadLength = 999999;
+import '../../../application/services/transport_timings.dart'
+    show maxRelayPayloadLength;
+export '../../../application/services/transport_timings.dart'
+    show maxRelayPayloadLength;
 
 /// Exception thrown when an outbound relay payload exceeds [maxRelayPayloadLength].
 class RelayPayloadTooLargeException implements Exception {

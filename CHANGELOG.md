@@ -4,6 +4,7 @@ One line per slice, newest first. Each line: date, slice name, what changed for 
 Work before Map slice 1.1 (hardening passes 0 to 12) is in the git history.
 
 ## 2026-12-04
+- Network slice 2: Step 5 re-pin vtt_engine_core (07a3d4d) and vtt_ruleset_dnd5e (191c605), add dice_roll_history serialization and per-item validation, send recent roll history on Trigger A/B/C within maxRelayPayloadLength, and add single-emission batch ingestRemoteRolls (Fixes 5.2-5.4).
 - Network slice 2: Step 4 move dice rolls off Firestore rolls collection to P2P/relay transport only, add DiceRollLimits and pure checkRemoteRoll raw validator with 330-seed law, enforce room and time-window checks in RoomSyncOrchestrator, require injected nowMs clock in DiceRoomService, lower kDynamicCeiling to 1004, and refresh codebase_map.md (Fixes 4.1-4.4).
 - Network slice 2: Step 3 drop unanswered local WebRTC offers after TransportTimings.offerTimeout (15s), make WebRtcMeshAdapter.nowMs required via DI, add FirebaseSignalingAdapter.defaultSlidingTtlMs, and add real-browser stale-offer recovery test TB5 (Fixes 3.1-3.3).
 - Network slice 2: Step 2 require --slice and single-use allowlist rows in check_fixture_commits.py (FC1-FC17), migrate fixture_change_allowlist.tsv rows to net1, and advance CI baseline to Network slice 2 start head (Fixes 2.1-2.3).

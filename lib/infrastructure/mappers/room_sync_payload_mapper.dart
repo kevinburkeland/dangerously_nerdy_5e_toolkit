@@ -2,10 +2,12 @@ import 'dart:convert';
 import 'package:vtt_engine_core/crdt/crdt_or_set.dart';
 import 'package:vtt_engine_core/models/campaign_profile.dart';
 import 'package:vtt_engine_core/models/party_purse.dart';
+import 'package:vtt_engine_core/models/room_roll.dart';
 import 'package:vtt_engine_core/ports/i_room_sync_payload_port.dart';
 import 'package:vtt_engine_core/rules/ruleset_edition.dart';
 import '../../domain/models/domain/session_graph_models.dart';
 import '../../domain/utils/crypto_utils.dart';
+import '../../application/rules/dice/dice_roll_limits.dart';
 import '../../application/rules/dice/remote_roll_validator.dart';
 import '../dtos/campaign_profile_dto.dart';
 import '../dtos/crdt/crdt_or_set_dto.dart';
@@ -177,6 +179,98 @@ class RoomSyncPayloadMapper implements IRoomSyncPayloadPort {
               return const UnknownSyncMessage();
           }
 
+        case 'dice_roll_history':
+          final rawRoomCode = decoded['roomCode'];
+          if (rawRoomCode is! String ||
+              rawRoomCode.isEmpty ||
+              rawRoomCode != rawRoomCode.trim().toUpperCase()) {
+            LoggingService().logNonFatal(
+              const FormatException(
+                'Refused remote dice_roll_history: invalid roomCode',
+              ),
+              StackTrace.current,
+              reason: 'Refused remote dice_roll_history: invalid roomCode',
+            );
+            return const UnknownSyncMessage();
+          }
+          final payloadData = decoded['payload'];
+          if (payloadData is! List ||
+              payloadData.length > DiceRollLimits.maxRollsKept) {
+            LoggingService().logNonFatal(
+              const FormatException(
+                'Refused remote dice_roll_history: payload must be a list of at most ${DiceRollLimits.maxRollsKept} rolls',
+              ),
+              StackTrace.current,
+              reason: 'Refused remote dice_roll_history: invalid payload list',
+            );
+            return const UnknownSyncMessage();
+          }
+
+          final acceptedRolls = <RoomRoll>[];
+          final refusedFields = <String>[];
+          var refusedCount = 0;
+
+          for (final item in payloadData) {
+            if (item is! Map) {
+              refusedCount++;
+              refusedFields.add('item');
+              continue;
+            }
+            final rawMap = <String, Object?>{};
+            var invalidKey = false;
+            for (final entry in item.entries) {
+              if (entry.key is! String) {
+                invalidKey = true;
+                break;
+              }
+              rawMap[entry.key as String] = entry.value;
+            }
+            if (invalidKey) {
+              refusedCount++;
+              refusedFields.add('key');
+              continue;
+            }
+
+            final check = checkRemoteRoll(rawMap);
+            switch (check) {
+              case RemoteRollAccepted(:final roll):
+                if (roll.roomCode != rawRoomCode) {
+                  LoggingService().logNonFatal(
+                    FormatException(
+                      'Refused remote dice_roll_history: roll ${roll.id} roomCode ${roll.roomCode} != message roomCode $rawRoomCode',
+                    ),
+                    StackTrace.current,
+                    reason:
+                        'Refused remote dice_roll_history: roomCode mismatch',
+                  );
+                  return const UnknownSyncMessage();
+                }
+                acceptedRolls.add(roll);
+              case RemoteRollRefused(:final field):
+                refusedCount++;
+                refusedFields.add(field);
+            }
+          }
+
+          if (refusedCount > 0) {
+            LoggingService().logNonFatal(
+              FormatException(
+                'Refused $refusedCount item(s) in dice_roll_history (fields: ${refusedFields.join(', ')})',
+              ),
+              StackTrace.current,
+              reason:
+                  'Refused $refusedCount item(s) in dice_roll_history (fields: ${refusedFields.join(', ')})',
+            );
+          }
+
+          return DiceRollHistorySyncMessage(
+            originNodeId: originNodeId,
+            originSeq: originSeq,
+            timestamp: timestamp,
+            rolls: acceptedRolls,
+            refusedCount: refusedCount,
+          );
+
         default:
           return const UnknownSyncMessage();
       }
@@ -257,5 +351,24 @@ class RoomSyncPayloadMapper implements IRoomSyncPayloadPort {
       'timestamp': timestamp,
     };
     return jsonEncode(deltaMap);
+  }
+
+  @override
+  String serializeDiceRollHistory({
+    required String roomCode,
+    required List<RoomRoll> rolls,
+    required String originNodeId,
+    required int originSeq,
+    required int timestamp,
+  }) {
+    final historyMap = <String, Object?>{
+      'type': 'dice_roll_history',
+      'origin_node_id': originNodeId,
+      'origin_seq': originSeq,
+      'timestamp': timestamp,
+      'roomCode': roomCode.trim().toUpperCase(),
+      'payload': rolls.map((r) => r.toJsonMap()).toList(),
+    };
+    return jsonEncode(historyMap);
   }
 }

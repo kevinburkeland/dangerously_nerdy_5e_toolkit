@@ -323,5 +323,85 @@ void main() {
         expect(envelope['timestamp'], equals(fakeNowMs));
       },
     );
+
+    test(
+      'Fix 5.4: ingestRemoteRolls of 50 new rolls emits exactly once and writes SharedPreferences once',
+      () async {
+        const fakeNowMs = 1750000000000;
+        final service = createBoundTestDiceRoomService(nowMs: () => fakeNowMs);
+        const roomCode = 'ROOM-BATCH-50';
+
+        final emissions = <List<RoomRoll>>[];
+        final sub = service.streamRoomRolls(roomCode).listen(emissions.add);
+        addTearDown(sub.cancel);
+        await pumpEventQueue();
+        emissions.clear();
+
+        final batch = List<RoomRoll>.generate(
+          50,
+          (i) => RoomRoll(
+            id: 'batch-$i',
+            roomCode: roomCode,
+            playerName: 'Batcher',
+            timestamp: DateTime.fromMillisecondsSinceEpoch(fakeNowMs - i * 1000),
+            formulaString: '1d20',
+            total: 10 + (i % 10),
+            individualRolls: const [10],
+            isCrit: false,
+            isFumble: false,
+          ),
+        );
+
+        service.ingestRemoteRolls(batch);
+        await pumpEventQueue();
+
+        expect(emissions.length, equals(1));
+        expect(emissions.single.length, equals(50));
+        expect(service.getCachedRolls(roomCode).length, equals(50));
+
+        // Verify SharedPreferences was persisted with all 50 rolls.
+        final prefs = await SharedPreferences.getInstance();
+        final saved = prefs.getString('dice_room_rolls_$roomCode');
+        expect(saved, isNotNull);
+        final decoded = jsonDecode(saved!) as List<dynamic>;
+        expect(decoded.length, equals(50));
+      },
+    );
+
+    test(
+      'Fix 5.4: ingestRemoteRolls whose rolls are all already cached emits nothing',
+      () async {
+        const fakeNowMs = 1750000000000;
+        final service = createBoundTestDiceRoomService(nowMs: () => fakeNowMs);
+        const roomCode = 'ROOM-BATCH-DUP';
+
+        final initial = List<RoomRoll>.generate(
+          5,
+          (i) => RoomRoll(
+            id: 'dup-$i',
+            roomCode: roomCode,
+            playerName: 'Batcher',
+            timestamp: DateTime.fromMillisecondsSinceEpoch(fakeNowMs - i * 1000),
+            formulaString: '1d20',
+            total: 12,
+            individualRolls: const [12],
+            isCrit: false,
+            isFumble: false,
+          ),
+        );
+        service.ingestRemoteRolls(initial);
+        await pumpEventQueue();
+
+        final emissions = <List<RoomRoll>>[];
+        final sub = service.streamRoomRolls(roomCode).listen(emissions.add);
+        addTearDown(sub.cancel);
+        await pumpEventQueue();
+        final initialCount = emissions.length;
+
+        service.ingestRemoteRolls(initial);
+        await pumpEventQueue();
+        expect(emissions.length, equals(initialCount));
+      },
+    );
   });
 }

@@ -375,13 +375,15 @@ class DiceRoomService implements IRemoteRollIngestor {
   /// Deterministically checks if Firebase Core has been initialized with active apps.
   bool get isFirebaseAvailable => Firebase.apps.isNotEmpty;
 
-  /// Returns a synchronous unmodifiable list of all currently cached rolls for the room (last 24 hours, up to 100).
+  /// Returns a synchronous unmodifiable list of all currently cached rolls for the room (last 24 hours, up to 100, newest first).
   List<RoomRoll> getCachedRolls(String roomCode) {
     final cleanCode = roomCode.trim().toUpperCase();
     final cutoff = _cutoffTime();
     final rolls = _localRooms[cleanCode] ?? [];
     return List.unmodifiable(
-      rolls.where((r) => r.timestamp.isAfter(cutoff)),
+      rolls
+          .where((r) => r.timestamp.isAfter(cutoff))
+          .take(DiceRollLimits.maxRollsKept),
     );
   }
 
@@ -494,6 +496,55 @@ class DiceRoomService implements IRemoteRollIngestor {
     );
 
     return subscriberController.stream;
+  }
+
+  @override
+  List<RoomRoll> recentRolls(String roomCode) => getCachedRolls(roomCode);
+
+  @override
+  void ingestRemoteRolls(List<RoomRoll> rolls) {
+    if (rolls.isEmpty) return;
+
+    final byRoom = <String, List<RoomRoll>>{};
+    for (final roll in rolls) {
+      final cleanCode = roll.roomCode.trim().toUpperCase();
+      byRoom.putIfAbsent(cleanCode, () => <RoomRoll>[]).add(roll);
+    }
+
+    final cutoff = _cutoffTime();
+    for (final entry in byRoom.entries) {
+      final cleanCode = entry.key;
+      final existingList = _localRooms.putIfAbsent(cleanCode, () => []);
+      if (!_localControllers.containsKey(cleanCode) ||
+          _localControllers[cleanCode]!.isClosed) {
+        _localControllers[cleanCode] =
+            StreamController<List<RoomRoll>>.broadcast();
+      }
+
+      final seenIds = existingList.map((r) => r.id).toSet();
+      var addedAny = false;
+      for (final roll in entry.value) {
+        if (seenIds.add(roll.id)) {
+          existingList.add(roll);
+          addedAny = true;
+        }
+      }
+
+      if (!addedAny) {
+        continue;
+      }
+
+      existingList.sort((a, b) => b.timestamp.compareTo(a.timestamp));
+      _localRooms[cleanCode] = existingList
+          .where((r) => r.timestamp.isAfter(cutoff))
+          .take(DiceRollLimits.maxRollsKept)
+          .toList();
+
+      if (!_localControllers[cleanCode]!.isClosed) {
+        _localControllers[cleanCode]!.add(getCachedRolls(cleanCode));
+      }
+      _persistRolls(cleanCode);
+    }
   }
 
   /// Ingests a roll received from a remote transport (P2P mesh, relay, or network bridge)

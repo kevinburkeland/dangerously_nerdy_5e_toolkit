@@ -23,6 +23,7 @@ import 'package:dangerously_nerdy_5e_toolkit/domain/models/domain/session_graph_
 import 'package:vtt_engine_core/models/party_purse.dart';
 import 'package:vtt_engine_core/models/room_roll.dart';
 import 'package:dangerously_nerdy_5e_toolkit/application/ports/remote_roll_ingestor.dart';
+import 'package:dangerously_nerdy_5e_toolkit/application/rules/dice/dice_roll_limits.dart';
 
 class MockTransportPort implements MeshTransportPort {
   final List<String> broadcastedPayloads = [];
@@ -1367,15 +1368,373 @@ void main() {
         expect(deadLetters.single.error.toString(), contains('old'));
       });
     });
+
+    group('Fix 5.3 & 5.4: Roll history sync for late joiners', () {
+      RoomRoll makeHistRoll({
+        required String id,
+        required String roomCode,
+        required int timestampMs,
+        String? formula,
+        List<int>? indiv,
+        List<String>? details,
+      }) {
+        return RoomRoll(
+          id: id,
+          roomCode: roomCode,
+          playerName: 'Roller',
+          timestamp: DateTime.fromMillisecondsSinceEpoch(timestampMs),
+          formulaString: formula ?? '1d20',
+          total: 15,
+          individualRolls: indiv ?? const [15],
+          details: details,
+          isCrit: false,
+          isFumble: false,
+        );
+      }
+
+      test('Fix 5.3 (a): dice room with no campaign profile sends 1 dice_roll_history newest first when a new peer appears', () async {
+        const nowMs = 1700000000000;
+        final emptyRepo = MockCampaignRepository()..activeProfile = null;
+        final fakeTransport = MockTransportPort()
+          ..currentState = TransportState.webRtc
+          ..roomCode = 'ROOM-DICE-ONLY'
+          ..peerLastSeen = {};
+        final ingestor = _RecordingRollIngestor(
+          recentByRoom: {
+            'ROOM-DICE-ONLY': [
+              makeHistRoll(id: 'r-new', roomCode: 'ROOM-DICE-ONLY', timestampMs: nowMs),
+              makeHistRoll(id: 'r-old', roomCode: 'ROOM-DICE-ONLY', timestampMs: nowMs - 5000),
+            ],
+          },
+        );
+        final orch = RoomSyncOrchestrator(
+          payloadMapper: const RoomSyncPayloadMapper(),
+          transportPort: fakeTransport,
+          campaignRepo: emptyRepo,
+          reconciliationService: reconciliationService,
+          clockSyncService: clockSyncService,
+          diceRoomService: ingestor,
+          localTimeProvider: () => nowMs,
+          clock: StatefulHlcClock(replicaId: ReplicaId('fix53-a')),
+          replicaId: ReplicaId('fix53-a'),
+          telemetryInterval: const Duration(milliseconds: 50),
+        );
+        addTearDown(orch.dispose);
+
+        orch.startSynchronization(isHost: false);
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+        fakeTransport.broadcastedPayloads.clear();
+
+        fakeTransport.peerLastSeen = {'peer-joiner': nowMs};
+        await Future<void>.delayed(const Duration(milliseconds: 150));
+
+        final histories = fakeTransport.broadcastedPayloads
+            .map((p) => jsonDecode(p) as Map<String, dynamic>)
+            .where((m) => m['type'] == 'dice_roll_history')
+            .toList();
+        expect(histories.length, equals(1));
+        final payloadList = histories.single['payload'] as List<dynamic>;
+        expect(
+          payloadList.map((e) => (e as Map)['id']).toList(),
+          equals(['r-new', 'r-old']),
+        );
+      });
+
+      test('Fix 5.3 (b): with a campaign profile, new peer sends 1 full profile and 1 roll history', () async {
+        const nowMs = 1700000000000;
+        final fakeTransport = MockTransportPort()
+          ..currentState = TransportState.webRtc
+          ..roomCode = mockRepo.activeProfile!.roomState.roomCode
+          ..peerLastSeen = {};
+        final roomCode = mockRepo.activeProfile!.roomState.roomCode;
+        final ingestor = _RecordingRollIngestor(
+          recentByRoom: {
+            roomCode: [
+              makeHistRoll(id: 'r-camp-1', roomCode: roomCode, timestampMs: nowMs),
+            ],
+          },
+        );
+        final orch = RoomSyncOrchestrator(
+          payloadMapper: const RoomSyncPayloadMapper(),
+          transportPort: fakeTransport,
+          campaignRepo: mockRepo,
+          reconciliationService: reconciliationService,
+          clockSyncService: clockSyncService,
+          diceRoomService: ingestor,
+          localTimeProvider: () => nowMs,
+          clock: StatefulHlcClock(replicaId: ReplicaId('fix53-b')),
+          replicaId: ReplicaId('fix53-b'),
+          telemetryInterval: const Duration(milliseconds: 50),
+        );
+        addTearDown(orch.dispose);
+
+        orch.startSynchronization(isHost: true);
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+        fakeTransport.broadcastedPayloads.clear();
+
+        fakeTransport.peerLastSeen = {'peer-b': nowMs};
+        await Future<void>.delayed(const Duration(milliseconds: 150));
+
+        final decoded = fakeTransport.broadcastedPayloads
+            .map((p) => jsonDecode(p) as Map<String, dynamic>)
+            .toList();
+        expect(decoded.where((m) => m['type'] == 'room_sync_full').length, equals(1));
+        expect(decoded.where((m) => m['type'] == 'dice_roll_history').length, equals(1));
+      });
+
+      test('Fix 5.3 (c): no recent rolls sends no history payload', () async {
+        const nowMs = 1700000000000;
+        final emptyRepo = MockCampaignRepository()..activeProfile = null;
+        final fakeTransport = MockTransportPort()
+          ..currentState = TransportState.webRtc
+          ..roomCode = 'ROOM-EMPTY'
+          ..peerLastSeen = {};
+        final ingestor = _RecordingRollIngestor(recentByRoom: const {});
+        final orch = RoomSyncOrchestrator(
+          payloadMapper: const RoomSyncPayloadMapper(),
+          transportPort: fakeTransport,
+          campaignRepo: emptyRepo,
+          reconciliationService: reconciliationService,
+          clockSyncService: clockSyncService,
+          diceRoomService: ingestor,
+          localTimeProvider: () => nowMs,
+          clock: StatefulHlcClock(replicaId: ReplicaId('fix53-c')),
+          replicaId: ReplicaId('fix53-c'),
+          telemetryInterval: const Duration(milliseconds: 50),
+        );
+        addTearDown(orch.dispose);
+
+        orch.startSynchronization(isHost: false);
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+        fakeTransport.broadcastedPayloads.clear();
+
+        fakeTransport.peerLastSeen = {'peer-c': nowMs};
+        await Future<void>.delayed(const Duration(milliseconds: 150));
+
+        expect(fakeTransport.broadcastedPayloads, isEmpty);
+      });
+
+      test('Fix 5.3 (d): two new peers in one evaluation send 1 history payload', () async {
+        const nowMs = 1700000000000;
+        final emptyRepo = MockCampaignRepository()..activeProfile = null;
+        final fakeTransport = MockTransportPort()
+          ..currentState = TransportState.webRtc
+          ..roomCode = 'ROOM-TWO'
+          ..peerLastSeen = {};
+        final ingestor = _RecordingRollIngestor(
+          recentByRoom: {
+            'ROOM-TWO': [
+              makeHistRoll(id: 'r-1', roomCode: 'ROOM-TWO', timestampMs: nowMs),
+            ],
+          },
+        );
+        final orch = RoomSyncOrchestrator(
+          payloadMapper: const RoomSyncPayloadMapper(),
+          transportPort: fakeTransport,
+          campaignRepo: emptyRepo,
+          reconciliationService: reconciliationService,
+          clockSyncService: clockSyncService,
+          diceRoomService: ingestor,
+          localTimeProvider: () => nowMs,
+          clock: StatefulHlcClock(replicaId: ReplicaId('fix53-d')),
+          replicaId: ReplicaId('fix53-d'),
+          telemetryInterval: const Duration(milliseconds: 50),
+        );
+        addTearDown(orch.dispose);
+
+        orch.startSynchronization(isHost: false);
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+        fakeTransport.broadcastedPayloads.clear();
+
+        fakeTransport.peerLastSeen = {'peer-1': nowMs, 'peer-2': nowMs};
+        await Future<void>.delayed(const Duration(milliseconds: 150));
+
+        final histories = fakeTransport.broadcastedPayloads
+            .map((p) => jsonDecode(p) as Map<String, dynamic>)
+            .where((m) => m['type'] == 'dice_roll_history')
+            .toList();
+        expect(histories.length, equals(1));
+      });
+
+      test('Fix 5.3 (e): anti-entropy tick does not send roll history', () async {
+        const nowMs = 1700000000000;
+        final fakeTransport = MockTransportPort()
+          ..currentState = TransportState.webRtc
+          ..roomCode = mockRepo.activeProfile!.roomState.roomCode
+          ..peerLastSeen = {'peer-existing': nowMs};
+        final roomCode = mockRepo.activeProfile!.roomState.roomCode;
+        final ingestor = _RecordingRollIngestor(
+          recentByRoom: {
+            roomCode: [
+              makeHistRoll(id: 'r-ae', roomCode: roomCode, timestampMs: nowMs),
+            ],
+          },
+        );
+        final orch = RoomSyncOrchestrator(
+          payloadMapper: const RoomSyncPayloadMapper(),
+          transportPort: fakeTransport,
+          campaignRepo: mockRepo,
+          reconciliationService: reconciliationService,
+          clockSyncService: clockSyncService,
+          diceRoomService: ingestor,
+          localTimeProvider: () => nowMs,
+          clock: StatefulHlcClock(replicaId: ReplicaId('fix53-e')),
+          replicaId: ReplicaId('fix53-e'),
+          telemetryInterval: const Duration(seconds: 10),
+          antiEntropyInterval: const Duration(milliseconds: 60),
+        );
+        addTearDown(orch.dispose);
+
+        orch.startSynchronization(isHost: true);
+        await Future<void>.delayed(const Duration(milliseconds: 20));
+        fakeTransport.broadcastedPayloads.clear();
+
+        // Wait for anti-entropy tick(s)
+        await Future<void>.delayed(const Duration(milliseconds: 150));
+
+        final decoded = fakeTransport.broadcastedPayloads
+            .map((p) => jsonDecode(p) as Map<String, dynamic>)
+            .toList();
+        expect(decoded.where((m) => m['type'] == 'room_sync_full'), isNotEmpty);
+        expect(decoded.where((m) => m['type'] == 'dice_roll_history'), isEmpty);
+      });
+
+      test('Fix 5.3 (f): maxRollsKept rolls at maximum Fix 4.1 size fit under maxRelayPayloadLength keeping newest', () async {
+        const nowMs = 1700000000000;
+        final emptyRepo = MockCampaignRepository()..activeProfile = null;
+        final fakeTransport = MockTransportPort()
+          ..currentState = TransportState.webRtc
+          ..roomCode = 'ROOM-BIG'
+          ..peerLastSeen = {};
+        final hugeIndiv = List<int>.filled(DiceRollLimits.maxDicePerRoll, 999);
+        final hugeDetails = List<String>.filled(
+          DiceRollLimits.maxRollDetailsCount,
+          'D' * DiceRollLimits.maxRollDetailLength,
+        );
+        final bigRolls = List<RoomRoll>.generate(
+          DiceRollLimits.maxRollsKept,
+          (i) => makeHistRoll(
+            id: 'big-${i.toString().padLeft(3, '0')}',
+            roomCode: 'ROOM-BIG',
+            timestampMs: nowMs - i * 1000, // newest first
+            formula: 'f' * DiceRollLimits.maxFormulaLength,
+            indiv: hugeIndiv,
+            details: hugeDetails,
+          ),
+        );
+        final ingestor = _RecordingRollIngestor(
+          recentByRoom: {'ROOM-BIG': bigRolls},
+        );
+        final orch = RoomSyncOrchestrator(
+          payloadMapper: const RoomSyncPayloadMapper(),
+          transportPort: fakeTransport,
+          campaignRepo: emptyRepo,
+          reconciliationService: reconciliationService,
+          clockSyncService: clockSyncService,
+          diceRoomService: ingestor,
+          localTimeProvider: () => nowMs,
+          clock: StatefulHlcClock(replicaId: ReplicaId('fix53-f')),
+          replicaId: ReplicaId('fix53-f'),
+          telemetryInterval: const Duration(milliseconds: 50),
+        );
+        addTearDown(orch.dispose);
+
+        orch.startSynchronization(isHost: false);
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+        fakeTransport.broadcastedPayloads.clear();
+
+        fakeTransport.peerLastSeen = {'peer-big': nowMs};
+        await Future<void>.delayed(const Duration(milliseconds: 150));
+
+        expect(fakeTransport.broadcastedPayloads.length, equals(1));
+        final rawPayload = fakeTransport.broadcastedPayloads.single;
+        expect(rawPayload.length, lessThanOrEqualTo(maxRelayPayloadLength));
+        final decoded = jsonDecode(rawPayload) as Map<String, dynamic>;
+        expect(decoded['type'], equals('dice_roll_history'));
+        final sentIds = (decoded['payload'] as List<dynamic>)
+            .map((e) => (e as Map)['id'] as String)
+            .toList();
+        expect(sentIds, isNotEmpty);
+        // Kept rolls must be a prefix of bigRolls (the newest ones).
+        expect(
+          sentIds,
+          equals(bigRolls.take(sentIds.length).map((r) => r.id).toList()),
+        );
+      });
+
+      test('Fix 5.4 orchestrator: history with one roll from another room shows the others and refuses that one', () async {
+        const nowMs = 1700000000000;
+        final fakeTransport = MockTransportPort()
+          ..currentState = TransportState.webRtc
+          ..roomCode = 'ROOM-H4';
+        final ingestor = _RecordingRollIngestor();
+        final orch = RoomSyncOrchestrator(
+          payloadMapper: const RoomSyncPayloadMapper(),
+          transportPort: fakeTransport,
+          campaignRepo: mockRepo,
+          reconciliationService: reconciliationService,
+          clockSyncService: clockSyncService,
+          diceRoomService: ingestor,
+          localTimeProvider: () => nowMs,
+          clock: StatefulHlcClock(replicaId: ReplicaId('fix54-orch')),
+          replicaId: ReplicaId('fix54-orch'),
+        );
+        addTearDown(orch.dispose);
+
+        final deadLetters = <SyncErrorEvent>[];
+        final sub = orch.deadLetterStream.listen(deadLetters.add);
+        addTearDown(sub.cancel);
+
+        // One roll for ROOM-H4 (valid), one roll too old (refused by orchestrator),
+        // plus one roll for another room checked directly via DiceRollHistorySyncMessage.
+        final validRoll = makeHistRoll(
+          id: 'h-valid',
+          roomCode: 'ROOM-H4',
+          timestampMs: nowMs,
+        );
+        final oldRoll = makeHistRoll(
+          id: 'h-too-old',
+          roomCode: 'ROOM-H4',
+          timestampMs: nowMs - const Duration(hours: 24).inMilliseconds - 1,
+        );
+        final raw = const RoomSyncPayloadMapper().serializeDiceRollHistory(
+          roomCode: 'ROOM-H4',
+          rolls: [validRoll, oldRoll],
+          originNodeId: 'peer-remote',
+          originSeq: 1,
+          timestamp: nowMs,
+        );
+        await orch.handleIncomingPayload(raw);
+
+        expect(ingestor.batchCalls, equals(1));
+        expect(ingestor.ingested.map((r) => r.id).toList(), equals(['h-valid']));
+        expect(deadLetters, hasLength(1));
+      });
+    });
   });
 }
 
 class _RecordingRollIngestor implements IRemoteRollIngestor {
   final List<RoomRoll> ingested = [];
+  final Map<String, List<RoomRoll>> recentByRoom;
+  int batchCalls = 0;
+
+  _RecordingRollIngestor({this.recentByRoom = const {}});
 
   @override
   void ingestRemoteRoll(RoomRoll roll) {
     ingested.add(roll);
+  }
+
+  @override
+  void ingestRemoteRolls(List<RoomRoll> rolls) {
+    batchCalls++;
+    ingested.addAll(rolls);
+  }
+
+  @override
+  List<RoomRoll> recentRolls(String roomCode) {
+    return recentByRoom[roomCode.trim().toUpperCase()] ?? const [];
   }
 }
 

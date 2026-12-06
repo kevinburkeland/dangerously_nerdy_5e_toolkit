@@ -191,6 +191,7 @@ class RoomSyncOrchestrator {
       if (activeProfile != null) {
         unawaited(_sendFullProfile(activeProfile));
       }
+      unawaited(_sendRollHistory());
     }
 
     _startTelemetryMonitor();
@@ -248,6 +249,67 @@ class RoomSyncOrchestrator {
       final activeProfile = campaignRepo.activeProfile;
       if (activeProfile != null) {
         unawaited(_sendFullProfile(activeProfile));
+      }
+      unawaited(_sendRollHistory());
+    }
+  }
+
+  /// Sends recent local dice rolls for the active room as a single history
+  /// message, trimming oldest rolls if needed to fit within [maxRelayPayloadLength].
+  Future<void> _sendRollHistory() async {
+    if (!isSynchronizing) return;
+    if (!_isTransportActive(transportPort.currentState)) return;
+    final ingestor = diceRoomService;
+    if (ingestor == null) return;
+    final roomCode = currentTransportRoomCode?.trim().toUpperCase();
+    if (roomCode == null || roomCode.isEmpty) return;
+
+    final recent = ingestor.recentRolls(roomCode);
+    if (recent.isEmpty) return;
+
+    final slice = recent.take(DiceRollLimits.maxRollsKept).toList();
+    String? payloadToSend;
+    var droppedCount = 0;
+
+    await _syncMutex.protect(() async {
+      final seq = ++_localSequenceNumber;
+      final ts = _localTimeProvider();
+      while (slice.isNotEmpty) {
+        final candidate = payloadMapper.serializeDiceRollHistory(
+          roomCode: roomCode,
+          rolls: slice,
+          originNodeId: localNodeId,
+          originSeq: seq,
+          timestamp: ts,
+        );
+        if (candidate.length <= maxRelayPayloadLength) {
+          payloadToSend = candidate;
+          break;
+        }
+        slice.removeLast();
+        droppedCount++;
+      }
+    });
+
+    if (droppedCount > 0) {
+      LoggingService().logNonFatal(
+        StateError(
+          'Dropped $droppedCount oldest roll(s) from dice_roll_history for $roomCode to stay within $maxRelayPayloadLength chars',
+        ),
+        StackTrace.current,
+        reason: 'Trimmed dice_roll_history to fit relay payload limit',
+      );
+    }
+
+    if (payloadToSend != null) {
+      try {
+        await transportPort.broadcastPayload(payloadToSend!);
+      } catch (e, st) {
+        LoggingService().logNonFatal(
+          e,
+          st,
+          reason: 'Failed to broadcast dice_roll_history via transportPort',
+        );
       }
     }
   }
@@ -649,6 +711,32 @@ class RoomSyncOrchestrator {
               }
             } else {
               diceRoomService?.ingestRemoteRoll(msg.roll);
+            }
+
+          case DiceRollHistorySyncMessage msg:
+            final accepted = <RoomRoll>[];
+            for (final roll in msg.rolls) {
+              final refusal = _checkRemoteRollContext(roll);
+              if (refusal != null) {
+                LoggingService().logNonFatal(
+                  FormatException(refusal),
+                  StackTrace.current,
+                  reason: refusal,
+                );
+                if (!_deadLetterController.isClosed) {
+                  _deadLetterController.add(SyncErrorEvent(
+                    error: FormatException(refusal),
+                    stackTrace: StackTrace.current,
+                    rawPayload: jsonPayload,
+                    parsedMessage: message,
+                  ));
+                }
+              } else {
+                accepted.add(roll);
+              }
+            }
+            if (accepted.isNotEmpty) {
+              diceRoomService?.ingestRemoteRolls(accepted);
             }
 
           case UnknownSyncMessage():

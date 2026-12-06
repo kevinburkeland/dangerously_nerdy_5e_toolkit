@@ -1,5 +1,8 @@
 import 'package:meta/meta.dart';
 
+/// Maximum serialized character length accepted by the Firestore relay adapter.
+const int maxRelayPayloadLength = 999999;
+
 /// Named timing constants governing [CascadingTransportRouter] peer tracking,
 /// relay fallback activation, relay heartbeats, and WebRTC reconnect backoff.
 @immutable

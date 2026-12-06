@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -5,6 +6,7 @@ import 'package:vtt_engine_core/models/room_roll.dart';
 import 'package:dangerously_nerdy_5e_toolkit/application/rules/dice/dice_roll_limits.dart';
 import 'package:dangerously_nerdy_5e_toolkit/application/rules/dice/remote_roll_validator.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/dice_roll.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/mappers/room_sync_payload_mapper.dart';
 
 const _mutations = <String>[
   'missing_id',
@@ -276,6 +278,125 @@ void main() {
       final raw = Map<String, Object?>.from(roomRoll.toJsonMap());
       final res = checkRemoteRoll(raw);
       expect(res, isA<RemoteRollAccepted>());
+    });
+
+    test('Fix 5.4 law (200 seeds): serializeDiceRollHistory round-trips valid rolls and counts refused items', () {
+      const mapper = RoomSyncPayloadMapper();
+      for (var seed = 0; seed < 200; seed++) {
+        final rng = Random(seed + 5400);
+        final count = seed == 0
+            ? 0
+            : (seed == 1 ? DiceRollLimits.maxRollsKept : rng.nextInt(15));
+        const roomCode = 'ROOM-HIST';
+        final rolls = List<RoomRoll>.generate(count, (i) {
+          final r = _generateValidRoll(rng, seed * 100 + i);
+          return RoomRoll(
+            id: 's${seed}_$i',
+            roomCode: roomCode,
+            playerName: r.playerName,
+            timestamp: r.timestamp,
+            formulaString: r.formulaString,
+            total: r.total,
+            individualRolls: r.individualRolls,
+            droppedRolls: r.droppedRolls,
+            details: r.details,
+            isCrit: r.isCrit,
+            isFumble: r.isFumble,
+          );
+        });
+
+        final serialized = mapper.serializeDiceRollHistory(
+          roomCode: roomCode,
+          rolls: rolls,
+          originNodeId: 'node-origin',
+          originSeq: seed + 1,
+          timestamp: 1700000000000 + seed,
+        );
+        final parsed = mapper.parsePayload(serialized);
+        expect(
+          parsed,
+          isA<DiceRollHistorySyncMessage>(),
+          reason: 'seed=$seed clean history was refused',
+        );
+        final hist = parsed as DiceRollHistorySyncMessage;
+        expect(hist.refusedCount, equals(0), reason: 'seed=$seed refusedCount');
+        expect(
+          hist.rolls.map((r) => r.toJsonMap()).toList(),
+          equals(rolls.map((r) => r.toJsonMap()).toList()),
+          reason: 'seed=$seed round-trip mismatch',
+        );
+
+        // Now mutate a subset of items in the serialized payload and verify filtering.
+        if (count > 0) {
+          final envelope = jsonDecode(serialized) as Map<String, dynamic>;
+          final list = (envelope['payload'] as List<dynamic>)
+              .map((e) => Map<String, Object?>.from(e as Map))
+              .toList();
+          final expectedKeptIds = <String>[];
+          var mutatedCount = 0;
+          for (var i = 0; i < list.length; i++) {
+            if (rng.nextInt(3) == 0) {
+              // Avoid mutating roomCode to another valid uppercase roomCode, which refuses whole message.
+              var mut = _mutations[rng.nextInt(_mutations.length)];
+              while (mut == 'missing_roomCode' ||
+                  mut == 'empty_roomCode' ||
+                  mut == 'lowercase_roomCode' ||
+                  mut == 'untrimmed_roomCode') {
+                mut = _mutations[rng.nextInt(_mutations.length)];
+              }
+              _applyMutation(list[i], mut);
+              mutatedCount++;
+            } else {
+              expectedKeptIds.add(list[i]['id'] as String);
+            }
+          }
+          envelope['payload'] = list;
+          final parsedMut = mapper.parsePayload(jsonEncode(envelope));
+          expect(
+            parsedMut,
+            isA<DiceRollHistorySyncMessage>(),
+            reason: 'seed=$seed partially mutated history was refused whole',
+          );
+          final histMut = parsedMut as DiceRollHistorySyncMessage;
+          expect(
+            histMut.refusedCount,
+            equals(mutatedCount),
+            reason: 'seed=$seed refusedCount mismatch',
+          );
+          expect(
+            histMut.rolls.map((r) => r.id).toList(),
+            equals(expectedKeptIds),
+            reason: 'seed=$seed kept roll ids mismatch',
+          );
+        }
+      }
+    });
+
+    test('Fix 5.4: history with maxRollsKept + 1 items is refused whole', () {
+      const mapper = RoomSyncPayloadMapper();
+      final rolls = List<Map<String, dynamic>>.generate(
+        DiceRollLimits.maxRollsKept + 1,
+        (i) => RoomRoll(
+          id: 'over-$i',
+          roomCode: 'ROOM-OVER',
+          playerName: 'Tester',
+          timestamp: DateTime.fromMillisecondsSinceEpoch(1700000000000 + i),
+          formulaString: '1d20',
+          total: 10,
+          individualRolls: const [10],
+          isCrit: false,
+          isFumble: false,
+        ).toJsonMap(),
+      );
+      final raw = jsonEncode({
+        'type': 'dice_roll_history',
+        'origin_node_id': 'node-a',
+        'origin_seq': 1,
+        'timestamp': 1700000000000,
+        'roomCode': 'ROOM-OVER',
+        'payload': rolls,
+      });
+      expect(mapper.parsePayload(raw), isA<UnknownSyncMessage>());
     });
   });
 }
