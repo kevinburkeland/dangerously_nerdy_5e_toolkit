@@ -212,7 +212,7 @@ Party synchronization operates without central authority using a WebRTC-primary 
    - Primary transport kept running for the entire lifetime of the room; the router never disconnects WebRTC when relay writing turns on.
    - Being alone in a room is not a network failure: a device with no known peers stays in `TransportState.webRtc` with zero relay writes.
    - Direct peer-to-peer data channels (`dn5e_mesh` and `dn5e_blob`) established via polite peer glare handling. Incoming signaling messages are serialized per peer on a Future chain while different peers run concurrently, early ICE candidates are queued per peer (up to `maxPendingIceCandidatesPerPeer = 50`) until `setRemoteDescription` completes, repeated `initializeRoom` calls cancel any prior signaling subscription and send one join after subscribing, `broadcastPayload` sends only on open channels without throwing when empty, and `peerLastHeard` is retained across `prunePeer` so the router can retry lost peers.
-   - Carries bidirectional CvRDT state deltas and high-throughput blob transfer.
+   - Carries bidirectional CvRDT state deltas, dice rolls (with raw field validation and room/time-window checks on arrival, plus `dice_roll_history` catch-up messages from peers for late joiners), and high-throughput blob transfer.
 2. **Cloud Firestore Fallback Relay (`FirebaseFallbackAdapter`):**
    - Subscribed for the entire room lifetime on every device so direct-only and relay-writing devices never split a mixed room.
    - Writes to the relay only when at least one known peer (heard within the 45-second `knownPeerWindow`) has no open WebRTC channel past `unreachableGrace` (20 seconds), and stops writing as soon as every known peer has an open WebRTC channel again.
@@ -233,7 +233,7 @@ The Firestore database structure declared in `firestore.rules` enforces capabili
 - `rooms/{roomCode}/relay_messages/{messageId}`: Relayed sync messages for devices unable to negotiate direct P2P connections.
 - `rooms/{roomCode}/loot/{lootId}`: Shared party loot log entries.
 - `rooms/{roomCode}/events/{eventId}`: Campaign room activity event log.
-- `rooms/{roomCode}/rolls/{rollId}`: Real-time 3D dice roll results broadcast to party members.
+- `rooms/{roomCode}/rolls/{rollId}`: Legacy path; the app no longer reads or writes it since Network slice 2 (dice rolls travel through the transport, using the relay only as a fallback, and reach late joiners as a history message from peers). Its Firestore rule is removed in Network slice 5.
 
 ## Trust model as built
 

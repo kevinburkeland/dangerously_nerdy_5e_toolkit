@@ -22,12 +22,14 @@ DangerouslyNerdy 5e Toolkit is designed around the principle of strict data mini
 When you create or join a room, the app uses Cloud Firestore to keep the room working:
 - **The room record:** the room code, campaign name, the ruleset, a one-way hash of the DM's host key, who is present, and summaries of the characters players choose to share.
 - **Connection setup:** short messages that let devices connect to each other directly (WebRTC).
-- **Relay:** if two devices can't connect directly, campaign updates are relayed through Firestore instead.
-- **Party records:** the shared loot list, the party event log and dice rolls.
+- **Relay:** if two devices can't connect directly, campaign updates and dice rolls are relayed through Firestore instead.
+- **Party records:** the shared loot list and the party event log.
 
 Map images are sent directly between devices and are never stored in Firestore. Anyone who has a room's code can read that room's records, so share codes only with your group. There are no accounts, and nothing in a room is linked to your identity unless you type it in (for example as a character or display name).
 
-**How long it is kept:** relay messages carry an expiry time one hour after they are sent, and dice rolls 24 hours after. Room records, the loot list and the event log are not deleted automatically today.
+Dice rolls are sent directly between the devices in a room. A device that joins later gets the recent rolls (at most the last 100, from the last 24 hours) from the other devices, not from Firestore. Dice rolls stored by earlier versions of the app carry an expiry time 24 hours after they were made.
+
+**How long it is kept:** relay messages, including relayed dice rolls, carry an expiry time one hour after they are sent. Room records, the loot list and the event log are not deleted automatically today.
 
 ### C. Loading and using the app
 These services see your IP address and basic browser information (such as the user agent) when your browser talks to them. We do not receive or keep these logs ourselves.
@@ -64,7 +66,7 @@ These services see your IP address and basic browser information (such as the us
 - **Google and Cloudflare STUN servers:** help devices find each other for direct connections (section 2C).
 - **GitHub:** only when you import homebrew from a GitHub repository (section 2C).
 
-Firestore collections used: `rooms`, `hostProof`, `nodes`, `signals`, `signaling`, `relay_messages`, `loot`, `events`, `rolls`.
+Firestore collections used: `rooms`, `hostProof`, `nodes`, `signals`, `signaling`, `relay_messages`, `loot`, `events`.
 
 ---
 
