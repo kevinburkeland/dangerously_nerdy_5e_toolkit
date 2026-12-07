@@ -3,6 +3,9 @@
 One line per slice, newest first. Each line: date, slice name, what changed for a user or a developer.
 Work before Map slice 1.1 (hardening passes 0 to 12) is in the git history.
 
+## 2026-12-07
+- Network slice 4: Step 1 retire 8 net3 mutation branches, update pubspec.lock (cupertino_ui 1.1.8) and npm override (tar 8.1.5) for the 14-day dependency look-ahead, and advance the fixture commit check baseline to the Network slice 4 start head (--slice net4) (Fixes 1.1-1.3).
+
 ## 2026-12-06
 - Network slice 3: Step 5 add two-device VM status sync test, add real-browser P2P/late-joiner/relay status tests (TS1-TS3) to Chrome CI, update docs/ARCHITECTURE.md and PRIVACY_POLICY.md (root and web/legal) for P2P character status, and commit tool/mutations/network_slice_3.tsv (Fixes 5.1-5.5).
 - Network slice 3: Step 4 move character status off Firestore into CampaignProfile.partyStatus with strict CharacterStatusLimits/checkCharacterStatus (330-seed law), writeCharacterStatus no-op dedup, live streamSession active-profile rebuilds, roster-removal status tombstoning, remote-sheet SnackBar note, lobby/session cleanup, lower kDynamicCeiling to 982, and Fix 4.7 source bar (Fixes 4.1-4.7).
