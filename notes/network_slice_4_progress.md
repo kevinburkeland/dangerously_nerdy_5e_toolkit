@@ -1,0 +1,65 @@
+# Network slice 4 progress notes
+Status: IN PROGRESS
+Start heads: core 38660fb4a33c09df4a37c7437f885fd82ab33586, ruleset 25ded4ad804050f36e928dae683875301d32dde6, app 0caa555ad89e1ad95d01ffb7a5773ca80e2d0608
+Last pushed heads (CI green): core d73ffd1f2822b7db726e14b0ded444e7e4060f52, ruleset f778f674e3cbd5c0873b722288bd885073dc59ae, app 932c7693b85808ce9e44a7ae1b4cbd1177394c17
+Pins now: ruleset -> core 38660fb4a33c09df4a37c7437f885fd82ab33586; app -> core 38660fb4a33c09df4a37c7437f885fd82ab33586, ruleset 25ded4ad804050f36e928dae683875301d32dde6
+Fix ids: 1.1 1.2 1.3 2.1 2.2 2.3 3.1 3.2 3.3 3.4 4.1 4.2 4.3 5.1 5.2 5.3 5.4 5.5 5.6 5.7 5.8 6.1 6.2 6.3 6.4 6.5
+Mutation ids: E1 D1 K1 K2 V1 W1 G1 I1 F1 B1
+
+## Fix titles
+Fix 1.1: Retire net3
+Fix 1.2: A look-ahead run of the dependency check
+Fix 1.3: CI checks this slice's fixture commits from its start head
+Fix 2.1: The status encoder never produces a status its own check refuses
+Fix 2.2: The status writer checks before it writes, and the builder limits the name
+Fix 2.3: Incoming party status is held to core's limits
+Fix 3.1: Vault items are a synced field of the campaign, and the event log is bounded, in core
+Fix 3.2: The ruleset and the app pin the new core
+Fix 3.3: The app stores, merges and checks the clock of vault items, and holds incoming items and events to core's limits
+Fix 3.4: Every app writer of the event log keeps its order and its limit
+Fix 4.1: Party actions log their events in the synced campaign, not in Firestore
+Fix 4.2: The history tab reads the synced campaign and updates when it changes
+Fix 4.3: A character sheet change is logged once per campaign
+Fix 5.1: A vault item is shown only if its raw fields pass a check
+Fix 5.2: Vault changes are written to the synced campaign with their event, not to Firestore
+Fix 5.3: The vault keeps at most 200 items
+Fix 5.4: The vault and trash tabs read the synced campaign and update when it changes
+Fix 5.5: A lost claim race is noticed and the losing character drops the item
+Fix 5.6: An old room's Firestore vault and history are imported once
+Fix 5.7: The unreachable offline conflict path is removed
+Fix 5.8: No app code writes loot or events to Firestore
+Fix 6.1: A two-device test for the vault and the history, without Firestore
+Fix 6.2: Real-browser tests for the vault and history over WebRTC, a late joiner and both caps
+Fix 6.3: The docs say where the vault and history travel now
+Fix 6.4: The privacy page says the vault and history are no longer stored in Firestore
+Fix 6.5: The mutation table for this slice is committed
+
+## Steps
+- [x] Step 1 Retire, look-ahead and fixture check baseline: core d73ffd1f2822b7db726e14b0ded444e7e4060f52 run 47921002445, ruleset f778f674e3cbd5c0873b722288bd885073dc59ae run 47921007431, app 932c7693b85808ce9e44a7ae1b4cbd1177394c17 run 47921012531
+- [ ] Step 2 Status edges from Network slice 3
+- [ ] Step 3 Vault field and bounded event log in core and storage
+- [ ] Step 4 The event log moves off Firestore
+- [ ] Step 5 The vault moves off Firestore
+- [ ] Step 6 Cross-device tests, docs, privacy page and mutation table
+- [ ] Step 7 Mutations and report
+
+## Fix checklist
+Fix 1.1 done: [Retire net3] Retired 1 net3 mutation branch in core (archive commit 99e1335a0b95424c03508605e0d00cf14767ce6a) and 8 in app (archive commit b77aa9cab17f8802cefa060c030985232aa069b0), with 0 in ruleset; zero remote mutation branches remain.
+Fix 1.2 done: [A look-ahead run of the dependency check] Ran 14-day look-ahead (2026-12-21) across all three repos; upgraded cupertino_ui to 1.1.8 in pubspec.lock and npm override tar to 8.1.5 in firestore_rules_test/package.json, firestore_rules_test/package-lock.json, and dependency_exceptions.tsv so all three pass.
+Fix 1.3 done: [CI checks this slice's fixture commits from its start head] Updated the Verify Fixture Commits step to --slice net4 and each repo's Network slice 4 start head in .github/workflows/ci.yml (core, ruleset) and .github/workflows/release.yml (app).
+
+## Mutation branches
+None
+
+## Red runs on main
+None
+
+## Resets
+None
+
+## Next
+Begin Step 2 in the app repository by inspecting status field sources and writing failing tests for Fixes 2.1, 2.2, and 2.3 before implementing them.
+
+## Open issues and deviations
+- Fix 1.2 look-ahead (2026-12-21) flagged cupertino_ui (1.1.7 -> 1.1.8) and npm override tar (8.1.4 -> 8.1.5) in the app repo; both were updated in Step 1.
+- The local gh CLI version does not expose the attempt JSON field on gh run list or gh run view; CI run records omit that field from the --json flag.
