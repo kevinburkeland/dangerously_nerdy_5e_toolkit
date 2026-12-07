@@ -1373,6 +1373,14 @@ class PartyRoomService {
     final current = _buildSessionState(lobby, updatedProfile);
     _localRooms[clean] = current;
     _emitSession(clean);
+
+    if (isFirebaseAvailable) {
+      await FirebaseFirestore.instance.collection('rooms').doc(clean).set({
+        'partyTelemetry': {
+          character.id.slug: character.toTelemetryDto().toMap(),
+        },
+      }, SetOptions(merge: true));
+    }
   }
 
   /// Validates a DM passkey / host key against a room session and promotes local membership to DM / Co-DM
