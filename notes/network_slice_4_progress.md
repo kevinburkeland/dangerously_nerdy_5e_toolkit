@@ -57,6 +57,7 @@ None
 ## Red runs on main
 eb062e9437bbec8dc1f8323498fb1d3a98e524cd red run 47929868695
 4e91b75114abbfca0882636fe32d295812988334 red run 47933464968
+e7b3b5a38e1e9185031a863fbea835dad235fab0 red run 47935906325
 
 ## Resets
 None
@@ -69,3 +70,4 @@ Begin Step 3 in core (add CampaignProfile.partyLoot and bounded changeLog), then
 - The local gh CLI version does not expose the attempt JSON field on gh run list or gh run view; CI run records omit that field from the --json flag.
 Run 47929868695 cause: big_file_ratchet_test failed because party_room_service.dart grew from 3588 to 3590 lines and docs_truth_test DT4 failed because codebase_map.md was stale after adding CharacterStatusRefusal/CharacterStatusValidator typedefs; fixed by ac188d7d85e9354a58a84767b053d880987e600c
 Run 47933464968 cause: core check_coverage_floor.py failed because rounded floors 96.7, 93.0, and 73.5 slightly exceeded exact ratios 293/303, 53/57, and 2800/3810; fixed by ae3aed4124edddbfce22e5d2d642b57451444535
+Run 47935906325 cause: notes-shas failed because the earlier core red run on 4e91b75114abbfca0882636fe32d295812988334 was not yet disclosed in progress notes; fixed by 4aea0aa22dbb2f10046fee8379439952b84a5c32
