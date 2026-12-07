@@ -1,7 +1,7 @@
 # Network slice 3 progress notes
 Status: IN PROGRESS
 Start heads: core 07a3d4db0bef763b059453d79ae3d8d69e66f4ce, ruleset 191c60595814eb320b199871d11bd0d598f8418b, app 4fc415acefedf42f1396e4c571eca15f3045a55e
-Last pushed heads (CI green): core 38660fb4a33c09df4a37c7437f885fd82ab33586, ruleset 25ded4ad804050f36e928dae683875301d32dde6, app 8574152f19b342d2055946a9cd2c1ec3016f01de
+Last pushed heads (CI green): core 38660fb4a33c09df4a37c7437f885fd82ab33586, ruleset 25ded4ad804050f36e928dae683875301d32dde6, app 3738c4d9a32b643c9b102996c1ea12f45d262ffc
 Pins now: ruleset -> core 38660fb4a33c09df4a37c7437f885fd82ab33586; app -> core 38660fb4a33c09df4a37c7437f885fd82ab33586, ruleset 25ded4ad804050f36e928dae683875301d32dde6
 Fix ids: 1.1 1.2 1.3 2.1 2.2 2.3 3.1 3.2 3.3 4.1 4.2 4.3 4.4 4.5 4.6 4.7 5.1 5.2 5.3 5.4 5.5
 Mutation ids: O3 L1 P1 P2 P3 C1 W1 N1 T1
@@ -33,7 +33,7 @@ Fix 5.5: The mutation table for this slice is committed
 - [x] Step 1 Retire, look-ahead and fixture check baseline: core a160c6b6256a5709c288af92e381f3246139c486 run 47716490620, ruleset 3f2335d8565932e976f1d69d709fdcf2db0c4919 run 47716508446, app 764321b3005b657e36ec46154b24a2d7413b4fc0 run 47716993718
 - [x] Step 2 Stuck first offer and the legacy load law flake: app 47452f0a0241f6ab9cbee0fa5913fbe40a60b73e run 47730871436
 - [x] Step 3 Party status in core and its storage: core 38660fb4a33c09df4a37c7437f885fd82ab33586 run 47731798333, ruleset 25ded4ad804050f36e928dae683875301d32dde6 run 47732077162, app 8574152f19b342d2055946a9cd2c1ec3016f01de run 47732798364
-- [ ] Step 4 Status moves off Firestore
+- [x] Step 4 Status moves off Firestore: app 3738c4d9a32b643c9b102996c1ea12f45d262ffc run 47738064380
 - [ ] Step 5 Cross-device tests, docs, privacy page and mutation table
 - [ ] Step 6 Mutations and report
 
@@ -47,6 +47,13 @@ Fix 2.3 done: [The legacy load law waits for pending writes before each snapshot
 Fix 3.1 done: [Party status is a synced field of the campaign in core] Added partyStatus CrdtOrSet<String>, maxPartyStatusSlugLength (128), maxPartyStatusLength (262144), withPartyStatus/withoutPartyStatus/partyStatusOf, and HLC extraction in core lib/models/campaign_profile.dart and lib/models/aggregate_hlc_extractor.dart with unit and randomized join law tests.
 Fix 3.2 done: [The ruleset and the app pin the new core] Re-pinned vtt_engine_core (38660fb4a33c09df4a37c7437f885fd82ab33586) in ruleset pubspec.yaml and both vtt_engine_core and vtt_ruleset_dnd5e (25ded4ad804050f36e928dae683875301d32dde6) in app pubspec.yaml.
 Fix 3.3 done: [The app stores, merges and checks the clock of party status] Added partyStatus_crdt serialization in lib/infrastructure/dtos/campaign_profile_dto.dart, per-field fault-isolated merge in lib/application/services/room_state_reconciliation_service.dart, and futureTimestampViolations check in lib/infrastructure/persistence/dm_backup_service.dart with DTO, reconcile law, and backup tests.
+Fix 4.1 done: [A status entry is shown only if its raw fields pass a check] Added lib/infrastructure/party/character_status_limits.dart and lib/infrastructure/party/character_status_codec.dart (encodeCharacterStatus and strict checkCharacterStatus) with 330-seed law and max-limits test in test/infrastructure/party/character_status_check_law_test.dart.
+Fix 4.2 done: [Character status is written to the synced campaign, not to Firestore] Added lib/application/services/character_status_writer.dart (writeCharacterStatus) and updated lib/infrastructure/party/party_room_service.dart so updateCharacterTelemetry, linkCharacterToCampaign, and joinCampaign write status into CampaignProfile.partyStatus with zero Firestore status writes.
+Fix 4.3 done: [Party screens read status from the synced campaign and update when it changes] Updated lib/infrastructure/party/party_room_service.dart to build validated partyTelemetry from CampaignProfile.partyStatus, log refused entries once per slug and value, and rebuild streamSession when the active profile for that room changes.
+Fix 4.4 done: [Removing a character from the roster removes its status] Updated removeCharacterFromRoster and updateCharacterRoster in lib/infrastructure/party/party_room_service.dart to apply withoutPartyStatus in the same updateProfile transform.
+Fix 4.5 done: [The room record no longer carries character status or sheets] Removed partyTelemetry and sharedCharacters from lib/domain/models/party/party_room_lobby.dart (ignoring them in fromMap), removed sharedCharacters from lib/domain/models/party/party_session_state.dart, updated lobby golden fixtures via fixture_change_allowlist.tsv, and lowered kDynamicCeiling to 982.
+Fix 4.6 done: [A full sheet that is not on this device shows a note] Replaced sharedCharacters sheet fallbacks in lib/presentation/widgets/party_room/party_active_character_banner.dart and lib/presentation/widgets/party/campaign_dialogs/manage_party_roster_dialog.dart with the SnackBar note and added widget tests in test/presentation/widgets/party/remote_character_sheet_note_widget_test.dart.
+Fix 4.7 done: [No app code writes character status keys to Firestore] Added repo-text source bar and self-check in test/infrastructure/compliance/no_firestore_character_status_keys_bar_test.dart with the three allowlisted legacy-read files.
 
 ## Mutation branches
 None
@@ -58,7 +65,7 @@ None
 None
 
 ## Next
-Begin Step 4 in the app repository: commit the party status session guard first, then move character status encoding, validation, writing, reading, and roster removal off Firestore into CampaignProfile.partyStatus.
+Begin Step 5 in the app repository: add the two-device VM status test, add real-browser P2P/relay status tests to Chrome CI, update architecture docs and privacy policy, and commit the slice mutation table.
 
 ## Open issues and deviations
 Run 47737140326 cause: party_room_service.dart shrank from 3604 to 3588 lines (tripping big_file_ratchet_test.dart) and new Step 4 files required refreshing .agents/rules/codebase_map.md (tripping docs_truth_test.dart DT4); fixed by d489d56f3aca3a7022a7af5fec0dd6d98b6c4fa5
