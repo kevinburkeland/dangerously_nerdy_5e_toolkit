@@ -20,12 +20,14 @@ DangerouslyNerdy 5e Toolkit is designed around the principle of strict data mini
 
 ### B. Shared rooms (Google Firebase Cloud Firestore)
 When you create or join a room, the app uses Cloud Firestore to keep the room working:
-- **The room record:** the room code, campaign name, the ruleset, a one-way hash of the DM's host key, who is present, and summaries of the characters players choose to share.
+- **The room record:** the room code, campaign name, the ruleset, a one-way hash of the DM's host key and who is present. Rooms used with earlier versions of the app may still hold copies of the characters players linked to them. These copies are no longer updated and will be removed in a later update.
 - **Connection setup:** short messages that let devices connect to each other directly (WebRTC).
 - **Relay:** if two devices can't connect directly, campaign updates and dice rolls are relayed through Firestore instead.
 - **Party records:** the shared loot list and the party event log.
 
 Map images are sent directly between devices and are never stored in Firestore. Anyone who has a room's code can read that room's records, so share codes only with your group. There are no accounts, and nothing in a room is linked to your identity unless you type it in (for example as a character or display name).
+
+Character status (such as hit points, armor class, conditions and spell slots) is sent directly between the devices in a room, as part of the shared campaign. A device that is alone shows the last status it received.
 
 Dice rolls are sent directly between the devices in a room. A device that joins later gets the recent rolls (at most the last 100, from the last 24 hours) from the other devices, not from Firestore. Dice rolls stored by earlier versions of the app carry an expiry time 24 hours after they were made.
 

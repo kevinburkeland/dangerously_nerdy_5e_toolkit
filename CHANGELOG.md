@@ -4,6 +4,7 @@ One line per slice, newest first. Each line: date, slice name, what changed for 
 Work before Map slice 1.1 (hardening passes 0 to 12) is in the git history.
 
 ## 2026-12-06
+- Network slice 3: Step 5 add two-device VM status sync test, add real-browser P2P/late-joiner/relay status tests (TS1-TS3) to Chrome CI, update docs/ARCHITECTURE.md and PRIVACY_POLICY.md (root and web/legal) for P2P character status, and commit tool/mutations/network_slice_3.tsv (Fixes 5.1-5.5).
 - Network slice 3: Step 4 move character status off Firestore into CampaignProfile.partyStatus with strict CharacterStatusLimits/checkCharacterStatus (330-seed law), writeCharacterStatus no-op dedup, live streamSession active-profile rebuilds, roster-removal status tombstoning, remote-sheet SnackBar note, lobby/session cleanup, lower kDynamicCeiling to 982, and Fix 4.7 source bar (Fixes 4.1-4.7).
 - Network slice 3: Step 3 re-pin vtt_engine_core (38660fb) and vtt_ruleset_dnd5e (25ded4a), add partyStatus_crdt serialization in CampaignProfileDto, per-field reconciliation in RoomStateReconciliationService, and future-clock checks in DmBackupService (Fixes 3.2, 3.3).
 - Network slice 3: Step 2 record WebRTC offer start time early, make WebRtcMeshAdapter.offerTimeout required, add DebouncedStorageService.defaultDebounceDuration, and flush pending debounced writes in LegacyFixtureSupport.takeSnapshot with an LB1 stability check (Fixes 2.1-2.3).

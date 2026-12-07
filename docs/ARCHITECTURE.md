@@ -227,7 +227,7 @@ Party synchronization operates without central authority using a WebRTC-primary 
 
 ### Firestore Security & Data Paths
 The Firestore database structure declared in `firestore.rules` enforces capability isolation:
-- `rooms/{roomCode}`: Public lobby document containing `roomCode`, `code`, `campaignId`, `rulesetId`, `campaignName`, `hostKeyHash`, `activePlayers`, `partyTelemetry`, `sharedCharacters`, `version`, `createdAt`, `lastUpdated`, `expiresAt`, and `isStateless`.
+- `rooms/{roomCode}`: Public lobby document containing `roomCode`, `code`, `campaignId`, `rulesetId`, `campaignName`, `hostKeyHash`, `activePlayers`, `version`, `createdAt`, `lastUpdated`, `expiresAt`, and `isStateless`. Older room documents may still hold `partyTelemetry` and `sharedCharacters`; the app no longer writes them since Network slice 3, and Network slice 5 removes them.
 - `rooms/{roomCode}/hostProof/current`: Write-only administrative proof. Rules verify `effectiveHash(hostProof.key) == room.hostKeyHash` before allowing room deletion or modification of core identity fields (`campaignId`, `rulesetId`).
 - `rooms/{roomCode}/signaling/{signalId}` is legacy: `firestore.rules` denies all access to it. The live signalling path is `rooms/{roomCode}/nodes/{toNodeId}/signals/{signalId}` for ephemeral signaling exchange of WebRTC session descriptions and ICE candidates.
 - `rooms/{roomCode}/relay_messages/{messageId}`: Relayed sync messages for devices unable to negotiate direct P2P connections.
@@ -240,7 +240,7 @@ The Firestore database structure declared in `firestore.rules` enforces capabili
 - **No User Accounts:** There is no authentication system, sign-in screen, or Firebase Auth integration. The project avoids collecting personal identifying information.
 - **Room Code as Capability:** The 6-character room code represents the capability to discover, read, and join a multiplayer session. Anyone holding the code can view shared characters and exchange state deltas.
 - **Host Key & DM Passkey:** The DM device generates a cryptographically secure random UUID v4 (`CryptoUtils.generateHostKey()`). The Firestore room document stores only its SHA-256 hash (`hostKeyHash`). The raw UUID acts as the DM passkey. `PartyRoomService.claimDmRole()` verifies this passkey against `hostKeyHash` to grant co-DM capabilities.
-- **Open Player Writing:** Any client holding the room code can write player presence (`activePlayers`), character summary projections (`sharedCharacters`), and WebRTC signaling documents. This design ensures joining requires no administrative approval or host credentials.
+- **Open Player Writing:** Any client holding the room code can write player presence (`activePlayers`) and WebRTC signaling documents. This design ensures joining requires no administrative approval or host credentials.
 - **Non-Authoritative P2P Messaging:** State deltas exchanged peer-to-peer or over relay are not authorised per writer; any connected device can emit CRDT joins. DM-specific controls (such as moving any token or modifying foreign characters) are enforced solely in the client UI.
 - **App Check:** reCAPTCHA-based App Check is enforced in the Firebase console (external infrastructure configuration not represented in the repository) to mitigate automated abuse.
 
@@ -250,6 +250,7 @@ The Firestore database structure declared in `firestore.rules` enforces capabili
 - **Logical Time:** Causality is ordered using Hybrid Logical Clocks (`HybridLogicalClock`) with lexicographical `nodeId` tie-breaking.
 - **Granular Fault Isolation:** Replicated state merges isolate errors per subresource (`entityInstances`, `containers`, `characters`). A malformed or unresolvable entity is preserved without aborting the join of other valid entities.
 - **Currency Counters:** Party currency balances replicate using Positive-Negative Counters (`PnCounter`), decrementing via signed differential adjustments rather than absolute scalars.
+- **Party Character Status:** Character status is a synced field of the campaign (`partyStatus`, a `CrdtOrSet<String>` with one entry per character, last writer wins, removed with a tombstone when a character leaves the roster, and checked on every device via `checkCharacterStatus` before it is shown). Status travels like every other campaign change (over WebRTC, using the relay only while a peer is unreachable).
 
 ## Legacy Data
 
