@@ -17,7 +17,6 @@ import '../../domain/models/party/party_room_lobby.dart';
 import '../migration/party_ledger_legacy_import.dart';
 import '../di/injection_container.dart';
 import '../../domain/utils/crypto_utils.dart';
-import '../../domain/opaque_id.dart';
 import '../../application/services/character_status_writer.dart';
 import '../../application/services/room_document_port.dart';
 import '../services/logging_service.dart';
@@ -1295,7 +1294,7 @@ class PartyRoomService {
         character.id.slug,
         statusJson,
         _clock.nextTimestamp(),
-      );
+      ).withEvent(buildPartyEvent(roomCode: clean, type: 'characterLinked', playerName: targetName, details: '$targetName (${character.name}) linked to campaign session', timestamp: DateTime.now()));
     });
 
     // 4. Update lobby state (presence only)
@@ -1314,6 +1313,7 @@ class PartyRoomService {
     final current = _buildSessionState(updatedLobby, updatedProfile);
     _localRooms[clean] = current;
     _emitSession(clean);
+    _emitEventsForProfile(clean, updatedProfile);
 
     // 5. Cloud update: write only lobby fields (NO ledger or character status fields)
     if (isFirebaseAvailable) {
@@ -1334,13 +1334,6 @@ class PartyRoomService {
             reason: 'Firestore linkCharacterToCampaign failed for $clean');
       }
     }
-
-    await logEvent(
-      roomCode: clean,
-      type: 'characterLinked',
-      playerName: targetName,
-      details: '$targetName (${character.name}) linked to campaign session',
-    );
 
     return current;
   }
@@ -1641,6 +1634,7 @@ class PartyRoomService {
     final current = _buildSessionState(updatedLobby, updatedProfile);
     _localRooms[clean] = current;
     _emitSession(clean);
+    _emitEventsForProfile(clean, updatedProfile);
 
     // 3. Log leave audit event
     await logEvent(
@@ -2021,12 +2015,9 @@ class PartyRoomService {
       });
     });
 
-    Future.microtask(() async {
-      if (controller.isClosed) return;
-      final profile = await _findProfileForRoomOrNull(clean);
-      if (!controller.isClosed) {
-        controller.add(eventsFromCampaignProfile(profile));
-      }
+    final syncProfile = findProfileForRoomSync(_campaignProfileService.repo, clean);
+    Future.microtask(() {
+      if (!controller.isClosed) controller.add(eventsFromCampaignProfile(syncProfile));
     });
     return controller.stream;
   }
@@ -2714,6 +2705,7 @@ class PartyRoomService {
     final current = _buildSessionState(updatedLobby, updatedProfile);
     _localRooms[clean] = current;
     _emitSession(clean);
+    _emitEventsForProfile(clean, updatedProfile);
 
     final totalGpVal = purseToDisperse.totalGpEquivalent +
         (includeLiquidatedInSplit ? liquidatedGemsAndArtGp : 0);

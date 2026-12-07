@@ -25,6 +25,24 @@ List<PartyEvent> eventsFromCampaignProfile(
   return List.unmodifiable(sorted);
 }
 
+/// Resolves the local [CampaignProfile] matching [roomCode] synchronously from [repo].
+CampaignProfile? findProfileForRoomSync(
+  ICampaignRepository repo,
+  String roomCode,
+) {
+  final clean = roomCode.trim().toUpperCase();
+  final active = repo.activeProfile;
+  if (active != null && active.roomState.roomCode.trim().toUpperCase() == clean) {
+    return active;
+  }
+  for (final p in repo.allProfiles) {
+    if (p.roomState.roomCode.trim().toUpperCase() == clean) {
+      return p;
+    }
+  }
+  return null;
+}
+
 /// Builds a [PartyEvent] with an opaque ID and the given [timestamp].
 PartyEvent buildPartyEvent({
   required String roomCode,
