@@ -14,7 +14,6 @@ import 'package:dangerously_nerdy_5e_toolkit/infrastructure/services/app_service
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/services/logging_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/party/campaign_registry_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/persistence/app_database_service.dart';
-import 'package:dangerously_nerdy_5e_toolkit/infrastructure/persistence/debounced_storage_service.dart';
 import 'legacy_inventory.dart';
 
 /// Representation of a known loss where legacy data fails to load or loses a fact.
@@ -135,7 +134,6 @@ class LegacyFixtureSupport {
     AppDatabaseService db,
     SharedPreferences prefs,
   ) async {
-    await DebouncedStorageService().flushAll();
     final boxesSnapshot = SplayTreeMap<String, dynamic>();
 
     for (final boxName in [
