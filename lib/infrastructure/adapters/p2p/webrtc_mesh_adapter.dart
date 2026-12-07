@@ -295,7 +295,6 @@ class WebRtcMeshAdapter implements MeshTransportPort, BlobChannelPort {
         return;
       }
       _peerConnections[peerNodeId] = pc;
-      _localOfferStartedAtMs[peerNodeId] = nowMs();
 
       // Create outbound DataChannel
       final dcInit = RTCDataChannelInit()
@@ -316,6 +315,7 @@ class WebRtcMeshAdapter implements MeshTransportPort, BlobChannelPort {
           sdp: offer.sdp!,
         );
       }
+      _localOfferStartedAtMs[peerNodeId] = nowMs();
     } finally {
       _connectingPeers.remove(peerNodeId);
     }
