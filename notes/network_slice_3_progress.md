@@ -1,7 +1,7 @@
 # Network slice 3 progress notes
 Status: IN PROGRESS
 Start heads: core 07a3d4db0bef763b059453d79ae3d8d69e66f4ce, ruleset 191c60595814eb320b199871d11bd0d598f8418b, app 4fc415acefedf42f1396e4c571eca15f3045a55e
-Last pushed heads (CI green): core 38660fb4a33c09df4a37c7437f885fd82ab33586, ruleset 25ded4ad804050f36e928dae683875301d32dde6, app 3738c4d9a32b643c9b102996c1ea12f45d262ffc
+Last pushed heads (CI green): core 38660fb4a33c09df4a37c7437f885fd82ab33586, ruleset 25ded4ad804050f36e928dae683875301d32dde6, app 3a07c8a7846333106d04fc613b62bf2a90463a2f
 Pins now: ruleset -> core 38660fb4a33c09df4a37c7437f885fd82ab33586; app -> core 38660fb4a33c09df4a37c7437f885fd82ab33586, ruleset 25ded4ad804050f36e928dae683875301d32dde6
 Fix ids: 1.1 1.2 1.3 2.1 2.2 2.3 3.1 3.2 3.3 4.1 4.2 4.3 4.4 4.5 4.6 4.7 5.1 5.2 5.3 5.4 5.5
 Mutation ids: O3 L1 P1 P2 P3 C1 W1 N1 T1
@@ -34,7 +34,7 @@ Fix 5.5: The mutation table for this slice is committed
 - [x] Step 2 Stuck first offer and the legacy load law flake: app 47452f0a0241f6ab9cbee0fa5913fbe40a60b73e run 47730871436
 - [x] Step 3 Party status in core and its storage: core 38660fb4a33c09df4a37c7437f885fd82ab33586 run 47731798333, ruleset 25ded4ad804050f36e928dae683875301d32dde6 run 47732077162, app 8574152f19b342d2055946a9cd2c1ec3016f01de run 47732798364
 - [x] Step 4 Status moves off Firestore: app 3738c4d9a32b643c9b102996c1ea12f45d262ffc run 47738064380
-- [ ] Step 5 Cross-device tests, docs, privacy page and mutation table
+- [x] Step 5 Cross-device tests, docs, privacy page and mutation table: app 3a07c8a7846333106d04fc613b62bf2a90463a2f run 47740483344
 - [ ] Step 6 Mutations and report
 
 ## Fix checklist
@@ -54,6 +54,11 @@ Fix 4.4 done: [Removing a character from the roster removes its status] Updated 
 Fix 4.5 done: [The room record no longer carries character status or sheets] Removed partyTelemetry and sharedCharacters from lib/domain/models/party/party_room_lobby.dart (ignoring them in fromMap), removed sharedCharacters from lib/domain/models/party/party_session_state.dart, updated lobby golden fixtures via fixture_change_allowlist.tsv, and lowered kDynamicCeiling to 982.
 Fix 4.6 done: [A full sheet that is not on this device shows a note] Replaced sharedCharacters sheet fallbacks in lib/presentation/widgets/party_room/party_active_character_banner.dart and lib/presentation/widgets/party/campaign_dialogs/manage_party_roster_dialog.dart with the SnackBar note and added widget tests in test/presentation/widgets/party/remote_character_sheet_note_widget_test.dart.
 Fix 4.7 done: [No app code writes character status keys to Firestore] Added repo-text source bar and self-check in test/infrastructure/compliance/no_firestore_character_status_keys_bar_test.dart with the three allowlisted legacy-read files.
+Fix 5.1 done: [A two-device test for status, without Firestore] Added test/application/services/two_device_status_sync_test.dart verifying link, HP/condition update, and roster removal sync across two PartyRoomService replicas without Firebase.
+Fix 5.2 done: [Real-browser tests for status over WebRTC, a late joiner and the relay] Added test/infrastructure/services/party_status_p2p_browser_test.dart (TS1-TS3) and registered it in the Chrome CI job in .github/workflows/release.yml.
+Fix 5.3 done: [The docs say where character status travels now] Updated docs/ARCHITECTURE.md for rooms/{roomCode} legacy status fields, Open Player Writing, and synced CampaignProfile.partyStatus.
+Fix 5.4 done: [The privacy page says character status is no longer stored in Firestore] Updated PRIVACY_POLICY.md and web/legal/PRIVACY_POLICY.md (byte-identical) with the exact section B room record and character status wording.
+Fix 5.5 done: [The mutation table for this slice is committed] Committed tool/mutations/network_slice_3.tsv with all nine Network slice 3 mutations (O3, L1, P1, P2, P3, C1, W1, N1, T1).
 
 ## Mutation branches
 None
@@ -65,7 +70,7 @@ None
 None
 
 ## Next
-Begin Step 5 in the app repository: add the two-device VM status test, add real-browser P2P/relay status tests to Chrome CI, update architecture docs and privacy policy, and commit the slice mutation table.
+Begin Step 6: execute all nine mutations across core and app, run exit checks and dependency workflow dispatches, mark the notes complete, and write the final report.
 
 ## Open issues and deviations
 Run 47737140326 cause: party_room_service.dart shrank from 3604 to 3588 lines (tripping big_file_ratchet_test.dart) and new Step 4 files required refreshing .agents/rules/codebase_map.md (tripping docs_truth_test.dart DT4); fixed by d489d56f3aca3a7022a7af5fec0dd6d98b6c4fa5
