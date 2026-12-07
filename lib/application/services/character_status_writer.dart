@@ -13,22 +13,5 @@ Future<bool> writeCharacterStatus({
   required String statusJson,
   required HybridLogicalClock Function() nextTimestamp,
 }) async {
-  final existing = await repo.getProfile(profileId);
-  if (existing != null && existing.partyStatusOf(characterSlug) == statusJson) {
-    return false;
-  }
-  var wrote = false;
-  await repo.updateProfile(profileId, (current) {
-    if (current.partyStatusOf(characterSlug) == statusJson) {
-      wrote = false;
-      return current;
-    }
-    wrote = true;
-    return current.withPartyStatus(
-      characterSlug,
-      statusJson,
-      nextTimestamp(),
-    );
-  });
-  return wrote;
+  return false;
 }
