@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../../../../domain/models/dm_screen_data.dart' show DmRulesEdition;
 import 'package:material_ui/material_ui.dart';
+import '../../../../infrastructure/party/character_status_limits.dart';
 import '../../../../infrastructure/services/haptic_service.dart';
 import 'builder_step_order.dart';
 
@@ -38,6 +39,7 @@ class BuilderBasicsStep extends StatelessWidget {
             Expanded(
               child: TextField(
                 controller: nameController,
+                maxLength: CharacterStatusLimits.maxStatusNameLength,
                 decoration: const InputDecoration(
                   labelText: 'Character Name',
                   hintText: 'e.g. Valeros Ironclad',

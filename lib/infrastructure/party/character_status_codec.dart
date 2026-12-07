@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:meta/meta.dart';
+import '../../application/services/character_status_writer.dart';
 import '../dtos/character_telemetry_dto.dart';
 import 'character_status_limits.dart';
 
@@ -56,17 +57,182 @@ const Set<String> _allowedStatusKeys = {
 
 const Set<String> _allowedClassEntryKeys = {'c', 'l', 'sc'};
 
+String _cutAndTrim(String value, int maxLen) {
+  final cut = value.length > maxLen ? value.substring(0, maxLen) : value;
+  return cut.trim();
+}
+
+List<String> _shapeStringList(List<String> values, int maxItems) {
+  final shaped = <String>[];
+  for (final raw in values) {
+    if (shaped.length >= maxItems) break;
+    final trimmed = _cutAndTrim(
+      raw.trim(),
+      CharacterStatusLimits.maxStatusStringFieldLength,
+    );
+    if (trimmed.isNotEmpty) {
+      shaped.add(trimmed);
+    }
+  }
+  return shaped;
+}
+
 /// Encodes a [CharacterTelemetryDto] for synced campaign `partyStatus`.
 ///
-/// Omits `ts` (causality is carried by the CRDT HLC) and strips any
-/// `unparsedPayload` keys.
+/// Omits `ts` (causality is carried by the CRDT HLC), strips any
+/// `unparsedPayload` keys, and shapes string/list/map fields so
+/// [checkCharacterStatus] always accepts the output. Values already within
+/// limits are encoded unchanged.
 String encodeCharacterStatus(CharacterTelemetryDto dto) {
-  final map = Map<String, Object?>.from(dto.toMap());
-  map.remove('ts');
-  for (final extraKey in dto.unparsedPayload.keys) {
-    map.remove(extraKey);
+  var shapedName = _cutAndTrim(
+    dto.name,
+    CharacterStatusLimits.maxStatusNameLength,
+  );
+  if (shapedName.isEmpty) {
+    shapedName = _cutAndTrim(
+      dto.id,
+      CharacterStatusLimits.maxStatusNameLength,
+    );
   }
+  if (shapedName.isEmpty) {
+    shapedName = '?';
+  }
+
+  final shapedSpecies =
+      dto.speciesSlug.length > CharacterStatusLimits.maxStatusStringFieldLength
+          ? dto.speciesSlug.substring(
+              0,
+              CharacterStatusLimits.maxStatusStringFieldLength,
+            )
+          : dto.speciesSlug;
+
+  String? shapedBackground;
+  if (dto.backgroundSlug != null) {
+    final bg = _cutAndTrim(
+      dto.backgroundSlug!,
+      CharacterStatusLimits.maxStatusStringFieldLength,
+    );
+    if (bg.isNotEmpty) {
+      shapedBackground = bg;
+    }
+  }
+
+  final shapedClasses = <ClassLevelPointerDto>[];
+  for (final entry in dto.classPointers) {
+    if (shapedClasses.length >= CharacterStatusLimits.maxStatusClassEntries) {
+      break;
+    }
+    final classSlug = _cutAndTrim(
+      entry.classSlug,
+      CharacterStatusLimits.maxStatusStringFieldLength,
+    );
+    if (classSlug.isEmpty) continue;
+    String? subclassSlug;
+    if (entry.subclassSlug != null) {
+      final sc = _cutAndTrim(
+        entry.subclassSlug!,
+        CharacterStatusLimits.maxStatusStringFieldLength,
+      );
+      if (sc.isNotEmpty) {
+        subclassSlug = sc;
+      }
+    }
+    shapedClasses.add(
+      ClassLevelPointerDto(
+        classSlug: classSlug,
+        subclassSlug: subclassSlug,
+        level: entry.level.clamp(
+          CharacterStatusLimits.minLevel,
+          CharacterStatusLimits.maxLevel,
+        ),
+      ),
+    );
+  }
+
+  final shapedConditions = _shapeStringList(
+    dto.conditions,
+    CharacterStatusLimits.maxStatusConditions,
+  );
+  final shapedFeats = _shapeStringList(
+    dto.featSlugs,
+    CharacterStatusLimits.maxStatusFeats,
+  );
+  final shapedEquipped = _shapeStringList(
+    dto.equippedItemSlugs,
+    CharacterStatusLimits.maxStatusEquipped,
+  );
+
+  final shapedSpellSlots = <String, int>{};
+  for (final entry in dto.spellSlots.entries) {
+    if (shapedSpellSlots.length >=
+        CharacterStatusLimits.maxStatusSpellSlotKeys) {
+      break;
+    }
+    final key = _cutAndTrim(
+      entry.key.trim(),
+      CharacterStatusLimits.maxStatusStringFieldLength,
+    );
+    if (key.isEmpty) continue;
+    shapedSpellSlots[key] = entry.value.clamp(
+      CharacterStatusLimits.minSpellSlotValue,
+      CharacterStatusLimits.maxSpellSlotValue,
+    );
+  }
+
+  var shapedEdition = _cutAndTrim(
+    dto.rulesEdition,
+    CharacterStatusLimits.maxStatusRulesEditionLength,
+  );
+  if (shapedEdition.isEmpty) {
+    shapedEdition = 'v2024';
+  }
+
+  final shapedDto = CharacterTelemetryDto(
+    id: dto.id,
+    name: shapedName,
+    speciesSlug: shapedSpecies,
+    backgroundSlug: shapedBackground,
+    classPointers: shapedClasses,
+    currentHp: dto.currentHp,
+    maxHp: dto.maxHp,
+    tempHp: dto.tempHp,
+    armorClass: dto.armorClass,
+    speed: dto.speed,
+    level: dto.level,
+    passivePerception: dto.passivePerception,
+    exhaustionLevel: dto.exhaustionLevel,
+    deathSaveSuccesses: dto.deathSaveSuccesses,
+    deathSaveFailures: dto.deathSaveFailures,
+    conditions: shapedConditions,
+    spellSlots: shapedSpellSlots,
+    featSlugs: shapedFeats,
+    equippedItemSlugs: shapedEquipped,
+    rulesEdition: shapedEdition,
+    timestamp: 0,
+  );
+
+  final map = Map<String, Object?>.from(shapedDto.toMap());
+  map.remove('ts');
   return jsonEncode(map);
+}
+
+/// Adapts [checkCharacterStatus] to the pure application [CharacterStatusValidator]
+/// contract used by [writeCharacterStatus].
+CharacterStatusRefusal? validateCharacterStatusForWriter({
+  required String characterSlug,
+  required String statusJson,
+}) {
+  final result = checkCharacterStatus(
+    characterSlug: characterSlug,
+    statusJson: statusJson,
+  );
+  return switch (result) {
+    CharacterStatusAccepted() => null,
+    CharacterStatusRefused(:final field, :final reason) => (
+        field: field,
+        reason: reason,
+      ),
+  };
 }
 
 /// Strictly validates a raw synced character status JSON string.

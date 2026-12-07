@@ -326,6 +326,168 @@ void main() {
         expect(loaded.partyStatus.items, isEmpty);
         expect(loaded.partyStatus.tombstones, isEmpty);
       });
+
+      test('Fix 2.3: partyStatus_crdt enforces core item slug length limit', () {
+        final baseMap = CampaignProfileDto.fromDomain(
+          CampaignProfile.initial(
+            id: 'camp_ps_slug_lim',
+            name: 'Slug Limit',
+            nodeId: 'n1',
+          ),
+        ).toMap();
+        final tsMap = const HybridLogicalClock(
+          physicalTime: 1000,
+          logicalCounter: 0,
+          nodeId: 'n1',
+        ).toMap();
+        final atLimitSlug = 's' * CampaignProfile.maxPartyStatusSlugLength;
+        final overLimitSlug = 's' * (CampaignProfile.maxPartyStatusSlugLength + 1);
+
+        final okLoaded = CampaignProfileDto.fromMap({
+          ...baseMap,
+          'partyStatus_crdt': {
+            'items': {
+              atLimitSlug: {
+                'v': '{"hp":10}',
+                'ts': tsMap,
+              },
+            },
+            'tombstones': <String, dynamic>{},
+          },
+        }).toDomain();
+        expect(okLoaded.partyStatusOf(atLimitSlug), equals('{"hp":10}'));
+
+        expect(
+          () => CampaignProfileDto.fromMap({
+            ...baseMap,
+            'partyStatus_crdt': {
+              'items': {
+                overLimitSlug: {
+                  'v': '{"hp":10}',
+                  'ts': tsMap,
+                },
+              },
+              'tombstones': <String, dynamic>{},
+            },
+          }),
+          throwsA(
+            isA<FormatException>().having(
+              (e) => e.message,
+              'message',
+              allOf(
+                contains('partyStatus_crdt'),
+                contains('${CampaignProfile.maxPartyStatusSlugLength}'),
+              ),
+            ),
+          ),
+        );
+      });
+
+      test('Fix 2.3: partyStatus_crdt enforces core tombstone slug length limit', () {
+        final baseMap = CampaignProfileDto.fromDomain(
+          CampaignProfile.initial(
+            id: 'camp_ps_tomb_lim',
+            name: 'Tombstone Limit',
+            nodeId: 'n1',
+          ),
+        ).toMap();
+        final tsMap = const HybridLogicalClock(
+          physicalTime: 1000,
+          logicalCounter: 0,
+          nodeId: 'n1',
+        ).toMap();
+        final atLimitSlug = 't' * CampaignProfile.maxPartyStatusSlugLength;
+        final overLimitSlug = 't' * (CampaignProfile.maxPartyStatusSlugLength + 1);
+
+        final okLoaded = CampaignProfileDto.fromMap({
+          ...baseMap,
+          'partyStatus_crdt': {
+            'items': <String, dynamic>{},
+            'tombstones': {
+              atLimitSlug: tsMap,
+            },
+          },
+        }).toDomain();
+        expect(okLoaded.partyStatus.tombstones.containsKey(atLimitSlug), isTrue);
+
+        expect(
+          () => CampaignProfileDto.fromMap({
+            ...baseMap,
+            'partyStatus_crdt': {
+              'items': <String, dynamic>{},
+              'tombstones': {
+                overLimitSlug: tsMap,
+              },
+            },
+          }),
+          throwsA(
+            isA<FormatException>().having(
+              (e) => e.message,
+              'message',
+              allOf(
+                contains('partyStatus_crdt'),
+                contains('${CampaignProfile.maxPartyStatusSlugLength}'),
+              ),
+            ),
+          ),
+        );
+      });
+
+      test('Fix 2.3: partyStatus_crdt enforces core status length limit', () {
+        final baseMap = CampaignProfileDto.fromDomain(
+          CampaignProfile.initial(
+            id: 'camp_ps_val_lim',
+            name: 'Status Length Limit',
+            nodeId: 'n1',
+          ),
+        ).toMap();
+        final tsMap = const HybridLogicalClock(
+          physicalTime: 1000,
+          logicalCounter: 0,
+          nodeId: 'n1',
+        ).toMap();
+        final atLimitVal = 'v' * CampaignProfile.maxPartyStatusLength;
+        final overLimitVal = 'v' * (CampaignProfile.maxPartyStatusLength + 1);
+
+        final okLoaded = CampaignProfileDto.fromMap({
+          ...baseMap,
+          'partyStatus_crdt': {
+            'items': {
+              'char-ok': {
+                'v': atLimitVal,
+                'ts': tsMap,
+              },
+            },
+            'tombstones': <String, dynamic>{},
+          },
+        }).toDomain();
+        expect(okLoaded.partyStatusOf('char-ok')?.length, equals(CampaignProfile.maxPartyStatusLength));
+
+        expect(
+          () => CampaignProfileDto.fromMap({
+            ...baseMap,
+            'partyStatus_crdt': {
+              'items': {
+                'char-too-big': {
+                  'v': overLimitVal,
+                  'ts': tsMap,
+                },
+              },
+              'tombstones': <String, dynamic>{},
+            },
+          }),
+          throwsA(
+            isA<FormatException>().having(
+              (e) => e.message,
+              'message',
+              allOf(
+                contains('partyStatus_crdt'),
+                contains('${CampaignProfile.maxPartyStatusLength}'),
+              ),
+            ),
+          ),
+        );
+      });
     });
   });
 }

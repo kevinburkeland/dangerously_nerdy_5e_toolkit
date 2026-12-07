@@ -348,6 +348,10 @@ class CampaignProfileDto {
           return v;
         },
       );
+      _validatePartyStatusCrdtLimits(
+        parsedPartyStatus,
+        caller: 'CampaignProfileDto.toDomain',
+      );
     } else {
       parsedPartyStatus = const CrdtOrSet<String>.empty();
     }
@@ -840,6 +844,10 @@ class CampaignProfileDto {
             return v;
           },
         );
+        _validatePartyStatusCrdtLimits(
+          parsed,
+          caller: 'CampaignProfileDto.fromMap',
+        );
         partyStatusCrdtMap = parsed.toMap((v) => v);
       } on FormatException catch (e) {
         if (e.message.contains('partyStatus_crdt')) {
@@ -1029,5 +1037,36 @@ class CampaignProfileDto {
     final hasItems = items is Map && items.isNotEmpty;
     final hasTombstones = tombstones is Map && tombstones.isNotEmpty;
     return hasItems || hasTombstones;
+  }
+
+  static String _truncateId(String id) {
+    return id.length > 40 ? id.substring(0, 40) : id;
+  }
+
+  static void _validatePartyStatusCrdtLimits(
+    CrdtOrSet<String> set, {
+    required String caller,
+  }) {
+    for (final entry in set.items.entries) {
+      final slug = entry.key;
+      if (slug.isEmpty || slug.length > CampaignProfile.maxPartyStatusSlugLength) {
+        throw FormatException(
+          '$caller: "partyStatus_crdt" item id "${_truncateId(slug)}" must be 1 to ${CampaignProfile.maxPartyStatusSlugLength} chars',
+        );
+      }
+      final val = entry.value.value;
+      if (val.isEmpty || val.length > CampaignProfile.maxPartyStatusLength) {
+        throw FormatException(
+          '$caller: "partyStatus_crdt" item "${_truncateId(slug)}" length ${val.length} exceeds max ${CampaignProfile.maxPartyStatusLength}',
+        );
+      }
+    }
+    for (final slug in set.tombstones.keys) {
+      if (slug.isEmpty || slug.length > CampaignProfile.maxPartyStatusSlugLength) {
+        throw FormatException(
+          '$caller: "partyStatus_crdt" tombstone id "${_truncateId(slug)}" must be 1 to ${CampaignProfile.maxPartyStatusSlugLength} chars',
+        );
+      }
+    }
   }
 }

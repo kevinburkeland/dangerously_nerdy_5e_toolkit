@@ -1363,6 +1363,8 @@ class PartyRoomService {
       characterSlug: character.id.slug,
       statusJson: statusJson,
       nextTimestamp: _clock.nextTimestamp,
+      validateStatus: validateCharacterStatusForWriter,
+      logSink: LoggingService.installedSink,
     );
     if (!wrote) {
       return;

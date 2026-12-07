@@ -293,6 +293,7 @@ class _StatusDevice {
       characterSlug: dto.id,
       statusJson: encodeCharacterStatus(dto),
       nextTimestamp: clock.nextTimestamp,
+      validateStatus: validateCharacterStatusForWriter,
     );
   }
 

@@ -5,6 +5,7 @@ import 'package:vtt_engine_core/models/campaign_profile.dart';
 import '../../../domain/models/dm_screen_data.dart';
 import '../../../domain/models/domain/session_graph_models.dart';
 import '../../providers/dm_dashboard_controller.dart';
+import '../../../infrastructure/party/character_status_limits.dart';
 import '../../../infrastructure/persistence/character_persistence_service.dart';
 import '../../theme/domain_ui_extensions.dart';
 
@@ -220,6 +221,7 @@ Future<void> showDmAddPartyMemberDialog({
                                   const SizedBox(height: 12),
                                   TextField(
                                     controller: nameCtrl,
+                                    maxLength: CharacterStatusLimits.maxStatusNameLength,
                                     decoration: const InputDecoration(
                                         labelText: 'Character Name',
                                         border: OutlineInputBorder()),
