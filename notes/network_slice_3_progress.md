@@ -1,5 +1,5 @@
 # Network slice 3 progress notes
-Status: IN PROGRESS
+Status: COMPLETE
 Start heads: core 07a3d4db0bef763b059453d79ae3d8d69e66f4ce, ruleset 191c60595814eb320b199871d11bd0d598f8418b, app 4fc415acefedf42f1396e4c571eca15f3045a55e
 Last pushed heads (CI green): core 38660fb4a33c09df4a37c7437f885fd82ab33586, ruleset 25ded4ad804050f36e928dae683875301d32dde6, app 3a07c8a7846333106d04fc613b62bf2a90463a2f
 Pins now: ruleset -> core 38660fb4a33c09df4a37c7437f885fd82ab33586; app -> core 38660fb4a33c09df4a37c7437f885fd82ab33586, ruleset 25ded4ad804050f36e928dae683875301d32dde6
@@ -35,7 +35,7 @@ Fix 5.5: The mutation table for this slice is committed
 - [x] Step 3 Party status in core and its storage: core 38660fb4a33c09df4a37c7437f885fd82ab33586 run 47731798333, ruleset 25ded4ad804050f36e928dae683875301d32dde6 run 47732077162, app 8574152f19b342d2055946a9cd2c1ec3016f01de run 47732798364
 - [x] Step 4 Status moves off Firestore: app 3738c4d9a32b643c9b102996c1ea12f45d262ffc run 47738064380
 - [x] Step 5 Cross-device tests, docs, privacy page and mutation table: app 3a07c8a7846333106d04fc613b62bf2a90463a2f run 47740483344
-- [ ] Step 6 Mutations and report
+- [x] Step 6 Mutations and report (9 mutation branches pushed and verified; no main code changes)
 
 ## Fix checklist
 Fix 1.1 done: [Retire net2] Verified zero net2 mutation branches in core and ruleset, and retired all net2 mutation branches in app with archive tags and mutations/MANIFEST.tsv via scripts/retire_mutation_branches.sh.
@@ -61,7 +61,15 @@ Fix 5.4 done: [The privacy page says character status is no longer stored in Fir
 Fix 5.5 done: [The mutation table for this slice is committed] Committed tool/mutations/network_slice_3.tsv with all nine Network slice 3 mutations (O3, L1, P1, P2, P3, C1, W1, N1, T1).
 
 ## Mutation branches
-None
+mutation/net3-o3 084f6e585439d2bf78444febe4c82e7c30c19870
+mutation/net3-l1 6d90d8113d9412c21febebf6efe37f201884bf4e
+mutation/net3-p1 f5ae2987668a461a10391b3760db800be35f1711
+mutation/net3-p2 30c6058a32ecf29ec09b4b39207845ca6e359212
+mutation/net3-p3 09469f8e33dfbb69bb2e299e03c006eb4fcc7be5
+mutation/net3-c1 7ef0d4e6a70ff733c7c15cb891f63809495badd5
+mutation/net3-w1 61f8faa3cd598cac4c73d983fc1dbc12cf14c2a3
+mutation/net3-n1 eef723f61ddb1c274faef14071f3cc52e37a07f1
+mutation/net3-t1 170f723049f8116ab40efcbee6f95175e3d62f08
 
 ## Red runs on main
 867f0f50941f03f27fe98adab6a19750bfd21496 red run 47737140326
@@ -70,7 +78,7 @@ None
 None
 
 ## Next
-Begin Step 6: execute all nine mutations across core and app, run exit checks and dependency workflow dispatches, mark the notes complete, and write the final report.
+Network slice 3 is complete.
 
 ## Open issues and deviations
 Run 47737140326 cause: party_room_service.dart shrank from 3604 to 3588 lines (tripping big_file_ratchet_test.dart) and new Step 4 files required refreshing .agents/rules/codebase_map.md (tripping docs_truth_test.dart DT4); fixed by d489d56f3aca3a7022a7af5fec0dd6d98b6c4fa5
