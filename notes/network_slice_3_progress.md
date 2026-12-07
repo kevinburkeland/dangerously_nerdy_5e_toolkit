@@ -1,8 +1,8 @@
 # Network slice 3 progress notes
 Status: IN PROGRESS
 Start heads: core 07a3d4db0bef763b059453d79ae3d8d69e66f4ce, ruleset 191c60595814eb320b199871d11bd0d598f8418b, app 4fc415acefedf42f1396e4c571eca15f3045a55e
-Last pushed heads (CI green): core a160c6b6256a5709c288af92e381f3246139c486, ruleset 3f2335d8565932e976f1d69d709fdcf2db0c4919, app 47452f0a0241f6ab9cbee0fa5913fbe40a60b73e
-Pins now: ruleset -> core 07a3d4db0bef763b059453d79ae3d8d69e66f4ce; app -> core 07a3d4db0bef763b059453d79ae3d8d69e66f4ce, ruleset 191c60595814eb320b199871d11bd0d598f8418b
+Last pushed heads (CI green): core 38660fb4a33c09df4a37c7437f885fd82ab33586, ruleset 25ded4ad804050f36e928dae683875301d32dde6, app 8574152f19b342d2055946a9cd2c1ec3016f01de
+Pins now: ruleset -> core 38660fb4a33c09df4a37c7437f885fd82ab33586; app -> core 38660fb4a33c09df4a37c7437f885fd82ab33586, ruleset 25ded4ad804050f36e928dae683875301d32dde6
 Fix ids: 1.1 1.2 1.3 2.1 2.2 2.3 3.1 3.2 3.3 4.1 4.2 4.3 4.4 4.5 4.6 4.7 5.1 5.2 5.3 5.4 5.5
 Mutation ids: O3 L1 P1 P2 P3 C1 W1 N1 T1
 
@@ -32,7 +32,7 @@ Fix 5.5: The mutation table for this slice is committed
 ## Steps
 - [x] Step 1 Retire, look-ahead and fixture check baseline: core a160c6b6256a5709c288af92e381f3246139c486 run 47716490620, ruleset 3f2335d8565932e976f1d69d709fdcf2db0c4919 run 47716508446, app 764321b3005b657e36ec46154b24a2d7413b4fc0 run 47716993718
 - [x] Step 2 Stuck first offer and the legacy load law flake: app 47452f0a0241f6ab9cbee0fa5913fbe40a60b73e run 47730871436
-- [ ] Step 3 Party status in core and its storage
+- [x] Step 3 Party status in core and its storage: core 38660fb4a33c09df4a37c7437f885fd82ab33586 run 47731798333, ruleset 25ded4ad804050f36e928dae683875301d32dde6 run 47732077162, app 8574152f19b342d2055946a9cd2c1ec3016f01de run 47732798364
 - [ ] Step 4 Status moves off Firestore
 - [ ] Step 5 Cross-device tests, docs, privacy page and mutation table
 - [ ] Step 6 Mutations and report
@@ -44,6 +44,9 @@ Fix 1.3 done: [CI checks this slice's fixture commits from its start head] Updat
 Fix 2.1 done: [The offer time is recorded when this device creates the connection] Recorded _localOfferStartedAtMs when storing _peerConnections in lib/infrastructure/adapters/p2p/webrtc_mesh_adapter.dart before createOffer/sendOffer can throw, with failed sendOffer and createOffer example tests in test/infrastructure/adapters/webrtc_mesh_adapter_test.dart.
 Fix 2.2 done: [The WebRTC adapter's offer timeout is required] Made WebRtcMeshAdapter.offerTimeout a required named parameter with no default and passed TransportTimings.defaultOfferTimeout in test/infrastructure/adapters/webrtc_mesh_adapter_test.dart, test/infrastructure/adapters/webrtc_loopback_test.dart, and test/application/cascading_transport_router_test.dart.
 Fix 2.3 done: [The legacy load law waits for pending writes before each snapshot] Added DebouncedStorageService.defaultDebounceDuration in lib/infrastructure/persistence/debounced_storage_service.dart, flushed pending writes in test/infrastructure/legacy/legacy_fixture_support.dart takeSnapshot, and added the LB1 debounce stability check in test/infrastructure/legacy/legacy_load_law_test.dart.
+Fix 3.1 done: [Party status is a synced field of the campaign in core] Added partyStatus CrdtOrSet<String>, maxPartyStatusSlugLength (128), maxPartyStatusLength (262144), withPartyStatus/withoutPartyStatus/partyStatusOf, and HLC extraction in core lib/models/campaign_profile.dart and lib/models/aggregate_hlc_extractor.dart with unit and randomized join law tests.
+Fix 3.2 done: [The ruleset and the app pin the new core] Re-pinned vtt_engine_core (38660fb4a33c09df4a37c7437f885fd82ab33586) in ruleset pubspec.yaml and both vtt_engine_core and vtt_ruleset_dnd5e (25ded4ad804050f36e928dae683875301d32dde6) in app pubspec.yaml.
+Fix 3.3 done: [The app stores, merges and checks the clock of party status] Added partyStatus_crdt serialization in lib/infrastructure/dtos/campaign_profile_dto.dart, per-field fault-isolated merge in lib/application/services/room_state_reconciliation_service.dart, and futureTimestampViolations check in lib/infrastructure/persistence/dm_backup_service.dart with DTO, reconcile law, and backup tests.
 
 ## Mutation branches
 None
@@ -55,7 +58,7 @@ None
 None
 
 ## Next
-Begin Step 3: add partyStatus to CampaignProfile and its HLC extractor in core, re-pin core in the ruleset, and add partyStatus serialization, reconciliation, and backup future-clock checks in the app.
+Begin Step 4 in the app repository: commit the party status session guard first, then move character status encoding, validation, writing, reading, and roster removal off Firestore into CampaignProfile.partyStatus.
 
 ## Open issues and deviations
 - Step 1: Updated local Flutter checkout from 3.50.1 to 3.50.2 (Dart 3.14.2) to match the Fix 1.2 14-day look-ahead update in pubspec.yaml.
