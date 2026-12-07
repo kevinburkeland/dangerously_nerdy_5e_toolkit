@@ -1363,12 +1363,9 @@ class PartyRoomService {
       characterSlug: character.id.slug,
       statusJson: statusJson,
       nextTimestamp: _clock.nextTimestamp,
-      validateStatus: validateCharacterStatusForWriter,
-      logSink: LoggingService.installedSink,
+      validateStatus: validateCharacterStatusForWriter, logSink: LoggingService.installedSink,
     );
-    if (!wrote) {
-      return;
-    }
+    if (!wrote) return;
 
     final updatedProfile =
         await _campaignProfileService.repo.getProfile(profile.id) ?? profile;
