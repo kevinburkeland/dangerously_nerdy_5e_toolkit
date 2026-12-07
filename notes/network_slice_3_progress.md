@@ -52,7 +52,7 @@ Fix 3.3 done: [The app stores, merges and checks the clock of party status] Adde
 None
 
 ## Red runs on main
-None
+867f0f50941f03f27fe98adab6a19750bfd21496 red run 47737140326
 
 ## Resets
 None
@@ -61,5 +61,6 @@ None
 Begin Step 4 in the app repository: commit the party status session guard first, then move character status encoding, validation, writing, reading, and roster removal off Firestore into CampaignProfile.partyStatus.
 
 ## Open issues and deviations
+Run 47737140326 cause: party_room_service.dart shrank from 3604 to 3588 lines (tripping big_file_ratchet_test.dart) and new Step 4 files required refreshing .agents/rules/codebase_map.md (tripping docs_truth_test.dart DT4); fixed by d489d56f3aca3a7022a7af5fec0dd6d98b6c4fa5
 - Step 1: Updated local Flutter checkout from 3.50.1 to 3.50.2 (Dart 3.14.2) to match the Fix 1.2 14-day look-ahead update in pubspec.yaml.
 - Step 1: Local gh CLI does not accept attempt in gh run view/list --json, so saved CI run records omit the attempt field from --json.
