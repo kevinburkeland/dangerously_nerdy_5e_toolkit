@@ -8,3 +8,5 @@ net1	2.2	test/fixtures/stored_formats/expected_loaded_monsters.json	loader outpu
 net1	4.3	test/fixtures/level_up_goldens/level_up_goldens.json	restore bytes from 310438e after required languages and speed
 net1	4.3	test/fixtures/firestore_payloads/lobby_hosted.json	restore bytes from 310438e after required languages and speed
 net1	4.3	test/fixtures/character_rules/skill_trait_resolver.json	restore bytes from a616ab6 after required languages and speed
+net3	4.5	test/fixtures/firestore_payloads/lobby_hosted.json	PartyRoomLobby no longer carries partyTelemetry or sharedCharacters (Network slice 3)
+net3	4.5	test/fixtures/firestore_payloads/lobby_hostless.json	PartyRoomLobby no longer carries partyTelemetry or sharedCharacters (Network slice 3)
