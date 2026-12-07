@@ -9,39 +9,6 @@
     "Thorin",
     "Gandalf"
   ],
-  "partyTelemetry": {
-    "thorin-slug": {
-      "id": "thorin-id",
-      "n": "Thorin Oakenshield",
-      "name": "Thorin Oakenshield",
-      "sp": "dwarf",
-      "cl": [],
-      "hp": 45,
-      "mhp": 52,
-      "thp": 5,
-      "ac": 18,
-      "spd": 30,
-      "lvl": 1,
-      "pp": 14,
-      "exh": 0,
-      "dss": 0,
-      "dsf": 0,
-      "re": "v2024",
-      "ts": 1729425600000,
-      "cnd": [
-        "blessed"
-      ],
-      "ss": {
-        "1": 2
-      }
-    }
-  },
-  "sharedCharacters": {
-    "thorin-slug": {
-      "name": "Thorin",
-      "level": 5
-    }
-  },
   "version": 1,
   "createdAt": "2026-10-20T12:00:00.000Z",
   "lastUpdated": "2026-10-20T12:00:00.000Z",
