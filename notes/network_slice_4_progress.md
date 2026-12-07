@@ -1,8 +1,8 @@
 # Network slice 4 progress notes
 Status: IN PROGRESS
 Start heads: core 38660fb4a33c09df4a37c7437f885fd82ab33586, ruleset 25ded4ad804050f36e928dae683875301d32dde6, app 0caa555ad89e1ad95d01ffb7a5773ca80e2d0608
-Last pushed heads (CI green): core d73ffd1f2822b7db726e14b0ded444e7e4060f52, ruleset f778f674e3cbd5c0873b722288bd885073dc59ae, app d8c8f0b1392abd80b7be6ec7d61e30e429990b9a
-Pins now: ruleset -> core 38660fb4a33c09df4a37c7437f885fd82ab33586; app -> core 38660fb4a33c09df4a37c7437f885fd82ab33586, ruleset 25ded4ad804050f36e928dae683875301d32dde6
+Last pushed heads (CI green): core ae3aed4124edddbfce22e5d2d642b57451444535, ruleset 977ed8b428445204b31374d949fa3ba8720fd56b, app de01dd58f4e90fc41a213aa418defb5163e3f6fb
+Pins now: ruleset -> core ae3aed4124edddbfce22e5d2d642b57451444535; app -> core ae3aed4124edddbfce22e5d2d642b57451444535, ruleset 977ed8b428445204b31374d949fa3ba8720fd56b
 Fix ids: 1.1 1.2 1.3 2.1 2.2 2.3 3.1 3.2 3.3 3.4 4.1 4.2 4.3 5.1 5.2 5.3 5.4 5.5 5.6 5.7 5.8 6.1 6.2 6.3 6.4 6.5
 Mutation ids: E1 D1 K1 K2 V1 W1 G1 I1 F1 B1
 
@@ -37,7 +37,7 @@ Fix 6.5: The mutation table for this slice is committed
 ## Steps
 - [x] Step 1 Retire, look-ahead and fixture check baseline: core d73ffd1f2822b7db726e14b0ded444e7e4060f52 run 47921002445, ruleset f778f674e3cbd5c0873b722288bd885073dc59ae run 47921007431, app 932c7693b85808ce9e44a7ae1b4cbd1177394c17 run 47921012531
 - [x] Step 2 Status edges from Network slice 3: app d8c8f0b1392abd80b7be6ec7d61e30e429990b9a run 47931407687
-- [ ] Step 3 Vault field and bounded event log in core and storage
+- [x] Step 3 Vault field and bounded event log in core and storage: core ae3aed4124edddbfce22e5d2d642b57451444535 run 47934129380, ruleset 977ed8b428445204b31374d949fa3ba8720fd56b run 47934568066, app de01dd58f4e90fc41a213aa418defb5163e3f6fb run 47937266060
 - [ ] Step 4 The event log moves off Firestore
 - [ ] Step 5 The vault moves off Firestore
 - [ ] Step 6 Cross-device tests, docs, privacy page and mutation table
@@ -50,6 +50,10 @@ Fix 1.3 done: [CI checks this slice's fixture commits from its start head] Updat
 Fix 2.1 done: [The status encoder never produces a status its own check refuses] Shaped string, list, and map fields in encodeCharacterStatus (lib/infrastructure/party/character_status_codec.dart) and added 330-seed VM and Chrome laws in test/infrastructure/party/character_status_encoder_law_test.dart (wired into .github/workflows/release.yml).
 Fix 2.2 done: [The status writer checks before it writes, and the builder limits the name] Validated status payloads before writing in writeCharacterStatus (lib/application/services/character_status_writer.dart, lib/infrastructure/party/party_room_service.dart), added maxLength to character name fields in basics_step.dart and dm_encounter_dialogs.dart, and added writer and widget tests.
 Fix 2.3 done: [Incoming party status is held to core's limits] Enforced CampaignProfile.maxPartyStatusSlugLength and maxPartyStatusLength for items and tombstones in CampaignProfileDto.fromMap and toDomain (lib/infrastructure/dtos/campaign_profile_dto.dart) with at-limit and over-limit tests in test/infrastructure/dtos/campaign_profile_dto_test.dart.
+Fix 3.1 done: [Vault items are a synced field of the campaign, and the event log is bounded, in core] Added partyLoot CrdtOrSet<String>, withPartyLootItem/withoutPartyLootItem/partyLootItemOf, loot and event field limits, bounded joinChangeLog and withEvent (newest 200), and partyLoot HLC extraction in vtt-engine-core with unit tests and 330-seed laws.
+Fix 3.2 done: [The ruleset and the app pin the new core] Re-pinned vtt_engine_core to ae3aed4124edddbfce22e5d2d642b57451444535 in ruleset and app pubspec.yaml and vtt_ruleset_dnd5e to 977ed8b428445204b31374d949fa3ba8720fd56b in app pubspec.yaml.
+Fix 3.3 done: [The app stores, merges and checks the clock of vault items, and holds incoming items and events to core's limits] Added partyLoot_crdt serialization and strict partyLoot/changeLog limit validation in CampaignProfileDto, per-field partyLoot merge in RoomStateReconciliationService, and partyLoot future-clock check in DmBackupService with DTO, reconcile-law, and backup tests.
+Fix 3.4 done: [Every app writer of the event log keeps its order and its limit] Switched CampaignProfileService.logCampaignEvent, DmDashboardController.removeCharacterFromParty, and PartyLedgerLegacyImport to CampaignProfile.withEvent with canonical order test in test/infrastructure/persistence/campaign_event_log_order_test.dart.
 
 ## Mutation branches
 None
@@ -63,7 +67,7 @@ e7b3b5a38e1e9185031a863fbea835dad235fab0 red run 47935906325
 None
 
 ## Next
-Begin Step 3 in core (add CampaignProfile.partyLoot and bounded changeLog), then re-pin in ruleset and app and wire app DTO, reconciliation, backup, and event writers.
+Begin Step 4 by committing the history tab guard test on its own first, then implementing Fixes 4.1, 4.2, and 4.3 to move party events into the synced campaign.
 
 ## Open issues and deviations
 - Fix 1.2 look-ahead (2026-12-21) flagged cupertino_ui (1.1.7 -> 1.1.8) and npm override tar (8.1.4 -> 8.1.5) in the app repo; both were updated in Step 1.
