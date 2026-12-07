@@ -30,30 +30,6 @@ final class CharacterStatusRefused extends CharacterStatusCheckResult {
   String toString() => 'CharacterStatusRefused(field: $field, reason: $reason)';
 }
 
-const Set<String> _allowedStatusKeys = {
-  'id',
-  'n',
-  'name',
-  'sp',
-  'bg',
-  'cl',
-  'hp',
-  'mhp',
-  'thp',
-  'ac',
-  'spd',
-  'lvl',
-  'pp',
-  'exh',
-  'dss',
-  'dsf',
-  're',
-  'cnd',
-  'ft',
-  'eq',
-  'ss',
-};
-
 const Set<String> _allowedClassEntryKeys = {'c', 'l', 'sc'};
 
 /// Encodes a [CharacterTelemetryDto] for synced campaign `partyStatus`.
@@ -98,12 +74,6 @@ CharacterStatusCheckResult checkCharacterStatus({
       return const CharacterStatusRefused(
         field: 'root',
         reason: 'non-string key in JSON object',
-      );
-    }
-    if (!_allowedStatusKeys.contains(key)) {
-      return CharacterStatusRefused(
-        field: key,
-        reason: 'unexpected key',
       );
     }
   }
