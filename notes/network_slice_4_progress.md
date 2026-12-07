@@ -1,7 +1,7 @@
 # Network slice 4 progress notes
 Status: IN PROGRESS
 Start heads: core 38660fb4a33c09df4a37c7437f885fd82ab33586, ruleset 25ded4ad804050f36e928dae683875301d32dde6, app 0caa555ad89e1ad95d01ffb7a5773ca80e2d0608
-Last pushed heads (CI green): core d73ffd1f2822b7db726e14b0ded444e7e4060f52, ruleset f778f674e3cbd5c0873b722288bd885073dc59ae, app 932c7693b85808ce9e44a7ae1b4cbd1177394c17
+Last pushed heads (CI green): core d73ffd1f2822b7db726e14b0ded444e7e4060f52, ruleset f778f674e3cbd5c0873b722288bd885073dc59ae, app d8c8f0b1392abd80b7be6ec7d61e30e429990b9a
 Pins now: ruleset -> core 38660fb4a33c09df4a37c7437f885fd82ab33586; app -> core 38660fb4a33c09df4a37c7437f885fd82ab33586, ruleset 25ded4ad804050f36e928dae683875301d32dde6
 Fix ids: 1.1 1.2 1.3 2.1 2.2 2.3 3.1 3.2 3.3 3.4 4.1 4.2 4.3 5.1 5.2 5.3 5.4 5.5 5.6 5.7 5.8 6.1 6.2 6.3 6.4 6.5
 Mutation ids: E1 D1 K1 K2 V1 W1 G1 I1 F1 B1
@@ -36,7 +36,7 @@ Fix 6.5: The mutation table for this slice is committed
 
 ## Steps
 - [x] Step 1 Retire, look-ahead and fixture check baseline: core d73ffd1f2822b7db726e14b0ded444e7e4060f52 run 47921002445, ruleset f778f674e3cbd5c0873b722288bd885073dc59ae run 47921007431, app 932c7693b85808ce9e44a7ae1b4cbd1177394c17 run 47921012531
-- [ ] Step 2 Status edges from Network slice 3
+- [x] Step 2 Status edges from Network slice 3: app d8c8f0b1392abd80b7be6ec7d61e30e429990b9a run 47931407687
 - [ ] Step 3 Vault field and bounded event log in core and storage
 - [ ] Step 4 The event log moves off Firestore
 - [ ] Step 5 The vault moves off Firestore
@@ -47,6 +47,9 @@ Fix 6.5: The mutation table for this slice is committed
 Fix 1.1 done: [Retire net3] Retired 1 net3 mutation branch in core (archive commit 99e1335a0b95424c03508605e0d00cf14767ce6a) and 8 in app (archive commit b77aa9cab17f8802cefa060c030985232aa069b0), with 0 in ruleset; zero remote mutation branches remain.
 Fix 1.2 done: [A look-ahead run of the dependency check] Ran 14-day look-ahead (2026-12-21) across all three repos; upgraded cupertino_ui to 1.1.8 in pubspec.lock and npm override tar to 8.1.5 in firestore_rules_test/package.json, firestore_rules_test/package-lock.json, and dependency_exceptions.tsv so all three pass.
 Fix 1.3 done: [CI checks this slice's fixture commits from its start head] Updated the Verify Fixture Commits step to --slice net4 and each repo's Network slice 4 start head in .github/workflows/ci.yml (core, ruleset) and .github/workflows/release.yml (app).
+Fix 2.1 done: [The status encoder never produces a status its own check refuses] Shaped string, list, and map fields in encodeCharacterStatus (lib/infrastructure/party/character_status_codec.dart) and added 330-seed VM and Chrome laws in test/infrastructure/party/character_status_encoder_law_test.dart (wired into .github/workflows/release.yml).
+Fix 2.2 done: [The status writer checks before it writes, and the builder limits the name] Validated status payloads before writing in writeCharacterStatus (lib/application/services/character_status_writer.dart, lib/infrastructure/party/party_room_service.dart), added maxLength to character name fields in basics_step.dart and dm_encounter_dialogs.dart, and added writer and widget tests.
+Fix 2.3 done: [Incoming party status is held to core's limits] Enforced CampaignProfile.maxPartyStatusSlugLength and maxPartyStatusLength for items and tombstones in CampaignProfileDto.fromMap and toDomain (lib/infrastructure/dtos/campaign_profile_dto.dart) with at-limit and over-limit tests in test/infrastructure/dtos/campaign_profile_dto_test.dart.
 
 ## Mutation branches
 None
@@ -58,7 +61,7 @@ eb062e9437bbec8dc1f8323498fb1d3a98e524cd red run 47929868695
 None
 
 ## Next
-Begin Step 2 in the app repository by inspecting status field sources and writing failing tests for Fixes 2.1, 2.2, and 2.3 before implementing them.
+Begin Step 3 in core (add CampaignProfile.partyLoot and bounded changeLog), then re-pin in ruleset and app and wire app DTO, reconciliation, backup, and event writers.
 
 ## Open issues and deviations
 - Fix 1.2 look-ahead (2026-12-21) flagged cupertino_ui (1.1.7 -> 1.1.8) and npm override tar (8.1.4 -> 8.1.5) in the app repo; both were updated in Step 1.
