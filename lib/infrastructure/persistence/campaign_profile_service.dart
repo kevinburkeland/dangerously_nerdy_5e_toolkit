@@ -434,8 +434,7 @@ class CampaignProfileService extends ChangeNotifier {
 
       if (matchesChar || matchesRoom) {
         await activeRepo.updateProfile(profile.id, (current) {
-          final updatedLog = [event, ...current.changeLog];
-          return current.copyWith(changeLog: updatedLog);
+          return current.withEvent(event);
         });
       }
     }

@@ -20,11 +20,11 @@ dependencies:
   vtt_engine_core:
     git:
       url: https://github.com/kevinburkeland/vtt-engine-core.git
-      ref: 38660fb4a33c09df4a37c7437f885fd82ab33586
+      ref: ae3aed4124edddbfce22e5d2d642b57451444535
   vtt_ruleset_dnd5e:
     git:
       url: https://github.com/kevinburkeland/vtt-ruleset-dnd5e.git
-      ref: 25ded4ad804050f36e928dae683875301d32dde6
+      ref: 977ed8b428445204b31374d949fa3ba8720fd56b
   meta: ^1.19.0
   uuid: ^4.6.0
   flutter_webrtc: ^1.7.0

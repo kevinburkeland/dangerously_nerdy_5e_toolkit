@@ -63,6 +63,9 @@ List<String> futureTimestampViolations(
   if (profile.partyStatus.extractTimestamps().any((ts) => ts.physicalTime > limit)) {
     violations.add('partyStatus');
   }
+  if (profile.partyLoot.extractTimestamps().any((ts) => ts.physicalTime > limit)) {
+    violations.add('partyLoot');
+  }
   if (profile.pinnedRules.extractTimestamps().any((ts) => ts.physicalTime > limit)) {
     violations.add('pinnedRules');
   }

@@ -49,6 +49,8 @@ class CampaignProfileDto {
   final bool hasMinionOwnersCrdt;
   final Map<String, Object?> partyStatusCrdt;
   final bool hasPartyStatusCrdt;
+  final Map<String, Object?> partyLootCrdt;
+  final bool hasPartyLootCrdt;
   final Map<String, dynamic> partyPurse;
   final Map<String, dynamic> memberPurses;
   final List<Map<String, dynamic>> changeLog;
@@ -83,6 +85,8 @@ class CampaignProfileDto {
     this.hasMinionOwnersCrdt = false,
     this.partyStatusCrdt = const {},
     this.hasPartyStatusCrdt = false,
+    this.partyLootCrdt = const {},
+    this.hasPartyLootCrdt = false,
     this.partyPurse = const {},
     this.memberPurses = const {},
     this.changeLog = const [],
@@ -130,6 +134,8 @@ class CampaignProfileDto {
       hasMinionOwnersCrdt: profile.minionOwners.items.isNotEmpty || profile.minionOwners.tombstones.isNotEmpty,
       partyStatusCrdt: profile.partyStatus.toMap((status) => status),
       hasPartyStatusCrdt: profile.partyStatus.items.isNotEmpty || profile.partyStatus.tombstones.isNotEmpty,
+      partyLootCrdt: profile.partyLoot.toMap((item) => item),
+      hasPartyLootCrdt: profile.partyLoot.items.isNotEmpty || profile.partyLoot.tombstones.isNotEmpty,
       partyPurse: profile.partyPurse.toMap(),
       memberPurses: profile.memberPurses.map((k, v) => MapEntry(k, v.toMap())),
       changeLog: profile.changeLog.map((e) => e.toMap()).toList(),
@@ -356,6 +362,27 @@ class CampaignProfileDto {
       parsedPartyStatus = const CrdtOrSet<String>.empty();
     }
 
+    final CrdtOrSet<String> parsedPartyLoot;
+    if (hasPartyLootCrdt || partyLootCrdt.isNotEmpty) {
+      parsedPartyLoot = CrdtOrSet<String>.fromMap(
+        partyLootCrdt.cast(),
+        (v) {
+          if (v is! String || v.isEmpty) {
+            throw const FormatException(
+              'CampaignProfileDto.toDomain: partyLoot_crdt item must be a non-empty String',
+            );
+          }
+          return v;
+        },
+      );
+      _validatePartyLootCrdtLimits(
+        parsedPartyLoot,
+        caller: 'CampaignProfileDto.toDomain',
+      );
+    } else {
+      parsedPartyLoot = const CrdtOrSet<String>.empty();
+    }
+
     return CampaignProfile.raw(
       id: id,
       name: name,
@@ -375,6 +402,7 @@ class CampaignProfileDto {
       mapTokenCells: parsedMapTokenCells,
       minionOwners: parsedMinionOwners,
       partyStatus: parsedPartyStatus,
+      partyLoot: parsedPartyLoot,
       partyPurse: purse,
       memberPurses: parsedMemberPurses,
       changeLog: parsedEvents,
@@ -865,6 +893,48 @@ class CampaignProfileDto {
       partyStatusCrdtMap = const <String, Object?>{};
     }
 
+    final bool hasPartyLootCrdt = map.containsKey('partyLoot_crdt');
+    final Map<String, Object?> partyLootCrdtMap;
+    if (hasPartyLootCrdt) {
+      final rawPartyLoot = map['partyLoot_crdt'];
+      if (rawPartyLoot is! Map) {
+        throw const FormatException(
+          'CampaignProfileDto.fromMap: "partyLoot_crdt" must be a Map.',
+        );
+      }
+      try {
+        final parsed = CrdtOrSet<String>.fromMap(
+          rawPartyLoot.cast(),
+          (v) {
+            if (v is! String || v.isEmpty) {
+              throw const FormatException(
+                'CampaignProfileDto.fromMap: "partyLoot_crdt" item must be a non-empty String',
+              );
+            }
+            return v;
+          },
+        );
+        _validatePartyLootCrdtLimits(
+          parsed,
+          caller: 'CampaignProfileDto.fromMap',
+        );
+        partyLootCrdtMap = parsed.toMap((v) => v);
+      } on FormatException catch (e) {
+        if (e.message.contains('partyLoot_crdt')) {
+          rethrow;
+        }
+        throw FormatException(
+          'CampaignProfileDto.fromMap: "partyLoot_crdt" contains malformed items or tombstones: ${e.message}',
+        );
+      } catch (e) {
+        throw FormatException(
+          'CampaignProfileDto.fromMap: "partyLoot_crdt" contains malformed items or tombstones: $e',
+        );
+      }
+    } else {
+      partyLootCrdtMap = const <String, Object?>{};
+    }
+
     if (map.containsKey('mapGridRegister')) {
       final rawReg = map['mapGridRegister'];
       if (rawReg is! Map) {
@@ -908,6 +978,10 @@ class CampaignProfileDto {
               'CampaignProfileDto.fromMap: changeLog entry must be a Map.');
         }
         final eventMap = Map<String, dynamic>.from(raw);
+        _validateChangeLogEventMap(
+          eventMap,
+          caller: 'CampaignProfileDto.fromMap',
+        );
         try {
           PartyEvent.fromMap(eventMap);
         } catch (e) {
@@ -946,6 +1020,8 @@ class CampaignProfileDto {
       hasMinionOwnersCrdt: hasMinionOwnersCrdt,
       partyStatusCrdt: partyStatusCrdtMap,
       hasPartyStatusCrdt: hasPartyStatusCrdt,
+      partyLootCrdt: partyLootCrdtMap,
+      hasPartyLootCrdt: hasPartyLootCrdt,
       partyPurse: purseMap,
       memberPurses: memberPursesMap,
       changeLog: changeLogList,
@@ -978,6 +1054,7 @@ class CampaignProfileDto {
       if (_hasCrdtContent(mapTokenCellsCrdt)) 'mapTokenCells_crdt': mapTokenCellsCrdt,
       if (_hasCrdtContent(minionOwnersCrdt)) 'minionOwners_crdt': minionOwnersCrdt,
       if (_hasCrdtContent(partyStatusCrdt)) 'partyStatus_crdt': partyStatusCrdt,
+      if (_hasCrdtContent(partyLootCrdt)) 'partyLoot_crdt': partyLootCrdt,
       'partyPurse': partyPurse,
       'memberPurses': memberPurses,
       'changeLog': changeLog,
@@ -1068,5 +1145,88 @@ class CampaignProfileDto {
         );
       }
     }
+  }
+
+  static void _validatePartyLootCrdtLimits(
+    CrdtOrSet<String> set, {
+    required String caller,
+  }) {
+    for (final entry in set.items.entries) {
+      final lootId = entry.key;
+      if (lootId.isEmpty || lootId.length > CampaignProfile.maxPartyLootIdLength) {
+        throw FormatException(
+          '$caller: "partyLoot_crdt" item id "${_truncateId(lootId)}" must be 1 to ${CampaignProfile.maxPartyLootIdLength} chars',
+        );
+      }
+      final val = entry.value.value;
+      if (val.isEmpty || val.length > CampaignProfile.maxPartyLootItemLength) {
+        throw FormatException(
+          '$caller: "partyLoot_crdt" item "${_truncateId(lootId)}" length ${val.length} exceeds max ${CampaignProfile.maxPartyLootItemLength}',
+        );
+      }
+    }
+    for (final lootId in set.tombstones.keys) {
+      if (lootId.isEmpty || lootId.length > CampaignProfile.maxPartyLootIdLength) {
+        throw FormatException(
+          '$caller: "partyLoot_crdt" tombstone id "${_truncateId(lootId)}" must be 1 to ${CampaignProfile.maxPartyLootIdLength} chars',
+        );
+      }
+    }
+  }
+
+  static void _validateChangeLogEventMap(
+    Map<String, Object?> eventMap, {
+    required String caller,
+  }) {
+    final rawId = eventMap['id'];
+    if (rawId is! String ||
+        rawId.isEmpty ||
+        rawId.length > CampaignProfile.maxPartyEventIdLength) {
+      throw FormatException(
+        '$caller: "changeLog" entry field "id" must be a non-empty String of at most ${CampaignProfile.maxPartyEventIdLength} chars',
+      );
+    }
+
+    void checkOptionalOrRequiredString(
+      String field,
+      int maxLen, {
+      required bool allowNull,
+    }) {
+      if (!eventMap.containsKey(field) || (allowNull && eventMap[field] == null)) {
+        return;
+      }
+      final v = eventMap[field];
+      if (v is! String || v.length > maxLen) {
+        throw FormatException(
+          '$caller: "changeLog" entry field "$field" must be a String of at most $maxLen chars',
+        );
+      }
+    }
+
+    checkOptionalOrRequiredString(
+      'roomCode',
+      CampaignProfile.maxPartyEventRoomCodeLength,
+      allowNull: false,
+    );
+    checkOptionalOrRequiredString(
+      'type',
+      CampaignProfile.maxPartyEventTypeLength,
+      allowNull: false,
+    );
+    checkOptionalOrRequiredString(
+      'playerName',
+      CampaignProfile.maxPartyEventPlayerNameLength,
+      allowNull: false,
+    );
+    checkOptionalOrRequiredString(
+      'details',
+      CampaignProfile.maxPartyEventDetailsLength,
+      allowNull: false,
+    );
+    checkOptionalOrRequiredString(
+      'entityId',
+      CampaignProfile.maxPartyEventEntityIdLength,
+      allowNull: true,
+    );
   }
 }

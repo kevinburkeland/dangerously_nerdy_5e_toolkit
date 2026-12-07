@@ -814,8 +814,8 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      ref: "38660fb4a33c09df4a37c7437f885fd82ab33586"
-      resolved-ref: "38660fb4a33c09df4a37c7437f885fd82ab33586"
+      ref: ae3aed4124edddbfce22e5d2d642b57451444535
+      resolved-ref: ae3aed4124edddbfce22e5d2d642b57451444535
       url: "https://github.com/kevinburkeland/vtt-engine-core.git"
     source: git
     version: "1.0.0"
@@ -823,8 +823,8 @@ packages:
     dependency: "direct main"
     description:
       path: "."
-      ref: "25ded4ad804050f36e928dae683875301d32dde6"
-      resolved-ref: "25ded4ad804050f36e928dae683875301d32dde6"
+      ref: "977ed8b428445204b31374d949fa3ba8720fd56b"
+      resolved-ref: "977ed8b428445204b31374d949fa3ba8720fd56b"
       url: "https://github.com/kevinburkeland/vtt-ruleset-dnd5e.git"
     source: git
     version: "1.0.0"

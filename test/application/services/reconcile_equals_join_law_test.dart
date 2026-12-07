@@ -53,6 +53,7 @@ void main() {
         'mapTokenCells_crdt',
         'minionOwners_crdt',
         'partyStatus_crdt',
+        'partyLoot_crdt',
         'partyPurse',
         'memberPurses',
         'changeLog',
@@ -387,6 +388,43 @@ void main() {
           statusB = statusB.remove('c1', tsB2);
         }
 
+        // Party loot
+        var lootA = const CrdtOrSet<String>.empty()
+            .add('l1', '{"n":"Ring ${rand.nextInt(20)}"}', tsA1)
+            .add('l2', '{"n":"Gem"}', tsA1);
+        if (rand.nextBool()) {
+          lootA = lootA.remove('l2', tsA2);
+        }
+
+        var lootB = const CrdtOrSet<String>.empty()
+            .add('l1', '{"n":"Ring ${20 + rand.nextInt(20)}"}', tsB1)
+            .add('l3', '{"n":"Cloak"}', tsB1);
+        if (rand.nextBool()) {
+          lootB = lootB.remove('l1', tsB2);
+        }
+
+        // On early seeds, add enough events across A and B to exceed maxChangeLogEvents
+        if (seed < 5) {
+          for (var i = 0; i < 120; i++) {
+            logA.add(PartyEvent(
+              id: 'ev_cap_a_${seed}_$i',
+              roomCode: 'RM',
+              type: 'info',
+              playerName: 'A',
+              details: 'Cap event A $i',
+              timestamp: DateTime.utc(2026, 1, 2, 0, 0, i),
+            ));
+            logB.add(PartyEvent(
+              id: 'ev_cap_b_${seed}_$i',
+              roomCode: 'RM',
+              type: 'info',
+              playerName: 'B',
+              details: 'Cap event B $i',
+              timestamp: DateTime.utc(2026, 1, 2, 0, 2, i),
+            ));
+          }
+        }
+
         final profA = CampaignProfile.raw(
           id: 'camp_law_1',
           nameRegister: nameA,
@@ -403,6 +441,7 @@ void main() {
           mapTokenCells: cellsA,
           minionOwners: ownersA,
           partyStatus: statusA,
+          partyLoot: lootA,
           partyPurse: purseA,
           memberPurses: memberPursesA,
           changeLog: logA,
@@ -424,6 +463,7 @@ void main() {
           mapTokenCells: cellsB,
           minionOwners: ownersB,
           partyStatus: statusB,
+          partyLoot: lootB,
           partyPurse: purseB,
           memberPurses: memberPursesB,
           changeLog: logB,
@@ -465,6 +505,8 @@ void main() {
             reason: 'Seed $seed forward minionOwners direct mismatch');
         expect(resAB.profile.partyStatus, equals(joinAB.partyStatus),
             reason: 'Seed $seed forward partyStatus direct mismatch');
+        expect(resAB.profile.partyLoot, equals(joinAB.partyLoot),
+            reason: 'Seed $seed forward partyLoot direct mismatch');
 
         // Reverse: reconcileProfileSafely(profB, profA) == CampaignProfile.join(profB, profA)
         final resBA = recon.reconcileProfileSafely(local: profB, remote: profA);
@@ -483,6 +525,8 @@ void main() {
             reason: 'Seed $seed reverse minionOwners direct mismatch');
         expect(resBA.profile.partyStatus, equals(joinBA.partyStatus),
             reason: 'Seed $seed reverse partyStatus direct mismatch');
+        expect(resBA.profile.partyLoot, equals(joinBA.partyLoot),
+            reason: 'Seed $seed reverse partyLoot direct mismatch');
       }
     });
   });

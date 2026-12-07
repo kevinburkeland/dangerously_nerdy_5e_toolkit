@@ -4,6 +4,7 @@ One line per slice, newest first. Each line: date, slice name, what changed for 
 Work before Map slice 1.1 (hardening passes 0 to 12) is in the git history.
 
 ## 2026-12-07
+- Network slice 4: Step 3 re-pin vtt_engine_core (ae3aed41) and vtt_ruleset_dnd5e (977ed8b4), add partyLoot_crdt serialization and strict partyLoot/changeLog limit validation in CampaignProfileDto, per-field partyLoot reconciliation in RoomStateReconciliationService, future-clock checks in DmBackupService, and canonical withEvent writes across CampaignProfileService, DmDashboardController, and PartyLedgerLegacyImport (Fixes 3.2-3.4).
 - Network slice 4: Step 2 shape character status fields in encodeCharacterStatus so checkCharacterStatus always accepts them (330-seed VM and Chrome laws), validate before writing in writeCharacterStatus, enforce maxStatusNameLength in builder and DM add-PC name fields, and enforce core partyStatus_crdt slug/value limits in CampaignProfileDto (Fixes 2.1-2.3).
 - Network slice 4: Step 1 retire 8 net3 mutation branches, update pubspec.lock (cupertino_ui 1.1.8) and npm override (tar 8.1.5) for the 14-day dependency look-ahead, and advance the fixture commit check baseline to the Network slice 4 start head (--slice net4) (Fixes 1.1-1.3).
 

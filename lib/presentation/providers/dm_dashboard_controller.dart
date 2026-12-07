@@ -382,11 +382,9 @@ class DmDashboardController extends ChangeNotifier {
         characterId,
         nowHlc,
       );
-      final updatedChangeLog = [...current.changeLog, removalEvent];
       return current.copyWith(
         partyRoster: updatedRoster,
-        changeLog: updatedChangeLog,
-      );
+      ).withEvent(removalEvent);
     });
     _partyCharactersMap.remove(characterId);
     _activeProfile = updated;

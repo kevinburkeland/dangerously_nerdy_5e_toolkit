@@ -489,5 +489,247 @@ void main() {
         );
       });
     });
+
+    group('Party Loot & Event Limits (Net4 Fix 3.3)', () {
+      test('Net4 Fix 3.3: partyLoot round trip preserves adds, updates, and removals', () {
+        const ts1 = HybridLogicalClock(physicalTime: 1000, logicalCounter: 0, nodeId: 'n1');
+        const ts2 = HybridLogicalClock(physicalTime: 2000, logicalCounter: 0, nodeId: 'n1');
+        const ts3 = HybridLogicalClock(physicalTime: 3000, logicalCounter: 0, nodeId: 'n1');
+
+        final profile = CampaignProfile.initial(
+          id: 'camp_pl_1',
+          name: 'Loot Campaign',
+          nodeId: 'n1',
+          edition: DmRulesEdition.v2024,
+        )
+            .withPartyLootItem('loot-a', '{"n":"Silver Ring"}', ts1)
+            .withPartyLootItem('loot-a', '{"n":"Silver Ring +1"}', ts2)
+            .withPartyLootItem('loot-b', '{"n":"Azurite"}', ts1)
+            .withoutPartyLootItem('loot-b', ts3);
+
+        final map = CampaignProfileDto.fromDomain(profile).toMap();
+        expect(map.containsKey('partyLoot_crdt'), isTrue);
+
+        final loaded = CampaignProfileDto.fromMap(map).toDomain();
+        expect(loaded, equals(profile));
+        expect(loaded.partyLootItemOf('loot-a'), equals('{"n":"Silver Ring +1"}'));
+        expect(loaded.partyLootItemOf('loot-b'), isNull);
+        expect(loaded.partyLoot.tombstones.containsKey('loot-b'), isTrue);
+      });
+
+      test('Net4 Fix 3.3: malformed partyLoot_crdt throws FormatException naming partyLoot_crdt', () {
+        final baseMap = CampaignProfileDto.fromDomain(
+          CampaignProfile.initial(
+            id: 'camp_pl_bad',
+            name: 'Bad Loot',
+            nodeId: 'n1',
+          ),
+        ).toMap();
+        final tsMap = const HybridLogicalClock(
+          physicalTime: 1000,
+          logicalCounter: 0,
+          nodeId: 'n1',
+        ).toMap();
+
+        expect(
+          () => CampaignProfileDto.fromMap({...baseMap, 'partyLoot_crdt': 'not-a-map'}),
+          throwsA(
+            isA<FormatException>().having(
+              (e) => e.message,
+              'message',
+              contains('partyLoot_crdt'),
+            ),
+          ),
+        );
+
+        expect(
+          () => CampaignProfileDto.fromMap({
+            ...baseMap,
+            'partyLoot_crdt': {
+              'items': {
+                'loot-a': {'v': 123, 'ts': tsMap},
+              },
+              'tombstones': <String, dynamic>{},
+            },
+          }),
+          throwsA(
+            isA<FormatException>().having(
+              (e) => e.message,
+              'message',
+              contains('partyLoot_crdt'),
+            ),
+          ),
+        );
+      });
+
+      test('Net4 Fix 3.3: missing partyLoot_crdt key loads with an empty partyLoot set', () {
+        final baseMap = CampaignProfileDto.fromDomain(
+          CampaignProfile.initial(
+            id: 'camp_pl_empty',
+            name: 'Legacy Empty Loot',
+            nodeId: 'n1',
+          ),
+        ).toMap();
+        expect(baseMap.containsKey('partyLoot_crdt'), isFalse);
+
+        final loaded = CampaignProfileDto.fromMap(baseMap).toDomain();
+        expect(loaded.partyLoot.items, isEmpty);
+        expect(loaded.partyLoot.tombstones, isEmpty);
+      });
+
+      test('Net4 Fix 3.3: partyLoot_crdt enforces core id, tombstone id, and item length limits', () {
+        final baseMap = CampaignProfileDto.fromDomain(
+          CampaignProfile.initial(
+            id: 'camp_pl_lim',
+            name: 'Loot Limits',
+            nodeId: 'n1',
+          ),
+        ).toMap();
+        final tsMap = const HybridLogicalClock(
+          physicalTime: 1000,
+          logicalCounter: 0,
+          nodeId: 'n1',
+        ).toMap();
+        final maxId = 'l' * CampaignProfile.maxPartyLootIdLength;
+        final overId = 'l' * (CampaignProfile.maxPartyLootIdLength + 1);
+        final maxVal = 'v' * CampaignProfile.maxPartyLootItemLength;
+        final overVal = 'v' * (CampaignProfile.maxPartyLootItemLength + 1);
+
+        // At limits: accepted
+        final ok = CampaignProfileDto.fromMap({
+          ...baseMap,
+          'partyLoot_crdt': {
+            'items': {
+              maxId: {'v': maxVal, 'ts': tsMap},
+            },
+            'tombstones': {
+              't' * CampaignProfile.maxPartyLootIdLength: tsMap,
+            },
+          },
+        }).toDomain();
+        expect(ok.partyLootItemOf(maxId)?.length, equals(CampaignProfile.maxPartyLootItemLength));
+
+        // Over item id limit
+        expect(
+          () => CampaignProfileDto.fromMap({
+            ...baseMap,
+            'partyLoot_crdt': {
+              'items': {
+                overId: {'v': '{"n":"x"}', 'ts': tsMap},
+              },
+              'tombstones': <String, dynamic>{},
+            },
+          }),
+          throwsA(
+            isA<FormatException>().having(
+              (e) => e.message,
+              'message',
+              allOf(
+                contains('partyLoot_crdt'),
+                contains('${CampaignProfile.maxPartyLootIdLength}'),
+              ),
+            ),
+          ),
+        );
+
+        // Over tombstone id limit
+        expect(
+          () => CampaignProfileDto.fromMap({
+            ...baseMap,
+            'partyLoot_crdt': {
+              'items': <String, dynamic>{},
+              'tombstones': {overId: tsMap},
+            },
+          }),
+          throwsA(
+            isA<FormatException>().having(
+              (e) => e.message,
+              'message',
+              allOf(
+                contains('partyLoot_crdt'),
+                contains('${CampaignProfile.maxPartyLootIdLength}'),
+              ),
+            ),
+          ),
+        );
+
+        // Over item value length limit
+        expect(
+          () => CampaignProfileDto.fromMap({
+            ...baseMap,
+            'partyLoot_crdt': {
+              'items': {
+                'loot-big': {'v': overVal, 'ts': tsMap},
+              },
+              'tombstones': <String, dynamic>{},
+            },
+          }),
+          throwsA(
+            isA<FormatException>().having(
+              (e) => e.message,
+              'message',
+              allOf(
+                contains('partyLoot_crdt'),
+                contains('${CampaignProfile.maxPartyLootItemLength}'),
+              ),
+            ),
+          ),
+        );
+      });
+
+      test('Net4 Fix 3.3: changeLog enforces core PartyEvent field types and length limits', () {
+        final baseMap = CampaignProfileDto.fromDomain(
+          CampaignProfile.initial(
+            id: 'camp_ev_lim',
+            name: 'Event Limits',
+            nodeId: 'n1',
+          ),
+        ).toMap();
+
+        final validAtLimit = {
+          'id': 'i' * CampaignProfile.maxPartyEventIdLength,
+          'roomCode': 'r' * CampaignProfile.maxPartyEventRoomCodeLength,
+          'type': 't' * CampaignProfile.maxPartyEventTypeLength,
+          'playerName': 'p' * CampaignProfile.maxPartyEventPlayerNameLength,
+          'details': 'd' * CampaignProfile.maxPartyEventDetailsLength,
+          'entityId': 'e' * CampaignProfile.maxPartyEventEntityIdLength,
+          'timestamp': '2026-01-01T00:00:00.000Z',
+        };
+        final ok = CampaignProfileDto.fromMap({
+          ...baseMap,
+          'changeLog': [validAtLimit],
+        }).toDomain();
+        expect(ok.changeLog, hasLength(1));
+
+        void expectBadEvent(Map<String, Object?> bad, String fieldName) {
+          expect(
+            () => CampaignProfileDto.fromMap({
+              ...baseMap,
+              'changeLog': [bad],
+            }),
+            throwsA(
+              isA<FormatException>().having(
+                (e) => e.message,
+                'message',
+                allOf(contains('changeLog'), contains(fieldName)),
+              ),
+            ),
+            reason: 'Expected FormatException naming changeLog and $fieldName',
+          );
+        }
+
+        expectBadEvent({...validAtLimit, 'id': ''}, 'id');
+        expectBadEvent({...validAtLimit, 'id': 'i' * (CampaignProfile.maxPartyEventIdLength + 1)}, 'id');
+        expectBadEvent({...validAtLimit, 'id': 123}, 'id');
+        expectBadEvent({...validAtLimit, 'roomCode': 'r' * (CampaignProfile.maxPartyEventRoomCodeLength + 1)}, 'roomCode');
+        expectBadEvent({...validAtLimit, 'roomCode': 42}, 'roomCode');
+        expectBadEvent({...validAtLimit, 'type': 't' * (CampaignProfile.maxPartyEventTypeLength + 1)}, 'type');
+        expectBadEvent({...validAtLimit, 'type': 42}, 'type');
+        expectBadEvent({...validAtLimit, 'playerName': 'p' * (CampaignProfile.maxPartyEventPlayerNameLength + 1)}, 'playerName');
+        expectBadEvent({...validAtLimit, 'details': 'd' * (CampaignProfile.maxPartyEventDetailsLength + 1)}, 'details');
+        expectBadEvent({...validAtLimit, 'entityId': 'e' * (CampaignProfile.maxPartyEventEntityIdLength + 1)}, 'entityId');
+        expectBadEvent({...validAtLimit, 'entityId': 99}, 'entityId');
+      });
+    });
   });
 }

@@ -232,6 +232,15 @@ class RoomStateReconciliationService {
       mergedPartyStatus = local.partyStatus;
     }
 
+    // 6f. Party Loot: canonical CRDT OR-set join with fault isolation
+    CrdtOrSet<String> mergedPartyLoot = local.partyLoot;
+    try {
+      mergedPartyLoot = local.partyLoot.merge(remote.partyLoot);
+    } catch (e, st) {
+      faults.add(ReconciliationFieldFault(field: 'partyLoot', error: e, stackTrace: st));
+      mergedPartyLoot = local.partyLoot;
+    }
+
     // 7. Room Node State: Sub-resource reconciliation with narrow fault isolation
     final roomRecon = _reconcileRoomStateSafely(
       local: local.roomState,
@@ -255,6 +264,7 @@ class RoomStateReconciliationService {
       mapTokenCells: mergedMapTokenCells,
       minionOwners: mergedMinionOwners,
       partyStatus: mergedPartyStatus,
+      partyLoot: mergedPartyLoot,
       partyPurse: mergedPurse,
       memberPurses: mergedMemberPurses,
       changeLog: mergedChangeLog,

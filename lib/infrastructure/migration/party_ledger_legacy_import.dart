@@ -297,14 +297,13 @@ class PartyLedgerLegacyImport {
       details: 'Imported legacy Firestore room ledger: ${auditNotes.join('; ')}',
     );
 
-    final updatedChangeLog = List<PartyEvent>.from(profile.changeLog)..add(auditEvent);
-
-    return profile.copyWith(
-      partyPurse: updatedReserve,
-      memberPurses: updatedMemberPurses,
-      partyRoster: updatedRoster,
-      changeLog: updatedChangeLog,
-    );
+    return profile
+        .copyWith(
+          partyPurse: updatedReserve,
+          memberPurses: updatedMemberPurses,
+          partyRoster: updatedRoster,
+        )
+        .withEvent(auditEvent);
   }
 
   static Map<String, int> _extractScalars(dynamic raw) {
