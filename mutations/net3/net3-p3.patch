@@ -1,0 +1,29 @@
+From 09469f8e33dfbb69bb2e299e03c006eb4fcc7be5 Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Sun, 6 Dec 2026 19:23:55 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20P3?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ lib/application/services/room_state_reconciliation_service.dart | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/application/services/room_state_reconciliation_service.dart b/lib/application/services/room_state_reconciliation_service.dart
+index f7a74d1f..89c23cda 100644
+--- a/lib/application/services/room_state_reconciliation_service.dart
++++ b/lib/application/services/room_state_reconciliation_service.dart
+@@ -226,7 +226,7 @@ class RoomStateReconciliationService {
+     // 6e. Party Status: canonical CRDT OR-set join with fault isolation
+     CrdtOrSet<String> mergedPartyStatus = local.partyStatus;
+     try {
+-      mergedPartyStatus = local.partyStatus.merge(remote.partyStatus);
++      mergedPartyStatus = local.partyStatus;
+     } catch (e, st) {
+       faults.add(ReconciliationFieldFault(field: 'partyStatus', error: e, stackTrace: st));
+       mergedPartyStatus = local.partyStatus;
+-- 
+2.53.0
+

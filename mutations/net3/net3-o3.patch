@@ -1,0 +1,36 @@
+From 084f6e585439d2bf78444febe4c82e7c30c19870 Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Sun, 6 Dec 2026 19:23:32 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20O3?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ lib/infrastructure/adapters/p2p/webrtc_mesh_adapter.dart | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/infrastructure/adapters/p2p/webrtc_mesh_adapter.dart b/lib/infrastructure/adapters/p2p/webrtc_mesh_adapter.dart
+index ccc311d6..5b6c7a84 100644
+--- a/lib/infrastructure/adapters/p2p/webrtc_mesh_adapter.dart
++++ b/lib/infrastructure/adapters/p2p/webrtc_mesh_adapter.dart
+@@ -295,7 +295,6 @@ class WebRtcMeshAdapter implements MeshTransportPort, BlobChannelPort {
+         return;
+       }
+       _peerConnections[peerNodeId] = pc;
+-      _localOfferStartedAtMs[peerNodeId] = nowMs();
+ 
+       // Create outbound DataChannel
+       final dcInit = RTCDataChannelInit()
+@@ -316,6 +315,7 @@ class WebRtcMeshAdapter implements MeshTransportPort, BlobChannelPort {
+           sdp: offer.sdp!,
+         );
+       }
++      _localOfferStartedAtMs[peerNodeId] = nowMs();
+     } finally {
+       _connectingPeers.remove(peerNodeId);
+     }
+-- 
+2.53.0
+
