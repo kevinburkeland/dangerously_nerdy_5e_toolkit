@@ -26,6 +26,7 @@ import '../persistence/character_persistence_service.dart';
 import '../persistence/campaign_profile_service.dart';
 import 'campaign_registry_service.dart';
 import 'character_status_codec.dart';
+import 'party_event_helpers.dart';
 import 'party_ledger_operations.dart';
 import 'room_code_relink.dart';
 class CampaignNotFoundException implements Exception {
@@ -267,15 +268,19 @@ class PartyRoomService {
   Map<String, PartySessionState> get localRooms => Map.unmodifiable(_localRooms);
   final Map<String, PartyRoomLobby> _localLobbies = {};
   final Map<String, Map<String, dynamic>> _rawLegacyDocs = {};
+  static const int maxHistoryTabEvents = kMaxHistoryTabEvents;
+
   final Map<String, Map<String, PartyLootItem>> _localLoot = {};
-  final Map<String, List<PartyEvent>> _localEvents = {};
 
   final Map<String, StreamController<PartySessionState?>> _sessionControllers =
       {};
   final Map<String, StreamSubscription> _sessionSubscriptions = {};
   final Map<String, StreamSubscription<CampaignProfile?>>
       _profileSessionSubscriptions = {};
+  final Map<String, StreamSubscription<CampaignProfile?>>
+      _profileEventSubscriptions = {};
   final Set<String> _loggedRefusedStatuses = {};
+  final Set<String> _loggedMissingEventProfileRooms = {};
   final Map<String, StreamController<List<PartyLootItem>>> _lootControllers =
       {};
   final Map<String, StreamController<List<PartyEvent>>> _eventControllers = {};
@@ -824,7 +829,6 @@ class PartyRoomService {
     // 3. Update local in-memory state
     _localRooms[roomCode] = session;
     _localLoot[roomCode] = {};
-    _localEvents[roomCode] = [];
     _emitSession(roomCode);
 
     // 4. Log initial event
@@ -1721,12 +1725,15 @@ class PartyRoomService {
     _localRooms.remove(clean);
     _localLobbies.remove(clean);
     _localLoot.remove(clean);
-    _localEvents.remove(clean);
     _outbox.remove(clean);
     _sessionSubscriptions[clean]?.cancel();
     _sessionSubscriptions.remove(clean);
     _profileSessionSubscriptions[clean]?.cancel();
     _profileSessionSubscriptions.remove(clean);
+    _profileEventSubscriptions[clean]?.cancel();
+    _profileEventSubscriptions.remove(clean);
+    _eventControllers[clean]?.close();
+    _eventControllers.remove(clean);
     _sessionControllers[clean]?.close();
     _sessionControllers.remove(clean);
     _updateOutboxCount();
@@ -1993,45 +2000,43 @@ class PartyRoomService {
     return controller.stream;
   }
 
-  /// Stream immutable audit events from /rooms/{roomCode}/events/{eventId}
+  /// Stream immutable audit events from the synced [CampaignProfile.changeLog],
+  /// newest first, capped at [maxHistoryTabEvents].
   Stream<List<PartyEvent>> streamEvents(String roomCode) {
     final clean = roomCode.trim().toUpperCase();
-
-    if (isFirebaseAvailable) {
-      try {
-        return FirebaseFirestore.instance
-            .collection('rooms')
-            .doc(clean)
-            .collection('events')
-            .orderBy('timestamp', descending: true)
-            .limit(100)
-            .snapshots()
-            .map((snap) {
-          final events =
-              snap.docs.map((d) => PartyEvent.fromMap(d.data())).toList();
-          _localEvents[clean] = events;
-          return events;
-        }).handleError((Object e, StackTrace st) {
-          LoggingService()
-              .logNonFatal(e, st, reason: 'streamEvents error for $clean');
-          return _localEvents[clean] ?? [];
-        });
-      } catch (e, st) {
-        LoggingService().logNonFatal(e, st,
-            reason: 'Firestore streamEvents init failed for $clean');
-      }
-    }
-
     final controller = _eventControllers.putIfAbsent(
       clean,
       () => StreamController<List<PartyEvent>>.broadcast(),
     );
-    Future.microtask(() {
+
+    _profileEventSubscriptions.putIfAbsent(clean, () {
+      return _campaignProfileService.repo
+          .watchActiveProfile()
+          .listen((profile) {
+        if (profile == null) return;
+        if (profile.roomState.roomCode.trim().toUpperCase() != clean) return;
+        if (!controller.isClosed) {
+          controller.add(eventsFromCampaignProfile(profile));
+        }
+      });
+    });
+
+    Future.microtask(() async {
+      if (controller.isClosed) return;
+      final profile = await _findProfileForRoomOrNull(clean);
       if (!controller.isClosed) {
-        controller.add(_localEvents[clean] ?? []);
+        controller.add(eventsFromCampaignProfile(profile));
       }
     });
     return controller.stream;
+  }
+
+  Future<CampaignProfile?> _findProfileForRoomOrNull(String clean) async {
+    try {
+      return await profileForRoom(clean, lobbyCampaignId: _localLobbies[clean]?.campaignId, allowCreate: false);
+    } catch (_) {
+      return null;
+    }
   }
 
   // =========================================================================
@@ -2283,6 +2288,16 @@ class PartyRoomService {
       allowCreate: false,
     );
 
+    final coinParts = <String>[];
+    if (pp > 0) coinParts.add('+$pp PP');
+    if (gp > 0) coinParts.add('+$gp GP');
+    if (ep > 0) coinParts.add('+$ep EP');
+    if (sp > 0) coinParts.add('+$sp SP');
+    if (cp > 0) coinParts.add('+$cp CP');
+    final desc = coinParts.join(', ') +
+        (note != null && note.isNotEmpty ? ' ($note)' : '');
+    final depositEvent = buildPartyEvent(roomCode: clean, type: 'coinDeposit', playerName: playerName, details: '$playerName deposited $desc', timestamp: DateTime.now());
+
     final updatedProfile =
         await _campaignProfileService.repo.updateProfile(profile.id, (p) {
       return PartyLedgerOperations.depositToReserve(
@@ -2293,29 +2308,13 @@ class PartyRoomService {
         gp: gp,
         pp: pp,
         replicaId: replicaId,
-      );
+      ).withEvent(depositEvent);
     });
 
     final current = _buildSessionState(lobby, updatedProfile);
     _localRooms[clean] = current;
     _emitSession(clean);
-
-    // Audit Event
-    final coinParts = <String>[];
-    if (pp > 0) coinParts.add('+$pp PP');
-    if (gp > 0) coinParts.add('+$gp GP');
-    if (ep > 0) coinParts.add('+$ep EP');
-    if (sp > 0) coinParts.add('+$sp SP');
-    if (cp > 0) coinParts.add('+$cp CP');
-    final desc = coinParts.join(', ') +
-        (note != null && note.isNotEmpty ? ' ($note)' : '');
-
-    await logEvent(
-      roomCode: clean,
-      type: 'coinDeposit',
-      playerName: playerName,
-      details: '$playerName deposited $desc',
-    );
+    _emitEventsForProfile(clean, updatedProfile);
   }
 
   /// Atomically withdraws coins from the party purse
@@ -2391,24 +2390,6 @@ class PartyRoomService {
       ));
     }
 
-    final updatedProfile =
-        await _campaignProfileService.repo.updateProfile(profile.id, (p) {
-      return PartyLedgerOperations.withdrawFromReserve(
-        profile: p,
-        cp: cp,
-        sp: sp,
-        ep: ep,
-        gp: gp,
-        pp: pp,
-        replicaId: replicaId,
-      );
-    });
-
-    final current = _buildSessionState(lobby, updatedProfile);
-    _localRooms[clean] = current;
-    _emitSession(clean);
-
-    // Audit Event
     final coinParts = <String>[];
     if (pp > 0) coinParts.add('-$pp PP');
     if (gp > 0) coinParts.add('-$gp GP');
@@ -2417,23 +2398,32 @@ class PartyRoomService {
     if (cp > 0) coinParts.add('-$cp CP');
     final desc = coinParts.join(', ') +
         (note != null && note.isNotEmpty ? ' ($note)' : '');
+    final withdrawEvent = buildPartyEvent(roomCode: clean, type: 'coinWithdraw', playerName: playerName, details: '$playerName withdrew $desc', timestamp: DateTime.now());
+    final overdraftEvent = overdrafts.isNotEmpty
+        ? buildPartyEvent(roomCode: clean, type: 'purseOverdraftWarning', playerName: playerName, details: 'Purse overdraft: ${overdrafts.join(', ')} clamped to 0 after spend by $playerName', timestamp: DateTime.now())
+        : null;
 
-    await logEvent(
-      roomCode: clean,
-      type: 'coinWithdraw',
-      playerName: playerName,
-      details: '$playerName withdrew $desc',
-    );
+    final updatedProfile =
+        await _campaignProfileService.repo.updateProfile(profile.id, (p) {
+      var next = PartyLedgerOperations.withdrawFromReserve(
+        profile: p,
+        cp: cp,
+        sp: sp,
+        ep: ep,
+        gp: gp,
+        pp: pp,
+        replicaId: replicaId,
+      ).withEvent(withdrawEvent);
+      if (overdraftEvent != null) {
+        next = next.withEvent(overdraftEvent);
+      }
+      return next;
+    });
 
-    if (overdrafts.isNotEmpty) {
-      await logEvent(
-        roomCode: clean,
-        type: 'purseOverdraftWarning',
-        playerName: playerName,
-        details:
-            'Purse overdraft: ${overdrafts.join(', ')} clamped to 0 after spend by $playerName',
-      );
-    }
+    final current = _buildSessionState(lobby, updatedProfile);
+    _localRooms[clean] = current;
+    _emitSession(clean);
+    _emitEventsForProfile(clean, updatedProfile);
   }
 
   // =========================================================================
@@ -3411,35 +3401,31 @@ class PartyRoomService {
     required String details,
   }) async {
     final clean = roomCode.trim().toUpperCase();
-    final eventId = newOpaqueId('evt_');
-    final event = PartyEvent(
-      id: eventId,
-      roomCode: clean,
-      type: type,
-      playerName: playerName,
-      details: details,
-      timestamp: DateTime.now(),
-    );
-
-    final eventList = _localEvents.putIfAbsent(clean, () => []);
-    eventList.insert(0, event);
-    _emitEvents(clean);
-
-    if (isFirebaseAvailable) {
-      try {
-        await FirebaseFirestore.instance
-            .collection('rooms')
-            .doc(clean)
-            .collection('events')
-            .doc(eventId)
-            .set(event.toMap());
-      } catch (e, st) {
+    final profile = await _findProfileForRoomOrNull(clean);
+    if (profile == null) {
+      if (_loggedMissingEventProfileRooms.add(clean)) {
         LoggingService().logNonFatal(
-          e,
-          st,
-          reason: 'Failed to write event $eventId to room $clean',
+          StateError('No local campaign profile for room $clean'),
+          StackTrace.current,
+          reason: 'Skipping logEvent($type) for room $clean: no campaign profile on device',
         );
       }
+      return;
+    }
+
+    final event = buildPartyEvent(roomCode: clean, type: type, playerName: playerName, details: details, timestamp: DateTime.now());
+    try {
+      final updated = await _campaignProfileService.repo.updateProfile(
+        profile.id,
+        (current) => current.withEvent(event),
+      );
+      _emitEventsForProfile(clean, updated);
+    } catch (e, st) {
+      LoggingService().logNonFatal(
+        e,
+        st,
+        reason: 'Failed to append event ${event.id} to campaign profile for room $clean',
+      );
     }
   }
 
@@ -3578,10 +3564,10 @@ class PartyRoomService {
     }
   }
 
-  void _emitEvents(String roomCode) {
+  void _emitEventsForProfile(String roomCode, CampaignProfile profile) {
     final controller = _eventControllers[roomCode];
     if (controller != null && !controller.isClosed) {
-      controller.add(List.unmodifiable(_localEvents[roomCode] ?? []));
+      controller.add(eventsFromCampaignProfile(profile));
     }
   }
 }

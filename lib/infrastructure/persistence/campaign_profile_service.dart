@@ -417,7 +417,7 @@ class CampaignProfileService extends ChangeNotifier {
     _ensureSubscribed(activeRepo);
     final profiles = activeRepo.allProfiles;
 
-    final event = PartyEvent(
+    final baseEvent = PartyEvent(
       id: newOpaqueId('evt_'),
       roomCode: roomCode ?? '',
       type: type,
@@ -433,6 +433,10 @@ class CampaignProfileService extends ChangeNotifier {
           profile.roomState.roomCode.toUpperCase() == roomCode.toUpperCase();
 
       if (matchesChar || matchesRoom) {
+        final effectiveRoomCode = (roomCode != null && roomCode.isNotEmpty)
+            ? roomCode
+            : profile.roomState.roomCode;
+        final event = baseEvent.copyWith(roomCode: effectiveRoomCode);
         await activeRepo.updateProfile(profile.id, (current) {
           return current.withEvent(event);
         });

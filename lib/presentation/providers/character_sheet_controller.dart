@@ -1140,7 +1140,7 @@ class CharacterSheetController extends ChangeNotifier {
     }).toList();
   }
 
-  /// Dispatches audit logging to linked campaigns and party rooms.
+  /// Dispatches audit logging once per linked campaign via [CampaignProfileService].
   Future<void> _logCampaignChangeIfLinked({
     required String type,
     required String details,
@@ -1148,18 +1148,6 @@ class CharacterSheetController extends ChangeNotifier {
     final slug = _character.id.slug;
     final name = _character.name;
 
-    // 1. Check CampaignRegistryService memberships
-    final memberships = getLinkedCampaigns();
-    for (final m in memberships) {
-      await PartyRoomService().logEvent(
-        roomCode: m.roomCode,
-        type: type,
-        playerName: name,
-        details: details,
-      );
-    }
-
-    // 2. Check CampaignProfileService DM profiles
     await CampaignProfileService().logCampaignEvent(
       characterId: slug,
       characterName: name,
