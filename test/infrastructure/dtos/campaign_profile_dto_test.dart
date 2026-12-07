@@ -1,4 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
+import 'package:vtt_engine_core/crdt/hybrid_logical_clock.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/animated_object.dart';
 import 'package:vtt_engine_core/models/campaign_profile.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/dtos/campaign_profile_dto.dart';
@@ -238,6 +239,92 @@ void main() {
           },
         };
         expect(() => RoomEntityLink.fromMap(linkMap), throwsA(isA<FormatException>()));
+      });
+    });
+
+    group('Party Status CRDT (Fix 3.3)', () {
+      test('Fix 3.3: partyStatus round trip preserves adds, updates, and removals', () {
+        const ts1 = HybridLogicalClock(physicalTime: 1000, logicalCounter: 1, nodeId: 'n1');
+        const ts2 = HybridLogicalClock(physicalTime: 2000, logicalCounter: 1, nodeId: 'n1');
+        const ts3 = HybridLogicalClock(physicalTime: 3000, logicalCounter: 1, nodeId: 'n2');
+
+        final profile = CampaignProfile.initial(
+          id: 'camp_ps_1',
+          name: 'Status Campaign',
+          nodeId: 'n1',
+          edition: DmRulesEdition.v2024,
+        )
+            .withPartyStatus('char-a', '{"hp":10}', ts1)
+            .withPartyStatus('char-a', '{"hp":8}', ts2)
+            .withPartyStatus('char-b', '{"hp":20}', ts1)
+            .withoutPartyStatus('char-b', ts3);
+
+        final map = CampaignProfileDto.fromDomain(profile).toMap();
+        expect(map.containsKey('partyStatus_crdt'), isTrue);
+
+        final loaded = CampaignProfileDto.fromMap(map).toDomain();
+        expect(loaded, equals(profile));
+        expect(loaded.partyStatusOf('char-a'), equals('{"hp":8}'));
+        expect(loaded.partyStatusOf('char-b'), isNull);
+        expect(loaded.partyStatus.tombstones.containsKey('char-b'), isTrue);
+      });
+
+      test('Fix 3.3: malformed partyStatus_crdt throws FormatException naming partyStatus_crdt', () {
+        final baseMap = CampaignProfileDto.fromDomain(
+          CampaignProfile.initial(
+            id: 'camp_ps_bad',
+            name: 'Bad Status',
+            nodeId: 'n1',
+          ),
+        ).toMap();
+
+        expect(
+          () => CampaignProfileDto.fromMap({...baseMap, 'partyStatus_crdt': 'not-a-map'}),
+          throwsA(
+            isA<FormatException>().having(
+              (e) => e.message,
+              'message',
+              contains('partyStatus_crdt'),
+            ),
+          ),
+        );
+
+        expect(
+          () => CampaignProfileDto.fromMap({
+            ...baseMap,
+            'partyStatus_crdt': {
+              'items': {
+                'char-a': {
+                  'v': 123,
+                  'ts': {'pt': 1000, 'lc': 0, 'n': 'n1'},
+                },
+              },
+              'tombstones': <String, dynamic>{},
+            },
+          }),
+          throwsA(
+            isA<FormatException>().having(
+              (e) => e.message,
+              'message',
+              contains('partyStatus_crdt'),
+            ),
+          ),
+        );
+      });
+
+      test('Fix 3.3: missing partyStatus_crdt key loads with an empty partyStatus set', () {
+        final baseMap = CampaignProfileDto.fromDomain(
+          CampaignProfile.initial(
+            id: 'camp_ps_empty',
+            name: 'Legacy Empty Status',
+            nodeId: 'n1',
+          ),
+        ).toMap();
+        expect(baseMap.containsKey('partyStatus_crdt'), isFalse);
+
+        final loaded = CampaignProfileDto.fromMap(baseMap).toDomain();
+        expect(loaded.partyStatus.items, isEmpty);
+        expect(loaded.partyStatus.tombstones, isEmpty);
       });
     });
   });

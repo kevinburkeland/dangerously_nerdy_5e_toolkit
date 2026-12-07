@@ -219,5 +219,26 @@ void main() {
       final restoredOthers = await homebrewService.loadCustomOtherEntries();
       expect(restoredOthers.any((o) => o.id.slug == 'madness-table'), isTrue);
     });
+
+    test('Fix 3.3: futureTimestampViolations flags future partyStatus timestamp', () {
+      const nowMs = 1700000000000;
+      const farFuture = HybridLogicalClock(
+        physicalTime: nowMs + 60 * 60 * 1000,
+        logicalCounter: 0,
+        nodeId: 'remote-node',
+      );
+      final profile = CampaignProfile.initial(
+        id: 'camp_future_status',
+        name: 'Future Status',
+        nodeId: 'local-node',
+      ).withPartyStatus('hero-1', '{"hp":12}', farFuture);
+
+      final violations = futureTimestampViolations(
+        profile,
+        nowMs,
+        const Duration(minutes: 5),
+      );
+      expect(violations, contains('partyStatus'));
+    });
   });
 }

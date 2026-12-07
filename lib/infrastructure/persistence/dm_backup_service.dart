@@ -60,6 +60,9 @@ List<String> futureTimestampViolations(
   if (profile.minionOwners.extractTimestamps().any((ts) => ts.physicalTime > limit)) {
     violations.add('minionOwners');
   }
+  if (profile.partyStatus.extractTimestamps().any((ts) => ts.physicalTime > limit)) {
+    violations.add('partyStatus');
+  }
   if (profile.pinnedRules.extractTimestamps().any((ts) => ts.physicalTime > limit)) {
     violations.add('pinnedRules');
   }

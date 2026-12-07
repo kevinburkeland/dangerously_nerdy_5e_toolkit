@@ -52,6 +52,7 @@ void main() {
         'mapTokens_crdt',
         'mapTokenCells_crdt',
         'minionOwners_crdt',
+        'partyStatus_crdt',
         'partyPurse',
         'memberPurses',
         'changeLog',
@@ -371,6 +372,21 @@ void main() {
           ownersB = ownersB.remove('m1', tsB2);
         }
 
+        // Party status
+        var statusA = const CrdtOrSet<String>.empty()
+            .add('c1', '{"hp":${10 + rand.nextInt(20)}}', tsA1)
+            .add('c2', '{"hp":15}', tsA1);
+        if (rand.nextBool()) {
+          statusA = statusA.remove('c2', tsA2);
+        }
+
+        var statusB = const CrdtOrSet<String>.empty()
+            .add('c1', '{"hp":${5 + rand.nextInt(20)}}', tsB1)
+            .add('c3', '{"hp":30}', tsB1);
+        if (rand.nextBool()) {
+          statusB = statusB.remove('c1', tsB2);
+        }
+
         final profA = CampaignProfile.raw(
           id: 'camp_law_1',
           nameRegister: nameA,
@@ -386,6 +402,7 @@ void main() {
           mapTokens: tokensA,
           mapTokenCells: cellsA,
           minionOwners: ownersA,
+          partyStatus: statusA,
           partyPurse: purseA,
           memberPurses: memberPursesA,
           changeLog: logA,
@@ -406,6 +423,7 @@ void main() {
           mapTokens: tokensB,
           mapTokenCells: cellsB,
           minionOwners: ownersB,
+          partyStatus: statusB,
           partyPurse: purseB,
           memberPurses: memberPursesB,
           changeLog: logB,
@@ -445,6 +463,8 @@ void main() {
             reason: 'Seed $seed forward mapTokenCells direct mismatch');
         expect(resAB.profile.minionOwners, equals(joinAB.minionOwners),
             reason: 'Seed $seed forward minionOwners direct mismatch');
+        expect(resAB.profile.partyStatus, equals(joinAB.partyStatus),
+            reason: 'Seed $seed forward partyStatus direct mismatch');
 
         // Reverse: reconcileProfileSafely(profB, profA) == CampaignProfile.join(profB, profA)
         final resBA = recon.reconcileProfileSafely(local: profB, remote: profA);
@@ -461,6 +481,8 @@ void main() {
             reason: 'Seed $seed reverse mapTokenCells direct mismatch');
         expect(resBA.profile.minionOwners, equals(joinBA.minionOwners),
             reason: 'Seed $seed reverse minionOwners direct mismatch');
+        expect(resBA.profile.partyStatus, equals(joinBA.partyStatus),
+            reason: 'Seed $seed reverse partyStatus direct mismatch');
       }
     });
   });

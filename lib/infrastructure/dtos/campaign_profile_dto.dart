@@ -47,6 +47,8 @@ class CampaignProfileDto {
   final bool hasMapTokenCellsCrdt;
   final Map<String, dynamic> minionOwnersCrdt;
   final bool hasMinionOwnersCrdt;
+  final Map<String, Object?> partyStatusCrdt;
+  final bool hasPartyStatusCrdt;
   final Map<String, dynamic> partyPurse;
   final Map<String, dynamic> memberPurses;
   final List<Map<String, dynamic>> changeLog;
@@ -79,6 +81,8 @@ class CampaignProfileDto {
     this.hasMapTokenCellsCrdt = false,
     this.minionOwnersCrdt = const {},
     this.hasMinionOwnersCrdt = false,
+    this.partyStatusCrdt = const {},
+    this.hasPartyStatusCrdt = false,
     this.partyPurse = const {},
     this.memberPurses = const {},
     this.changeLog = const [],
@@ -124,6 +128,8 @@ class CampaignProfileDto {
       hasMapTokenCellsCrdt: profile.mapTokenCells.items.isNotEmpty || profile.mapTokenCells.tombstones.isNotEmpty,
       minionOwnersCrdt: profile.minionOwners.toMap((slug) => slug),
       hasMinionOwnersCrdt: profile.minionOwners.items.isNotEmpty || profile.minionOwners.tombstones.isNotEmpty,
+      partyStatusCrdt: profile.partyStatus.toMap((status) => status),
+      hasPartyStatusCrdt: profile.partyStatus.items.isNotEmpty || profile.partyStatus.tombstones.isNotEmpty,
       partyPurse: profile.partyPurse.toMap(),
       memberPurses: profile.memberPurses.map((k, v) => MapEntry(k, v.toMap())),
       changeLog: profile.changeLog.map((e) => e.toMap()).toList(),
@@ -329,6 +335,23 @@ class CampaignProfileDto {
       parsedMinionOwners = const CrdtOrSet<String>.empty();
     }
 
+    final CrdtOrSet<String> parsedPartyStatus;
+    if (hasPartyStatusCrdt || partyStatusCrdt.isNotEmpty) {
+      parsedPartyStatus = CrdtOrSet<String>.fromMap(
+        partyStatusCrdt.cast(),
+        (v) {
+          if (v is! String || v.isEmpty) {
+            throw const FormatException(
+              'CampaignProfileDto.toDomain: partyStatus_crdt item must be a non-empty String',
+            );
+          }
+          return v;
+        },
+      );
+    } else {
+      parsedPartyStatus = const CrdtOrSet<String>.empty();
+    }
+
     return CampaignProfile.raw(
       id: id,
       name: name,
@@ -347,6 +370,7 @@ class CampaignProfileDto {
       mapTokens: parsedMapTokens,
       mapTokenCells: parsedMapTokenCells,
       minionOwners: parsedMinionOwners,
+      partyStatus: parsedPartyStatus,
       partyPurse: purse,
       memberPurses: parsedMemberPurses,
       changeLog: parsedEvents,
@@ -795,6 +819,44 @@ class CampaignProfileDto {
       minionOwnersCrdtMap = const <String, dynamic>{};
     }
 
+    final bool hasPartyStatusCrdt = map.containsKey('partyStatus_crdt');
+    final Map<String, Object?> partyStatusCrdtMap;
+    if (hasPartyStatusCrdt) {
+      final rawPartyStatus = map['partyStatus_crdt'];
+      if (rawPartyStatus is! Map) {
+        throw const FormatException(
+          'CampaignProfileDto.fromMap: "partyStatus_crdt" must be a Map.',
+        );
+      }
+      try {
+        final parsed = CrdtOrSet<String>.fromMap(
+          rawPartyStatus.cast(),
+          (v) {
+            if (v is! String || v.isEmpty) {
+              throw const FormatException(
+                'CampaignProfileDto.fromMap: "partyStatus_crdt" item must be a non-empty String',
+              );
+            }
+            return v;
+          },
+        );
+        partyStatusCrdtMap = parsed.toMap((v) => v);
+      } on FormatException catch (e) {
+        if (e.message.contains('partyStatus_crdt')) {
+          rethrow;
+        }
+        throw FormatException(
+          'CampaignProfileDto.fromMap: "partyStatus_crdt" contains malformed items or tombstones: ${e.message}',
+        );
+      } catch (e) {
+        throw FormatException(
+          'CampaignProfileDto.fromMap: "partyStatus_crdt" contains malformed items or tombstones: $e',
+        );
+      }
+    } else {
+      partyStatusCrdtMap = const <String, Object?>{};
+    }
+
     if (map.containsKey('mapGridRegister')) {
       final rawReg = map['mapGridRegister'];
       if (rawReg is! Map) {
@@ -874,6 +936,8 @@ class CampaignProfileDto {
       hasMapTokenCellsCrdt: hasMapTokenCellsCrdt,
       minionOwnersCrdt: minionOwnersCrdtMap,
       hasMinionOwnersCrdt: hasMinionOwnersCrdt,
+      partyStatusCrdt: partyStatusCrdtMap,
+      hasPartyStatusCrdt: hasPartyStatusCrdt,
       partyPurse: purseMap,
       memberPurses: memberPursesMap,
       changeLog: changeLogList,
@@ -905,6 +969,7 @@ class CampaignProfileDto {
       if (_hasCrdtContent(mapTokensCrdt)) 'mapTokens_crdt': mapTokensCrdt,
       if (_hasCrdtContent(mapTokenCellsCrdt)) 'mapTokenCells_crdt': mapTokenCellsCrdt,
       if (_hasCrdtContent(minionOwnersCrdt)) 'minionOwners_crdt': minionOwnersCrdt,
+      if (_hasCrdtContent(partyStatusCrdt)) 'partyStatus_crdt': partyStatusCrdt,
       'partyPurse': partyPurse,
       'memberPurses': memberPurses,
       'changeLog': changeLog,
