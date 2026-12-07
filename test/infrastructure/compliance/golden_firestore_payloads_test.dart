@@ -5,7 +5,6 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/adapters/p2p/firebase_fallback_adapter.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/adapters/p2p/signaling_message.dart';
-import 'package:dangerously_nerdy_5e_toolkit/infrastructure/dtos/character_telemetry_dto.dart';
 import 'package:vtt_engine_core/models/party_event.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/party/party_loot_item.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/party/party_room_lobby.dart';
@@ -26,28 +25,6 @@ void main() {
         hostKeyHash:
             '2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824',
         activePlayers: const ['Thorin', 'Gandalf'],
-        partyTelemetry: {
-          'thorin-slug': CharacterTelemetryDto(
-            id: 'thorin-id',
-            name: 'Thorin Oakenshield',
-            speciesSlug: 'dwarf',
-            currentHp: 45,
-            maxHp: 52,
-            armorClass: 18,
-            speed: 30,
-            passivePerception: 14,
-            spellSlots: const {'1': 2},
-            deathSaveSuccesses: 0,
-            deathSaveFailures: 0,
-            exhaustionLevel: 0,
-            conditions: const ['blessed'],
-            tempHp: 5,
-            timestamp: 1729425600000,
-          ),
-        },
-        sharedCharacters: const {
-          'thorin-slug': {'name': 'Thorin', 'level': 5},
-        },
         version: 1,
         createdAt: DateTime.utc(2026, 10, 20, 12, 0, 0),
         lastUpdated: DateTime.utc(2026, 10, 20, 12, 0, 0),
@@ -66,8 +43,6 @@ void main() {
         campaignName: 'Dice Room GOLDEN2',
         hostKeyHash: '',
         activePlayers: const ['Thorin'],
-        partyTelemetry: const {},
-        sharedCharacters: const {},
         version: 1,
         createdAt: DateTime.utc(2026, 10, 20, 12, 0, 0),
         lastUpdated: DateTime.utc(2026, 10, 20, 12, 0, 0),

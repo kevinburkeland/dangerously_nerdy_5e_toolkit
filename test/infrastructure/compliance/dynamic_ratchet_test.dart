@@ -138,8 +138,8 @@ int countDynamic(String source) {
   return count;
 }
 
-// Network slice 1 Step 7: dynamic ceiling lowered to 1006 (1 removed in WebRtcMeshAdapter.broadcastPayload)
-const kDynamicCeiling = 1004;
+// Network slice 3 Step 4: dynamic ceiling lowered to 982 (removed sharedCharacters/partyTelemetry maps from lobby/session/party service)
+const kDynamicCeiling = 982;
 
 void main() {
   group('dynamic ratchet', () {

@@ -124,9 +124,9 @@ void main() {
       // 1. Roster contains character
       expect(joined.characterRoster, contains('Valeros the Fighter'));
 
-      // 2. Character sheet snapshot shared with DM in room state
-      expect(joined.sharedCharacters.containsKey('hero_valeros'), isTrue);
-      expect(joined.sharedCharacters['hero_valeros']?['name'],
+      // 2. Character status synced in room state
+      expect(joined.partyTelemetry.containsKey('hero_valeros'), isTrue);
+      expect(joined.partyTelemetry['hero_valeros']?.name,
           equals('Valeros the Fighter'));
 
       // 3. Player membership has characterId foreign key
@@ -160,11 +160,11 @@ void main() {
       // Roster retains Fighter Slot
       expect(linked.characterRoster, contains('Fighter Slot'));
 
-      // Shared characters map contains Seward's sheet mapped to both ID and slot
-      expect(linked.sharedCharacters.containsKey('hero_seward'), isTrue);
-      expect(linked.sharedCharacters['hero_seward']?['name'],
+      // Synced status contains Seward mapped to both ID and name
+      expect(linked.partyTelemetry.containsKey('hero_seward'), isTrue);
+      expect(linked.partyTelemetry['hero_seward']?.name,
           equals('Dr. Seward'));
-      expect(linked.sharedCharacters['Fighter Slot']?['name'],
+      expect(linked.partyTelemetry['Dr. Seward']?.name,
           equals('Dr. Seward'));
 
       // Membership stores hero_seward
@@ -202,10 +202,9 @@ void main() {
       expect(valeros.purse.gp, equals(65));
       expect(valeros.purse.sp, equals(5));
 
-      // Check room session sharedCharacters updated with new purse
+      // Check room session member purse updated with new purse
       final cached = partyService.getCachedSession(session.roomCode);
-      final sharedMap = cached?.sharedCharacters['hero_valeros'];
-      expect(sharedMap?['purse']?['gp'], equals(65));
+      expect(cached?.getMemberPurse('hero_valeros').gp, equals(65));
     });
 
     test('Liquidated coin split reflects on linked character purse', () async {

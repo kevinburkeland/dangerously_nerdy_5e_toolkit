@@ -165,3 +165,5 @@ Transient broadcast failure followed by success resets consecutive failure count
 Broadcast failure on Firebase relay steps down to total offline after reaching threshold | asserted the permanent relay fallback replaced in Network slice 1
 Prunes dead peer nodes exceeding TTL and cascades waterfall when all peers expire | asserted the permanent relay fallback replaced in Network slice 1
 broadcastPayload throws StateError when data channels are empty to signal failover cascade | asserted broadcastPayload throwing on empty channels replaced in Network slice 1
+Realistic PartySessionState.sharedCharacters deep nested immutability & anti-aliasing | asserted the Firestore character status copy removed in Network slice 3
+PartySessionState hydrates partyTelemetry from legacy sharedCharacters if incoming from older client | asserted the Firestore character status copy removed in Network slice 3

@@ -18,12 +18,14 @@ import '../migration/party_ledger_legacy_import.dart';
 import '../di/injection_container.dart';
 import '../../domain/utils/crypto_utils.dart';
 import '../../domain/opaque_id.dart';
+import '../../application/services/character_status_writer.dart';
 import '../../application/services/room_document_port.dart';
 import '../services/logging_service.dart';
 import '../services/dice_room_service.dart';
 import '../persistence/character_persistence_service.dart';
 import '../persistence/campaign_profile_service.dart';
 import 'campaign_registry_service.dart';
+import 'character_status_codec.dart';
 import 'party_ledger_operations.dart';
 import 'room_code_relink.dart';
 class CampaignNotFoundException implements Exception {
@@ -271,6 +273,9 @@ class PartyRoomService {
   final Map<String, StreamController<PartySessionState?>> _sessionControllers =
       {};
   final Map<String, StreamSubscription> _sessionSubscriptions = {};
+  final Map<String, StreamSubscription<CampaignProfile?>>
+      _profileSessionSubscriptions = {};
+  final Set<String> _loggedRefusedStatuses = {};
   final Map<String, StreamController<List<PartyLootItem>>> _lootControllers =
       {};
   final Map<String, StreamController<List<PartyEvent>>> _eventControllers = {};
@@ -596,8 +601,6 @@ class PartyRoomService {
       campaignName: existingSession?.campaignName ?? 'Campaign $clean',
       hostKeyHash: existingSession?.hostKeyHash ?? '',
       activePlayers: existingSession?.activePlayers ?? const [],
-      partyTelemetry: existingSession?.partyTelemetry ?? const {},
-      sharedCharacters: existingSession?.sharedCharacters ?? const {},
       version: existingSession?.version ?? 1,
       lastUpdated: DateTime.now(),
       expiresAt: DateTime.now().add(defaultLootExpiration),
@@ -605,17 +608,48 @@ class PartyRoomService {
     return lobby;
   }
 
+  Map<String, CharacterTelemetryDto> _buildValidatedTelemetry(
+    CampaignProfile profile,
+  ) {
+    final result = <String, CharacterTelemetryDto>{};
+    final sortedSlugs = profile.partyStatus.items.keys.toList()..sort();
+    for (final slug in sortedSlugs) {
+      final rawJson = profile.partyStatus.items[slug]!.value;
+      final check = checkCharacterStatus(
+        characterSlug: slug,
+        statusJson: rawJson,
+      );
+      switch (check) {
+        case CharacterStatusAccepted(:final dto):
+          result[slug] = dto;
+          result[dto.name] = dto;
+        case CharacterStatusRefused(:final field, :final reason):
+          final dedupKey = '$slug\u0000$rawJson';
+          if (_loggedRefusedStatuses.add(dedupKey)) {
+            LoggingService().logNonFatal(
+              FormatException('Refused partyStatus ($field): $reason'),
+              StackTrace.current,
+              reason:
+                  'Refused invalid partyStatus for $slug (field: $field): $reason',
+            );
+          }
+      }
+    }
+    return result;
+  }
+
   PartySessionState _buildSessionState(
     PartyRoomLobby lobby,
     CampaignProfile profile,
   ) {
+    final validatedTelemetry = _buildValidatedTelemetry(profile);
     PartyPurse displayedReserve = profile.partyPurse;
     final displayedMemberPurses = <String, PartyPurse>{};
 
     for (final entry in profile.memberPurses.entries) {
       if (profile.partyRoster.activeValues.contains(entry.key)) {
         displayedMemberPurses[entry.key] = entry.value;
-        final tele = lobby.partyTelemetry[entry.key];
+        final tele = validatedTelemetry[entry.key];
         if (tele != null && tele.name.trim().isNotEmpty) {
           displayedMemberPurses[tele.name.trim()] = entry.value;
         }
@@ -627,7 +661,7 @@ class PartyRoomService {
 
     final displayedRoster = <String>[];
     for (final slug in profile.partyRoster.activeValues) {
-      final tele = lobby.partyTelemetry[slug];
+      final tele = validatedTelemetry[slug];
       if (tele != null && tele.id == slug && tele.name.trim().isNotEmpty) {
         displayedRoster.add(tele.name.trim());
       } else {
@@ -643,8 +677,7 @@ class PartyRoomService {
       memberPurses: displayedMemberPurses,
       activePlayers: lobby.activePlayers,
       characterRoster: displayedRoster,
-      sharedCharacters: lobby.sharedCharacters,
-      partyTelemetry: lobby.partyTelemetry,
+      partyTelemetry: validatedTelemetry,
       version: lobby.version,
       lastUpdated: lobby.lastUpdated,
       expiresAt: lobby.expiresAt,
@@ -666,16 +699,15 @@ class PartyRoomService {
       if (slug.toLowerCase() == lower) return slug;
     }
 
-    // 2. Check telemetry in lobby
-    if (lobby != null) {
-      for (final entry in lobby.partyTelemetry.entries) {
-        if (entry.key.toLowerCase() == lower ||
-            entry.value.id.toLowerCase() == lower) {
-          return entry.value.id;
-        }
-        if (entry.value.name.toLowerCase() == lower) {
-          return entry.value.id;
-        }
+    // 2. Check validated status in synced profile
+    final validatedTelemetry = _buildValidatedTelemetry(profile);
+    for (final entry in validatedTelemetry.entries) {
+      if (entry.key.toLowerCase() == lower ||
+          entry.value.id.toLowerCase() == lower) {
+        return entry.value.id;
+      }
+      if (entry.value.name.toLowerCase() == lower) {
+        return entry.value.id;
       }
     }
 
@@ -897,8 +929,6 @@ class PartyRoomService {
             campaignName: s.campaignName,
             hostKeyHash: s.hostKeyHash,
             activePlayers: s.activePlayers,
-            partyTelemetry: s.partyTelemetry,
-            sharedCharacters: s.sharedCharacters,
             version: s.version,
             lastUpdated: s.lastUpdated,
             expiresAt: s.expiresAt,
@@ -1022,18 +1052,12 @@ class PartyRoomService {
         updatedPlayers.add(cleanPlayer);
       }
 
-      final updatedShared = Map<String, Map<String, dynamic>>.from(
-          cloudLobby.sharedCharacters);
-      final updatedTelemetry = Map<String, CharacterTelemetryDto>.from(
-          cloudLobby.partyTelemetry);
-
       if (characterSnapshot != null) {
-        final telemetry = characterSnapshot.toTelemetryDto();
-        updatedTelemetry[characterSnapshot.id.slug] = telemetry;
-        updatedShared[characterSnapshot.id.slug] = characterSnapshot.toMap();
+        final statusJson =
+            encodeCharacterStatus(characterSnapshot.toTelemetryDto());
         await _characterPersistenceService.saveCharacter(characterSnapshot);
 
-        // Update profile with character roster & purse in one transform
+        // Update profile with character roster, purse, and status in one transform
         profile = await _campaignProfileService.repo
             .updateProfile(profile.id, (p) {
           var roster = p.partyRoster;
@@ -1046,12 +1070,17 @@ class PartyRoomService {
             );
           }
           final withRoster = p.copyWith(partyRoster: roster);
-          return PartyLedgerOperations.seedCharacterPurse(
+          final seeded = PartyLedgerOperations.seedCharacterPurse(
             profile: withRoster,
             characterSlug: characterSnapshot.id.slug,
             openingPurse: characterSnapshot.purse,
             rawDoc: rawDoc,
             characterName: characterSnapshot.name,
+          );
+          return seeded.withPartyStatus(
+            characterSnapshot.id.slug,
+            statusJson,
+            _clock.nextTimestamp(),
           );
         });
       }
@@ -1061,8 +1090,6 @@ class PartyRoomService {
 
       final updatedLobby = cloudLobby.copyWith(
         activePlayers: updatedPlayers,
-        sharedCharacters: updatedShared,
-        partyTelemetry: updatedTelemetry,
         version: cloudLobby.version + 1,
         lastUpdated: now,
         expiresAt: expiresAt,
@@ -1156,8 +1183,6 @@ class PartyRoomService {
             campaignName: cName,
             hostKeyHash: hostKeyHash,
             activePlayers: const [],
-            partyTelemetry: const {},
-            sharedCharacters: const {},
             version: 1,
             lastUpdated: now,
             expiresAt: expiresAt,
@@ -1207,7 +1232,7 @@ class PartyRoomService {
   /// Links a player's saved character to a campaign room.
   /// If [isNewImport] is true, adds the character to the shared campaign roster.
   /// If [existingRosterName] is provided, associates with that existing roster name.
-  /// Shares character state with the DM via [PartySessionState.sharedCharacters].
+  /// Links a character to the campaign and syncs its status into [CampaignProfile.partyStatus].
   Future<PartySessionState> linkCharacterToCampaign({
     required String roomCode,
     required Character character,
@@ -1234,7 +1259,7 @@ class PartyRoomService {
     // 2. Persist character locally
     await _characterPersistenceService.saveCharacter(character);
 
-    // 3. P1 & P3: Update profile ledger in ONE transform
+    // 3. Update profile ledger (roster, purse, and status) in ONE transform
     final lobby = await _getOrFetchLobby(clean);
     final profile = await profileForRoom(
       clean,
@@ -1242,6 +1267,7 @@ class PartyRoomService {
       allowCreate: false,
     );
     final rawDoc = _rawLegacyDocs[clean];
+    final statusJson = encodeCharacterStatus(character.toTelemetryDto());
 
     final updatedProfile =
         await _campaignProfileService.repo.updateProfile(profile.id, (p) {
@@ -1254,35 +1280,28 @@ class PartyRoomService {
         );
       }
       final withRoster = p.copyWith(partyRoster: roster);
-      return PartyLedgerOperations.seedCharacterPurse(
+      final seeded = PartyLedgerOperations.seedCharacterPurse(
         profile: withRoster,
         characterSlug: character.id.slug,
         openingPurse: character.purse,
         rawDoc: rawDoc,
         characterName: character.name,
       );
+      return seeded.withPartyStatus(
+        character.id.slug,
+        statusJson,
+        _clock.nextTimestamp(),
+      );
     });
 
-    // 4. Update lobby state
-    final telemetry = character.toTelemetryDto();
+    // 4. Update lobby state (presence only)
     final updatedPlayers = List<String>.from(lobby.activePlayers);
     if (!updatedPlayers.contains(targetName)) {
       updatedPlayers.add(targetName);
     }
 
-    final updatedShared =
-        Map<String, Map<String, dynamic>>.from(lobby.sharedCharacters);
-    final updatedTelemetry =
-        Map<String, CharacterTelemetryDto>.from(lobby.partyTelemetry);
-    updatedShared[character.id.slug] = telemetry.toMap();
-    updatedShared[targetName] = telemetry.toMap();
-    updatedTelemetry[character.id.slug] = telemetry;
-    updatedTelemetry[targetName] = telemetry;
-
     final updatedLobby = lobby.copyWith(
       activePlayers: updatedPlayers,
-      sharedCharacters: updatedShared,
-      partyTelemetry: updatedTelemetry,
       version: lobby.version + 1,
       lastUpdated: DateTime.now(),
     );
@@ -1292,7 +1311,7 @@ class PartyRoomService {
     _localRooms[clean] = current;
     _emitSession(clean);
 
-    // 5. Cloud update: write only lobby fields (NO ledger fields)
+    // 5. Cloud update: write only lobby fields (NO ledger or character status fields)
     if (isFirebaseAvailable) {
       try {
         final docRef =
@@ -1302,12 +1321,6 @@ class PartyRoomService {
           'code': clean,
           'campaignName': current.campaignName,
           'activePlayers': current.activePlayers,
-          'sharedCharacters': {
-            character.id.slug: character.toMap(),
-          },
-          'partyTelemetry': {
-            character.id.slug: telemetry.toMap(),
-          },
           'version': FieldValue.increment(1),
           'lastUpdated': DateTime.now().toIso8601String(),
           'expiresAt': current.expiresAt.toIso8601String(),
@@ -1328,8 +1341,8 @@ class PartyRoomService {
     return current;
   }
 
-  /// Updates real-time telemetry and shared character snapshot for a character in an active room.
-  /// Seamlessly synchronizes HP, Temp HP, spell slots, conditions, and death saves across all peers.
+  /// Updates real-time character status in [CampaignProfile.partyStatus].
+  /// Seamlessly synchronizes HP, Temp HP, spell slots, conditions, and death saves peer to peer.
   Future<void> updateCharacterTelemetry({
     required String roomCode,
     required Character character,
@@ -1343,50 +1356,23 @@ class PartyRoomService {
       allowCreate: false,
     );
 
-    // 1. Update local lobby
-    final telemetry = character.toTelemetryDto();
-    final name = existingRosterName ?? character.name;
-    final updatedTelemetry =
-        Map<String, CharacterTelemetryDto>.from(lobby.partyTelemetry);
-    updatedTelemetry[character.id.slug] = telemetry;
-    updatedTelemetry[name] = telemetry;
-
-    final updatedShared =
-        Map<String, Map<String, dynamic>>.from(lobby.sharedCharacters);
-    updatedShared[character.id.slug] = telemetry.toMap();
-    updatedShared[name] = telemetry.toMap();
-
-    final updatedLobby = lobby.copyWith(
-      partyTelemetry: updatedTelemetry,
-      sharedCharacters: updatedShared,
-      lastUpdated: DateTime.now(),
+    final statusJson = encodeCharacterStatus(character.toTelemetryDto());
+    final wrote = await writeCharacterStatus(
+      repo: _campaignProfileService.repo,
+      profileId: profile.id,
+      characterSlug: character.id.slug,
+      statusJson: statusJson,
+      nextTimestamp: _clock.nextTimestamp,
     );
-    _localLobbies[clean] = updatedLobby;
+    if (!wrote) {
+      return;
+    }
 
-    final current = _buildSessionState(updatedLobby, profile);
+    final updatedProfile =
+        await _campaignProfileService.repo.getProfile(profile.id) ?? profile;
+    final current = _buildSessionState(lobby, updatedProfile);
     _localRooms[clean] = current;
     _emitSession(clean);
-
-    // 3. P4: Write ONLY this character's keys to Firestore, and NO memberPurses
-    if (isFirebaseAvailable) {
-      try {
-        final docRef =
-            FirebaseFirestore.instance.collection('rooms').doc(clean);
-        await docRef.set({
-          'roomCode': clean,
-          'partyTelemetry': {
-            character.id.slug: telemetry.toMap(),
-          },
-          'sharedCharacters': {
-            character.id.slug: character.toMap(),
-          },
-          'lastUpdated': DateTime.now().toIso8601String(),
-        }, SetOptions(merge: true));
-      } catch (e, st) {
-        LoggingService().logNonFatal(e, st,
-            reason: 'Firestore updateCharacterTelemetry failed for $clean');
-      }
-    }
   }
 
   /// Validates a DM passkey / host key against a room session and promotes local membership to DM / Co-DM
@@ -1740,6 +1726,8 @@ class PartyRoomService {
     _outbox.remove(clean);
     _sessionSubscriptions[clean]?.cancel();
     _sessionSubscriptions.remove(clean);
+    _profileSessionSubscriptions[clean]?.cancel();
+    _profileSessionSubscriptions.remove(clean);
     _sessionControllers[clean]?.close();
     _sessionControllers.remove(clean);
     _updateOutboxCount();
@@ -1902,6 +1890,28 @@ class PartyRoomService {
         });
       });
     }
+
+    _profileSessionSubscriptions.putIfAbsent(clean, () {
+      return _campaignProfileService.repo
+          .watchActiveProfile()
+          .listen((profile) async {
+        if (profile == null) return;
+        if (profile.roomState.roomCode.trim().toUpperCase() != clean) return;
+        if (controller.isClosed) return;
+        try {
+          final lobby = _localLobbies[clean] ?? await _getOrFetchLobby(clean);
+          final state = _buildSessionState(lobby, profile);
+          _localRooms[clean] = state;
+          if (!controller.isClosed) controller.add(state);
+        } catch (e, st) {
+          LoggingService().logNonFatal(
+            e,
+            st,
+            reason: 'Active profile session rebuild failed for $clean',
+          );
+        }
+      });
+    });
 
     Future.microtask(() async {
       if (!controller.isClosed) {
@@ -2171,12 +2181,16 @@ class PartyRoomService {
     final updatedProfile =
         await _campaignProfileService.repo.updateProfile(profile.id, (p) {
       deletedPurse = p.memberPurses[slug];
-      return PartyLedgerOperations.removeMemberFromRoster(
+      final removed = PartyLedgerOperations.removeMemberFromRoster(
         profile: p,
         characterSlug: slug,
         replicaId: replicaId,
         clock: _clock,
       );
+      if (slug.isEmpty || slug.length > CampaignProfile.maxPartyStatusSlugLength) {
+        return removed;
+      }
+      return removed.withoutPartyStatus(slug, _clock.nextTimestamp());
     });
 
     final current = _buildSessionState(lobby, updatedProfile);
@@ -2216,12 +2230,22 @@ class PartyRoomService {
 
     final updatedProfile =
         await _campaignProfileService.repo.updateProfile(profile.id, (p) {
-      return PartyLedgerOperations.restoreMembersToRoster(
+      final droppedSlugs = p.partyRoster.activeValues
+          .where((s) => !targetSlugs.contains(s))
+          .toList();
+      var next = PartyLedgerOperations.restoreMembersToRoster(
         profile: p,
         targetSlugs: targetSlugs,
         replicaId: replicaId,
         clock: _clock,
       );
+      for (final dropped in droppedSlugs) {
+        if (dropped.isNotEmpty &&
+            dropped.length <= CampaignProfile.maxPartyStatusSlugLength) {
+          next = next.withoutPartyStatus(dropped, _clock.nextTimestamp());
+        }
+      }
+      return next;
     });
 
     final current = _buildSessionState(lobby, updatedProfile);
@@ -2464,23 +2488,8 @@ class PartyRoomService {
         await _characterPersistenceService.saveCharacter(updatedChar);
 
         final clean = roomCode.trim().toUpperCase();
-        final current = _localRooms[clean];
-        if (current != null) {
-          final updatedShared =
-              Map<String, Map<String, dynamic>>.from(current.sharedCharacters);
-          updatedShared[updatedChar.id.slug] = updatedChar.toMap();
-          updatedShared[characterIdentifier] = updatedChar.toMap();
-          _localRooms[clean] = current.copyWith(
-            sharedCharacters: updatedShared,
-          );
-          final lobby = _localLobbies[clean];
-          if (lobby != null) {
-            _localLobbies[clean] =
-                lobby.copyWith(sharedCharacters: updatedShared);
-          }
-          if (emitSession) {
-            _emitSession(clean);
-          }
+        if (_localRooms.containsKey(clean) && emitSession) {
+          _emitSession(clean);
         }
       }
     } catch (e, st) {
@@ -2523,20 +2532,7 @@ class PartyRoomService {
         await _characterPersistenceService.saveCharacter(updatedChar);
 
         final clean = roomCode.trim().toUpperCase();
-        final current = _localRooms[clean];
-        if (current != null) {
-          final updatedShared =
-              Map<String, Map<String, dynamic>>.from(current.sharedCharacters);
-          updatedShared[updatedChar.id.slug] = updatedChar.toMap();
-          updatedShared[characterIdentifier] = updatedChar.toMap();
-          _localRooms[clean] = current.copyWith(
-            sharedCharacters: updatedShared,
-          );
-          final lobby = _localLobbies[clean];
-          if (lobby != null) {
-            _localLobbies[clean] =
-                lobby.copyWith(sharedCharacters: updatedShared);
-          }
+        if (_localRooms.containsKey(clean)) {
           _emitSession(clean);
         }
       }
@@ -2603,13 +2599,7 @@ class PartyRoomService {
           final updatedChar = matched.copyWith(inventory: updatedInventory);
           await _characterPersistenceService.saveCharacter(updatedChar);
 
-          final current = _localRooms[cleanRoom];
-          if (current != null) {
-            final updatedShared = Map<String, Map<String, dynamic>>.from(
-                current.sharedCharacters);
-            updatedShared[updatedChar.id.slug] = updatedChar.toMap();
-            _localRooms[cleanRoom] =
-                current.copyWith(sharedCharacters: updatedShared);
+          if (_localRooms.containsKey(cleanRoom)) {
             _emitSession(cleanRoom);
           }
         }
@@ -2622,13 +2612,7 @@ class PartyRoomService {
             final updatedChar = c.copyWith(inventory: updatedInv);
             await _characterPersistenceService.saveCharacter(updatedChar);
 
-            final current = _localRooms[cleanRoom];
-            if (current != null) {
-              final updatedShared = Map<String, Map<String, dynamic>>.from(
-                  current.sharedCharacters);
-              updatedShared[updatedChar.id.slug] = updatedChar.toMap();
-              _localRooms[cleanRoom] =
-                  current.copyWith(sharedCharacters: updatedShared);
+            if (_localRooms.containsKey(cleanRoom)) {
               _emitSession(cleanRoom);
             }
           }

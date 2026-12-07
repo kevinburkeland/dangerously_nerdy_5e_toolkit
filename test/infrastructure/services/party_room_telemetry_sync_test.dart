@@ -161,8 +161,8 @@ void main() {
       );
 
       final map = session.toMap();
-      expect(map.containsKey('partyTelemetry'), isTrue);
-      expect(map['partyTelemetry'], isA<Map>());
+      expect(map.containsKey('telemetry'), isTrue);
+      expect(map['telemetry'], isA<Map>());
 
       final restored = PartySessionState.fromMap(map);
       expect(restored.partyTelemetry.length, 2);
@@ -170,44 +170,6 @@ void main() {
       expect(restored.partyTelemetry['Thorek']?.currentHp, 28);
       expect(restored.partyTelemetry['Lyra']?.speciesSlug, 'elf');
       expect(restored.partyTelemetry['Lyra']?.currentHp, 18);
-    });
-
-    test(
-        'PartySessionState hydrates partyTelemetry from legacy sharedCharacters if incoming from older client',
-        () {
-      final legacyIncomingMap = {
-        'roomCode': 'LEGACY01',
-        'campaignName': 'Legacy Campaign',
-        'characterRoster': ['Old Hero'],
-        'sharedCharacters': {
-          'Old Hero': {
-            'id': {'slug': 'old-hero'},
-            'name': 'Old Hero',
-            'speciesRef': {'slug': 'human'},
-            'progression': {
-              'classes': [
-                {
-                  'classRef': {'slug': 'cleric'},
-                  'level': 4,
-                }
-              ]
-            },
-            'resources': {
-              'currentHp': 30,
-              'maxHp': 35,
-            },
-          }
-        }
-      };
-
-      final session = PartySessionState.fromMap(legacyIncomingMap);
-      expect(session.partyTelemetry.containsKey('Old Hero'), isTrue);
-      final tele = session.partyTelemetry['Old Hero']!;
-      expect(tele.name, 'Old Hero');
-      expect(tele.speciesSlug, 'human');
-      expect(tele.currentHp, 30);
-      expect(tele.maxHp, 35);
-      expect(tele.classPointers.first.classSlug, 'cleric');
     });
 
     test(
@@ -291,12 +253,14 @@ void main() {
       expect(tele.speciesSlug, 'human');
       expect(tele.classPointers.first.classSlug, 'paladin');
 
-      // Also verify sharedCharacters has the minified map for backward compatibility
-      expect(session.sharedCharacters.containsKey('Sir Reginald'), isTrue);
-      final sharedMap = session.sharedCharacters['Sir Reginald']!;
-      expect(sharedMap['n'], 'Sir Reginald');
-      expect(sharedMap['sp'], 'human');
-      expect(sharedMap.containsKey('featuresMarkdown'), isFalse);
+      // Also verify synced profile partyStatus holds minified JSON without markdown
+      final profile = await partyService.profileForRoom(
+        'PALADIN_ROOM',
+        allowCreate: false,
+      );
+      final statusJson = profile.partyStatusOf(character.id.slug);
+      expect(statusJson, isNotNull);
+      expect(statusJson!.contains('featuresMarkdown'), isFalse);
     });
   });
 }

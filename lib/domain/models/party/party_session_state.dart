@@ -11,7 +11,6 @@ class PartySessionState {
   final Map<String, PartyPurse> memberPurses;
   final List<String> activePlayers;
   final List<String> characterRoster;
-  final Map<String, Map<String, dynamic>> sharedCharacters;
   final Map<String, CharacterTelemetryDto> partyTelemetry;
   final int version;
   final DateTime lastUpdated;
@@ -25,7 +24,6 @@ class PartySessionState {
     Map<String, PartyPurse> memberPurses = const {},
     List<String> activePlayers = const [],
     List<String> characterRoster = const [],
-    Map<String, Map<String, dynamic>> sharedCharacters = const {},
     Map<String, CharacterTelemetryDto> partyTelemetry = const {},
     this.version = 1,
     required this.lastUpdated,
@@ -34,10 +32,6 @@ class PartySessionState {
             Map<String, PartyPurse>.from(memberPurses)),
         activePlayers = List<String>.unmodifiable(activePlayers),
         characterRoster = List<String>.unmodifiable(characterRoster),
-        sharedCharacters = Map<String, Map<String, dynamic>>.unmodifiable(
-            sharedCharacters.map(
-          (k, v) => MapEntry(k, deepFreezeMap(v)),
-        )),
         partyTelemetry = Map<String, CharacterTelemetryDto>.unmodifiable(
             Map<String, CharacterTelemetryDto>.from(partyTelemetry));
 
@@ -59,7 +53,6 @@ class PartySessionState {
     Map<String, PartyPurse>? memberPurses,
     List<String>? activePlayers,
     List<String>? characterRoster,
-    Map<String, Map<String, dynamic>>? sharedCharacters,
     Map<String, CharacterTelemetryDto>? partyTelemetry,
     int? version,
     DateTime? lastUpdated,
@@ -73,7 +66,6 @@ class PartySessionState {
       memberPurses: memberPurses ?? this.memberPurses,
       activePlayers: activePlayers ?? this.activePlayers,
       characterRoster: characterRoster ?? this.characterRoster,
-      sharedCharacters: sharedCharacters ?? this.sharedCharacters,
       partyTelemetry: partyTelemetry ?? this.partyTelemetry,
       version: version ?? this.version,
       lastUpdated: lastUpdated ?? this.lastUpdated,
@@ -91,8 +83,7 @@ class PartySessionState {
       'memberPurses': memberPurses.map((k, v) => MapEntry(k, v.toMap())),
       'activePlayers': activePlayers,
       'characterRoster': characterRoster,
-      'sharedCharacters': sharedCharacters,
-      'partyTelemetry': partyTelemetry.map((k, v) => MapEntry(k, v.toMap())),
+      'telemetry': partyTelemetry.map((k, v) => MapEntry(k, v.toMap())),
       'version': version,
       'lastUpdated': lastUpdated.toIso8601String(),
       'expiresAt': expiresAt.toIso8601String(),
@@ -129,33 +120,13 @@ class PartySessionState {
         ? rawRoster.map((e) => e.toString()).toList()
         : <String>[];
 
-    final rawTelemetry = map['partyTelemetry'] ?? map['telemetry'];
+    final rawTelemetry = map['telemetry'];
     final Map<String, CharacterTelemetryDto> partyTelemetry = {};
     if (rawTelemetry is Map) {
       rawTelemetry.forEach((k, v) {
         if (v is Map) {
           partyTelemetry[k.toString()] =
               CharacterTelemetryDto.fromMap(Map<String, dynamic>.from(v));
-        }
-      });
-    }
-
-    final rawShared = map['sharedCharacters'];
-    final Map<String, Map<String, dynamic>> sharedCharacters = {};
-    if (rawShared is Map) {
-      rawShared.forEach((k, v) {
-        if (v is Map) {
-          final m = Map<String, dynamic>.from(v);
-          sharedCharacters[k.toString()] = m;
-          // Graceful fallback: If telemetry was not present, extract from legacy full Character JSON
-          if (!partyTelemetry.containsKey(k.toString())) {
-            try {
-              partyTelemetry[k.toString()] =
-                  CharacterTelemetryDto.fromLegacyCharacterMap(m);
-            } catch (_) {
-              // intentional: unparseable legacy character telemetry fallback ignored
-            }
-          }
         }
       });
     }
@@ -168,7 +139,6 @@ class PartySessionState {
       memberPurses: memberPurses,
       activePlayers: players,
       characterRoster: roster,
-      sharedCharacters: sharedCharacters,
       partyTelemetry: partyTelemetry,
       version: (map['version'] as num?)?.toInt() ?? 1,
       lastUpdated: map['lastUpdated'] != null

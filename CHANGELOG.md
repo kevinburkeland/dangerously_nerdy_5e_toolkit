@@ -4,6 +4,7 @@ One line per slice, newest first. Each line: date, slice name, what changed for 
 Work before Map slice 1.1 (hardening passes 0 to 12) is in the git history.
 
 ## 2026-12-06
+- Network slice 3: Step 4 move character status off Firestore into CampaignProfile.partyStatus with strict CharacterStatusLimits/checkCharacterStatus (330-seed law), writeCharacterStatus no-op dedup, live streamSession active-profile rebuilds, roster-removal status tombstoning, remote-sheet SnackBar note, lobby/session cleanup, lower kDynamicCeiling to 982, and Fix 4.7 source bar (Fixes 4.1-4.7).
 - Network slice 3: Step 3 re-pin vtt_engine_core (38660fb) and vtt_ruleset_dnd5e (25ded4a), add partyStatus_crdt serialization in CampaignProfileDto, per-field reconciliation in RoomStateReconciliationService, and future-clock checks in DmBackupService (Fixes 3.2, 3.3).
 - Network slice 3: Step 2 record WebRTC offer start time early, make WebRtcMeshAdapter.offerTimeout required, add DebouncedStorageService.defaultDebounceDuration, and flush pending debounced writes in LegacyFixtureSupport.takeSnapshot with an LB1 stability check (Fixes 2.1-2.3).
 - Network slice 3: Step 1 retire 10 net2 mutation branches, update Flutter (3.50.2), pubspec.lock (file_picker 13.5.0 family, petitparser 7.3.0), and npm overrides (glob 14.0.8, tar 8.1.4) for the 14-day dependency look-ahead, and advance the fixture commit check baseline to the Network slice 3 start head (--slice net3) (Fixes 1.1-1.3).

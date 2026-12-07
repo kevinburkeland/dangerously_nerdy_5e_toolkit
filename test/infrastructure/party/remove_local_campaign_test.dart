@@ -204,8 +204,6 @@ void main() {
         campaignName: 'Room X1',
         hostKeyHash: 'some_hash',
         activePlayers: const [],
-        partyTelemetry: const {},
-        sharedCharacters: const {},
         version: 1,
         lastUpdated: DateTime.now(),
         expiresAt: DateTime.now().add(const Duration(hours: 1)),

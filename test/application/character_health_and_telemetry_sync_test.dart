@@ -150,18 +150,13 @@ void main() {
       final session = roomService.getCachedSession('ROOM-A1B2');
       expect(session, isNotNull);
 
-      final rawMap = session!.sharedCharacters[testHero.name];
-      expect(rawMap, isNotNull);
+      final tele = session!.partyTelemetry[testHero.name];
+      expect(tele, isNotNull);
 
-      // Verify telemetry vitals are present
-      expect(rawMap!['hp'], 38);
-      expect(rawMap['thp'], 5);
-
-      // Hydrate Character from rawMap
-      final hydrated = Character.fromMap(rawMap);
-      expect(hydrated.resources.currentHp, 38,
-          reason: 'Hydrated character must NOT reset HP to 10');
-      expect(hydrated.resources.tempHp, 5);
+      // Verify telemetry vitals are present and do not reset HP to 10
+      expect(tele!.currentHp, 38,
+          reason: 'Synced character status must NOT reset HP to 10');
+      expect(tele.tempHp, 5);
     });
 
     test(

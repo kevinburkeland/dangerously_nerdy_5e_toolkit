@@ -6,7 +6,6 @@ import 'package:vtt_engine_core/models/party_purse.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../../../domain/models/party/party_session_state.dart';
 import '../../screens/character_sheet_view.dart';
-import '../../../infrastructure/services/logging_service.dart';
 import '../../../infrastructure/persistence/character_persistence_service.dart';
 import '../../../infrastructure/services/dice_room_service.dart';
 import '../../../infrastructure/party/party_room_service.dart';
@@ -49,7 +48,7 @@ class PartyActiveCharacterBanner extends StatelessWidget {
     final roster = session?.characterRoster ?? const [];
     final myPurse = session?.getMemberPurse(playerName) ?? const PartyPurse.empty();
     final isLinked =
-        session?.sharedCharacters.containsKey(playerName) == true ||
+        session?.partyTelemetry.containsKey(playerName) == true ||
             (currentMembership?.characterId != null &&
                 currentMembership!.characterId!.isNotEmpty &&
                 currentMembership!.characterId != 'Adventurer' &&
@@ -316,33 +315,12 @@ class PartyActiveCharacterBanner extends StatelessWidget {
               if (session != null) ...[
                 Builder(
                   builder: (context) {
-                    CharacterTelemetryDto? activeTelemetry = session!
+                    final CharacterTelemetryDto? activeTelemetry = session!
                             .partyTelemetry[playerName] ??
                         (currentMembership?.characterId != null
                             ? session!
                                 .partyTelemetry[currentMembership!.characterId]
                             : null);
-                    if (activeTelemetry == null &&
-                        session!.sharedCharacters.isNotEmpty) {
-                      final rawMap = session!.sharedCharacters[playerName] ??
-                          (currentMembership?.characterId != null
-                              ? session!.sharedCharacters[
-                                  currentMembership!.characterId]
-                              : null);
-                      if (rawMap != null) {
-                        if (rawMap.containsKey('hp') ||
-                            rawMap.containsKey('id')) {
-                          try {
-                            activeTelemetry =
-                                CharacterTelemetryDto.fromMap(rawMap);
-                          } catch (_) {
-                            activeTelemetry =
-                                CharacterTelemetryDto.fromLegacyCharacterMap(
-                                    rawMap);
-                          }
-                        }
-                      }
-                    }
                     if (activeTelemetry == null) return const SizedBox.shrink();
                     return Padding(
                       padding: const EdgeInsets.only(top: 8),
@@ -447,25 +425,18 @@ class PartyActiveCharacterBanner extends StatelessWidget {
             c.name.toLowerCase() == playerName.toLowerCase())
         .firstOrNull;
 
-    // 2. Fall back to sharedCharacters only if not found locally (e.g. DM viewing remote player)
-    if (targetChar == null &&
-        session != null &&
-        session.sharedCharacters.isNotEmpty) {
-      final rawMap = session.sharedCharacters[playerName] ??
-          (currentMembership?.characterId != null
-              ? session.sharedCharacters[currentMembership!.characterId]
-              : null);
-      if (rawMap != null) {
-        try {
-          targetChar = Character.fromMap(rawMap);
-        } catch (e, st) {
-          LoggingService().logNonFatal(e, st,
-              reason: 'Failed to deserialize character from sharedCharacters map in party room');
-        }
-      }
-    }
-
     if (!context.mounted) return;
+
+    if (targetChar == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            "This character's full sheet is on the player's device. You can see their status here.",
+          ),
+        ),
+      );
+      return;
+    }
 
     final updated = await Navigator.push<Character?>(
       context,
@@ -483,27 +454,24 @@ class PartyActiveCharacterBanner extends StatelessWidget {
         await CharacterPersistenceService().loadCharacters();
     final latestChar = localCharsAfter
             .where((c) =>
-                c.id.slug ==
-                    (targetChar?.id.slug ?? currentMembership?.characterId) ||
+                c.id.slug == targetChar.id.slug ||
                 c.name.toLowerCase() == playerName.toLowerCase())
             .firstOrNull ??
         updated ??
         targetChar;
 
-    if (latestChar != null) {
-      await partyService.linkCharacterToCampaign(
-        roomCode: roomCode,
-        character: latestChar,
-        existingRosterName: playerName,
-        isNewImport: false,
-      );
-      await partyService.updateCharacterTelemetry(
-        roomCode: roomCode,
-        character: latestChar,
-        existingRosterName: playerName,
-      );
-      onRefresh();
-    }
+    await partyService.linkCharacterToCampaign(
+      roomCode: roomCode,
+      character: latestChar,
+      existingRosterName: playerName,
+      isNewImport: false,
+    );
+    await partyService.updateCharacterTelemetry(
+      roomCode: roomCode,
+      character: latestChar,
+      existingRosterName: playerName,
+    );
+    onRefresh();
   }
 
 }

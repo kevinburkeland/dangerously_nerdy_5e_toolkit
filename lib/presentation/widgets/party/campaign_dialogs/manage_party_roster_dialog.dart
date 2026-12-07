@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../../../screens/character_sheet_view.dart';
-import '../../../../infrastructure/services/logging_service.dart';
 import '../../../../infrastructure/party/party_room_service.dart';
 import '../../../../infrastructure/persistence/character_persistence_service.dart';
 
@@ -102,23 +101,18 @@ class _ManagePartyRosterDialogState extends State<ManagePartyRosterDialog> {
             c.name.toLowerCase() == name.toLowerCase() || c.id.slug == name)
         .firstOrNull;
 
-    // 2. Fall back to sharedCharacters only if not present locally
-    final session = _partyService.getCachedSession(widget.roomCode);
-    if (targetChar == null &&
-        session != null &&
-        session.sharedCharacters.isNotEmpty) {
-      final rawMap = session.sharedCharacters[name];
-      if (rawMap != null) {
-        try {
-          targetChar = Character.fromMap(rawMap);
-        } catch (e, st) {
-          LoggingService().logNonFatal(e, st,
-              reason: 'Failed to deserialize character from sharedCharacters');
-        }
-      }
-    }
-
     if (!mounted) return;
+
+    if (targetChar == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            "This character's full sheet is on the player's device. You can see their status here.",
+          ),
+        ),
+      );
+      return;
+    }
 
     final updated = await Navigator.push<Character?>(
       context,
@@ -136,24 +130,22 @@ class _ManagePartyRosterDialogState extends State<ManagePartyRosterDialog> {
     final latestChar = localCharsAfter
             .where((c) =>
                 c.name.toLowerCase() == name.toLowerCase() ||
-                c.id.slug == (targetChar?.id.slug ?? name))
+                c.id.slug == targetChar.id.slug)
             .firstOrNull ??
         updated ??
         targetChar;
 
-    if (latestChar != null) {
-      await _partyService.linkCharacterToCampaign(
-        roomCode: widget.roomCode,
-        character: latestChar,
-        existingRosterName: name,
-        isNewImport: false,
-      );
-      await _partyService.updateCharacterTelemetry(
-        roomCode: widget.roomCode,
-        character: latestChar,
-        existingRosterName: name,
-      );
-    }
+    await _partyService.linkCharacterToCampaign(
+      roomCode: widget.roomCode,
+      character: latestChar,
+      existingRosterName: name,
+      isNewImport: false,
+    );
+    await _partyService.updateCharacterTelemetry(
+      roomCode: widget.roomCode,
+      character: latestChar,
+      existingRosterName: name,
+    );
   }
 
   @override

@@ -1,6 +1,4 @@
 import 'package:meta/meta.dart';
-import '../../../infrastructure/dtos/character_telemetry_dto.dart';
-import 'package:vtt_engine_core/utils/deep_immutable.dart';
 
 /// Pure Firestore lobby record representing the room document at `/rooms/{roomCode}`.
 ///
@@ -15,8 +13,6 @@ class PartyRoomLobby {
   final String campaignName;
   final String hostKeyHash;
   final List<String> activePlayers;
-  final Map<String, CharacterTelemetryDto> partyTelemetry;
-  final Map<String, Map<String, dynamic>> sharedCharacters;
   final int version;
   final DateTime createdAt;
   final DateTime lastUpdated;
@@ -29,19 +25,11 @@ class PartyRoomLobby {
     required this.campaignName,
     required this.hostKeyHash,
     List<String> activePlayers = const [],
-    Map<String, CharacterTelemetryDto> partyTelemetry = const {},
-    Map<String, Map<String, dynamic>> sharedCharacters = const {},
     this.version = 1,
     DateTime? createdAt,
     required this.lastUpdated,
     required this.expiresAt,
   })  : activePlayers = List<String>.unmodifiable(activePlayers),
-        partyTelemetry = Map<String, CharacterTelemetryDto>.unmodifiable(
-          Map<String, CharacterTelemetryDto>.from(partyTelemetry),
-        ),
-        sharedCharacters = Map<String, Map<String, dynamic>>.unmodifiable(
-          sharedCharacters.map((k, v) => MapEntry(k, deepFreezeMap(v))),
-        ),
         createdAt = createdAt ?? lastUpdated;
 
   PartyRoomLobby copyWith({
@@ -50,8 +38,6 @@ class PartyRoomLobby {
     String? campaignName,
     String? hostKeyHash,
     List<String>? activePlayers,
-    Map<String, CharacterTelemetryDto>? partyTelemetry,
-    Map<String, Map<String, dynamic>>? sharedCharacters,
     int? version,
     DateTime? createdAt,
     DateTime? lastUpdated,
@@ -64,8 +50,6 @@ class PartyRoomLobby {
       campaignName: campaignName ?? this.campaignName,
       hostKeyHash: hostKeyHash ?? this.hostKeyHash,
       activePlayers: activePlayers ?? this.activePlayers,
-      partyTelemetry: partyTelemetry ?? this.partyTelemetry,
-      sharedCharacters: sharedCharacters ?? this.sharedCharacters,
       version: version ?? this.version,
       createdAt: createdAt ?? this.createdAt,
       lastUpdated: lastUpdated ?? this.lastUpdated,
@@ -84,8 +68,6 @@ class PartyRoomLobby {
       'campaignName': campaignName,
       'hostKeyHash': hostKeyHash,
       'activePlayers': activePlayers,
-      'partyTelemetry': partyTelemetry.map((k, v) => MapEntry(k, v.toMap())),
-      'sharedCharacters': sharedCharacters,
       'version': version,
       'createdAt': createdAt.toIso8601String(),
       'lastUpdated': lastUpdated.toIso8601String(),
@@ -102,30 +84,8 @@ class PartyRoomLobby {
         .whereType<String>()
         .toList();
 
-    final telemetryMap = <String, CharacterTelemetryDto>{};
-    if (map['partyTelemetry'] is Map) {
-      final rawTele = Map<String, dynamic>.from(map['partyTelemetry'] as Map);
-      for (final entry in rawTele.entries) {
-        if (entry.value is Map) {
-          try {
-            telemetryMap[entry.key] = CharacterTelemetryDto.fromMap(
-                Map<String, dynamic>.from(entry.value as Map));
-          } catch (_) {
-            // intentional: corrupted peer telemetry entry dropped during lobby deserialization
-          }
-        }
-      }
-    }
-
-    final sharedMap = <String, Map<String, dynamic>>{};
-    if (map['sharedCharacters'] is Map) {
-      final rawShared = Map<String, dynamic>.from(map['sharedCharacters'] as Map);
-      for (final entry in rawShared.entries) {
-        if (entry.value is Map) {
-          sharedMap[entry.key] = Map<String, dynamic>.from(entry.value as Map);
-        }
-      }
-    }
+    // Legacy room documents may still contain 'partyTelemetry' and 'sharedCharacters';
+    // both are intentionally ignored since Network slice 3 (status syncs via CampaignProfile.partyStatus).
 
     final now = DateTime.now();
     DateTime lastUp = now;
@@ -157,8 +117,6 @@ class PartyRoomLobby {
       campaignName: map['campaignName']?.toString() ?? 'Party Campaign',
       hostKeyHash: map['hostKeyHash']?.toString() ?? '',
       activePlayers: active,
-      partyTelemetry: telemetryMap,
-      sharedCharacters: sharedMap,
       version: (map['version'] as num?)?.toInt() ?? 1,
       createdAt: cr,
       lastUpdated: lastUp,

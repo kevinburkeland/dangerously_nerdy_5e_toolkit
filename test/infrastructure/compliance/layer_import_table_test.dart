@@ -131,10 +131,6 @@ const Map<String, AllowlistEntry> kLayerViolationAllowlist = {
     kinds: {'domain -> application'},
     reason: 'baseline DPR calculation method on Monster domain model and UI data',
   ),
-  'lib/domain/models/party/party_room_lobby.dart': AllowlistEntry(
-    kinds: {'domain -> infrastructure'},
-    reason: 'compatibility re-export (folder-layout slice)',
-  ),
   'lib/domain/models/party/party_session_state.dart': AllowlistEntry(
     kinds: {'domain -> infrastructure'},
     reason: 'compatibility re-export (folder-layout slice)',
