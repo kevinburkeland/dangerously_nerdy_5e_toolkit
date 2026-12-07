@@ -6,7 +6,6 @@ import 'package:vtt_engine_core/ports/i_p2p_transport_port.dart';
 import '../../../application/blob/blob_channel_port.dart';
 import '../../../application/blob/blob_transfer_protocol.dart';
 import '../../../application/ports/mesh_transport_port.dart';
-import '../../../application/services/transport_timings.dart';
 import '../../services/logging_service.dart';
 import 'firebase_signaling_adapter.dart';
 import 'signaling_message.dart';
@@ -48,7 +47,7 @@ class WebRtcMeshAdapter implements MeshTransportPort, BlobChannelPort {
   final Map<String, RTCPeerConnection> _peerConnections = {};
   final Set<String> _connectingPeers = {};
   final Set<String> _remoteDescriptionSet = {};
-  final Map<String, int> _localOfferSentAtMs = {};
+  final Map<String, int> _localOfferStartedAtMs = {};
   final Map<String, List<({RTCIceCandidate candidate, String signalId})>>
       _pendingIceCandidates = {};
   final Map<String, Future<void>> _peerSignalChains = {};
@@ -70,11 +69,11 @@ class WebRtcMeshAdapter implements MeshTransportPort, BlobChannelPort {
 
   WebRtcMeshAdapter({
     required this.nowMs,
+    required this.offerTimeout,
     this._signalingAdapter,
     this._connectionFactory =
         const DefaultRtcPeerConnectionFactory(),
     Map<String, dynamic>? rtcConfiguration,
-    this.offerTimeout = TransportTimings.defaultOfferTimeout,
   }) : _rtcConfiguration = rtcConfiguration ??
             {
               'iceServers': [
@@ -276,10 +275,10 @@ class WebRtcMeshAdapter implements MeshTransportPort, BlobChannelPort {
       return;
     }
     if (_peerConnections.containsKey(peerNodeId)) {
-      final offerSentAt = _localOfferSentAtMs[peerNodeId];
-      final isExpiredUnansweredOffer = offerSentAt != null &&
+      final offerStartedAt = _localOfferStartedAtMs[peerNodeId];
+      final isExpiredUnansweredOffer = offerStartedAt != null &&
           !_remoteDescriptionSet.contains(peerNodeId) &&
-          (nowMs() - offerSentAt) >= offerTimeout.inMilliseconds;
+          (nowMs() - offerStartedAt) >= offerTimeout.inMilliseconds;
       if (!isExpiredUnansweredOffer) {
         return;
       }
@@ -289,13 +288,14 @@ class WebRtcMeshAdapter implements MeshTransportPort, BlobChannelPort {
     _connectingPeers.add(peerNodeId);
     try {
       _remoteDescriptionSet.remove(peerNodeId);
-      _localOfferSentAtMs.remove(peerNodeId);
+      _localOfferStartedAtMs.remove(peerNodeId);
       final pc = await _createPeerConnectionWithBlobChannel(peerNodeId);
       if (_isDisposed) {
         await pc.close();
         return;
       }
       _peerConnections[peerNodeId] = pc;
+      _localOfferStartedAtMs[peerNodeId] = nowMs();
 
       // Create outbound DataChannel
       final dcInit = RTCDataChannelInit()
@@ -316,7 +316,6 @@ class WebRtcMeshAdapter implements MeshTransportPort, BlobChannelPort {
           sdp: offer.sdp!,
         );
       }
-      _localOfferSentAtMs[peerNodeId] = nowMs();
     } finally {
       _connectingPeers.remove(peerNodeId);
     }
@@ -380,7 +379,7 @@ class WebRtcMeshAdapter implements MeshTransportPort, BlobChannelPort {
 
     await pc.setRemoteDescription(RTCSessionDescription(sdp, 'offer'));
     _remoteDescriptionSet.add(peerId);
-    _localOfferSentAtMs.remove(peerId);
+    _localOfferStartedAtMs.remove(peerId);
     await _drainPendingIceCandidates(peerId, pc);
     final answer = await pc.createAnswer();
     await pc.setLocalDescription(answer);
@@ -402,7 +401,7 @@ class WebRtcMeshAdapter implements MeshTransportPort, BlobChannelPort {
       try {
         await pc.setRemoteDescription(RTCSessionDescription(sdp, 'answer'));
         _remoteDescriptionSet.add(peerId);
-        _localOfferSentAtMs.remove(peerId);
+        _localOfferStartedAtMs.remove(peerId);
         await _drainPendingIceCandidates(peerId, pc);
       } catch (e, st) {
         LoggingService().logNonFatal(e, st,
@@ -641,7 +640,7 @@ class WebRtcMeshAdapter implements MeshTransportPort, BlobChannelPort {
     blobDc?.close();
     _peerConnections.remove(peerId)?.close();
     _remoteDescriptionSet.remove(peerId);
-    _localOfferSentAtMs.remove(peerId);
+    _localOfferStartedAtMs.remove(peerId);
     final queuedCandidates = _pendingIceCandidates.remove(peerId);
     if (queuedCandidates != null && _signalingAdapter != null) {
       for (final item in queuedCandidates) {
@@ -797,7 +796,7 @@ class WebRtcMeshAdapter implements MeshTransportPort, BlobChannelPort {
     _peerConnections.clear();
     _connectingPeers.clear();
     _remoteDescriptionSet.clear();
-    _localOfferSentAtMs.clear();
+    _localOfferStartedAtMs.clear();
     _pendingIceCandidates.clear();
     _peerSignalChains.clear();
     for (final pc in pcs) {

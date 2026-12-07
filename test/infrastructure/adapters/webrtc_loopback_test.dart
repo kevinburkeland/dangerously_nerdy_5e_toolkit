@@ -14,6 +14,7 @@ import 'package:web/web.dart' as web;
 import 'package:dangerously_nerdy_5e_toolkit/application/blob/blob_transfer_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/application/map/active_map_controller.dart';
 import 'package:dangerously_nerdy_5e_toolkit/application/map/map_intake_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/application/services/transport_timings.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/adapters/p2p/webrtc_mesh_adapter.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/map/web/web_map_image_intake_adapter.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/storage/blob_store_adapter.dart';
@@ -70,8 +71,8 @@ void main() {
       final signalingA = LoopbackSignaling(hub);
       final signalingB = LoopbackSignaling(hub);
 
-      final adapterA = WebRtcMeshAdapter(signalingAdapter: signalingA, nowMs: () => DateTime.now().millisecondsSinceEpoch);
-      final adapterB = WebRtcMeshAdapter(signalingAdapter: signalingB, nowMs: () => DateTime.now().millisecondsSinceEpoch);
+      final adapterA = WebRtcMeshAdapter(offerTimeout: TransportTimings.defaultOfferTimeout, signalingAdapter: signalingA, nowMs: () => DateTime.now().millisecondsSinceEpoch);
+      final adapterB = WebRtcMeshAdapter(offerTimeout: TransportTimings.defaultOfferTimeout, signalingAdapter: signalingB, nowMs: () => DateTime.now().millisecondsSinceEpoch);
 
       final dbNameA = 'db_rt0_a_${DateTime.now().microsecondsSinceEpoch}';
       final dbNameB = 'db_rt0_b_${DateTime.now().microsecondsSinceEpoch}';
@@ -122,8 +123,8 @@ void main() {
       final signalingA = LoopbackSignaling(hub);
       final signalingB = LoopbackSignaling(hub);
 
-      final adapterA = WebRtcMeshAdapter(signalingAdapter: signalingA, nowMs: () => DateTime.now().millisecondsSinceEpoch);
-      final adapterB = WebRtcMeshAdapter(signalingAdapter: signalingB, nowMs: () => DateTime.now().millisecondsSinceEpoch);
+      final adapterA = WebRtcMeshAdapter(offerTimeout: TransportTimings.defaultOfferTimeout, signalingAdapter: signalingA, nowMs: () => DateTime.now().millisecondsSinceEpoch);
+      final adapterB = WebRtcMeshAdapter(offerTimeout: TransportTimings.defaultOfferTimeout, signalingAdapter: signalingB, nowMs: () => DateTime.now().millisecondsSinceEpoch);
 
       final dbNameA = 'db_rt1_a_${DateTime.now().microsecondsSinceEpoch}';
       final dbNameB = 'db_rt1_b_${DateTime.now().microsecondsSinceEpoch}';
@@ -208,9 +209,9 @@ void main() {
       final signalingB = LoopbackSignaling(hub);
       final signalingC = LoopbackSignaling(hub);
 
-      final adapterA = WebRtcMeshAdapter(signalingAdapter: signalingA, nowMs: () => DateTime.now().millisecondsSinceEpoch);
-      final adapterB = WebRtcMeshAdapter(signalingAdapter: signalingB, nowMs: () => DateTime.now().millisecondsSinceEpoch);
-      final adapterC = WebRtcMeshAdapter(signalingAdapter: signalingC, nowMs: () => DateTime.now().millisecondsSinceEpoch);
+      final adapterA = WebRtcMeshAdapter(offerTimeout: TransportTimings.defaultOfferTimeout, signalingAdapter: signalingA, nowMs: () => DateTime.now().millisecondsSinceEpoch);
+      final adapterB = WebRtcMeshAdapter(offerTimeout: TransportTimings.defaultOfferTimeout, signalingAdapter: signalingB, nowMs: () => DateTime.now().millisecondsSinceEpoch);
+      final adapterC = WebRtcMeshAdapter(offerTimeout: TransportTimings.defaultOfferTimeout, signalingAdapter: signalingC, nowMs: () => DateTime.now().millisecondsSinceEpoch);
 
       final dbNameA = 'db_rt2_a_${DateTime.now().microsecondsSinceEpoch}';
       final dbNameB = 'db_rt2_b_${DateTime.now().microsecondsSinceEpoch}';
@@ -314,8 +315,8 @@ void main() {
       final signalingDm = LoopbackSignaling(hub);
       final signalingPlayer = LoopbackSignaling(hub);
 
-      final adapterDm = WebRtcMeshAdapter(signalingAdapter: signalingDm, nowMs: () => DateTime.now().millisecondsSinceEpoch);
-      final adapterPlayer = WebRtcMeshAdapter(signalingAdapter: signalingPlayer, nowMs: () => DateTime.now().millisecondsSinceEpoch);
+      final adapterDm = WebRtcMeshAdapter(offerTimeout: TransportTimings.defaultOfferTimeout, signalingAdapter: signalingDm, nowMs: () => DateTime.now().millisecondsSinceEpoch);
+      final adapterPlayer = WebRtcMeshAdapter(offerTimeout: TransportTimings.defaultOfferTimeout, signalingAdapter: signalingPlayer, nowMs: () => DateTime.now().millisecondsSinceEpoch);
 
       final dbNameDm = 'db_rt3_dm_${DateTime.now().microsecondsSinceEpoch}';
       final dbNamePlayer = 'db_rt3_player_${DateTime.now().microsecondsSinceEpoch}';

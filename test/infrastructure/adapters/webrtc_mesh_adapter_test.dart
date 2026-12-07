@@ -8,6 +8,7 @@ import 'package:dangerously_nerdy_5e_toolkit/application/blob/blob_channel_port.
 import 'package:dangerously_nerdy_5e_toolkit/application/blob/blob_transfer_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/adapters/p2p/firebase_signaling_adapter.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/adapters/p2p/signaling_message.dart';
+import 'package:dangerously_nerdy_5e_toolkit/application/services/transport_timings.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/adapters/p2p/webrtc_mesh_adapter.dart';
 import '../../test_doubles/fake_blob_store.dart';
 
@@ -88,6 +89,7 @@ class FakeRTCPeerConnection implements RTCPeerConnection {
   final List<RTCIceCandidate> addedCandidates = [];
   Future<void>? setRemoteDescriptionGate;
   bool isClosed = false;
+  bool throwOnCreateOffer = false;
   RTCSessionDescription? localDescription;
   RTCSessionDescription? remoteDescription;
 
@@ -134,6 +136,9 @@ class FakeRTCPeerConnection implements RTCPeerConnection {
   Future<RTCSessionDescription> createOffer(
       [Map<String, dynamic>? constraints]) async {
     operationOrder.add('createOffer');
+    if (throwOnCreateOffer) {
+      throw StateError('Simulated createOffer failure');
+    }
     return RTCSessionDescription('v=0\r\no=fake-offer-sdp', 'offer');
   }
 
@@ -208,7 +213,7 @@ void main() {
           deletedSignalingDocs.add(path);
         },
       );
-      adapter = WebRtcMeshAdapter(signalingAdapter: signalingAdapter, nowMs: () => DateTime.now().millisecondsSinceEpoch);
+      adapter = WebRtcMeshAdapter(offerTimeout: TransportTimings.defaultOfferTimeout, signalingAdapter: signalingAdapter, nowMs: () => DateTime.now().millisecondsSinceEpoch);
     });
 
     tearDown(() async {
@@ -321,6 +326,7 @@ void main() {
         () async {
       final connectionFactory = FakeRtcPeerConnectionFactory();
       final adapterWithFactory = WebRtcMeshAdapter(
+        offerTimeout: TransportTimings.defaultOfferTimeout,
         nowMs: () => DateTime.now().millisecondsSinceEpoch,
         signalingAdapter: signalingAdapter,
         connectionFactory: connectionFactory,
@@ -361,6 +367,7 @@ void main() {
       connectionFactory.nextConnection = fakePc;
 
       final testAdapter = WebRtcMeshAdapter(
+        offerTimeout: TransportTimings.defaultOfferTimeout,
         nowMs: () => DateTime.now().millisecondsSinceEpoch,
         signalingAdapter: signalingAdapter,
         connectionFactory: connectionFactory,
@@ -398,6 +405,7 @@ void main() {
       connectionFactory.nextConnection = fakePc;
 
       final adapterNodeZ = WebRtcMeshAdapter(
+        offerTimeout: TransportTimings.defaultOfferTimeout,
         nowMs: () => DateTime.now().millisecondsSinceEpoch,
         signalingAdapter: signalingAdapter,
         connectionFactory: connectionFactory,
@@ -445,6 +453,7 @@ void main() {
       });
 
       final adapterNodeA = WebRtcMeshAdapter(
+        offerTimeout: TransportTimings.defaultOfferTimeout,
         nowMs: () => DateTime.now().millisecondsSinceEpoch,
         signalingAdapter: signalingAdapter,
         connectionFactory: multiFactory,
@@ -492,6 +501,7 @@ void main() {
       });
 
       final adapterNodeA = WebRtcMeshAdapter(
+        offerTimeout: TransportTimings.defaultOfferTimeout,
         nowMs: () => DateTime.now().millisecondsSinceEpoch,
         signalingAdapter: signalingAdapter,
         connectionFactory: dynamicFactory,
@@ -539,6 +549,7 @@ void main() {
       });
 
       final multiMeshAdapter = WebRtcMeshAdapter(
+        offerTimeout: TransportTimings.defaultOfferTimeout,
         nowMs: () => DateTime.now().millisecondsSinceEpoch,
         signalingAdapter: signalingAdapter,
         connectionFactory: multiFactory,
@@ -589,6 +600,7 @@ void main() {
       connectionFactory.nextConnection = fakePc;
 
       final testAdapter = WebRtcMeshAdapter(
+        offerTimeout: TransportTimings.defaultOfferTimeout,
         nowMs: () => DateTime.now().millisecondsSinceEpoch,
         signalingAdapter: signalingAdapter,
         connectionFactory: connectionFactory,
@@ -620,6 +632,7 @@ void main() {
       connectionFactory.nextConnection = freshPc;
 
       final adapterPath1 = WebRtcMeshAdapter(
+        offerTimeout: TransportTimings.defaultOfferTimeout,
         nowMs: () => DateTime.now().millisecondsSinceEpoch,
         signalingAdapter: signalingAdapter,
         connectionFactory: connectionFactory,
@@ -655,6 +668,7 @@ void main() {
       });
 
       final adapterPath2 = WebRtcMeshAdapter(
+        offerTimeout: TransportTimings.defaultOfferTimeout,
         nowMs: () => DateTime.now().millisecondsSinceEpoch,
         signalingAdapter: signalingAdapter,
         connectionFactory: dynamicFactory,
@@ -683,6 +697,7 @@ void main() {
       connectionFactory.nextConnection = politeExistingPc;
 
       final adapterPath3 = WebRtcMeshAdapter(
+        offerTimeout: TransportTimings.defaultOfferTimeout,
         nowMs: () => DateTime.now().millisecondsSinceEpoch,
         signalingAdapter: signalingAdapter,
         connectionFactory: connectionFactory,
@@ -713,6 +728,7 @@ void main() {
       connectionFactory.nextConnection = fakePc;
 
       final testAdapter = WebRtcMeshAdapter(
+        offerTimeout: TransportTimings.defaultOfferTimeout,
         nowMs: () => DateTime.now().millisecondsSinceEpoch,
         signalingAdapter: signalingAdapter,
         connectionFactory: connectionFactory,
@@ -748,6 +764,7 @@ void main() {
       connectionFactory.nextConnection = fakePc;
 
       final testAdapter = WebRtcMeshAdapter(
+        offerTimeout: TransportTimings.defaultOfferTimeout,
         nowMs: () => DateTime.now().millisecondsSinceEpoch,
         signalingAdapter: signalingAdapter,
         connectionFactory: connectionFactory,
@@ -812,6 +829,7 @@ void main() {
       connectionFactory.nextConnection = fakePc;
 
       final testAdapter = WebRtcMeshAdapter(
+        offerTimeout: TransportTimings.defaultOfferTimeout,
         nowMs: () => DateTime.now().millisecondsSinceEpoch,
         signalingAdapter: signalingAdapter,
         connectionFactory: connectionFactory,
@@ -867,6 +885,7 @@ void main() {
       connectionFactory.nextConnection = fakePc;
 
       final testAdapter = WebRtcMeshAdapter(
+        offerTimeout: TransportTimings.defaultOfferTimeout,
         nowMs: () => DateTime.now().millisecondsSinceEpoch,
         signalingAdapter: signalingAdapter,
         connectionFactory: connectionFactory,
@@ -912,6 +931,7 @@ void main() {
       connectionFactory.nextConnection = fakePc;
 
       final testAdapter = WebRtcMeshAdapter(
+        offerTimeout: TransportTimings.defaultOfferTimeout,
         nowMs: () => DateTime.now().millisecondsSinceEpoch,
         signalingAdapter: signalingAdapter,
         connectionFactory: connectionFactory,
@@ -961,6 +981,7 @@ void main() {
     test('D1a: blob stream controllers stay open across 3 disconnect/initialize cycles', () async {
       final connectionFactory = FakeRtcPeerConnectionFactory();
       final testAdapter = WebRtcMeshAdapter(
+        offerTimeout: TransportTimings.defaultOfferTimeout,
         nowMs: () => DateTime.now().millisecondsSinceEpoch,
         signalingAdapter: signalingAdapter,
         connectionFactory: connectionFactory,
@@ -1053,6 +1074,7 @@ void main() {
     test('D1b: control: mesh text message on newest connection arrives on watchIncomingPayloads after cycles', () async {
       final connectionFactory = FakeRtcPeerConnectionFactory();
       final testAdapter = WebRtcMeshAdapter(
+        offerTimeout: TransportTimings.defaultOfferTimeout,
         nowMs: () => DateTime.now().millisecondsSinceEpoch,
         signalingAdapter: signalingAdapter,
         connectionFactory: connectionFactory,
@@ -1088,6 +1110,7 @@ void main() {
     test('D1c: BlobTransferService started once before disconnect/initialize sends want on new connection', () async {
       final connectionFactory = FakeRtcPeerConnectionFactory();
       final testAdapter = WebRtcMeshAdapter(
+        offerTimeout: TransportTimings.defaultOfferTimeout,
         nowMs: () => DateTime.now().millisecondsSinceEpoch,
         signalingAdapter: signalingAdapter,
         connectionFactory: connectionFactory,
@@ -1135,6 +1158,7 @@ void main() {
       fakeAsync((async) {
         final connectionFactory = FakeRtcPeerConnectionFactory();
         final testAdapter = WebRtcMeshAdapter(
+          offerTimeout: TransportTimings.defaultOfferTimeout,
           nowMs: () => DateTime.now().millisecondsSinceEpoch,
           signalingAdapter: signalingAdapter,
           connectionFactory: connectionFactory,
@@ -1194,6 +1218,7 @@ void main() {
       });
 
       final testAdapter = WebRtcMeshAdapter(
+        offerTimeout: TransportTimings.defaultOfferTimeout,
         nowMs: () => DateTime.now().millisecondsSinceEpoch,
         signalingAdapter: signalingAdapter,
         connectionFactory: dynamicFactory,
@@ -1256,6 +1281,7 @@ void main() {
       });
 
       final testAdapter = WebRtcMeshAdapter(
+        offerTimeout: TransportTimings.defaultOfferTimeout,
         nowMs: () => DateTime.now().millisecondsSinceEpoch,
         signalingAdapter: signalingAdapter,
         connectionFactory: dynamicFactory,
@@ -1310,6 +1336,7 @@ void main() {
       });
 
       final testAdapter = WebRtcMeshAdapter(
+        offerTimeout: TransportTimings.defaultOfferTimeout,
         nowMs: () => DateTime.now().millisecondsSinceEpoch,
         signalingAdapter: signalingAdapter,
         connectionFactory: dynamicFactory,
@@ -1359,6 +1386,7 @@ void main() {
       });
 
       final testAdapter = WebRtcMeshAdapter(
+        offerTimeout: TransportTimings.defaultOfferTimeout,
         nowMs: () => DateTime.now().millisecondsSinceEpoch,
         signalingAdapter: signalingAdapter,
         connectionFactory: dynamicFactory,
@@ -1405,6 +1433,7 @@ void main() {
     test('O1e: controls: close of current objects still prunes/removes', () async {
       final connectionFactory = FakeRtcPeerConnectionFactory();
       final testAdapter = WebRtcMeshAdapter(
+        offerTimeout: TransportTimings.defaultOfferTimeout,
         nowMs: () => DateTime.now().millisecondsSinceEpoch,
         signalingAdapter: signalingAdapter,
         connectionFactory: connectionFactory,
@@ -1481,6 +1510,7 @@ void main() {
         return count == 1 ? pcA : pcB;
       });
       final testAdapter = WebRtcMeshAdapter(
+        offerTimeout: TransportTimings.defaultOfferTimeout,
         nowMs: () => DateTime.now().millisecondsSinceEpoch,
         signalingAdapter: signalingAdapter,
         connectionFactory: factory,
@@ -1547,6 +1577,7 @@ void main() {
       final pc = FakeRTCPeerConnection();
       final factory = FakeRtcPeerConnectionFactory()..nextConnection = pc;
       final testAdapter = WebRtcMeshAdapter(
+        offerTimeout: TransportTimings.defaultOfferTimeout,
         nowMs: () => DateTime.now().millisecondsSinceEpoch,
         signalingAdapter: signalingAdapter,
         connectionFactory: factory,
@@ -1600,6 +1631,7 @@ void main() {
       final pc = FakeRTCPeerConnection();
       final factory = FakeRtcPeerConnectionFactory()..nextConnection = pc;
       final testAdapter = WebRtcMeshAdapter(
+        offerTimeout: TransportTimings.defaultOfferTimeout,
         nowMs: () => DateTime.now().millisecondsSinceEpoch,
         signalingAdapter: signalingAdapter,
         connectionFactory: factory,
@@ -1655,6 +1687,7 @@ void main() {
       final pc = FakeRTCPeerConnection();
       final factory = FakeRtcPeerConnectionFactory()..nextConnection = pc;
       final testAdapter = WebRtcMeshAdapter(
+        offerTimeout: TransportTimings.defaultOfferTimeout,
         nowMs: () => DateTime.now().millisecondsSinceEpoch,
         signalingAdapter: signalingAdapter,
         connectionFactory: factory,
@@ -1708,6 +1741,7 @@ void main() {
       final pc = FakeRTCPeerConnection();
       final factory = FakeRtcPeerConnectionFactory()..nextConnection = pc;
       final testAdapter = WebRtcMeshAdapter(
+        offerTimeout: TransportTimings.defaultOfferTimeout,
         nowMs: () => DateTime.now().millisecondsSinceEpoch,
         signalingAdapter: signalingAdapter,
         connectionFactory: factory,
@@ -1761,6 +1795,7 @@ void main() {
       );
       final factory = FakeRtcPeerConnectionFactory();
       final testAdapter = WebRtcMeshAdapter(
+        offerTimeout: TransportTimings.defaultOfferTimeout,
         nowMs: () => DateTime.now().millisecondsSinceEpoch,
         signalingAdapter: recordingSignaling,
         connectionFactory: factory,
@@ -1797,6 +1832,7 @@ void main() {
         onDeleteDocument: (path) async => deletedSignalingDocs.add(path),
       );
       final testAdapter = WebRtcMeshAdapter(
+        offerTimeout: TransportTimings.defaultOfferTimeout,
         nowMs: () => DateTime.now().millisecondsSinceEpoch,
         signalingAdapter: recordingSignaling,
         connectionFactory: FakeRtcPeerConnectionFactory(),
@@ -1847,6 +1883,7 @@ void main() {
       final pc = FakeRTCPeerConnection();
       final factory = FakeRtcPeerConnectionFactory()..nextConnection = pc;
       final testAdapter = WebRtcMeshAdapter(
+        offerTimeout: TransportTimings.defaultOfferTimeout,
         nowMs: () => DateTime.now().millisecondsSinceEpoch,
         signalingAdapter: signalingAdapter,
         connectionFactory: factory,
@@ -1889,6 +1926,7 @@ void main() {
         onDeleteDocument: (path) async => deletedSignalingDocs.add(path),
       );
       final testAdapter = WebRtcMeshAdapter(
+        offerTimeout: TransportTimings.defaultOfferTimeout,
         nowMs: () => DateTime.now().millisecondsSinceEpoch,
         signalingAdapter: recordingSignaling,
         connectionFactory: slowFactory,
@@ -1921,6 +1959,7 @@ void main() {
         onDeleteDocument: (path) async => deletedSignalingDocs.add(path),
       );
       final testAdapter = WebRtcMeshAdapter(
+        offerTimeout: TransportTimings.defaultOfferTimeout,
         signalingAdapter: recordingSignaling,
         connectionFactory: factory,
         nowMs: () => now,
@@ -1964,6 +2003,7 @@ void main() {
         onDeleteDocument: (path) async => deletedSignalingDocs.add(path),
       );
       final testAdapter = WebRtcMeshAdapter(
+        offerTimeout: TransportTimings.defaultOfferTimeout,
         signalingAdapter: recordingSignaling,
         connectionFactory: factory,
         nowMs: () => now,
@@ -2010,6 +2050,7 @@ void main() {
         onDeleteDocument: (path) async => deletedSignalingDocs.add(path),
       );
       final testAdapter = WebRtcMeshAdapter(
+        offerTimeout: TransportTimings.defaultOfferTimeout,
         signalingAdapter: recordingSignaling,
         connectionFactory: factory,
         nowMs: () => now,
@@ -2054,6 +2095,7 @@ void main() {
         onDeleteDocument: (path) async => deletedSignalingDocs.add(path),
       );
       final testAdapter = WebRtcMeshAdapter(
+        offerTimeout: TransportTimings.defaultOfferTimeout,
         signalingAdapter: recordingSignaling,
         connectionFactory: factory,
         nowMs: () => now,
@@ -2089,6 +2131,105 @@ void main() {
       await testAdapter.disconnect();
       await recordingSignaling.dispose();
     });
+
+    test(
+        'Fix 2.1: failed first sendOffer still times out after offerTimeout so later connectToPeer sends a second offer',
+        () async {
+      var now = 1000000;
+      final createdConnections = <FakeRTCPeerConnection>[];
+      final factory = _AsyncFactory((_) async {
+        final pc = FakeRTCPeerConnection();
+        createdConnections.add(pc);
+        return pc;
+      });
+      final recordingSignaling = _RecordingSignalingAdapter(
+        onDeleteDocument: (path) async => deletedSignalingDocs.add(path),
+      )..failSendOfferRemaining = 1;
+      final testAdapter = WebRtcMeshAdapter(
+        offerTimeout: TransportTimings.defaultOfferTimeout,
+        signalingAdapter: recordingSignaling,
+        connectionFactory: factory,
+        nowMs: () => now,
+      );
+      await testAdapter.initializeRoom('ROOM-21-SEND', 'node-dm');
+
+      // First sendOffer throws; connectToPeer surfaces the error.
+      await expectLater(
+        testAdapter.connectToPeer('node-pl'),
+        throwsStateError,
+      );
+      expect(recordingSignaling.sendOfferCalls, 1);
+      expect(createdConnections.length, 1);
+
+      // Six more calls spread over less than offerTimeout (15s): no new offer attempt.
+      for (var i = 0; i < 6; i++) {
+        now += 2000;
+        await testAdapter.connectToPeer('node-pl');
+      }
+      expect(recordingSignaling.sendOfferCalls, 1);
+      expect(createdConnections.length, 1);
+      expect(createdConnections.first.isClosed, isFalse);
+
+      // Advance past offerTimeout and retry: first connection closed, second offer sent.
+      now += 4000;
+      await testAdapter.connectToPeer('node-pl');
+      expect(recordingSignaling.sendOfferCalls, 2);
+      expect(createdConnections.length, 2);
+      expect(createdConnections.first.isClosed, isTrue);
+
+      await testAdapter.disconnect();
+      await recordingSignaling.dispose();
+    });
+
+    test(
+        'Fix 2.1: failed first createOffer still times out after offerTimeout so later connectToPeer sends a new offer',
+        () async {
+      var now = 1000000;
+      final createdConnections = <FakeRTCPeerConnection>[];
+      final factory = _AsyncFactory((_) async {
+        final pc = FakeRTCPeerConnection()
+          ..throwOnCreateOffer = createdConnections.isEmpty;
+        createdConnections.add(pc);
+        return pc;
+      });
+      final recordingSignaling = _RecordingSignalingAdapter(
+        onDeleteDocument: (path) async => deletedSignalingDocs.add(path),
+      );
+      final testAdapter = WebRtcMeshAdapter(
+        offerTimeout: TransportTimings.defaultOfferTimeout,
+        signalingAdapter: recordingSignaling,
+        connectionFactory: factory,
+        nowMs: () => now,
+      );
+      await testAdapter.initializeRoom('ROOM-21-CREATE', 'node-dm');
+
+      // First createOffer throws; connectToPeer surfaces the error.
+      await expectLater(
+        testAdapter.connectToPeer('node-pl'),
+        throwsStateError,
+      );
+      expect(recordingSignaling.sendOfferCalls, 0);
+      expect(createdConnections.length, 1);
+
+      // Six more calls spread over less than offerTimeout (15s): no new offer attempt.
+      for (var i = 0; i < 6; i++) {
+        now += 2000;
+        await testAdapter.connectToPeer('node-pl');
+      }
+      expect(recordingSignaling.sendOfferCalls, 0);
+      expect(createdConnections.length, 1);
+      expect(createdConnections.first.isClosed, isFalse);
+
+      // Advance past offerTimeout and retry: first connection closed, new offer sent.
+      now += 4000;
+      await testAdapter.connectToPeer('node-pl');
+      expect(recordingSignaling.sendOfferCalls, 1);
+      expect(createdConnections.length, 2);
+      expect(createdConnections.first.isClosed, isTrue);
+
+      await testAdapter.disconnect();
+      await recordingSignaling.dispose();
+    });
   });
 }
 
@@ -2107,6 +2248,7 @@ class _RecordingSignalingAdapter extends FirebaseSignalingAdapter {
   int broadcastJoinCalls = 0;
   int sendOfferCalls = 0;
   int sendAnswerCalls = 0;
+  int failSendOfferRemaining = 0;
   bool hadListenerOnJoin = false;
   int _activeListeners = 0;
   final List<String> events = [];
@@ -2143,6 +2285,10 @@ class _RecordingSignalingAdapter extends FirebaseSignalingAdapter {
   Future<String> sendOffer({required String toNodeId, required String sdp}) {
     events.add('sendOffer:$toNodeId');
     sendOfferCalls++;
+    if (failSendOfferRemaining > 0) {
+      failSendOfferRemaining--;
+      return Future<String>.error(StateError('Simulated sendOffer failure'));
+    }
     return super.sendOffer(toNodeId: toNodeId, sdp: sdp);
   }
 

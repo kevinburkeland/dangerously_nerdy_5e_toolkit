@@ -580,6 +580,21 @@ void main() {
           final snapshotAfterBoot1 =
               await LegacyFixtureSupport.takeSnapshot(db1, prefs1);
 
+          // 4b. Stability check: waiting past the debounce delay must not mutate storage.
+          await Future<void>.delayed(
+            DebouncedStorageService.defaultDebounceDuration +
+                const Duration(milliseconds: 100),
+          );
+          final snapshotAfterDebounceWait =
+              await LegacyFixtureSupport.takeSnapshot(db1, prefs1);
+          expect(
+            snapshotAfterDebounceWait,
+            equals(snapshotAfterBoot1),
+            reason:
+                'LB1 stability check failed for $backupId app_backup.json: storage changed after debounce wait '
+                '(changed keys: ${_diffSnapshotKeys(snapshotAfterBoot1, snapshotAfterDebounceWait).join(', ')}).',
+          );
+
           // 5. Close DB before Boot 2
           await db1.close();
 
@@ -936,4 +951,21 @@ void main() {
     // ignore: avoid_print
     print('========================================\n');
   });
+}
+
+List<String> _diffSnapshotKeys(String beforeJson, String afterJson) {
+  final before = json.decode(beforeJson) as Map<String, dynamic>;
+  final after = json.decode(afterJson) as Map<String, dynamic>;
+  final changed = <String>[];
+  for (final section in ['prefs', 'boxes']) {
+    final bMap = (before[section] as Map<String, dynamic>?) ?? const {};
+    final aMap = (after[section] as Map<String, dynamic>?) ?? const {};
+    final allKeys = <String>{...bMap.keys, ...aMap.keys}.toList()..sort();
+    for (final key in allKeys) {
+      if (json.encode(bMap[key]) != json.encode(aMap[key])) {
+        changed.add('$section.$key');
+      }
+    }
+  }
+  return changed;
 }

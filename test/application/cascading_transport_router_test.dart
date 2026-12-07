@@ -257,8 +257,11 @@ void main() {
             contains('rooms/ROOM-SIG/nodes/remote-node/signals/$offerId'));
         expect(deletedDocPaths, isEmpty);
 
-        final realWebRtcAdapter =
-            WebRtcMeshAdapter(signalingAdapter: signalingAdapter, nowMs: () => fakeNowMs);
+        final realWebRtcAdapter = WebRtcMeshAdapter(
+          signalingAdapter: signalingAdapter,
+          nowMs: () => fakeNowMs,
+          offerTimeout: TransportTimings.defaultOfferTimeout,
+        );
         mockLocalWifi.initializeShouldThrow = true; // Cascade to WebRTC
 
         final sigRouter = CascadingTransportRouter(

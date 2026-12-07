@@ -10,6 +10,8 @@ typedef AsyncWriteTask = Future<void> Function();
 /// (such as slider adjustments, rapid HP changes, or quick form typing)
 /// by batching disk writes until an idle window expires.
 class DebouncedStorageService {
+  static const Duration defaultDebounceDuration = Duration(milliseconds: 350);
+
   static final DebouncedStorageService _instance =
       DebouncedStorageService._internal();
   factory DebouncedStorageService({LoggingService? logger}) {
@@ -31,7 +33,7 @@ class DebouncedStorageService {
   void scheduleWrite(
     String taskKey,
     AsyncWriteTask task, {
-    Duration duration = const Duration(milliseconds: 350),
+    Duration duration = defaultDebounceDuration,
   }) {
     _pendingTasks[taskKey] = task;
     _debounceTimers[taskKey]?.cancel();
