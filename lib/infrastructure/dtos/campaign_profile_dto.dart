@@ -969,7 +969,6 @@ class CampaignProfileDto {
       if (_hasCrdtContent(mapTokensCrdt)) 'mapTokens_crdt': mapTokensCrdt,
       if (_hasCrdtContent(mapTokenCellsCrdt)) 'mapTokenCells_crdt': mapTokenCellsCrdt,
       if (_hasCrdtContent(minionOwnersCrdt)) 'minionOwners_crdt': minionOwnersCrdt,
-      if (_hasCrdtContent(partyStatusCrdt)) 'partyStatus_crdt': partyStatusCrdt,
       'partyPurse': partyPurse,
       'memberPurses': memberPurses,
       'changeLog': changeLog,
