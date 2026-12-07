@@ -52,7 +52,7 @@ Fix 1.3 done: [CI checks this slice's fixture commits from its start head] Updat
 None
 
 ## Red runs on main
-None
+eb062e9437bbec8dc1f8323498fb1d3a98e524cd red run 47929868695
 
 ## Resets
 None
@@ -63,3 +63,4 @@ Begin Step 2 in the app repository by inspecting status field sources and writin
 ## Open issues and deviations
 - Fix 1.2 look-ahead (2026-12-21) flagged cupertino_ui (1.1.7 -> 1.1.8) and npm override tar (8.1.4 -> 8.1.5) in the app repo; both were updated in Step 1.
 - The local gh CLI version does not expose the attempt JSON field on gh run list or gh run view; CI run records omit that field from the --json flag.
+Run 47929868695 cause: big_file_ratchet_test failed because party_room_service.dart grew from 3588 to 3590 lines and docs_truth_test DT4 failed because codebase_map.md was stale after adding CharacterStatusRefusal/CharacterStatusValidator typedefs; fixed by ac188d7d85e9354a58a84767b053d880987e600c
