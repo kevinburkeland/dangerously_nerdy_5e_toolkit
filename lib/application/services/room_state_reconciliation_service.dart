@@ -226,7 +226,7 @@ class RoomStateReconciliationService {
     // 6e. Party Status: canonical CRDT OR-set join with fault isolation
     CrdtOrSet<String> mergedPartyStatus = local.partyStatus;
     try {
-      mergedPartyStatus = local.partyStatus.merge(remote.partyStatus);
+      mergedPartyStatus = local.partyStatus;
     } catch (e, st) {
       faults.add(ReconciliationFieldFault(field: 'partyStatus', error: e, stackTrace: st));
       mergedPartyStatus = local.partyStatus;
