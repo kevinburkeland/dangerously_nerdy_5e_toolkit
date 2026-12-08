@@ -6,7 +6,6 @@ import '../../../domain/models/party/party_session_state.dart';
 import '../../../infrastructure/party/party_room_service.dart';
 import '../../theme/app_theme.dart';
 import '../party/campaign_dialogs.dart';
-import '../party/loot_conflict_resolution_dialog.dart';
 
 /// Displays a single loot item card in the Party Room Vault tab.
 class PartyLootItemCard extends StatelessWidget {
@@ -132,48 +131,6 @@ class PartyLootItemCard extends StatelessWidget {
                               fontSize: 12, fontStyle: FontStyle.italic),
                         ),
                       ],
-                      if (item.hasConflict) ...[
-                        const SizedBox(height: 6),
-                        InkWell(
-                          onTap: () {
-                            final hostKey = currentMembership?.hostKey ?? '';
-                            LootConflictResolutionDialog.show(
-                              context,
-                              roomCode: roomCode,
-                              item: item,
-                              hostKey: hostKey,
-                              playerName: playerName,
-                            );
-                          },
-                          borderRadius: BorderRadius.circular(6),
-                          child: Container(
-                            padding: const EdgeInsets.symmetric(
-                                horizontal: 8, vertical: 4),
-                            decoration: BoxDecoration(
-                              color: Colors.amber.withValues(alpha: 0.18),
-                              borderRadius: BorderRadius.circular(6),
-                              border: Border.all(
-                                  color: Colors.amber.withValues(alpha: 0.65)),
-                            ),
-                            child: const Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(Icons.sync_problem,
-                                    size: 14, color: Colors.amber),
-                                SizedBox(width: 4),
-                                Text(
-                                  'Sync Conflict (Tap to Resolve)',
-                                  style: TextStyle(
-                                    fontSize: 11,
-                                    color: Colors.amber,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ],
                     ],
                   ),
                 ),
@@ -262,6 +219,7 @@ class PartyLootItemCard extends StatelessWidget {
                         roomCode: roomCode,
                         lootId: item.id,
                         playerName: chosen,
+                        allowReassign: true,
                       );
                     }
                   },

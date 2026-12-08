@@ -106,6 +106,37 @@ class RecordingRoomDocumentPort implements IRoomDocumentPort {
     return roomDataByCode[clean];
   }
 
+  final Map<String, List<Map<String, dynamic>>> legacyLootDocs = {};
+  final Map<String, List<Map<String, dynamic>>> legacyEventDocs = {};
+  Object? shouldThrowOnLegacyRead;
+
+  @override
+  Future<List<Map<String, dynamic>>> getLegacyLootDocuments({
+    required String roomCode,
+  }) async {
+    if (shouldThrowOnLegacyRead != null) {
+      throw shouldThrowOnLegacyRead!;
+    }
+    return List<Map<String, dynamic>>.from(
+      legacyLootDocs[roomCode.trim().toUpperCase()] ?? const [],
+    );
+  }
+
+  @override
+  Future<List<Map<String, dynamic>>> getLegacyEventDocuments({
+    required String roomCode,
+    required int limit,
+  }) async {
+    if (shouldThrowOnLegacyRead != null) {
+      throw shouldThrowOnLegacyRead!;
+    }
+    final docs = legacyEventDocs[roomCode.trim().toUpperCase()] ?? const [];
+    if (docs.length > limit) {
+      return List<Map<String, dynamic>>.from(docs.sublist(0, limit));
+    }
+    return List<Map<String, dynamic>>.from(docs);
+  }
+
   int get totalCalls =>
       createRoomCalls.length +
       deleteRoomCalls.length +

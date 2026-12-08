@@ -138,8 +138,8 @@ int countDynamic(String source) {
   return count;
 }
 
-// Network slice 3 Step 4: dynamic ceiling lowered to 982 (removed sharedCharacters/partyTelemetry maps from lobby/session/party service)
-const kDynamicCeiling = 982;
+// Network slice 4 Step 5: dynamic ceiling lowered to 981 (removed legacy Firestore loot handlers)
+const kDynamicCeiling = 981;
 
 void main() {
   group('dynamic ratchet', () {

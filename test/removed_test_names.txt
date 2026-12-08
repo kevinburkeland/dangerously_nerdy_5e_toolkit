@@ -167,3 +167,7 @@ Prunes dead peer nodes exceeding TTL and cascades waterfall when all peers expir
 broadcastPayload throws StateError when data channels are empty to signal failover cascade | asserted broadcastPayload throwing on empty channels replaced in Network slice 1
 Realistic PartySessionState.sharedCharacters deep nested immutability & anti-aliasing | asserted the Firestore character status copy removed in Network slice 3
 PartySessionState hydrates partyTelemetry from legacy sharedCharacters if incoming from older client | asserted the Firestore character status copy removed in Network slice 3
+Tier 3: Structural Fork & Host Diff Resolution 1 (Accept Cloud Version) | asserted the Firestore loot or event copy, or the offline conflict path, removed in Network slice 4
+Tier 3: Structural Fork & Host Diff Resolution 2 (Overwrite with Local) | asserted the Firestore loot or event copy, or the offline conflict path, removed in Network slice 4
+Tier 3: Structural Fork & Host Diff Resolution 3 (Keep Both / Duplicate) | asserted the Firestore loot or event copy, or the offline conflict path, removed in Network slice 4
+Unauthorized user cannot execute Host Diff resolutions without valid hostKey | asserted the Firestore loot or event copy, or the offline conflict path, removed in Network slice 4

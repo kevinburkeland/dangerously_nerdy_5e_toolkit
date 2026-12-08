@@ -1,5 +1,8 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:vtt_engine_core/models/campaign_profile.dart';
+import '../../../../application/services/party_loot_writer.dart';
 import '../../../../domain/models/party/party_loot_item.dart';
+import '../../../../infrastructure/party/party_loot_limits.dart';
 import '../../../../infrastructure/party/party_room_service.dart';
 import '../../../../domain/opaque_id.dart';
 
@@ -39,7 +42,7 @@ class _AddLootItemDialogState extends State<AddLootItemDialog> {
     super.dispose();
   }
 
-  void _submit() {
+  Future<void> _submit() async {
     final name = _nameController.text.trim();
     if (name.isEmpty) return;
 
@@ -58,13 +61,28 @@ class _AddLootItemDialogState extends State<AddLootItemDialog> {
       expiresAt: DateTime.now().add(const Duration(days: 30)),
     );
 
-    _partyService.addLootItem(
+    final messenger = ScaffoldMessenger.maybeOf(context);
+    final nav = Navigator.of(context);
+    final result = await _partyService.addLootItem(
       roomCode: widget.roomCode,
       playerName: widget.playerName,
       item: item,
     );
 
-    Navigator.pop(context);
+    if (result.status == LootWriteStatus.vaultFull) {
+      messenger?.showSnackBar(
+        const SnackBar(
+          content: Text(
+            'The party vault is full (${CampaignProfile.maxPartyLootItems} items). Move items to the trash to make room.',
+          ),
+        ),
+      );
+      return;
+    }
+
+    if (mounted) {
+      nav.pop();
+    }
   }
 
   @override
@@ -80,6 +98,7 @@ class _AddLootItemDialogState extends State<AddLootItemDialog> {
             TextField(
               controller: _nameController,
               autofocus: true,
+              maxLength: PartyLootLimits.maxLootNameLength,
               decoration: const InputDecoration(
                   labelText: 'Item Name', hintText: 'e.g. Cloak of Protection'),
             ),

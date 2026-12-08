@@ -8,6 +8,7 @@ import 'package:vtt_engine_core/crdt/replica_id.dart';
 import 'package:vtt_engine_core/crdt/stateful_hlc_clock.dart';
 import 'package:vtt_engine_core/ports/i_campaign_repository.dart';
 
+import 'package:dangerously_nerdy_5e_toolkit/application/services/party_loot_writer.dart';
 import 'package:dangerously_nerdy_5e_toolkit/application/services/room_document_port.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/di/injection_container.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/repositories/local_campaign_repository.dart';
@@ -127,7 +128,7 @@ class _SpyPartyRoomService extends PartyRoomService {
   }
 
   @override
-  Future<void> addLootItem({
+  Future<LootWriteResult> addLootItem({
     required String roomCode,
     required String playerName,
     required PartyLootItem item,
@@ -138,6 +139,7 @@ class _SpyPartyRoomService extends PartyRoomService {
       'playerName': playerName,
       'item': item,
     };
+    return LootWriteResult.written(item);
   }
 
   @override

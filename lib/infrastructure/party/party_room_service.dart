@@ -18,6 +18,8 @@ import '../migration/party_ledger_legacy_import.dart';
 import '../di/injection_container.dart';
 import '../../domain/utils/crypto_utils.dart';
 import '../../application/services/character_status_writer.dart';
+import '../../application/services/legacy_vault_import.dart';
+import '../../application/services/party_loot_writer.dart';
 import '../../application/services/room_document_port.dart';
 import '../services/logging_service.dart';
 import '../services/dice_room_service.dart';
@@ -26,6 +28,7 @@ import '../persistence/campaign_profile_service.dart';
 import 'campaign_registry_service.dart';
 import 'character_status_codec.dart';
 import 'party_event_helpers.dart';
+import 'party_loot_codec.dart';
 import 'party_ledger_operations.dart';
 import 'room_code_relink.dart';
 class CampaignNotFoundException implements Exception {
@@ -269,8 +272,6 @@ class PartyRoomService {
   final Map<String, Map<String, dynamic>> _rawLegacyDocs = {};
   static const int maxHistoryTabEvents = kMaxHistoryTabEvents;
 
-  final Map<String, Map<String, PartyLootItem>> _localLoot = {};
-
   final Map<String, StreamController<PartySessionState?>> _sessionControllers =
       {};
   final Map<String, StreamSubscription> _sessionSubscriptions = {};
@@ -278,10 +279,17 @@ class PartyRoomService {
       _profileSessionSubscriptions = {};
   final Map<String, StreamSubscription<CampaignProfile?>>
       _profileEventSubscriptions = {};
+  final Map<String, StreamSubscription<CampaignProfile?>>
+      _profileLootSubscriptions = {};
   final Set<String> _loggedRefusedStatuses = {};
+  final Set<String> _loggedRefusedLoot = {};
   final Set<String> _loggedMissingEventProfileRooms = {};
+  final Set<String> _legacyVaultImportedRooms = {};
+  final Map<String, Map<String, String>> _localWrittenClaims = {};
   final Map<String, StreamController<List<PartyLootItem>>> _lootControllers =
       {};
+  final Map<String, StreamController<List<PartyLootItem>>>
+      _lootAllControllers = {};
   final Map<String, StreamController<List<PartyEvent>>> _eventControllers = {};
 
   final StreamController<ClaimConflictEvent> _claimConflictController =
@@ -827,7 +835,6 @@ class PartyRoomService {
 
     // 3. Update local in-memory state
     _localRooms[roomCode] = session;
-    _localLoot[roomCode] = {};
     _emitSession(roomCode);
 
     // 4. Log initial event
@@ -1555,17 +1562,6 @@ class PartyRoomService {
         final docRef =
             FirebaseFirestore.instance.collection('rooms').doc(cleanCode);
         await docRef.set(lobby.toMap(), SetOptions(merge: true));
-
-        // Also re-publish local loot items if any exist
-        final lootMap = _localLoot[cleanCode] ?? {};
-        if (lootMap.isNotEmpty) {
-          final batch = FirebaseFirestore.instance.batch();
-          for (final item in lootMap.values) {
-            final lootDoc = docRef.collection('loot').doc(item.id);
-            batch.set(lootDoc, item.toMap());
-          }
-          await batch.commit();
-        }
       } catch (e, stackTrace) {
         LoggingService().logNonFatal(
           e,
@@ -1718,7 +1714,7 @@ class PartyRoomService {
   void _clearInMemoryRoomState(String clean) {
     _localRooms.remove(clean);
     _localLobbies.remove(clean);
-    _localLoot.remove(clean);
+    _localWrittenClaims.remove(clean);
     _outbox.remove(clean);
     _sessionSubscriptions[clean]?.cancel();
     _sessionSubscriptions.remove(clean);
@@ -1726,8 +1722,14 @@ class PartyRoomService {
     _profileSessionSubscriptions.remove(clean);
     _profileEventSubscriptions[clean]?.cancel();
     _profileEventSubscriptions.remove(clean);
+    _profileLootSubscriptions[clean]?.cancel();
+    _profileLootSubscriptions.remove(clean);
     _eventControllers[clean]?.close();
     _eventControllers.remove(clean);
+    _lootControllers[clean]?.close();
+    _lootControllers.remove(clean);
+    _lootAllControllers[clean]?.close();
+    _lootAllControllers.remove(clean);
     _sessionControllers[clean]?.close();
     _sessionControllers.remove(clean);
     _updateOutboxCount();
@@ -1853,6 +1855,7 @@ class PartyRoomService {
     );
 
     if (isFirebaseAvailable) {
+      _maybeImportLegacyVaultAndHistory(clean);
       _sessionSubscriptions.putIfAbsent(clean, () {
         return FirebaseFirestore.instance
             .collection('rooms')
@@ -1941,57 +1944,166 @@ class PartyRoomService {
     return controller.stream;
   }
 
-  /// Stream loot items from /rooms/{roomCode}/loot/{lootId}
-  Stream<List<PartyLootItem>> streamLoot(String roomCode,
-      {bool includeArchived = false}) {
-    final clean = roomCode.trim().toUpperCase();
-
-    if (isFirebaseAvailable) {
-      try {
-        Query<Map<String, dynamic>> query = FirebaseFirestore.instance
-            .collection('rooms')
-            .doc(clean)
-            .collection('loot');
-
-        if (!includeArchived) {
-          query = query.where('isArchived', isEqualTo: false);
-        }
-
-        return query.snapshots().map((snapshot) {
-          final items = snapshot.docs
-              .map((d) => PartyLootItem.fromMap(d.data()))
-              .toList();
-          final lootMap = _localLoot.putIfAbsent(clean, () => {});
-          for (final item in items) {
-            lootMap[item.id] = item;
-          }
-          return items;
-        }).handleError((Object e, StackTrace st) {
-          LoggingService()
-              .logNonFatal(e, st, reason: 'streamLoot error for $clean');
-          final list = _localLoot[clean]?.values.toList() ?? [];
-          return includeArchived
-              ? list
-              : list.where((i) => !i.isArchived).toList();
-        });
-      } catch (e, st) {
-        LoggingService().logNonFatal(e, st,
-            reason: 'Firestore streamLoot init failed for $clean');
+  Future<void> _maybeImportLegacyVaultAndHistory(String clean) async {
+    if (!_legacyVaultImportedRooms.add(clean)) return;
+    try {
+      final profile = await _findProfileForRoomOrNull(clean);
+      if (profile == null) {
+        _legacyVaultImportedRooms.remove(clean);
+        return;
       }
+      final rawLoot = await _roomDocPort.getLegacyLootDocuments(roomCode: clean);
+      final rawEvents = await _roomDocPort.getLegacyEventDocuments(
+        roomCode: clean,
+        limit: CampaignProfile.maxChangeLogEvents,
+      );
+      if (rawLoot.isEmpty && rawEvents.isEmpty) return;
+      final res = await importLegacyVaultAndHistory(
+        repo: _campaignProfileService.repo,
+        profileId: profile.id,
+        rawLootDocs: rawLoot,
+        rawEventDocs: rawEvents,
+        nextTimestamp: _clock.nextTimestamp,
+        encodeItem: encodeLootItem,
+        checkItem: checkLootItemForWriter,
+        logSink: LoggingService.installedSink,
+      );
+      if (res.didWrite) {
+        final updated = await _campaignProfileService.repo.getProfile(profile.id);
+        if (updated != null) {
+          _emitLootForProfile(clean, updated);
+          _emitEventsForProfile(clean, updated);
+        }
+      }
+    } catch (e, st) {
+      _legacyVaultImportedRooms.remove(clean);
+      LoggingService().logNonFatal(
+        e,
+        st,
+        reason: 'Legacy Firestore vault/history import failed for $clean',
+      );
     }
+  }
 
-    final controller = _lootControllers.putIfAbsent(
-      clean,
-      () => StreamController<List<PartyLootItem>>.broadcast(),
-    );
+  /// Stream loot items from the synced [CampaignProfile.partyLoot].
+  /// Refused items are omitted and logged once per `(lootId, rawValue)`.
+  Stream<List<PartyLootItem>> streamLoot(
+    String roomCode, {
+    bool includeArchived = false,
+  }) {
+    final clean = roomCode.trim().toUpperCase();
+    final controller = includeArchived
+        ? _lootAllControllers.putIfAbsent(
+            clean,
+            () => StreamController<List<PartyLootItem>>.broadcast(),
+          )
+        : _lootControllers.putIfAbsent(
+            clean,
+            () => StreamController<List<PartyLootItem>>.broadcast(),
+          );
+
+    _profileLootSubscriptions.putIfAbsent(clean, () {
+      return _campaignProfileService.repo
+          .watchActiveProfile()
+          .listen((profile) {
+        if (profile == null) return;
+        if (profile.roomState.roomCode.trim().toUpperCase() != clean) return;
+        _checkLostClaimRaces(clean, profile);
+        _emitLootForProfile(clean, profile);
+      });
+    });
+
+    final syncProfile = findProfileForRoomSync(_campaignProfileService.repo, clean);
     Future.microtask(() {
       if (!controller.isClosed) {
-        final list = _localLoot[clean]?.values.toList() ?? [];
         controller.add(
-            includeArchived ? list : list.where((i) => !i.isArchived).toList());
+          _lootItemsFromProfile(syncProfile, includeArchived: includeArchived),
+        );
       }
     });
     return controller.stream;
+  }
+
+  List<PartyLootItem> _lootItemsFromProfile(
+    CampaignProfile? profile, {
+    required bool includeArchived,
+  }) {
+    if (profile == null || profile.partyLoot.items.isEmpty) {
+      return const <PartyLootItem>[];
+    }
+    final items = <PartyLootItem>[];
+    for (final entry in profile.partyLoot.items.entries) {
+      final lootId = entry.key;
+      final raw = entry.value.value;
+      final checked = checkLootItem(lootId: lootId, itemJson: raw);
+      switch (checked) {
+        case PartyLootAccepted(:final item):
+          if (includeArchived || !item.isArchived) {
+            items.add(item);
+          }
+        case PartyLootRefused(:final field, :final reason):
+          final dedupKey = '$lootId|$raw';
+          if (_loggedRefusedLoot.add(dedupKey)) {
+            LoggingService().logNonFatal(
+              FormatException('Refused synced vault item $lootId: field=$field ($reason)'),
+              StackTrace.current,
+              reason: 'Refused synced vault item $lootId: field=$field ($reason)',
+            );
+          }
+      }
+    }
+    items.sort((a, b) {
+      final cmp = b.createdAt.compareTo(a.createdAt);
+      return cmp != 0 ? cmp : a.id.compareTo(b.id);
+    });
+    return List.unmodifiable(items);
+  }
+
+  void _checkLostClaimRaces(String clean, CampaignProfile profile) {
+    final tracked = _localWrittenClaims[clean];
+    if (tracked == null || tracked.isEmpty) return;
+    final lostIds = <String>[];
+    for (final entry in tracked.entries) {
+      final lootId = entry.key;
+      final attemptedPlayer = entry.value;
+      final raw = profile.partyLootItemOf(lootId);
+      if (raw == null) continue;
+      final checked = checkLootItem(lootId: lootId, itemJson: raw);
+      if (checked is! PartyLootAccepted) continue;
+      final item = checked.item;
+      final winner = item.claimedByPlayer;
+      if (winner != null && winner.isNotEmpty && winner != attemptedPlayer) {
+        lostIds.add(lootId);
+        _claimConflictController.add(ClaimConflictEvent(
+          roomCode: clean,
+          lootId: lootId,
+          itemName: item.name,
+          winnerPlayer: winner,
+          attemptedPlayer: attemptedPlayer,
+        ));
+        unawaited(_revertLostClaimOnLocalCharacters(clean, item, winner));
+      }
+    }
+    for (final id in lostIds) {
+      tracked.remove(id);
+    }
+  }
+
+  Future<void> _revertLostClaimOnLocalCharacters(
+    String clean,
+    PartyLootItem item,
+    String winner,
+  ) async {
+    await _syncLootClaimToCharacter(
+      roomCode: clean,
+      item: item,
+      claimingPlayer: null,
+    );
+    await _syncLootClaimToCharacter(
+      roomCode: clean,
+      item: item,
+      claimingPlayer: winner,
+    );
   }
 
   /// Stream immutable audit events from the synced [CampaignProfile.changeLog],
@@ -2904,428 +3016,255 @@ class PartyRoomService {
   // 5. LOOT ITEM ACTIONS & SOFT DELETION
   // =========================================================================
 
-  /// Adds a new loot item or hoard drop to /rooms/{roomCode}/loot/{lootId}
-  Future<void> addLootItem({
+  /// Adds a new loot item or hoard drop to the synced [CampaignProfile.partyLoot].
+  Future<LootWriteResult> addLootItem({
     required String roomCode,
     required String playerName,
     required PartyLootItem item,
   }) async {
     final clean = roomCode.trim().toUpperCase();
+    final profile = await _findProfileForRoomOrNull(clean);
+    if (profile == null) {
+      return const LootWriteResult.refused(
+        field: 'profile',
+        reason: 'no campaign profile for room',
+      );
+    }
 
-    // Local in-memory store
-    final lootMap = _localLoot.putIfAbsent(clean, () => {});
-    lootMap[item.id] = item;
-    _emitLoot(clean);
-
-    await logEvent(
-      roomCode: clean,
-      type: 'itemAdd',
-      playerName: playerName,
-      details:
-          '$playerName added ${item.count}x "${item.name}" to the vault (${item.gpValue} GP each).',
+    final result = await writeLootChange(
+      repo: _campaignProfileService.repo,
+      profileId: profile.id,
+      lootId: item.id,
+      change: (_) => LootChangeApply(item),
+      event: (_, after) => buildPartyEvent(
+        roomCode: clean,
+        type: 'itemAdd',
+        playerName: playerName,
+        details:
+            '$playerName added ${after.count}x "${after.name}" to the vault (${after.gpValue} GP each).',
+        timestamp: DateTime.now(),
+      ),
+      purgeEvent: (purged) => buildPartyEvent(
+        roomCode: clean,
+        type: 'itemPurge',
+        playerName: playerName,
+        details:
+            'Vault cap reached: purged oldest archived item "${purged.name}" (${purged.id}).',
+        timestamp: DateTime.now(),
+      ),
+      nextTimestamp: _clock.nextTimestamp,
+      encodeItem: encodeLootItem,
+      checkItem: checkLootItemForWriter,
+      logSink: LoggingService.installedSink,
     );
 
-    // Firestore write
-    if (isFirebaseAvailable) {
-      try {
-        await FirebaseFirestore.instance
-            .collection('rooms')
-            .doc(clean)
-            .collection('loot')
-            .doc(item.id)
-            .set(item.toMap());
-      } catch (e, st) {
-        LoggingService().logNonFatal(e, st,
-            reason: 'Firestore addLootItem failed; queuing outbox');
-        _queueOutbox(PartyOutboxAction(
-          id: 'outbox_loot_${item.id}',
-          roomCode: clean,
-          actionType: 'addLoot',
-          payload: item.toMap(),
-          timestamp: DateTime.now(),
-        ));
+    if (result.status == LootWriteStatus.written) {
+      final updated = await _campaignProfileService.repo.getProfile(profile.id);
+      if (updated != null) {
+        _emitLootForProfile(clean, updated);
+        _emitEventsForProfile(clean, updated);
       }
     }
+    return result;
   }
 
-  /// Claims or unclaims a loot item with deterministic Last-Write-Wins claim race fallback
-  Future<void> claimLootItem({
+  /// Claims or unclaims a loot item in the synced [CampaignProfile.partyLoot].
+  ///
+  /// When [allowReassign] is `false` (the default), attempting to claim an item
+  /// already claimed by another player emits a [ClaimConflictEvent] without
+  /// overwriting the existing claim. Set [allowReassign] to `true` for explicit
+  /// reassignment (such as the "Assign to Character..." dialog).
+  Future<LootWriteResult> claimLootItem({
     required String roomCode,
     required String lootId,
     required String? playerName,
+    bool allowReassign = false,
   }) async {
     final clean = roomCode.trim().toUpperCase();
-    final lootMap = _localLoot[clean];
-    final existing = lootMap?[lootId];
-    if (existing != null) {
-      final updated = existing.copyWith(
-        claimedByPlayer: playerName,
-        clearClaimedByPlayer: playerName == null || playerName.isEmpty,
+    final profile = await _findProfileForRoomOrNull(clean);
+    if (profile == null) {
+      return const LootWriteResult.refused(
+        field: 'profile',
+        reason: 'no campaign profile for room',
       );
-      lootMap![lootId] = updated;
-      _emitLoot(clean);
     }
 
-    await _syncLootClaimToCharacter(
-      roomCode: clean,
-      item: existing ??
-          PartyLootItem(
-              id: lootId,
-              name: lootId,
-              createdAt: DateTime.now(),
-              expiresAt: DateTime.now()),
-      claimingPlayer: playerName,
+    final trimmedPlayer = playerName?.trim();
+    final isClaim = trimmedPlayer != null && trimmedPlayer.isNotEmpty;
+    String? conflictItemName;
+
+    final result = await writeLootChange(
+      repo: _campaignProfileService.repo,
+      profileId: profile.id,
+      lootId: lootId,
+      change: (current) {
+        if (current == null) return const LootChangeNoOp();
+        final existingOwner = current.claimedByPlayer;
+        if (isClaim &&
+            !allowReassign &&
+            existingOwner != null &&
+            existingOwner.isNotEmpty &&
+            existingOwner != trimmedPlayer) {
+          conflictItemName = current.name;
+          return LootChangeAlreadyClaimed(existingOwner);
+        }
+        return LootChangeApply(
+          current.copyWith(
+            claimedByPlayer: isClaim ? trimmedPlayer : null,
+            clearClaimedByPlayer: !isClaim,
+          ),
+        );
+      },
+      event: (before, after) => buildPartyEvent(
+        roomCode: clean,
+        type: isClaim ? 'itemClaim' : 'itemUnclaim',
+        playerName: isClaim ? trimmedPlayer : 'Unclaimed',
+        details: isClaim
+            ? '$trimmedPlayer claimed "${after.name}".'
+            : 'Item "${after.name}" was returned to party vault.',
+        timestamp: DateTime.now(),
+      ),
+      nextTimestamp: _clock.nextTimestamp,
+      encodeItem: encodeLootItem,
+      checkItem: checkLootItemForWriter,
+      logSink: LoggingService.installedSink,
     );
 
-    final isClaim = playerName != null && playerName.isNotEmpty;
-    await logEvent(
-      roomCode: clean,
-      type: isClaim ? 'itemClaim' : 'itemUnclaim',
-      playerName: playerName ?? 'Unclaimed',
-      details: isClaim
-          ? '$playerName claimed "${existing?.name ?? lootId}".'
-          : 'Item "${existing?.name ?? lootId}" was returned to party vault.',
-    );
-
-    if (isFirebaseAvailable) {
-      try {
-        final docRef = FirebaseFirestore.instance
-            .collection('rooms')
-            .doc(clean)
-            .collection('loot')
-            .doc(lootId);
-
-        await FirebaseFirestore.instance.runTransaction((tx) async {
-          final snap = await tx.get(docRef);
-          if (snap.exists) {
-            final remoteData = snap.data();
-            final remoteClaim = remoteData?['claimedByPlayer'] as String?;
-
-            // If someone else already claimed it online while this client was attempting to claim:
-            if (playerName != null &&
-                playerName.isNotEmpty &&
-                remoteClaim != null &&
-                remoteClaim.isNotEmpty &&
-                remoteClaim != playerName) {
-              // Unbind local claim and revert to remote winner
-              final remoteWinner = remoteClaim;
-              final restored =
-                  existing?.copyWith(claimedByPlayer: remoteWinner) ??
-                      PartyLootItem.fromMap(remoteData!);
-              lootMap?[lootId] = restored;
-              _emitLoot(clean);
-
-              await _syncLootClaimToCharacter(
-                roomCode: clean,
-                item: restored,
-                claimingPlayer: remoteWinner,
-              );
-
-              final itemName =
-                  existing?.name ?? (remoteData?['name'] as String? ?? 'Item');
-              await logEvent(
-                roomCode: clean,
-                type: 'claimConflict',
-                playerName: playerName,
-                details:
-                    'Claim conflict on "$itemName": assigned to $remoteWinner (first to server)',
-              );
-
-              _claimConflictController.add(ClaimConflictEvent(
-                roomCode: clean,
-                lootId: lootId,
-                itemName: itemName,
-                winnerPlayer: remoteWinner,
-                attemptedPlayer: playerName,
-              ));
-              return; // Exit transaction without overwriting winner
-            }
-          }
-
-          tx.update(docRef, {'claimedByPlayer': playerName});
-        });
-      } catch (e, st) {
-        LoggingService().logNonFatal(e, st,
-            reason: 'Firestore claimLootItem failed; queuing outbox');
-        _queueOutbox(PartyOutboxAction(
-          id: 'outbox_claim_${lootId}_${DateTime.now().millisecondsSinceEpoch}',
-          roomCode: clean,
-          actionType: 'claimLoot',
-          payload: {'lootId': lootId, 'claimedByPlayer': playerName},
-          timestamp: DateTime.now(),
-        ));
-      }
-    }
-  }
-
-  /// Manually flags an item conflict for testing or offline conflict detection
-  void flagItemConflict(
-      String roomCode, String lootId, Map<String, dynamic> remotePayload) {
-    final clean = roomCode.trim().toUpperCase();
-    final lootMap = _localLoot[clean];
-    final existing = lootMap?[lootId];
-    if (existing != null) {
-      lootMap![lootId] = existing.copyWith(
-        hasConflict: true,
-        conflictPayload: remotePayload,
-      );
-      _emitLoot(clean);
-    }
-  }
-
-  /// Discards local offline edits and accepts the remote/cloud version
-  Future<void> resolveConflictWithCloud({
-    required String roomCode,
-    required String lootId,
-    required String hostKey,
-    required String playerName,
-  }) async {
-    final clean = roomCode.trim().toUpperCase();
-
-    // Verify host authorization
-    final session = _localRooms[clean];
-    final expectedHash = session?.hostKeyHash;
-    if (expectedHash != null && expectedHash.isNotEmpty) {
-      final actualHash = CryptoUtils.sha256Hex(hostKey);
-      if (actualHash != expectedHash) {
-        throw UnauthorizedHostActionException();
-      }
-    }
-
-    final lootMap = _localLoot[clean];
-    final existing = lootMap?[lootId];
-    if (existing != null && existing.conflictPayload != null) {
-      final cloudItem =
-          PartyLootItem.fromMap(existing.conflictPayload!).copyWith(
-        clearConflict: true,
-      );
-      lootMap![lootId] = cloudItem;
-      _emitLoot(clean);
-
-      await logEvent(
+    if (result.status == LootWriteStatus.alreadyClaimed) {
+      _claimConflictController.add(ClaimConflictEvent(
         roomCode: clean,
-        type: 'conflictResolution',
-        playerName: playerName,
-        details:
-            'DM $playerName resolved conflict: accepted Cloud Version for "${cloudItem.name}".',
-      );
-
-      if (isFirebaseAvailable) {
-        try {
-          await FirebaseFirestore.instance
-              .collection('rooms')
-              .doc(clean)
-              .collection('loot')
-              .doc(lootId)
-              .set(cloudItem.toMap());
-        } catch (e, st) {
-          LoggingService().logNonFatal(e, st,
-              reason: 'Firestore resolveConflictWithCloud failed');
-        }
-      }
-    }
-  }
-
-  /// Overwrites the cloud version with local offline edits
-  Future<void> resolveConflictWithLocal({
-    required String roomCode,
-    required String lootId,
-    required String hostKey,
-    required String playerName,
-  }) async {
-    final clean = roomCode.trim().toUpperCase();
-
-    // Verify host authorization
-    final session = _localRooms[clean];
-    final expectedHash = session?.hostKeyHash;
-    if (expectedHash != null && expectedHash.isNotEmpty) {
-      final actualHash = CryptoUtils.sha256Hex(hostKey);
-      if (actualHash != expectedHash) {
-        throw UnauthorizedHostActionException();
-      }
+        lootId: lootId,
+        itemName: conflictItemName ?? lootId,
+        winnerPlayer: result.existingClaimant!,
+        attemptedPlayer: trimmedPlayer ?? '',
+      ));
+      return result;
     }
 
-    final lootMap = _localLoot[clean];
-    final existing = lootMap?[lootId];
-    if (existing != null) {
-      final resolved = existing.copyWith(clearConflict: true);
-      lootMap![lootId] = resolved;
-      _emitLoot(clean);
-
-      await logEvent(
+    if (result.status == LootWriteStatus.written && result.item != null) {
+      final tracked = _localWrittenClaims.putIfAbsent(clean, () => {});
+      if (isClaim) {
+        tracked[lootId] = trimmedPlayer;
+      } else {
+        tracked.remove(lootId);
+      }
+      await _syncLootClaimToCharacter(
         roomCode: clean,
-        type: 'conflictResolution',
-        playerName: playerName,
-        details:
-            'DM $playerName resolved conflict: overwrote cloud with Local Version of "${resolved.name}".',
+        item: result.item!,
+        claimingPlayer: isClaim ? trimmedPlayer : null,
       );
-
-      if (isFirebaseAvailable) {
-        try {
-          await FirebaseFirestore.instance
-              .collection('rooms')
-              .doc(clean)
-              .collection('loot')
-              .doc(lootId)
-              .set(resolved.toMap());
-        } catch (e, st) {
-          LoggingService().logNonFatal(e, st,
-              reason: 'Firestore resolveConflictWithLocal failed');
-        }
+      final updated = await _campaignProfileService.repo.getProfile(profile.id);
+      if (updated != null) {
+        _emitLootForProfile(clean, updated);
+        _emitEventsForProfile(clean, updated);
       }
     }
+    return result;
   }
 
-  /// Keeps both versions: accepts cloud item and clones local edits as a new item with (Copy)
-  Future<void> resolveConflictKeepBoth({
-    required String roomCode,
-    required String lootId,
-    required String hostKey,
-    required String playerName,
-  }) async {
-    final clean = roomCode.trim().toUpperCase();
-
-    // Verify host authorization
-    final session = _localRooms[clean];
-    final expectedHash = session?.hostKeyHash;
-    if (expectedHash != null && expectedHash.isNotEmpty) {
-      final actualHash = CryptoUtils.sha256Hex(hostKey);
-      if (actualHash != expectedHash) {
-        throw UnauthorizedHostActionException();
-      }
-    }
-
-    final lootMap = _localLoot[clean];
-    final existing = lootMap?[lootId];
-    if (existing != null) {
-      final cloudItem = existing.conflictPayload != null
-          ? PartyLootItem.fromMap(existing.conflictPayload!)
-              .copyWith(clearConflict: true)
-          : existing.copyWith(clearConflict: true);
-
-      final copyId = '${lootId}_copy_${DateTime.now().millisecondsSinceEpoch}';
-      final localCopy = existing.copyWith(
-        id: copyId,
-        name: '${existing.name} (Copy)',
-        clearConflict: true,
-      );
-
-      lootMap![lootId] = cloudItem;
-      lootMap[copyId] = localCopy;
-      _emitLoot(clean);
-
-      await logEvent(
-        roomCode: clean,
-        type: 'conflictResolution',
-        playerName: playerName,
-        details:
-            'DM $playerName resolved conflict: kept both "${cloudItem.name}" and "${localCopy.name}".',
-      );
-
-      if (isFirebaseAvailable) {
-        try {
-          final batch = FirebaseFirestore.instance.batch();
-          final roomDoc =
-              FirebaseFirestore.instance.collection('rooms').doc(clean);
-          batch.set(roomDoc.collection('loot').doc(lootId), cloudItem.toMap());
-          batch.set(roomDoc.collection('loot').doc(copyId), localCopy.toMap());
-          await batch.commit();
-        } catch (e, st) {
-          LoggingService().logNonFatal(e, st,
-              reason: 'Firestore resolveConflictKeepBoth failed');
-        }
-      }
-    }
-  }
-
-  /// Toggles attunement on a magic item
-  Future<void> toggleAttunement({
+  /// Toggles attunement on a magic item in the synced [CampaignProfile.partyLoot].
+  Future<LootWriteResult> toggleAttunement({
     required String roomCode,
     required String lootId,
     required bool isAttuned,
     required String playerName,
   }) async {
     final clean = roomCode.trim().toUpperCase();
-    final lootMap = _localLoot[clean];
-    final existing = lootMap?[lootId];
-    if (existing != null) {
-      final updated = existing.copyWith(isAttuned: isAttuned);
-      lootMap![lootId] = updated;
-      _emitLoot(clean);
+    final profile = await _findProfileForRoomOrNull(clean);
+    if (profile == null) {
+      return const LootWriteResult.refused(
+        field: 'profile',
+        reason: 'no campaign profile for room',
+      );
     }
 
-    await logEvent(
-      roomCode: clean,
-      type: 'itemAttune',
-      playerName: playerName,
-      details:
-          '$playerName ${isAttuned ? 'attuned to' : 'broke attunement with'} "${existing?.name ?? lootId}".',
+    final result = await writeLootChange(
+      repo: _campaignProfileService.repo,
+      profileId: profile.id,
+      lootId: lootId,
+      change: (current) {
+        if (current == null) return const LootChangeNoOp();
+        return LootChangeApply(current.copyWith(isAttuned: isAttuned));
+      },
+      event: (_, after) => buildPartyEvent(
+        roomCode: clean,
+        type: 'itemAttune',
+        playerName: playerName,
+        details:
+            '$playerName ${isAttuned ? 'attuned to' : 'broke attunement with'} "${after.name}".',
+        timestamp: DateTime.now(),
+      ),
+      nextTimestamp: _clock.nextTimestamp,
+      encodeItem: encodeLootItem,
+      checkItem: checkLootItemForWriter,
+      logSink: LoggingService.installedSink,
     );
 
-    if (isFirebaseAvailable) {
-      try {
-        await FirebaseFirestore.instance
-            .collection('rooms')
-            .doc(clean)
-            .collection('loot')
-            .doc(lootId)
-            .update({'isAttuned': isAttuned});
-      } catch (e, st) {
-        LoggingService()
-            .logNonFatal(e, st, reason: 'Firestore toggleAttunement failed');
+    if (result.status == LootWriteStatus.written) {
+      final updated = await _campaignProfileService.repo.getProfile(profile.id);
+      if (updated != null) {
+        _emitLootForProfile(clean, updated);
+        _emitEventsForProfile(clean, updated);
       }
     }
+    return result;
   }
 
-  /// Soft-deletes a loot item (sets isArchived: true, archivedBy, archivedAt)
-  Future<void> archiveLootItem({
+  /// Soft-deletes a loot item (sets isArchived: true, archivedBy, archivedAt).
+  Future<LootWriteResult> archiveLootItem({
     required String roomCode,
     required String lootId,
     required String playerName,
   }) async {
     final clean = roomCode.trim().toUpperCase();
-    final now = DateTime.now();
-
-    final lootMap = _localLoot[clean];
-    final existing = lootMap?[lootId];
-    if (existing != null) {
-      final updated = existing.copyWith(
-        isArchived: true,
-        archivedBy: playerName,
-        archivedAt: now,
+    final profile = await _findProfileForRoomOrNull(clean);
+    if (profile == null) {
+      return const LootWriteResult.refused(
+        field: 'profile',
+        reason: 'no campaign profile for room',
       );
-      lootMap![lootId] = updated;
-      _emitLoot(clean);
     }
 
-    await logEvent(
-      roomCode: clean,
-      type: 'itemArchive',
-      playerName: playerName,
-      details: '$playerName moved "${existing?.name ?? lootId}" to the trash.',
+    final now = DateTime.now().toUtc();
+    final result = await writeLootChange(
+      repo: _campaignProfileService.repo,
+      profileId: profile.id,
+      lootId: lootId,
+      change: (current) {
+        if (current == null) return const LootChangeNoOp();
+        return LootChangeApply(
+          current.copyWith(
+            isArchived: true,
+            archivedBy: playerName,
+            archivedAt: now,
+          ),
+        );
+      },
+      event: (_, after) => buildPartyEvent(
+        roomCode: clean,
+        type: 'itemArchive',
+        playerName: playerName,
+        details: '$playerName moved "${after.name}" to the trash.',
+        timestamp: DateTime.now(),
+      ),
+      nextTimestamp: _clock.nextTimestamp,
+      encodeItem: encodeLootItem,
+      checkItem: checkLootItemForWriter,
+      logSink: LoggingService.installedSink,
     );
 
-    if (isFirebaseAvailable) {
-      try {
-        await FirebaseFirestore.instance
-            .collection('rooms')
-            .doc(clean)
-            .collection('loot')
-            .doc(lootId)
-            .update({
-          'isArchived': true,
-          'archivedBy': playerName,
-          'archivedAt': now.toIso8601String(),
-        });
-      } catch (e, st) {
-        LoggingService()
-            .logNonFatal(e, st, reason: 'Firestore archiveLootItem failed');
+    if (result.status == LootWriteStatus.written) {
+      final updated = await _campaignProfileService.repo.getProfile(profile.id);
+      if (updated != null) {
+        _emitLootForProfile(clean, updated);
+        _emitEventsForProfile(clean, updated);
       }
     }
+    return result;
   }
 
-  /// Restores a soft-deleted loot item (Requires valid hostKey)
-  Future<void> restoreLootItem({
+  /// Restores a soft-deleted loot item (Requires valid hostKey).
+  Future<LootWriteResult> restoreLootItem({
     required String roomCode,
     required String lootId,
     required String hostKey,
@@ -3333,7 +3272,7 @@ class PartyRoomService {
   }) async {
     final clean = roomCode.trim().toUpperCase();
 
-    // Verify hostKey authorization
+    // Verify hostKey authorization before anything else
     final session = _localRooms[clean];
     final expectedHash = session?.hostKeyHash;
     if (expectedHash != null && expectedHash.isNotEmpty) {
@@ -3343,43 +3282,45 @@ class PartyRoomService {
       }
     }
 
-    final lootMap = _localLoot[clean];
-    final existing = lootMap?[lootId];
-    if (existing != null) {
-      final updated = existing.copyWith(
-        isArchived: false,
-        archivedBy: null,
-        archivedAt: null,
+    final profile = await _findProfileForRoomOrNull(clean);
+    if (profile == null) {
+      return const LootWriteResult.refused(
+        field: 'profile',
+        reason: 'no campaign profile for room',
       );
-      lootMap![lootId] = updated;
-      _emitLoot(clean);
     }
 
-    await logEvent(
-      roomCode: clean,
-      type: 'itemRestore',
-      playerName: playerName,
-      details:
-          'DM $playerName restored "${existing?.name ?? lootId}" from trash.',
+    final result = await writeLootChange(
+      repo: _campaignProfileService.repo,
+      profileId: profile.id,
+      lootId: lootId,
+      change: (current) {
+        if (current == null) return const LootChangeNoOp();
+        return LootChangeApply(
+          current.copyWith(isArchived: false, clearArchived: true),
+        );
+      },
+      event: (_, after) => buildPartyEvent(
+        roomCode: clean,
+        type: 'itemRestore',
+        playerName: playerName,
+        details: 'DM $playerName restored "${after.name}" from trash.',
+        timestamp: DateTime.now(),
+      ),
+      nextTimestamp: _clock.nextTimestamp,
+      encodeItem: encodeLootItem,
+      checkItem: checkLootItemForWriter,
+      logSink: LoggingService.installedSink,
     );
 
-    if (isFirebaseAvailable) {
-      try {
-        await FirebaseFirestore.instance
-            .collection('rooms')
-            .doc(clean)
-            .collection('loot')
-            .doc(lootId)
-            .update({
-          'isArchived': false,
-          'archivedBy': null,
-          'archivedAt': null,
-        });
-      } catch (e, st) {
-        LoggingService()
-            .logNonFatal(e, st, reason: 'Firestore restoreLootItem failed');
+    if (result.status == LootWriteStatus.written) {
+      final updated = await _campaignProfileService.repo.getProfile(profile.id);
+      if (updated != null) {
+        _emitLootForProfile(clean, updated);
+        _emitEventsForProfile(clean, updated);
       }
     }
+    return result;
   }
 
   // =========================================================================
@@ -3456,7 +3397,6 @@ class PartyRoomService {
     if (pending == null || pending.isEmpty || !isFirebaseAvailable) return;
 
     final List<PartyOutboxAction> toProcess = List.from(pending);
-    final List<PartyOutboxAction> batchActions = [];
 
     for (final action in toProcess) {
       if (action.actionType == 'createRoom') {
@@ -3487,44 +3427,8 @@ class PartyRoomService {
           }
         }
       } else {
-        batchActions.add(action);
-      }
-    }
-
-    if (batchActions.isEmpty) return;
-    final batch = FirebaseFirestore.instance.batch();
-    final docRef = FirebaseFirestore.instance.collection('rooms').doc(clean);
-
-    for (final action in batchActions) {
-      if (action.actionType == 'addLoot') {
-        final lootDoc =
-            docRef.collection('loot').doc(action.payload['id'] as String);
-        batch.set(lootDoc, action.payload);
-      } else if (action.actionType == 'claimLoot') {
-        final lootDoc =
-            docRef.collection('loot').doc(action.payload['lootId'] as String);
-        batch.set(
-            lootDoc,
-            {'claimedByPlayer': action.payload['claimedByPlayer']},
-            SetOptions(merge: true));
-      }
-    }
-
-    try {
-      await batch.commit();
-      pending.removeWhere((a) => batchActions.contains(a));
-      _updateOutboxCount();
-    } catch (e, st) {
-      LoggingService()
-          .logNonFatal(e, st, reason: 'Failed to flush outbox for room $clean');
-      for (final action in batchActions) {
-        action.retryCount++;
-      }
-      // Purge actions that failed repeatedly (max 3 retries) to unwedge the UI
-      pending.removeWhere((a) => a.retryCount >= 3);
-      _updateOutboxCount();
-      if (pending.isNotEmpty) {
-        _scheduleAutoFlush(clean);
+        pending.remove(action);
+        _updateOutboxCount();
       }
     }
   }
@@ -3548,11 +3452,18 @@ class PartyRoomService {
     }
   }
 
-  void _emitLoot(String roomCode) {
-    final controller = _lootControllers[roomCode];
-    if (controller != null && !controller.isClosed) {
-      final list = _localLoot[roomCode]?.values.toList() ?? [];
-      controller.add(list.where((i) => !i.isArchived).toList());
+  void _emitLootForProfile(String roomCode, CampaignProfile profile) {
+    final activeController = _lootControllers[roomCode];
+    if (activeController != null && !activeController.isClosed) {
+      activeController.add(
+        _lootItemsFromProfile(profile, includeArchived: false),
+      );
+    }
+    final allController = _lootAllControllers[roomCode];
+    if (allController != null && !allController.isClosed) {
+      allController.add(
+        _lootItemsFromProfile(profile, includeArchived: true),
+      );
     }
   }
 

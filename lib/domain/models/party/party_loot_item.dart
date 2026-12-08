@@ -15,8 +15,6 @@ class PartyLootItem {
   final bool isArchived;
   final String? archivedBy;
   final DateTime? archivedAt;
-  final bool hasConflict;
-  final Map<String, dynamic>? conflictPayload;
   final String? sourceTableOrMonster;
   final DateTime createdAt;
   final DateTime expiresAt;
@@ -35,8 +33,6 @@ class PartyLootItem {
     this.isArchived = false,
     this.archivedBy,
     this.archivedAt,
-    this.hasConflict = false,
-    this.conflictPayload,
     this.sourceTableOrMonster,
     required this.createdAt,
     required this.expiresAt,
@@ -69,9 +65,7 @@ class PartyLootItem {
     bool? isArchived,
     String? archivedBy,
     DateTime? archivedAt,
-    bool? hasConflict,
-    Map<String, dynamic>? conflictPayload,
-    bool clearConflict = false,
+    bool clearArchived = false,
     String? sourceTableOrMonster,
     DateTime? createdAt,
     DateTime? expiresAt,
@@ -90,11 +84,8 @@ class PartyLootItem {
       requiresAttunement: requiresAttunement ?? this.requiresAttunement,
       isAttuned: isAttuned ?? this.isAttuned,
       isArchived: isArchived ?? this.isArchived,
-      archivedBy: archivedBy ?? this.archivedBy,
-      archivedAt: archivedAt ?? this.archivedAt,
-      hasConflict: clearConflict ? false : (hasConflict ?? this.hasConflict),
-      conflictPayload:
-          clearConflict ? null : (conflictPayload ?? this.conflictPayload),
+      archivedBy: clearArchived ? null : (archivedBy ?? this.archivedBy),
+      archivedAt: clearArchived ? null : (archivedAt ?? this.archivedAt),
       sourceTableOrMonster: sourceTableOrMonster ?? this.sourceTableOrMonster,
       createdAt: createdAt ?? this.createdAt,
       expiresAt: expiresAt ?? this.expiresAt,
@@ -116,8 +107,6 @@ class PartyLootItem {
       'isArchived': isArchived,
       'archivedBy': archivedBy,
       'archivedAt': archivedAt?.toIso8601String(),
-      'hasConflict': hasConflict,
-      'conflictPayload': conflictPayload,
       'sourceTableOrMonster': sourceTableOrMonster,
       'createdAt': createdAt.toIso8601String(),
       'expiresAt': expiresAt.toIso8601String(),
@@ -141,12 +130,6 @@ class PartyLootItem {
       archivedAt: map['archivedAt'] != null
           ? DateTime.tryParse(map['archivedAt'] as String)
           : null,
-      hasConflict: map['hasConflict'] as bool? ?? false,
-      conflictPayload: map['conflictPayload'] is Map<String, dynamic>
-          ? map['conflictPayload'] as Map<String, dynamic>
-          : (map['conflictPayload'] is Map
-              ? Map<String, dynamic>.from(map['conflictPayload'] as Map)
-              : null),
       sourceTableOrMonster: map['sourceTableOrMonster'] as String?,
       createdAt: map['createdAt'] != null
           ? DateTime.tryParse(map['createdAt'] as String) ?? DateTime.now()

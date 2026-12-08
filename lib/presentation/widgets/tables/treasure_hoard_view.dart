@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import '../../../domain/models/magic_items/magic_item_library.dart';
 import '../../../domain/models/party/campaign_membership.dart';
+import 'package:vtt_engine_core/models/campaign_profile.dart';
+import '../../../application/services/party_loot_writer.dart';
 import '../../../domain/models/party/party_loot_item.dart';
 import 'package:vtt_engine_core/models/party_purse.dart';
 import '../../../domain/models/tables/rollable_table.dart';
@@ -183,6 +185,8 @@ class _TreasureHoardViewState extends State<TreasureHoardView> {
       );
     }
 
+    var vaultFullHit = false;
+
     // Deposit Gems
     for (final gem in drop.gemstones) {
       final item = PartyLootItem(
@@ -195,63 +199,86 @@ class _TreasureHoardViewState extends State<TreasureHoardView> {
         createdAt: DateTime.now(),
         expiresAt: DateTime.now().add(const Duration(days: 30)),
       );
-      await partyService.addLootItem(
+      final res = await partyService.addLootItem(
         roomCode: target.roomCode,
         playerName: playerName,
         item: item,
       );
+      if (res.status == LootWriteStatus.vaultFull) {
+        vaultFullHit = true;
+        break;
+      }
     }
 
     // Deposit Art
-    for (final art in drop.artObjects) {
-      final item = PartyLootItem(
-        id: newOpaqueId('art_'),
-        name: art.name,
-        category: 'art',
-        count: art.count,
-        gpValue: art.gpValue.toDouble(),
-        sourceTableOrMonster: 'Treasure Drop (${drop.tierLabel})',
-        createdAt: DateTime.now(),
-        expiresAt: DateTime.now().add(const Duration(days: 30)),
-      );
-      await partyService.addLootItem(
-        roomCode: target.roomCode,
-        playerName: playerName,
-        item: item,
-      );
+    if (!vaultFullHit) {
+      for (final art in drop.artObjects) {
+        final item = PartyLootItem(
+          id: newOpaqueId('art_'),
+          name: art.name,
+          category: 'art',
+          count: art.count,
+          gpValue: art.gpValue.toDouble(),
+          sourceTableOrMonster: 'Treasure Drop (${drop.tierLabel})',
+          createdAt: DateTime.now(),
+          expiresAt: DateTime.now().add(const Duration(days: 30)),
+        );
+        final res = await partyService.addLootItem(
+          roomCode: target.roomCode,
+          playerName: playerName,
+          item: item,
+        );
+        if (res.status == LootWriteStatus.vaultFull) {
+          vaultFullHit = true;
+          break;
+        }
+      }
     }
 
     // Deposit Magic Items
-    for (int i = 0; i < drop.magicItemNames.length; i++) {
-      final name = drop.magicItemNames[i];
-      final item = PartyLootItem(
-        id: newOpaqueId('magic_'),
-        name: name,
-        category: 'magicItem',
-        count: 1,
-        gpValue: 0.0,
-        requiresAttunement: name.toLowerCase().contains('attunement') ||
-            name.toLowerCase().contains('ring') ||
-            name.toLowerCase().contains('cloak'),
-        sourceTableOrMonster: 'Treasure Drop (${drop.tierLabel})',
-        createdAt: DateTime.now(),
-        expiresAt: DateTime.now().add(const Duration(days: 30)),
-      );
-      await partyService.addLootItem(
-        roomCode: target.roomCode,
-        playerName: playerName,
-        item: item,
-      );
+    if (!vaultFullHit) {
+      for (int i = 0; i < drop.magicItemNames.length; i++) {
+        final name = drop.magicItemNames[i];
+        final item = PartyLootItem(
+          id: newOpaqueId('magic_'),
+          name: name,
+          category: 'magicItem',
+          count: 1,
+          gpValue: 0.0,
+          requiresAttunement: name.toLowerCase().contains('attunement') ||
+              name.toLowerCase().contains('ring') ||
+              name.toLowerCase().contains('cloak'),
+          sourceTableOrMonster: 'Treasure Drop (${drop.tierLabel})',
+          createdAt: DateTime.now(),
+          expiresAt: DateTime.now().add(const Duration(days: 30)),
+        );
+        final res = await partyService.addLootItem(
+          roomCode: target.roomCode,
+          playerName: playerName,
+          item: item,
+        );
+        if (res.status == LootWriteStatus.vaultFull) {
+          vaultFullHit = true;
+          break;
+        }
+      }
     }
 
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-              'Deposited treasure into "${target.campaignName}" (${target.roomCode})!'),
-          backgroundColor: Colors.green.shade700,
-          behavior: SnackBarBehavior.floating,
-        ),
+        vaultFullHit
+            ? const SnackBar(
+                content: Text(
+                  'The party vault is full (${CampaignProfile.maxPartyLootItems} items). Move items to the trash to make room.',
+                ),
+                behavior: SnackBarBehavior.floating,
+              )
+            : SnackBar(
+                content: Text(
+                    'Deposited treasure into "${target.campaignName}" (${target.roomCode})!'),
+                backgroundColor: Colors.green.shade700,
+                behavior: SnackBarBehavior.floating,
+              ),
       );
     }
   }

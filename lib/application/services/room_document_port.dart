@@ -75,6 +75,19 @@ abstract class IRoomDocumentPort {
   Future<Map<String, dynamic>?> getRoomDocument({
     required String roomCode,
   });
+
+  /// Read-only legacy import helper: reads all raw documents under
+  /// `rooms/{roomCode}/loot` from older app versions. Never writes.
+  Future<List<Map<String, dynamic>>> getLegacyLootDocuments({
+    required String roomCode,
+  });
+
+  /// Read-only legacy import helper: reads up to [limit] newest raw documents
+  /// under `rooms/{roomCode}/events` from older app versions. Never writes.
+  Future<List<Map<String, dynamic>>> getLegacyEventDocuments({
+    required String roomCode,
+    required int limit,
+  });
 }
 
 /// Thrown when an attempt is made to create a room whose code is already in use.

@@ -156,4 +156,39 @@ class FirestoreRoomDocumentAdapter implements IRoomDocumentPort {
     if (!snap.exists) return null;
     return snap.data();
   }
+
+  @override
+  Future<List<Map<String, dynamic>>> getLegacyLootDocuments({
+    required String roomCode,
+  }) async {
+    if (_firestore == null && Firebase.apps.isEmpty) {
+      return const [];
+    }
+    final clean = roomCode.trim().toUpperCase();
+    final snap = await _effectiveFirestore
+        .collection('rooms')
+        .doc(clean)
+        .collection('loot')
+        .get();
+    return snap.docs.map((d) => Map<String, dynamic>.from(d.data())).toList();
+  }
+
+  @override
+  Future<List<Map<String, dynamic>>> getLegacyEventDocuments({
+    required String roomCode,
+    required int limit,
+  }) async {
+    if (_firestore == null && Firebase.apps.isEmpty) {
+      return const [];
+    }
+    final clean = roomCode.trim().toUpperCase();
+    final snap = await _effectiveFirestore
+        .collection('rooms')
+        .doc(clean)
+        .collection('events')
+        .orderBy('timestamp', descending: true)
+        .limit(limit)
+        .get();
+    return snap.docs.map((d) => Map<String, dynamic>.from(d.data())).toList();
+  }
 }
