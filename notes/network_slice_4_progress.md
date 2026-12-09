@@ -1,7 +1,7 @@
 # Network slice 4 progress notes
 Status: IN PROGRESS
 Start heads: core 38660fb4a33c09df4a37c7437f885fd82ab33586, ruleset 25ded4ad804050f36e928dae683875301d32dde6, app 0caa555ad89e1ad95d01ffb7a5773ca80e2d0608
-Last pushed heads (CI green): core ae3aed4124edddbfce22e5d2d642b57451444535, ruleset 977ed8b428445204b31374d949fa3ba8720fd56b, app 111a79f84d918106b9b24ad0ab63bb2837f1691a
+Last pushed heads (CI green): core ae3aed4124edddbfce22e5d2d642b57451444535, ruleset 977ed8b428445204b31374d949fa3ba8720fd56b, app dd2be1cee56b0ff3771c9eabcbd17e935c9fbe21
 Pins now: ruleset -> core ae3aed4124edddbfce22e5d2d642b57451444535; app -> core ae3aed4124edddbfce22e5d2d642b57451444535, ruleset 977ed8b428445204b31374d949fa3ba8720fd56b
 Fix ids: 1.1 1.2 1.3 2.1 2.2 2.3 3.1 3.2 3.3 3.4 4.1 4.2 4.3 5.1 5.2 5.3 5.4 5.5 5.6 5.7 5.8 6.1 6.2 6.3 6.4 6.5
 Mutation ids: E1 D1 K1 K2 V1 W1 G1 I1 F1 B1
@@ -39,7 +39,7 @@ Fix 6.5: The mutation table for this slice is committed
 - [x] Step 2 Status edges from Network slice 3: app d8c8f0b1392abd80b7be6ec7d61e30e429990b9a run 47931407687
 - [x] Step 3 Vault field and bounded event log in core and storage: core ae3aed4124edddbfce22e5d2d642b57451444535 run 47934129380, ruleset 977ed8b428445204b31374d949fa3ba8720fd56b run 47934568066, app de01dd58f4e90fc41a213aa418defb5163e3f6fb run 47937266060
 - [x] Step 4 The event log moves off Firestore: app 111a79f84d918106b9b24ad0ab63bb2837f1691a run 47947929224
-- [ ] Step 5 The vault moves off Firestore
+- [x] Step 5 The vault moves off Firestore: app dd2be1cee56b0ff3771c9eabcbd17e935c9fbe21 run 48397241055
 - [ ] Step 6 Cross-device tests, docs, privacy page and mutation table
 - [ ] Step 7 Mutations and report
 
@@ -57,6 +57,14 @@ Fix 3.4 done: [Every app writer of the event log keeps its order and its limit] 
 Fix 4.1 done: [Party actions log their events in the synced campaign, not in Firestore] Replaced Firestore event writes and _localEvents in PartyRoomService.logEvent with CampaignProfile.withEvent (sharing the updateProfile transform in depositCoins, withdrawCoins, and linkCharacterToCampaign) and added tests in test/infrastructure/party/party_events_sync_test.dart.
 Fix 4.2 done: [The history tab reads the synced campaign and updates when it changes] Replaced Firestore streamEvents in PartyRoomService with active-profile synced changeLog streaming via party_event_helpers.dart (newest 100, synchronous initial emit) with guard and sync tests.
 Fix 4.3 done: [A character sheet change is logged once per campaign] Removed duplicate PartyRoomService().logEvent loop from CharacterSheetController._logCampaignChangeIfLinked and set matched profile roomCode in CampaignProfileService.logCampaignEvent with single-event test in test/infrastructure/party/party_events_sync_test.dart.
+Fix 5.1 done: [A vault item is shown only if its raw fields pass a check] Added party_loot_limits.dart and party_loot_codec.dart (encodeLootItem and strict checkLootItem), maxLength on add_loot_item_dialog.dart, and 330-seed VM and Chrome laws in test/infrastructure/party/party_loot_check_law_test.dart (wired into .github/workflows/release.yml).
+Fix 5.2 done: [Vault changes are written to the synced campaign with their event, not to Firestore] Added pure application party_loot_writer.dart, migrated PartyRoomService vault mutations to single-transform CampaignProfile.partyLoot + changeLog writes, removed Firestore loot writes, _localLoot, loot outbox actions, and rehydrateCampaign loot republish, with tests in test/infrastructure/party/party_vault_sync_test.dart.
+Fix 5.3 done: [The vault keeps at most 200 items] Enforced maxPartyLootItems in writeLootChange by purging oldest archived item with itemPurge event or returning vaultFull, wired exact SnackBar messages in add_loot_item_dialog.dart and treasure_hoard_view.dart, with cap and dialog widget tests.
+Fix 5.4 done: [The vault and trash tabs read the synced campaign and update when it changes] Replaced Firestore streamLoot in PartyRoomService with active-profile synced partyLoot streaming, checkLootItem filtering, and per-item-and-raw refusal log dedup with guard and sync tests.
+Fix 5.5 done: [A lost claim race is noticed and the losing character drops the item] Tracked local written claims in PartyRoomService and added _checkLostClaimRaces on profile updates to emit ClaimConflictEvent, remove losing loot instance, and sync winner locally, with test in test/infrastructure/party/party_vault_sync_test.dart.
+Fix 5.6 done: [An old room's Firestore vault and history are imported once] Added getLegacyLootDocuments and getLegacyEventDocuments to IRoomDocumentPort and FirestoreRoomDocumentAdapter, added pure legacy_vault_import.dart, and wired one-time per-room import in PartyRoomService.streamSession with fake-port tests.
+Fix 5.7 done: [The unreachable offline conflict path is removed] Removed flagItemConflict, resolveConflict methods, LootConflictResolutionDialog, card conflict branch, and PartyLootItem hasConflict/conflictPayload fields, updated party_loot_item.json via fixture_change_allowlist.tsv and Fixture change commit, and recorded 4 removed conflict tests in test/removed_test_names.txt.
+Fix 5.8 done: [No app code writes loot or events to Firestore] Added source bar test/infrastructure/compliance/no_firestore_loot_or_events_bar_test.dart forbidding collection('loot') and collection('events') under lib/ outside firestore_room_document_adapter.dart, with self-check.
 
 ## Mutation branches
 None
@@ -73,7 +81,7 @@ a52b731da3daabffcaa35ec7f3375654a26115a9 red run 48395269823
 None
 
 ## Next
-Begin Step 5 by committing the vault and trash guard test on its own first, then implementing Fixes 5.1 through 5.8 to move the party vault off Firestore into synced CampaignProfile.partyLoot.
+Begin Step 6 by adding the two-device vault and history VM test, the real-browser WebRTC vault tests (TL1 to TL3), the architecture and privacy policy updates, and the Network slice 4 mutation table.
 
 ## Open issues and deviations
 - Fix 1.2 look-ahead (2026-12-21) flagged cupertino_ui (1.1.7 -> 1.1.8) and npm override tar (8.1.4 -> 8.1.5) in the app repo; both were updated in Step 1.
