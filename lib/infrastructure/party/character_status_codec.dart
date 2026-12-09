@@ -84,10 +84,7 @@ List<String> _shapeStringList(List<String> values, int maxItems) {
 /// [checkCharacterStatus] always accepts the output. Values already within
 /// limits are encoded unchanged.
 String encodeCharacterStatus(CharacterTelemetryDto dto) {
-  var shapedName = _cutAndTrim(
-    dto.name,
-    CharacterStatusLimits.maxStatusNameLength,
-  );
+  var shapedName = dto.name.trim();
   if (shapedName.isEmpty) {
     shapedName = _cutAndTrim(
       dto.id,
