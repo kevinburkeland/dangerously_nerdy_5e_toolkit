@@ -268,6 +268,11 @@ void main() {
         lastPlayed: DateTime.now(),
       );
       await registry.saveMembership(membership);
+      await partyService.createCampaign(
+        campaignName: 'Item Test Campaign',
+        customRoomCode: roomCode,
+        playerName: 'DM',
+      );
 
       final ring = PartyLootItem(
         id: 'ring_protection_1',
