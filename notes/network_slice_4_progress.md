@@ -67,6 +67,7 @@ eb062e9437bbec8dc1f8323498fb1d3a98e524cd red run 47929868695
 e7b3b5a38e1e9185031a863fbea835dad235fab0 red run 47935906325
 c551af72f9afe9257a86cd4f03ce4b0abdc34c10 red run 47941945890
 54352c8c52e09cec598c0350d63ac3b8134eb7a5 red run 47954455783
+a52b731da3daabffcaa35ec7f3375654a26115a9 red run 48395269823
 
 ## Resets
 None
@@ -82,3 +83,4 @@ Run 47933464968 cause: core check_coverage_floor.py failed because rounded floor
 Run 47935906325 cause: notes-shas failed because the earlier core red run on 4e91b75114abbfca0882636fe32d295812988334 was not yet disclosed in progress notes; fixed by 4aea0aa22dbb2f10046fee8379439952b84a5c32
 Run 47941945890 cause: unused opaque_id.dart import in party_room_service.dart broke analyze and big_file_ratchet_test, linkCharacterToCampaign called updateProfile twice before merging its event, and async streamEvents microtask caused PartyRoomScreen pumpAndSettle timeout; fixed by da03ba70bdaca7d31f87dabc5a99765ef9fb8fd1
 Run 47954455783 cause: Shard 2 party_room_screen_test.dart Displays vault loot items with Claim and Attunement actions called addLootItem without creating a campaign profile first; fixed by 400fb41507cd049c17af973cad1289f49e33a379
+Run 48395269823 cause: dependency check flagged newly released synchronized 3.6.1+2 (behind from 3.6.1+1); fixed by 7d03d03a5ddcd1734b6e0b6bbbd766b94849751e
