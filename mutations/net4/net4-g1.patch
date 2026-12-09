@@ -1,0 +1,28 @@
+From 49af2309e1d553cf2f916fb3eed57d88cf74a9d7 Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Wed, 9 Dec 2026 13:02:46 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20G1?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ lib/infrastructure/party/party_room_service.dart | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/lib/infrastructure/party/party_room_service.dart b/lib/infrastructure/party/party_room_service.dart
+index 3388a479..cd4f8339 100644
+--- a/lib/infrastructure/party/party_room_service.dart
++++ b/lib/infrastructure/party/party_room_service.dart
+@@ -3059,6 +3059,7 @@ class PartyRoomService {
+     );
+ 
+     if (result.status == LootWriteStatus.written) {
++      await logEvent(roomCode: clean, type: 'itemAdd', playerName: playerName, details: 'Extra event write.');
+       final updated = await _campaignProfileService.repo.getProfile(profile.id);
+       if (updated != null) {
+         _emitLootForProfile(clean, updated);
+-- 
+2.53.0
+

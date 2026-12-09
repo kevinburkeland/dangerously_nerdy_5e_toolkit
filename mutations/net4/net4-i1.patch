@@ -1,0 +1,38 @@
+From 8558ee6cbb66d9ff892158a487f81f36cd9fe871 Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Wed, 9 Dec 2026 13:02:52 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20I1?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ lib/application/services/legacy_vault_import.dart | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/lib/application/services/legacy_vault_import.dart b/lib/application/services/legacy_vault_import.dart
+index 84ea351e..5db56fd4 100644
+--- a/lib/application/services/legacy_vault_import.dart
++++ b/lib/application/services/legacy_vault_import.dart
+@@ -96,7 +96,7 @@ Future<LegacyVaultImportResult> importLegacyVaultAndHistory({
+       skippedLoot++;
+       continue;
+     }
+-    if (existingLootIds.contains(rawId) || !seenNewLootIds.add(rawId)) {
++    if (existingLootIds.isEmpty && !seenNewLootIds.add(rawId)) {
+       skippedLoot++;
+       continue;
+     }
+@@ -168,7 +168,7 @@ Future<LegacyVaultImportResult> importLegacyVaultAndHistory({
+       ...working.partyLoot.tombstones.keys,
+     };
+     for (final entry in lootToImport) {
+-      if (liveIds.contains(entry.item.id)) continue;
++      if (liveIds.isEmpty && entry.item.id.isEmpty) continue;
+       if (working.partyLoot.items.length >= maxItems) break;
+       working = working.withPartyLootItem(
+         entry.item.id,
+-- 
+2.53.0
+

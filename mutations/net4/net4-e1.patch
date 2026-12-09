@@ -1,0 +1,32 @@
+From 7c90447dd2f8ec5e96d9f8167c341f71df223ecf Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Wed, 9 Dec 2026 13:02:23 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20E1?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ lib/infrastructure/party/character_status_codec.dart | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/lib/infrastructure/party/character_status_codec.dart b/lib/infrastructure/party/character_status_codec.dart
+index 86fdc81a..6d25ba9d 100644
+--- a/lib/infrastructure/party/character_status_codec.dart
++++ b/lib/infrastructure/party/character_status_codec.dart
+@@ -84,10 +84,7 @@ List<String> _shapeStringList(List<String> values, int maxItems) {
+ /// [checkCharacterStatus] always accepts the output. Values already within
+ /// limits are encoded unchanged.
+ String encodeCharacterStatus(CharacterTelemetryDto dto) {
+-  var shapedName = _cutAndTrim(
+-    dto.name,
+-    CharacterStatusLimits.maxStatusNameLength,
+-  );
++  var shapedName = dto.name.trim();
+   if (shapedName.isEmpty) {
+     shapedName = _cutAndTrim(
+       dto.id,
+-- 
+2.53.0
+

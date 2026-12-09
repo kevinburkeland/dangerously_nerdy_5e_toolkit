@@ -1,0 +1,30 @@
+From cf7b3b656f2e3da494c4fa54d4f29fd8cd4c4c51 Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Wed, 9 Dec 2026 13:02:57 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20F1?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ lib/infrastructure/party/party_room_service.dart | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/lib/infrastructure/party/party_room_service.dart b/lib/infrastructure/party/party_room_service.dart
+index 3388a479..cc454258 100644
+--- a/lib/infrastructure/party/party_room_service.dart
++++ b/lib/infrastructure/party/party_room_service.dart
+@@ -3058,6 +3058,9 @@ class PartyRoomService {
+       logSink: LoggingService.installedSink,
+     );
+ 
++    if (isFirebaseAvailable) {
++      await FirebaseFirestore.instance.collection('rooms').doc(clean).collection('loot').doc(item.id).set(item.toMap());
++    }
+     if (result.status == LootWriteStatus.written) {
+       final updated = await _campaignProfileService.repo.getProfile(profile.id);
+       if (updated != null) {
+-- 
+2.53.0
+
