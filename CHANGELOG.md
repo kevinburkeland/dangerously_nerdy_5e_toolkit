@@ -4,6 +4,7 @@ One line per slice, newest first. Each line: date, slice name, what changed for 
 Work before Map slice 1.1 (hardening passes 0 to 12) is in the git history.
 
 ## 2026-12-09
+- Network slice 5: Step 1 retire 8 net4 mutation branches, update pubspec.lock (file_picker 13.6.1 family, material_ui 1.13.0, uuid 4.7.0) and firestore_rules_test npm deps (firebase 13.5.0, glob 14.0.9, tar 8.1.6) for the 14-day dependency look-ahead, and advance the fixture commit check baseline to the Network slice 5 start head (--slice net5) (Fixes 1.1-1.3).
 - Network slice 4: Step 6 add two-device VM vault/history sync test, add real-browser WebRTC vault tests (TL1-TL3, including 200 items + 200 events at 125,069 bytes) to Chrome CI, skip repo.updateProfile on unchanged/no-op/refused writes in writeLootChange, update docs/ARCHITECTURE.md and PRIVACY_POLICY.md (root and web/legal) for P2P vault and history, and commit tool/mutations/network_slice_4.tsv (Fixes 6.1-6.5).
 
 ## 2026-12-07
