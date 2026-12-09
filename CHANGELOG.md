@@ -3,6 +3,9 @@
 One line per slice, newest first. Each line: date, slice name, what changed for a user or a developer.
 Work before Map slice 1.1 (hardening passes 0 to 12) is in the git history.
 
+## 2026-12-09
+- Network slice 4: Step 6 add two-device VM vault/history sync test, add real-browser WebRTC vault tests (TL1-TL3, including 200 items + 200 events at 125,069 bytes) to Chrome CI, skip repo.updateProfile on unchanged/no-op/refused writes in writeLootChange, update docs/ARCHITECTURE.md and PRIVACY_POLICY.md (root and web/legal) for P2P vault and history, and commit tool/mutations/network_slice_4.tsv (Fixes 6.1-6.5).
+
 ## 2026-12-07
 - Network slice 4: Step 5 move the party vault off Firestore into synced CampaignProfile.partyLoot with strict PartyLootLimits/checkLootItem (360-seed VM and Chrome laws), pure writeLootChange (200-item cap purging oldest archived item first, vault-full SnackBar in AddLootItemDialog and TreasureHoardView), live streamLoot with lost-claim race recovery, one-time legacy Firestore vault/history import via IRoomDocumentPort, removal of the unreachable offline conflict path and party_loot_item.json conflict fields, lower kDynamicCeiling to 981 and party_room_service.dart ceiling to 3469, and Fix 5.8 Firestore collection('loot')/collection('events') source bar (Fixes 5.1-5.8).
 - Network slice 4: Step 4 move party event logging and streamEvents off Firestore into synced CampaignProfile.changeLog (newest 100 in history tab, shared updateProfile transforms for coinDeposit/coinWithdraw, active-profile live rebuilds) and deduplicate linked character sheet logging to one event per campaign (Fixes 4.1-4.3).

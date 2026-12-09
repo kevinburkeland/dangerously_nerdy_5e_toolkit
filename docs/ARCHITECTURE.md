@@ -231,8 +231,8 @@ The Firestore database structure declared in `firestore.rules` enforces capabili
 - `rooms/{roomCode}/hostProof/current`: Write-only administrative proof. Rules verify `effectiveHash(hostProof.key) == room.hostKeyHash` before allowing room deletion or modification of core identity fields (`campaignId`, `rulesetId`).
 - `rooms/{roomCode}/signaling/{signalId}` is legacy: `firestore.rules` denies all access to it. The live signalling path is `rooms/{roomCode}/nodes/{toNodeId}/signals/{signalId}` for ephemeral signaling exchange of WebRTC session descriptions and ICE candidates.
 - `rooms/{roomCode}/relay_messages/{messageId}`: Relayed sync messages for devices unable to negotiate direct P2P connections.
-- `rooms/{roomCode}/loot/{lootId}`: Shared party loot log entries.
-- `rooms/{roomCode}/events/{eventId}`: Campaign room activity event log.
+- `rooms/{roomCode}/loot/{lootId}`: Legacy path; older rooms may still hold loot documents, but the app no longer writes them since Network slice 4 (it reads them once per room to import them into the synced campaign). Network slice 5 removes this collection and its rule.
+- `rooms/{roomCode}/events/{eventId}`: Legacy path; older rooms may still hold event documents, but the app no longer writes them since Network slice 4 (it reads them once per room to import them into the synced campaign). Network slice 5 removes this collection and its rule.
 - `rooms/{roomCode}/rolls/{rollId}`: Legacy path; the app no longer reads or writes it since Network slice 2 (dice rolls travel through the transport, using the relay only as a fallback, and reach late joiners as a history message from peers). Its Firestore rule is removed in Network slice 5.
 
 ## Trust model as built
@@ -251,6 +251,7 @@ The Firestore database structure declared in `firestore.rules` enforces capabili
 - **Granular Fault Isolation:** Replicated state merges isolate errors per subresource (`entityInstances`, `containers`, `characters`). A malformed or unresolvable entity is preserved without aborting the join of other valid entities.
 - **Currency Counters:** Party currency balances replicate using Positive-Negative Counters (`PnCounter`), decrementing via signed differential adjustments rather than absolute scalars.
 - **Party Character Status:** Character status is a synced field of the campaign (`partyStatus`, a `CrdtOrSet<String>` with one entry per character, last writer wins, removed with a tombstone when a character leaves the roster, and checked on every device via `checkCharacterStatus` before it is shown). Status travels like every other campaign change (over WebRTC, using the relay only while a peer is unreachable).
+- **Party Vault and Event Log:** The shared vault is a synced field of the campaign (`partyLoot`, a `CrdtOrSet<String>` with one entry per loot item, last writer wins, checked on every device via `checkLootItem` before it is shown, capped at 200 items by purging the oldest archived item or refusing adds when no archived items remain). The party event log (`changeLog`) keeps the newest 200 events in `(timestamp, id)` order. Both travel like every other campaign change (over WebRTC, using the relay only while a peer is unreachable).
 
 ## Legacy Data
 

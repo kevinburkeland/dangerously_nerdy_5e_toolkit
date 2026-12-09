@@ -116,6 +116,47 @@ Future<LootWriteResult> writeLootChange({
   int maxItems = CampaignProfile.maxPartyLootItems,
   LogSink? logSink,
 }) async {
+  // Pre-check against the current profile so unchanged, no-op, already-claimed,
+  // or refused operations do not invoke repo.updateProfile (and therefore do
+  // not emit a redundant watchActiveProfile event or full-profile broadcast).
+  final snapshot = await repo.getProfile(profileId);
+  if (snapshot != null) {
+    final snapRaw = snapshot.partyLootItemOf(lootId);
+    PartyLootItem? snapItem;
+    if (snapRaw != null) {
+      final parsed = checkItem(lootId: lootId, itemJson: snapRaw);
+      if (parsed.item != null) {
+        snapItem = parsed.item;
+      }
+    }
+    final preDecision = change(snapItem);
+    switch (preDecision) {
+      case LootChangeNoOp():
+        return const LootWriteResult.unchanged();
+      case LootChangeAlreadyClaimed(:final existingClaimant):
+        return LootWriteResult.alreadyClaimed(existingClaimant);
+      case LootChangeApply(:final item):
+        final preEncoded = encodeItem(item);
+        final preChecked = checkItem(lootId: lootId, itemJson: preEncoded);
+        if (preChecked.item == null) {
+          final field = preChecked.refusedField ?? 'root';
+          final reason = preChecked.refusedReason ?? 'invalid loot item';
+          logSink?.nonFatal(
+            FormatException(
+              'Refused vault write for $lootId: field=$field ($reason)',
+            ),
+            StackTrace.current,
+            sanitizedReason:
+                'Refused vault item write for $lootId: field=$field ($reason)',
+          );
+          return LootWriteResult.refused(field: field, reason: reason);
+        }
+        if (snapRaw != null && snapRaw == preEncoded) {
+          return const LootWriteResult.unchanged();
+        }
+    }
+  }
+
   LootWriteResult result = const LootWriteResult.unchanged();
 
   await repo.updateProfile(profileId, (current) {
