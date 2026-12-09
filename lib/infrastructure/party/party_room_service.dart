@@ -3101,7 +3101,7 @@ class PartyRoomService {
         if (current == null) return const LootChangeNoOp();
         final existingOwner = current.claimedByPlayer;
         if (isClaim &&
-            !allowReassign &&
+            allowReassign &&
             existingOwner != null &&
             existingOwner.isNotEmpty &&
             existingOwner != trimmedPlayer) {
