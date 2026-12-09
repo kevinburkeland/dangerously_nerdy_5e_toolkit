@@ -4,8 +4,29 @@ import 'package:meta/meta.dart';
 import 'package:vtt_engine_core/vtt_engine_core.dart';
 
 import '../../domain/models/party/party_loot_item.dart';
+import '../../domain/utils/crypto_utils.dart';
 import '../ports/log_sink.dart';
+import 'party_event_filter.dart';
 import 'party_loot_writer.dart';
+
+/// Lowest physical timestamp accepted by core CRDT writers (which reject `0`).
+const int kLegacyImportPhysicalTime = 1;
+
+/// Prefix for deterministic node IDs stamped on imported legacy items and roster entries.
+const String kLegacyImportNodeIdPrefix = 'legacy-import-';
+
+/// Returns a deterministic, fixed-low [HybridLogicalClock] stamp for a legacy
+/// imported vault item so any real change always beats a late import, identical
+/// content merges as equal, and divergent content resolves deterministically
+/// without throwing a CRDT collision error.
+HybridLogicalClock legacyImportTimestamp(String encodedItem) {
+  final digestPrefix = CryptoUtils.sha256Hex(encodedItem).substring(0, 16);
+  return HybridLogicalClock(
+    physicalTime: kLegacyImportPhysicalTime,
+    logicalCounter: 0,
+    nodeId: '$kLegacyImportNodeIdPrefix$digestPrefix',
+  );
+}
 
 /// Summary counts from a one-time legacy Firestore vault and history import.
 @immutable
@@ -23,6 +44,23 @@ class LegacyVaultImportResult {
   });
 
   bool get didWrite => importedLoot > 0 || importedEvents > 0;
+}
+
+int _comparePartyEvents(PartyEvent a, PartyEvent b) {
+  final cmp = a.timestamp.compareTo(b.timestamp);
+  if (cmp != 0) return cmp;
+  return a.id.compareTo(b.id);
+}
+
+PartyEvent? _oldestEventIn(List<PartyEvent> log) {
+  if (log.isEmpty) return null;
+  var oldest = log.first;
+  for (var i = 1; i < log.length; i++) {
+    if (_comparePartyEvents(log[i], oldest) < 0) {
+      oldest = log[i];
+    }
+  }
+  return oldest;
 }
 
 bool _isValidEventWithinCoreLimits(PartyEvent ev) {
@@ -50,19 +88,20 @@ bool _isValidEventWithinCoreLimits(PartyEvent ev) {
 
 /// Imports legacy Firestore `rooms/{code}/loot` and `rooms/{code}/events`
 /// documents into the synced [CampaignProfile] in a single `updateProfile`
-/// transform (or zero calls when nothing new is found).
+/// transform (or zero calls when nothing new would survive).
 Future<LegacyVaultImportResult> importLegacyVaultAndHistory({
   required ICampaignRepository repo,
   required String profileId,
   required List<Map<String, Object?>> rawLootDocs,
   required List<Map<String, Object?>> rawEventDocs,
-  required HybridLogicalClock Function() nextTimestamp,
+  required int nowMs,
   required String Function(PartyLootItem item) encodeItem,
   required LootCheckOutcome Function({
     required String lootId,
     required String itemJson,
   }) checkItem,
   int maxItems = CampaignProfile.maxPartyLootItems,
+  Duration maxEventFutureSkew = kMaxEventFutureSkew,
   LogSink? logSink,
 }) async {
   final existing = await repo.getProfile(profileId);
@@ -80,6 +119,10 @@ Future<LegacyVaultImportResult> importLegacyVaultAndHistory({
     ...existing.partyLoot.tombstones.keys,
   };
   final existingEventIds = existing.changeLog.map((e) => e.id).toSet();
+  final existingLogFull =
+      existing.changeLog.length >= CampaignProfile.maxChangeLogEvents;
+  final existingOldestEvent =
+      existingLogFull ? _oldestEventIn(existing.changeLog) : null;
 
   // 1. Validate & filter candidate loot documents
   final candidateLoot = <({PartyLootItem item, String encoded})>[];
@@ -138,8 +181,18 @@ Future<LegacyVaultImportResult> importLegacyVaultAndHistory({
     try {
       final ev = PartyEvent.fromMap(Map<String, Object?>.from(rawDoc));
       if (!_isValidEventWithinCoreLimits(ev) ||
+          isEventTooFarInFuture(
+            ev,
+            nowMs: nowMs,
+            maxFutureSkew: maxEventFutureSkew,
+          ) ||
           existingEventIds.contains(ev.id) ||
           !seenNewEventIds.add(ev.id)) {
+        skippedEvents++;
+        continue;
+      }
+      if (existingOldestEvent != null &&
+          _comparePartyEvents(ev, existingOldestEvent) <= 0) {
         skippedEvents++;
         continue;
       }
@@ -173,19 +226,28 @@ Future<LegacyVaultImportResult> importLegacyVaultAndHistory({
       working = working.withPartyLootItem(
         entry.item.id,
         entry.encoded,
-        nextTimestamp(),
+        legacyImportTimestamp(entry.encoded),
       );
       liveIds.add(entry.item.id);
       actualImportedLoot++;
     }
 
-    final liveEventIds = working.changeLog.map((e) => e.id).toSet();
+    final initialLiveEventIds = working.changeLog.map((e) => e.id).toSet();
+    final candidateEventIds = <String>{};
     for (final ev in eventsToImport) {
-      if (liveEventIds.contains(ev.id)) continue;
+      if (initialLiveEventIds.contains(ev.id)) continue;
+      if (working.changeLog.length >= CampaignProfile.maxChangeLogEvents) {
+        final liveOldest = _oldestEventIn(working.changeLog);
+        if (liveOldest != null && _comparePartyEvents(ev, liveOldest) <= 0) {
+          continue;
+        }
+      }
       working = working.withEvent(ev);
-      liveEventIds.add(ev.id);
-      actualImportedEvents++;
+      candidateEventIds.add(ev.id);
     }
+    final finalEventIds = working.changeLog.map((e) => e.id).toSet();
+    actualImportedEvents =
+        candidateEventIds.where(finalEventIds.contains).length;
     return working;
   });
 

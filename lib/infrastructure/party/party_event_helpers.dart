@@ -57,6 +57,6 @@ PartyEvent buildPartyEvent({
     type: type,
     playerName: playerName,
     details: details,
-    timestamp: timestamp,
+    timestamp: timestamp.toUtc(),
   );
 }

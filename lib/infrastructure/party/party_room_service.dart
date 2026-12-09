@@ -148,6 +148,7 @@ class PartyRoomService {
     CharacterPersistenceService? characterPersistenceService,
     CampaignProfileService? campaignProfileService,
     IRoomDocumentPort? roomDocumentPort,
+    int Function()? nowMs,
   }) {
     if (replicaId != null) {
       return PartyRoomService._internal(
@@ -158,6 +159,7 @@ class PartyRoomService {
         diceRoomService: diceRoomService,
         characterPersistenceService: characterPersistenceService,
         campaignProfileService: campaignProfileService,
+        nowMs: nowMs,
       );
     }
     return _instance;
@@ -167,6 +169,7 @@ class PartyRoomService {
   String get localNodeId => replicaId.value;
   final StatefulHlcClock _clock;
   StatefulHlcClock get clock => _clock;
+  final int Function() _nowMs;
   final CampaignRegistryService _registry;
   final DiceRoomService _diceRoomService;
   final CharacterPersistenceService _characterPersistenceService;
@@ -182,7 +185,9 @@ class PartyRoomService {
     DiceRoomService? diceRoomService,
     CharacterPersistenceService? characterPersistenceService,
     CampaignProfileService? campaignProfileService,
+    int Function()? nowMs,
   })  : _roomDocPort = roomDocumentPort,
+        _nowMs = nowMs ?? (() => _clock.nextTimestamp().physicalTime),
         _registry = registry ?? CampaignRegistryService(),
         _diceRoomService = diceRoomService ?? DiceRoomService(),
         _characterPersistenceService =
@@ -206,6 +211,7 @@ class PartyRoomService {
     DiceRoomService? diceRoomService,
     CharacterPersistenceService? characterPersistenceService,
     CampaignProfileService? campaignProfileService,
+    int Function()? nowMs,
   })  : replicaId = replicaId ??
             (throw StateError(
               'PartyRoomService requires an authoritative ReplicaId. '
@@ -216,6 +222,7 @@ class PartyRoomService {
               'PartyRoomService requires an authoritative StatefulHlcClock. '
               'Pass clock explicitly.',
             )),
+        _nowMs = nowMs ?? (() => clock.nextTimestamp().physicalTime),
         _roomDocPort = roomDocumentPort ?? sl<IRoomDocumentPort>(),
         _registry = registry ??
             // ignore: invalid_use_of_visible_for_testing_member
@@ -1963,7 +1970,7 @@ class PartyRoomService {
         profileId: profile.id,
         rawLootDocs: rawLoot,
         rawEventDocs: rawEvents,
-        nextTimestamp: _clock.nextTimestamp,
+        nowMs: _nowMs(),
         encodeItem: encodeLootItem,
         checkItem: checkLootItemForWriter,
         logSink: LoggingService.installedSink,

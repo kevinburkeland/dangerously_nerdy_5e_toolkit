@@ -423,7 +423,7 @@ class CampaignProfileService extends ChangeNotifier {
       type: type,
       playerName: characterName,
       details: details,
-      timestamp: DateTime.now(),
+      timestamp: DateTime.now().toUtc(),
     );
 
     for (final profile in profiles) {

@@ -1,3 +1,4 @@
+import '../../application/services/party_event_filter.dart';
 import 'character_status_limits.dart';
 
 /// Named size and range limits for synced party vault ([PartyLootItem]) payloads.
@@ -8,6 +9,9 @@ import 'character_status_limits.dart';
 /// than twice inside `CampaignProfile.maxPartyLootItemLength` (8,192).
 class PartyLootLimits {
   const PartyLootLimits._();
+
+  /// Maximum allowed clock skew into the future for an incoming or imported party event.
+  static const Duration maxEventFutureSkew = kMaxEventFutureSkew;
 
   static const int maxLootIdLength = 128;
   static const int maxLootNameLength = 128;

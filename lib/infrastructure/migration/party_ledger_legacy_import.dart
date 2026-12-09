@@ -1,8 +1,10 @@
 import 'package:vtt_engine_core/crdt/crdt_or_set.dart';
+import 'package:vtt_engine_core/crdt/hybrid_logical_clock.dart';
 import 'package:vtt_engine_core/crdt/pn_counter.dart';
 import 'package:vtt_engine_core/crdt/stateful_hlc_clock.dart';
 import 'package:vtt_engine_core/models/campaign_profile.dart';
 import 'package:vtt_engine_core/models/party_purse.dart';
+import '../../application/services/legacy_vault_import.dart';
 import '../../infrastructure/dtos/character_telemetry_dto.dart';
 import 'package:vtt_engine_core/models/party_event.dart';
 import '../services/logging_service.dart';
@@ -16,6 +18,13 @@ import '../services/logging_service.dart';
 /// 4. Synchronizes roster, pruning unshared adoption entries.
 /// 5. Appends audit entry to profile changeLog.
 class PartyLedgerLegacyImport {
+  /// Fixed low HLC stamp for legacy roster adds so real removals always win.
+  static const HybridLogicalClock legacyRosterStamp = HybridLogicalClock(
+    physicalTime: kLegacyImportPhysicalTime,
+    logicalCounter: 0,
+    nodeId: '${kLegacyImportNodeIdPrefix}roster',
+  );
+
   /// Evaluates whether the raw room document holds legacy ledger fields.
   static bool hasLegacyLedgerFields(Map<String, dynamic> rawDoc) {
     return rawDoc.containsKey('partyPurse') ||
@@ -244,7 +253,7 @@ class PartyLedgerLegacyImport {
       for (final slug in resolvedRoomSlugs) {
         if (!updatedRoster.activeValues.contains(slug) &&
             !updatedRoster.tombstones.containsKey(slug)) {
-          updatedRoster = updatedRoster.add(slug, slug, clock.nextTimestamp());
+          updatedRoster = updatedRoster.add(slug, slug, legacyRosterStamp);
           mutated = true;
           auditNotes.add('Roster add: $slug');
         }

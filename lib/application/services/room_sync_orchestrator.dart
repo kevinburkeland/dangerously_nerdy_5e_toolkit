@@ -20,6 +20,7 @@ import '../ports/remote_roll_ingestor.dart';
 import '../rules/dice/dice_roll_limits.dart';
 import 'package:vtt_engine_core/models/room_roll.dart';
 import '../../infrastructure/services/logging_service.dart';
+import 'party_event_filter.dart';
 
 /// Application service orchestrating bidirectional synchronization between
 /// the cascading P2P network transport mesh and local IndexedDB/Hive persistence.
@@ -67,6 +68,7 @@ class RoomSyncOrchestrator {
   final LinkedHashMap<String, bool> _processedPayloadHashes =
       LinkedHashMap<String, bool>();
   final Map<String, int> _lastSeenSequenceByNode = <String, int>{};
+  final Set<String> _loggedFutureSkewEventIds = <String>{};
   final int Function() _localTimeProvider;
 
   final Mutex _syncMutex = Mutex();
@@ -515,6 +517,26 @@ class RoomSyncOrchestrator {
                     effectiveRemote.pinnedRules.merge(msg.pinnedRulesDelta!),
               );
             }
+            final eventCheckNowMs = _localTimeProvider();
+            final filteredEvents = filterIncomingFutureEvents(
+              effectiveRemote,
+              nowMs: eventCheckNowMs,
+            );
+            for (final dropped in filteredEvents.dropped) {
+              if (_loggedFutureSkewEventIds.add(dropped.id)) {
+                final aheadMs =
+                    dropped.timestamp.millisecondsSinceEpoch - eventCheckNowMs;
+                LoggingService().logNonFatal(
+                  StateError(
+                    'Dropped future-dated remote PartyEvent ${dropped.id}',
+                  ),
+                  StackTrace.current,
+                  reason:
+                      'Dropped future-dated remote PartyEvent ${dropped.id}: ${aheadMs}ms ahead of local clock',
+                );
+              }
+            }
+            effectiveRemote = filteredEvents.profile;
             effectiveRemoteForReply = effectiveRemote;
 
             final candidateHlcs = <HybridLogicalClock>[
