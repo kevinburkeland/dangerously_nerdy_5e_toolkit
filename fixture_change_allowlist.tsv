@@ -11,3 +11,5 @@ net1	4.3	test/fixtures/character_rules/skill_trait_resolver.json	restore bytes f
 net3	4.5	test/fixtures/firestore_payloads/lobby_hosted.json	PartyRoomLobby no longer carries partyTelemetry or sharedCharacters (Network slice 3)
 net3	4.5	test/fixtures/firestore_payloads/lobby_hostless.json	PartyRoomLobby no longer carries partyTelemetry or sharedCharacters (Network slice 3)
 net4	5.7	test/fixtures/firestore_payloads/party_loot_item.json	PartyLootItem no longer carries hasConflict or conflictPayload (Network slice 4)
+net5	3.3	test/fixtures/firestore_payloads/lobby_hostless.json	PartyRoomLobby no longer carries activePlayers (Network slice 5)
+net5	3.3	test/fixtures/firestore_payloads/lobby_hosted.json	PartyRoomLobby no longer carries activePlayers (Network slice 5)
