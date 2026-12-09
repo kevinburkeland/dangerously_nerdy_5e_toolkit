@@ -1,6 +1,7 @@
 import 'package:vtt_engine_core/vtt_engine_core.dart';
 
 /// Maximum allowed clock skew into the future for an incoming or imported [PartyEvent].
+/// Matches [DiceRollLimits.maxRollFutureSkew] (5 minutes).
 const Duration kMaxEventFutureSkew = Duration(minutes: 5);
 
 /// Returns true when [event] is dated strictly after `nowMs + maxFutureSkew`.
