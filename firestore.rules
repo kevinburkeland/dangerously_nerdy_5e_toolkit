@@ -40,16 +40,20 @@ service cloud.firestore {
     function allowedLobbyKeys() {
       return [
         'roomCode', 'code', 'campaignId', 'rulesetId', 'campaignName',
-        'hostKeyHash', 'activePlayers', 'partyTelemetry', 'sharedCharacters',
-        'version', 'createdAt', 'lastUpdated', 'expiresAt', 'isStateless'
+        'hostKeyHash', 'version', 'createdAt', 'lastUpdated', 'expiresAt',
+        'isStateless'
+      ];
+    }
+
+    function legacyLobbyKeys() {
+      return [
+        'activePlayers', 'partyTelemetry', 'sharedCharacters',
+        'partyPurse', 'memberPurses', 'characterRoster'
       ];
     }
 
     function isValidLobbyTypes(data) {
       return (!('campaignName' in data) || isValidName(data.campaignName))
-        && (!('activePlayers' in data) || (data.activePlayers is list && data.activePlayers.size() <= 50))
-        && (!('partyTelemetry' in data) || (data.partyTelemetry is map && data.partyTelemetry.size() <= 50))
-        && (!('sharedCharacters' in data) || (data.sharedCharacters is map && data.sharedCharacters.size() <= 50))
         && (!('version' in data) || data.version is number)
         && (!('createdAt' in data) || (data.createdAt is string && data.createdAt.size() <= 40))
         && (!('lastUpdated' in data) || (data.lastUpdated is string && data.lastUpdated.size() <= 40))
@@ -79,7 +83,14 @@ service cloud.firestore {
                                 || request.resource.data.hostKeyHash.matches('^[a-fA-F0-9]{64}$'))))
                     && isValidLobbyTypes(request.resource.data);
 
-      allow update: if request.resource.data.diff(resource.data).affectedKeys().hasOnly(allowedLobbyKeys())
+      allow update: if (
+                      request.resource.data.diff(resource.data).affectedKeys().hasOnly(allowedLobbyKeys())
+                      || (
+                        request.resource.data.diff(resource.data).affectedKeys().hasOnly(allowedLobbyKeys().concat(legacyLobbyKeys()))
+                        && !request.resource.data.keys().hasAny(legacyLobbyKeys())
+                        && hasHostProof(roomCode, effectiveHash(resource.data))
+                      )
+                    )
                     && effectiveHash(request.resource.data) == effectiveHash(resource.data)
                     && (!('roomCode' in request.resource.data) || request.resource.data.roomCode.lower() == roomCode.lower())
                     && (!('code' in request.resource.data) || request.resource.data.code.lower() == roomCode.lower())
@@ -133,11 +144,6 @@ service cloud.firestore {
         allow update: if false;
       }
 
-      // --- SUBCOLLECTION: LEGACY WEBRTC SIGNALING (Deprecated / Denied) ---
-      match /signaling/{signalId} {
-        allow get, list, create, update, delete: if false;
-      }
-
       // --- SUBCOLLECTION: CRDT FALLBACK RELAY ---
       match /relay_messages/{messageId} {
         allow get, list: if true;
@@ -157,59 +163,20 @@ service cloud.firestore {
         allow delete: if false; 
       }
 
-      // --- SUBCOLLECTION: LOOT VAULT ---
+      // --- SUBCOLLECTION: LEGACY LOOT VAULT (Read-once import + host-proof delete only) ---
       match /loot/{lootId} {
         allow get, list: if true;
-
-        allow create: if request.resource.data.id == lootId
-                      && isValidName(request.resource.data.name)
-                      && request.resource.data.gpValue is number
-                      && request.resource.data.gpValue >= 0
-                      && request.resource.data.gpValue <= 100000000
-                      && (!('count' in request.resource.data) || ((request.resource.data.count is int || request.resource.data.count is number) && request.resource.data.count >= 1 && request.resource.data.count <= 10000))
-                      && (!('claimedByPlayer' in request.resource.data) || request.resource.data.claimedByPlayer == null || isValidName(request.resource.data.claimedByPlayer));
-
-        allow update: if request.resource.data.id == resource.data.id
-                      && isValidName(request.resource.data.name)
-                      && request.resource.data.gpValue is number
-                      && request.resource.data.gpValue >= 0
-                      && request.resource.data.gpValue <= 100000000
-                      && (!('count' in request.resource.data) || ((request.resource.data.count is int || request.resource.data.count is number) && request.resource.data.count >= 1 && request.resource.data.count <= 10000))
-                      && (!('claimedByPlayer' in request.resource.data) || request.resource.data.claimedByPlayer == null || isValidName(request.resource.data.claimedByPlayer));
-
-        allow delete: if false;
+        allow create, update: if false;
+        allow delete: if exists(roomPath(roomCode))
+                      && hasHostProof(roomCode, effectiveHash(get(roomPath(roomCode)).data));
       }
 
-      // --- SUBCOLLECTION: AUDIT EVENTS ---
+      // --- SUBCOLLECTION: LEGACY AUDIT EVENTS (Read-once import + host-proof delete only) ---
       match /events/{eventId} {
         allow get, list: if true;
-
-        allow create: if request.resource.data.roomCode == roomCode
-                      && request.resource.data.type is string
-                      && request.resource.data.type.size() <= 40
-                      && isValidName(request.resource.data.playerName)
-                      && request.resource.data.details is string
-                      && request.resource.data.details.size() <= 5000;
-
-        allow update: if false;
-        allow delete: if false;
-      }
-
-      // --- SUBCOLLECTION: SHARED DICE ROLLS ---
-      match /rolls/{rollId} {
-        allow get, list: if true;
-
-        allow create: if request.resource.data.roomCode == roomCode
-                      && isValidName(request.resource.data.playerName)
-                      && (request.resource.data.total is int || request.resource.data.total is number)
-                      && request.resource.data.total >= -100
-                      && request.resource.data.total <= 10000
-                      && (!('formulaString' in request.resource.data) || request.resource.data.formulaString == null || (request.resource.data.formulaString is string && request.resource.data.formulaString.size() <= 200))
-                      && (!('details' in request.resource.data) || request.resource.data.details == null || (request.resource.data.details is list && request.resource.data.details.size() <= 100))
-                      && (!('droppedRolls' in request.resource.data) || request.resource.data.droppedRolls == null || request.resource.data.droppedRolls is list);
-
-        allow update: if false;
-        allow delete: if false;
+        allow create, update: if false;
+        allow delete: if exists(roomPath(roomCode))
+                      && hasHostProof(roomCode, effectiveHash(get(roomPath(roomCode)).data));
       }
     }
   }

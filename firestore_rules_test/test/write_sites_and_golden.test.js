@@ -78,7 +78,7 @@ test('Write Sites and Golden Payloads Test Suite (R6)', async (t) => {
     await assertSucceeds(unauthDb.collection('rooms').doc(roomCode).set(data));
   });
 
-  await t.test('Golden Payload: party_loot_item.json is ALLOWED on create in loot subcollection', async () => {
+  await t.test('Golden Payload: party_loot_item.json is DENIED on create in loot subcollection', async () => {
     const roomCode = 'ROOM_GLOOT';
     await testEnv.withSecurityRulesDisabled(async (adminContext) => {
       await adminContext.firestore().collection('rooms').doc(roomCode).set({
@@ -92,12 +92,12 @@ test('Write Sites and Golden Payloads Test Suite (R6)', async (t) => {
     const data = preparePayload(raw);
 
     const unauthDb = testEnv.unauthenticatedContext().firestore();
-    await assertSucceeds(
+    await assertFails(
       unauthDb.collection('rooms').doc(roomCode).collection('loot').doc(data.id).set(data)
     );
   });
 
-  await t.test('Golden Payload: party_event.json is ALLOWED on create in events subcollection', async () => {
+  await t.test('Golden Payload: party_event.json is DENIED on create in events subcollection', async () => {
     const roomCode = 'ROOM_GEVT';
     await testEnv.withSecurityRulesDisabled(async (adminContext) => {
       await adminContext.firestore().collection('rooms').doc(roomCode).set({
@@ -112,7 +112,7 @@ test('Write Sites and Golden Payloads Test Suite (R6)', async (t) => {
     data.roomCode = roomCode;
 
     const unauthDb = testEnv.unauthenticatedContext().firestore();
-    await assertSucceeds(
+    await assertFails(
       unauthDb.collection('rooms').doc(roomCode).collection('events').doc('evt_golden_1').set(data)
     );
   });
@@ -144,7 +144,7 @@ test('Write Sites and Golden Payloads Test Suite (R6)', async (t) => {
     );
   });
 
-  await t.test('Golden Payload: room_roll.json is ALLOWED on create in rolls subcollection', async () => {
+  await t.test('Golden Payload: room_roll.json is DENIED on create in rolls subcollection', async () => {
     const roomCode = 'ROOM_GROLL';
     await testEnv.withSecurityRulesDisabled(async (adminContext) => {
       await adminContext.firestore().collection('rooms').doc(roomCode).set({
@@ -159,7 +159,7 @@ test('Write Sites and Golden Payloads Test Suite (R6)', async (t) => {
     data.roomCode = roomCode;
 
     const unauthDb = testEnv.unauthenticatedContext().firestore();
-    await assertSucceeds(
+    await assertFails(
       unauthDb.collection('rooms').doc(roomCode).collection('rolls').doc('roll_golden_1').set(data)
     );
   });
@@ -199,7 +199,6 @@ test('Write Sites and Golden Payloads Test Suite (R6)', async (t) => {
       roomCode,
       campaignName: 'New Adventure',
       hostKeyHash: validHostKeyHash,
-      activePlayers: ['DM'],
       version: 1,
       lastUpdated: '2026-10-19T12:00:00.000Z',
       expiresAt: '2026-11-19T12:00:00.000Z',
@@ -219,7 +218,6 @@ test('Write Sites and Golden Payloads Test Suite (R6)', async (t) => {
         roomCode,
         campaignName: 'Existing Campaign',
         hostKeyHash: validHostKeyHash,
-        activePlayers: ['DM'],
         version: 1,
         lastUpdated: '2026-10-19T12:00:00.000Z',
         expiresAt: '2026-11-19T12:00:00.000Z',
@@ -231,9 +229,6 @@ test('Write Sites and Golden Payloads Test Suite (R6)', async (t) => {
     await assertSucceeds(
       unauthDb.collection('rooms').doc(roomCode).set(
         {
-          activePlayers: ['DM', 'Alice'],
-          sharedCharacters: { 'alice-slug': { name: 'Alice', hp: 30 } },
-          partyTelemetry: { 'alice-slug': { hp: 30 } },
           version: 2,
           lastUpdated: '2026-10-19T12:10:00.000Z',
           expiresAt: '2026-11-19T12:10:00.000Z',
@@ -276,7 +271,6 @@ test('Write Sites and Golden Payloads Test Suite (R6)', async (t) => {
         code: roomCode,
         campaignName: 'Link Campaign',
         hostKeyHash: validHostKeyHash,
-        activePlayers: ['DM'],
         version: 1,
       });
     });
@@ -288,13 +282,6 @@ test('Write Sites and Golden Payloads Test Suite (R6)', async (t) => {
           roomCode,
           code: roomCode,
           campaignName: 'Link Campaign',
-          activePlayers: ['DM', 'Thorin'],
-          sharedCharacters: {
-            'thorin-slug': { name: 'Thorin', hp: 45 },
-          },
-          partyTelemetry: {
-            'thorin-slug': { hp: 45 },
-          },
           version: FieldValue.increment(1),
           lastUpdated: '2026-10-19T12:15:00.000Z',
           expiresAt: '2026-11-19T12:15:00.000Z',
@@ -304,8 +291,8 @@ test('Write Sites and Golden Payloads Test Suite (R6)', async (t) => {
     );
   });
 
-  // lib/services/party/party_room_service.dart: updateCharacterTelemetry
-  await t.test('party_room_service.dart: updateCharacterTelemetry merge write is ALLOWED', async () => {
+  // lib/services/party/party_room_service.dart: legacy updateCharacterTelemetry
+  await t.test('party_room_service.dart: legacy updateCharacterTelemetry merge write is DENIED', async () => {
     const roomCode = 'ROOM_TELEM_1';
     await testEnv.withSecurityRulesDisabled(async (adminContext) => {
       await adminContext.firestore().collection('rooms').doc(roomCode).set({
@@ -316,7 +303,7 @@ test('Write Sites and Golden Payloads Test Suite (R6)', async (t) => {
     });
 
     const unauthDb = testEnv.unauthenticatedContext().firestore();
-    await assertSucceeds(
+    await assertFails(
       unauthDb.collection('rooms').doc(roomCode).set(
         {
           roomCode,
@@ -333,8 +320,8 @@ test('Write Sites and Golden Payloads Test Suite (R6)', async (t) => {
     );
   });
 
-  // lib/services/party/party_room_service.dart: rehydrateCampaign (lobby + loot batch)
-  await t.test('party_room_service.dart: rehydrateCampaign batch write is ALLOWED', async () => {
+  // lib/services/party/party_room_service.dart: legacy rehydrateCampaign (lobby + loot batch)
+  await t.test('party_room_service.dart: legacy rehydrateCampaign batch write with loot is DENIED', async () => {
     const roomCode = 'ROOM_REHYD_1';
     await testEnv.withSecurityRulesDisabled(async (adminContext) => {
       await adminContext.firestore().collection('rooms').doc(roomCode).set({
@@ -366,11 +353,11 @@ test('Write Sites and Golden Payloads Test Suite (R6)', async (t) => {
       gpValue: 5000,
     });
 
-    await assertSucceeds(batch.commit());
+    await assertFails(batch.commit());
   });
 
-  // lib/services/party/party_room_service.dart: leaveCampaign
-  await t.test('party_room_service.dart: leaveCampaign write with FieldValue.arrayRemove is ALLOWED', async () => {
+  // lib/services/party/party_room_service.dart: legacy leaveCampaign with activePlayers
+  await t.test('party_room_service.dart: legacy leaveCampaign write with FieldValue.arrayRemove is DENIED', async () => {
     const roomCode = 'ROOM_LEAVE_1';
     await testEnv.withSecurityRulesDisabled(async (adminContext) => {
       await adminContext.firestore().collection('rooms').doc(roomCode).set({
@@ -383,7 +370,7 @@ test('Write Sites and Golden Payloads Test Suite (R6)', async (t) => {
     });
 
     const unauthDb = testEnv.unauthenticatedContext().firestore();
-    await assertSucceeds(
+    await assertFails(
       unauthDb.collection('rooms').doc(roomCode).set(
         {
           roomCode,
@@ -397,8 +384,8 @@ test('Write Sites and Golden Payloads Test Suite (R6)', async (t) => {
     );
   });
 
-  // lib/services/party/party_room_service.dart: setActiveCharacter
-  await t.test('party_room_service.dart: setActiveCharacter write with FieldValue.arrayUnion is ALLOWED', async () => {
+  // lib/services/party/party_room_service.dart: legacy setActiveCharacter with activePlayers
+  await t.test('party_room_service.dart: legacy setActiveCharacter write with FieldValue.arrayUnion is DENIED', async () => {
     const roomCode = 'ROOM_SETACT_1';
     await testEnv.withSecurityRulesDisabled(async (adminContext) => {
       await adminContext.firestore().collection('rooms').doc(roomCode).set({
@@ -411,7 +398,7 @@ test('Write Sites and Golden Payloads Test Suite (R6)', async (t) => {
     });
 
     const unauthDb = testEnv.unauthenticatedContext().firestore();
-    await assertSucceeds(
+    await assertFails(
       unauthDb.collection('rooms').doc(roomCode).set(
         {
           roomCode,
@@ -447,8 +434,8 @@ test('Write Sites and Golden Payloads Test Suite (R6)', async (t) => {
     await assertSucceeds(batch.commit());
   });
 
-  // lib/services/party/party_room_service.dart: flushOutbox (createRoom, addLoot, claimLoot)
-  await t.test('party_room_service.dart: flushOutbox actions (createRoom, addLoot, claimLoot) are ALLOWED', async () => {
+  // lib/services/party/party_room_service.dart: flushOutbox (createRoom allowed; legacy loot batch denied)
+  await t.test('party_room_service.dart: flushOutbox createRoom is ALLOWED and legacy addLoot/claimLoot batch is DENIED', async () => {
     const roomCode = 'ROOM_OUTBOX_1';
     const unauthDb = testEnv.unauthenticatedContext().firestore();
 
@@ -458,11 +445,10 @@ test('Write Sites and Golden Payloads Test Suite (R6)', async (t) => {
         roomCode,
         campaignName: 'Outbox Campaign',
         hostKeyHash: validHostKeyHash,
-        activePlayers: ['DM'],
       })
     );
 
-    // 2. Replay addLoot and claimLoot in a batch
+    // 2. Replay legacy addLoot and claimLoot in a batch -> DENIED
     const docRef = unauthDb.collection('rooms').doc(roomCode);
     const lootDoc = docRef.collection('loot').doc('loot-outbox-1');
 
@@ -480,25 +466,33 @@ test('Write Sites and Golden Payloads Test Suite (R6)', async (t) => {
       { merge: true }
     );
 
-    await assertSucceeds(batch.commit());
+    await assertFails(batch.commit());
   });
 
-  // lib/services/party/party_room_service.dart: addLootItem, claimLootItem, conflict resolution, toggleAttunement, archive, restore
-  await t.test('party_room_service.dart: loot CRUD & conflict resolutions are ALLOWED', async () => {
+  // lib/services/party/party_room_service.dart: legacy loot CRUD & conflict resolutions
+  await t.test('party_room_service.dart: legacy loot CRUD & conflict resolutions are DENIED', async () => {
     const roomCode = 'ROOM_LOOT_OPS';
     await testEnv.withSecurityRulesDisabled(async (adminContext) => {
-      await adminContext.firestore().collection('rooms').doc(roomCode).set({
+      const r = adminContext.firestore().collection('rooms').doc(roomCode);
+      await r.set({
         roomCode,
         campaignName: 'Loot Ops Campaign',
         hostKeyHash: validHostKeyHash,
+      });
+      await r.collection('loot').doc('loot-op-existing').set({
+        id: 'loot-op-existing',
+        name: 'Boots of Speed',
+        gpValue: 400,
+        count: 1,
       });
     });
 
     const unauthDb = testEnv.unauthenticatedContext().firestore();
     const lootRef = unauthDb.collection('rooms').doc(roomCode).collection('loot').doc('loot-op-1');
+    const existingLootRef = unauthDb.collection('rooms').doc(roomCode).collection('loot').doc('loot-op-existing');
 
-    // addLootItem
-    await assertSucceeds(
+    // addLootItem -> DENIED
+    await assertFails(
       lootRef.set({
         id: 'loot-op-1',
         name: 'Boots of Speed',
@@ -507,30 +501,30 @@ test('Write Sites and Golden Payloads Test Suite (R6)', async (t) => {
       })
     );
 
-    // claimLootItem (transaction/update)
-    await assertSucceeds(
-      lootRef.update({
+    // claimLootItem (update) -> DENIED
+    await assertFails(
+      existingLootRef.update({
         claimedByPlayer: 'Flash',
       })
     );
 
-    // toggleAttunement / archiveLootItem / restoreLootItem
-    await assertSucceeds(
-      lootRef.set(
+    // toggleAttunement / archiveLootItem / restoreLootItem -> DENIED
+    await assertFails(
+      existingLootRef.set(
         {
-          id: 'loot-op-1',
+          id: 'loot-op-existing',
           name: 'Boots of Speed',
           gpValue: 400,
           count: 1,
-          claimedByPlayer: null, // released
+          claimedByPlayer: null,
         },
         { merge: true }
       )
     );
   });
 
-  // lib/services/party/party_room_service.dart: logEvent
-  await t.test('party_room_service.dart: logEvent write is ALLOWED', async () => {
+  // lib/services/party/party_room_service.dart: legacy logEvent
+  await t.test('party_room_service.dart: legacy logEvent write is DENIED', async () => {
     const roomCode = 'ROOM_LOG_EVT';
     await testEnv.withSecurityRulesDisabled(async (adminContext) => {
       await adminContext.firestore().collection('rooms').doc(roomCode).set({
@@ -541,7 +535,7 @@ test('Write Sites and Golden Payloads Test Suite (R6)', async (t) => {
     });
 
     const unauthDb = testEnv.unauthenticatedContext().firestore();
-    await assertSucceeds(
+    await assertFails(
       unauthDb.collection('rooms').doc(roomCode).collection('events').doc('evt-100').set({
         roomCode,
         type: 'lootClaimed',
@@ -687,8 +681,8 @@ test('Write Sites and Golden Payloads Test Suite (R6)', async (t) => {
     );
   });
 
-  // lib/services/dice_room_service.dart: _touchRoomInFirestore, broadcastRoll
-  await t.test('dice_room_service.dart: _touchRoomInFirestore and broadcastRoll are ALLOWED', async () => {
+  // lib/services/dice_room_service.dart: _touchRoomInFirestore allowed; legacy broadcastRoll denied
+  await t.test('dice_room_service.dart: _touchRoomInFirestore is ALLOWED and legacy broadcastRoll is DENIED', async () => {
     const roomCode = 'ROOM_DICE_1';
     const unauthDb = testEnv.unauthenticatedContext().firestore();
 
@@ -698,23 +692,21 @@ test('Write Sites and Golden Payloads Test Suite (R6)', async (t) => {
         roomCode,
         code: roomCode,
         campaignName: `Dice Room ${roomCode}`,
-        activePlayers: ['PlayerDice'],
         createdAt: '2026-10-19T12:00:00.000Z',
         lastUpdated: '2026-10-19T12:00:00.000Z',
         expiresAt: '2026-11-19T12:00:00.000Z',
       })
     );
 
-    // 2. _touchRoomInFirestore when doc exists (update activePlayers)
+    // 2. _touchRoomInFirestore when doc exists (lease touch only)
     await assertSucceeds(
       unauthDb.collection('rooms').doc(roomCode).update({
-        activePlayers: FieldValue.arrayUnion('Player2'),
         lastUpdated: '2026-10-19T12:05:00.000Z',
       })
     );
 
-    // 3. broadcastRoll
-    await assertSucceeds(
+    // 3. legacy broadcastRoll -> DENIED
+    await assertFails(
       unauthDb.collection('rooms').doc(roomCode).collection('rolls').doc('roll-dice-1').set({
         roomCode,
         playerName: 'PlayerDice',

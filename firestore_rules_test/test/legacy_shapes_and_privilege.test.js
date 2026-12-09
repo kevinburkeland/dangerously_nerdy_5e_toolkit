@@ -60,11 +60,10 @@ test('Legacy Shapes and Least Privilege Suite (R4, R5, R6)', async (t) => {
       const unauthDb = testEnv.unauthenticatedContext().firestore();
       const docRef = unauthDb.collection('rooms').doc(roomCode);
 
-      // (a) Join write
+      // (a) Join write (lease/version update only; activePlayers denied since Network slice 5)
       await assertSucceeds(
         docRef.set(
           {
-            activePlayers: ['DM', 'Player1'],
             version: 2,
             lastUpdated: '2026-10-19T10:05:00.000Z',
           },
@@ -72,8 +71,8 @@ test('Legacy Shapes and Least Privilege Suite (R4, R5, R6)', async (t) => {
         )
       );
 
-      // (b) Telemetry write
-      await assertSucceeds(
+      // (b) Legacy telemetry write is DENIED since Network slice 5
+      await assertFails(
         docRef.set(
           {
             roomCode,
@@ -89,20 +88,13 @@ test('Legacy Shapes and Least Privilege Suite (R4, R5, R6)', async (t) => {
         )
       );
 
-      // (c) Character link write
+      // (c) Character link write (lobby metadata only)
       await assertSucceeds(
         docRef.set(
           {
             roomCode,
             code: roomCode,
             campaignName: `Legacy ${type} Campaign`,
-            activePlayers: ['DM', 'Player1', 'Thorin'],
-            sharedCharacters: {
-              thorin: { name: 'Thorin', hp: 45 },
-            },
-            partyTelemetry: {
-              thorin: { hp: 45 },
-            },
             version: FieldValue.increment(1),
             lastUpdated: '2026-10-19T10:15:00.000Z',
           },
@@ -110,26 +102,24 @@ test('Legacy Shapes and Least Privilege Suite (R4, R5, R6)', async (t) => {
         )
       );
 
-      // (d) Set active character write
+      // (d) Set active character lease write (no activePlayers)
       await assertSucceeds(
         docRef.set(
           {
             roomCode,
             code: roomCode,
-            activePlayers: FieldValue.arrayUnion('Gandalf'),
             lastUpdated: '2026-10-19T10:20:00.000Z',
           },
           { merge: true }
         )
       );
 
-      // (e) Leave write
+      // (e) Leave lease write (no activePlayers)
       await assertSucceeds(
         docRef.set(
           {
             roomCode,
             code: roomCode,
-            activePlayers: FieldValue.arrayRemove('Gandalf'),
             lastUpdated: '2026-10-19T10:25:00.000Z',
           },
           { merge: true }

@@ -273,11 +273,10 @@ test('H1 to H11 and Control - Vulnerability Exploit Regression Suite', async (t)
     });
 
     const unauthDb = testEnv.unauthenticatedContext().firestore();
-    // Merge write simulating player join
+    // Merge write simulating player join (no activePlayers since Network slice 5)
     await assertSucceeds(
       unauthDb.collection('rooms').doc(roomCode).set(
         {
-          activePlayers: ['DM', 'NewPlayer'],
           version: 2,
           lastUpdated: '2026-10-19T12:05:00.000Z',
         },
@@ -289,6 +288,6 @@ test('H1 to H11 and Control - Vulnerability Exploit Regression Suite', async (t)
     const snap = await unauthDb.collection('rooms').doc(roomCode).get();
     assert.strictEqual(snap.exists, true);
     assert.strictEqual(snap.data().partyPurse.gp, 50);
-    assert.deepStrictEqual(snap.data().activePlayers, ['DM', 'NewPlayer']);
+    assert.strictEqual(snap.data().version, 2);
   });
 });

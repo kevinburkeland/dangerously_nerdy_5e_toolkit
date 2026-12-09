@@ -45,16 +45,10 @@ void main() {
       final backtickPattern = RegExp(r'`([^`]+)`');
       final policyCollections = backtickPattern.allMatches(lineText).map((m) => m.group(1)!).toSet();
 
-      // Legacy collections whose Firestore rules remain until Network slice 5
-      // but which the app no longer reads or writes (dropped from PRIVACY_POLICY.md in Network slice 2).
-      const legacyRuleOnlyCollections = {'rolls'};
-      final expectedPolicyCollections =
-          rulesCollections.difference(legacyRuleOnlyCollections);
-
       expect(
         policyCollections,
-        equals(expectedPolicyCollections),
-        reason: 'Collections in PRIVACY_POLICY.md must exactly match the active collections declared in firestore.rules',
+        equals(rulesCollections),
+        reason: 'Collections in PRIVACY_POLICY.md must exactly match the collections declared in firestore.rules',
       );
     });
   });

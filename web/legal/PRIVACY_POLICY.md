@@ -70,7 +70,7 @@ These services see your IP address and basic browser information (such as the us
 - **Google and Cloudflare STUN servers:** help devices find each other for direct connections (section 2C).
 - **GitHub:** only when you import homebrew from a GitHub repository (section 2C).
 
-Firestore collections used: `rooms`, `hostProof`, `nodes`, `signals`, `signaling`, `relay_messages`, `loot`, `events`.
+Firestore collections used: `rooms`, `hostProof`, `nodes`, `signals`, `relay_messages`, `loot`, `events`.
 
 ---
 

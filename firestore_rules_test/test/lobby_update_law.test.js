@@ -28,9 +28,6 @@ const ALLOWED_LOBBY_KEYS = new Set([
   'rulesetId',
   'campaignName',
   'hostKeyHash',
-  'activePlayers',
-  'partyTelemetry',
-  'sharedCharacters',
   'version',
   'createdAt',
   'lastUpdated',
@@ -38,7 +35,14 @@ const ALLOWED_LOBBY_KEYS = new Set([
   'isStateless',
 ]);
 
-const LEDGER_KEYS = new Set(['partyPurse', 'memberPurses', 'characterRoster']);
+const LEDGER_KEYS = new Set([
+  'partyPurse',
+  'memberPurses',
+  'characterRoster',
+  'activePlayers',
+  'partyTelemetry',
+  'sharedCharacters',
+]);
 const JUNK_KEYS = new Set(['junk1', 'junk2']);
 
 test('Lobby Update Law Property Test (500 seeds)', async (t) => {
@@ -128,19 +132,20 @@ test('Lobby Update Law Property Test (500 seeds)', async (t) => {
 
     if (isCleanCandidate) {
       // Build a clean update touching only allowed keys with valid values
-      if (rand() > 0.5) updateData.activePlayers = ['DM', `Player_${seed}`];
       if (rand() > 0.5) updateData.version = 2;
       if (rand() > 0.5) updateData.lastUpdated = '2026-10-19T13:00:00.000Z';
-      if (rand() > 0.5) updateData.partyTelemetry = { 'hero-1': { hp: 25 } };
       if (!hasCampaignId && rand() > 0.5) updateData.campaignId = `camp-new-${seed}`;
       if (!hasRulesetId && rand() > 0.5) updateData.rulesetId = 'dnd5e_2024';
       if (Object.keys(updateData).length === 0) {
         updateData.version = 2;
       }
     } else {
-      // Mutated update: draw from allowed, ledger, and junk keys
+      // Mutated update: draw from allowed, legacy/ledger, and junk keys
       const allPossibleKeys = [
         ...ALLOWED_LOBBY_KEYS,
+        'activePlayers',
+        'partyTelemetry',
+        'sharedCharacters',
         'partyPurse',
         'memberPurses',
         'characterRoster',
