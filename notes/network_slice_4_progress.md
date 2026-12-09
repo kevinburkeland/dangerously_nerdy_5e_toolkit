@@ -1,7 +1,7 @@
 # Network slice 4 progress notes
 Status: IN PROGRESS
 Start heads: core 38660fb4a33c09df4a37c7437f885fd82ab33586, ruleset 25ded4ad804050f36e928dae683875301d32dde6, app 0caa555ad89e1ad95d01ffb7a5773ca80e2d0608
-Last pushed heads (CI green): core ae3aed4124edddbfce22e5d2d642b57451444535, ruleset 977ed8b428445204b31374d949fa3ba8720fd56b, app dd2be1cee56b0ff3771c9eabcbd17e935c9fbe21
+Last pushed heads (CI green): core ae3aed4124edddbfce22e5d2d642b57451444535, ruleset 977ed8b428445204b31374d949fa3ba8720fd56b, app 44c1324cb29f8b0b6324406ff32e6d96881d6f24
 Pins now: ruleset -> core ae3aed4124edddbfce22e5d2d642b57451444535; app -> core ae3aed4124edddbfce22e5d2d642b57451444535, ruleset 977ed8b428445204b31374d949fa3ba8720fd56b
 Fix ids: 1.1 1.2 1.3 2.1 2.2 2.3 3.1 3.2 3.3 3.4 4.1 4.2 4.3 5.1 5.2 5.3 5.4 5.5 5.6 5.7 5.8 6.1 6.2 6.3 6.4 6.5
 Mutation ids: E1 D1 K1 K2 V1 W1 G1 I1 F1 B1
@@ -40,7 +40,7 @@ Fix 6.5: The mutation table for this slice is committed
 - [x] Step 3 Vault field and bounded event log in core and storage: core ae3aed4124edddbfce22e5d2d642b57451444535 run 47934129380, ruleset 977ed8b428445204b31374d949fa3ba8720fd56b run 47934568066, app de01dd58f4e90fc41a213aa418defb5163e3f6fb run 47937266060
 - [x] Step 4 The event log moves off Firestore: app 111a79f84d918106b9b24ad0ab63bb2837f1691a run 47947929224
 - [x] Step 5 The vault moves off Firestore: app dd2be1cee56b0ff3771c9eabcbd17e935c9fbe21 run 48397241055
-- [ ] Step 6 Cross-device tests, docs, privacy page and mutation table
+- [x] Step 6 Cross-device tests, docs, privacy page and mutation table: app 44c1324cb29f8b0b6324406ff32e6d96881d6f24 run 48401625783
 - [ ] Step 7 Mutations and report
 
 ## Fix checklist
@@ -65,6 +65,11 @@ Fix 5.5 done: [A lost claim race is noticed and the losing character drops the i
 Fix 5.6 done: [An old room's Firestore vault and history are imported once] Added getLegacyLootDocuments and getLegacyEventDocuments to IRoomDocumentPort and FirestoreRoomDocumentAdapter, added pure legacy_vault_import.dart, and wired one-time per-room import in PartyRoomService.streamSession with fake-port tests.
 Fix 5.7 done: [The unreachable offline conflict path is removed] Removed flagItemConflict, resolveConflict methods, LootConflictResolutionDialog, card conflict branch, and PartyLootItem hasConflict/conflictPayload fields, updated party_loot_item.json via fixture_change_allowlist.tsv and Fixture change commit, and recorded 4 removed conflict tests in test/removed_test_names.txt.
 Fix 5.8 done: [No app code writes loot or events to Firestore] Added source bar test/infrastructure/compliance/no_firestore_loot_or_events_bar_test.dart forbidding collection('loot') and collection('events') under lib/ outside firestore_room_document_adapter.dart, with self-check.
+Fix 6.1 done: [A two-device test for the vault and the history, without Firestore] Added VM test test/application/services/two_device_vault_sync_test.dart verifying two-device add, claim, and archive sync with streamLoot and streamEvents and no Firebase.
+Fix 6.2 done: [Real-browser tests for the vault and history over WebRTC, a late joiner and both caps] Added Chrome browser test test/infrastructure/services/party_vault_p2p_browser_test.dart (TL1-TL3, 200 items and 200 events in 125,070 bytes with 0 relay writes), added unchanged pre-check in lib/application/services/party_loot_writer.dart, and wired the file into .github/workflows/release.yml.
+Fix 6.3 done: [The docs say where the vault and history travel now] Updated docs/ARCHITECTURE.md for legacy rooms/{roomCode}/loot and rooms/{roomCode}/events paths and synced CampaignProfile.partyLoot and changeLog replication.
+Fix 6.4 done: [The privacy page says the vault and history are no longer stored in Firestore] Applied exact Section B wording updates to PRIVACY_POLICY.md and web/legal/PRIVACY_POLICY.md (byte-identical) with privacy, legal, docs, and markdown link tests passing.
+Fix 6.5 done: [The mutation table for this slice is committed] Committed tool/mutations/network_slice_4.tsv covering E1, D1, K1, K2, V1, W1, G1, I1, F1, and B1 with check_mutation_outputs.py self-tests passing.
 
 ## Mutation branches
 None
@@ -81,7 +86,7 @@ a52b731da3daabffcaa35ec7f3375654a26115a9 red run 48395269823
 None
 
 ## Next
-Begin Step 6 by adding the two-device vault and history VM test, the real-browser WebRTC vault tests (TL1 to TL3), the architecture and privacy policy updates, and the Network slice 4 mutation table.
+Begin Step 7 by running all 10 mutations (E1, D1, K1, K2, V1, W1, G1, I1, F1, B1), pushing their branches, verifying check_mutation_branches.sh and check_mutation_outputs.py, running all exit checks and dependency dispatches, marking progress notes COMPLETE, and writing report.md.
 
 ## Open issues and deviations
 - Fix 1.2 look-ahead (2026-12-21) flagged cupertino_ui (1.1.7 -> 1.1.8) and npm override tar (8.1.4 -> 8.1.5) in the app repo; both were updated in Step 1.
