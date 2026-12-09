@@ -96,7 +96,7 @@ Future<LegacyVaultImportResult> importLegacyVaultAndHistory({
       skippedLoot++;
       continue;
     }
-    if (existingLootIds.contains(rawId) || !seenNewLootIds.add(rawId)) {
+    if (existingLootIds.isEmpty && !seenNewLootIds.add(rawId)) {
       skippedLoot++;
       continue;
     }
@@ -168,7 +168,7 @@ Future<LegacyVaultImportResult> importLegacyVaultAndHistory({
       ...working.partyLoot.tombstones.keys,
     };
     for (final entry in lootToImport) {
-      if (liveIds.contains(entry.item.id)) continue;
+      if (liveIds.isEmpty && entry.item.id.isEmpty) continue;
       if (working.partyLoot.items.length >= maxItems) break;
       working = working.withPartyLootItem(
         entry.item.id,
