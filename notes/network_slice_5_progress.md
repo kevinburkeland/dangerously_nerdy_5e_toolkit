@@ -1,0 +1,58 @@
+# Network slice 5 progress notes
+Status: IN PROGRESS
+Start heads: core ae3aed4124edddbfce22e5d2d642b57451444535, ruleset 977ed8b428445204b31374d949fa3ba8720fd56b, app 40cc8eb3ca335e356c1df63ea263a94623238950
+Last pushed heads (CI green): core 99e08b3b0df1805d0ba3f1552213fd7322780967, ruleset 88a814d779b3aa76a9f428afeab35733d9656ebc, app 6f10b4f9f7048a86883993bdcf93054a952caa18
+Pins now: ruleset -> core ae3aed4124edddbfce22e5d2d642b57451444535; app -> core ae3aed4124edddbfce22e5d2d642b57451444535, ruleset 977ed8b428445204b31374d949fa3ba8720fd56b
+Fix ids: 1.1 1.2 1.3 2.1 2.2 2.3 2.4 2.5 3.1 3.2 3.3 4.1 4.2 4.3 5.1 5.2 6.1 6.2 6.3
+Mutation ids: L1 R1 E1 U1 Z1 A1 P1 H1 C1 M1
+
+## Fix titles
+Fix 1.1: Retire net4
+Fix 1.2: A look-ahead run of the dependency check
+Fix 1.3: CI checks this slice's fixture commits from its start head
+Fix 2.1: An imported old vault item never beats a real change
+Fix 2.2: An imported old roster entry never beats a real change
+Fix 2.3: The import skips old events that a full history would drop
+Fix 2.4: New party events are stamped in UTC
+Fix 2.5: Events dated too far ahead are refused
+Fix 3.1: The room record model has no player list
+Fix 3.2: No app code writes player names to the room record
+Fix 3.3: The two lobby goldens drop the player list
+Fix 4.1: The Firestore rules allow only the room record, host proof, signals, relay and the cleanup of old copies
+Fix 4.2: Rules tests for the smaller rules
+Fix 4.3: The privacy page's collection list matches the rules with no exemption
+Fix 5.1: Each device reads the old copies at most once
+Fix 5.2: The DM's device deletes the old copies with host proof
+Fix 6.1: The docs say what Firestore holds now
+Fix 6.2: The privacy page says what Firestore holds now
+Fix 6.3: The mutation table for this slice is committed
+
+## Steps
+- [x] Step 1 Retire, look-ahead and fixture check baseline: core 99e08b3b0df1805d0ba3f1552213fd7322780967 run 48415113667, ruleset 88a814d779b3aa76a9f428afeab35733d9656ebc run 48415116097, app 6f10b4f9f7048a86883993bdcf93054a952caa18 run 48415119317
+- [ ] Step 2 Import and event time fixes from Network slice 4
+- [ ] Step 3 The room record stops holding player names
+- [ ] Step 4 The Firestore rules shrink
+- [ ] Step 5 Old copies are read once and deleted by the DM's device
+- [ ] Step 6 Docs, privacy page and mutation table
+- [ ] Step 7 Mutations and report
+
+## Fix checklist
+Fix 1.1 done: [Retire net4] Retired net4 mutation branches in core and app (ruleset had none) via scripts/retire_mutation_branches.sh, archived patches and tags, and verified zero mutation branches remain.
+Fix 1.2 done: [A look-ahead run of the dependency check] Ran 14-day look-ahead in all three repos; updated dev_dependency test floor in core and ruleset pubspec.yaml, updated pubspec.yaml, pubspec.lock, dependency_exceptions.tsv, firestore_rules_test/package.json, and firestore_rules_test/package-lock.json in app, and verified look-ahead passes in all three.
+Fix 1.3 done: [CI checks this slice's fixture commits from its start head] Updated the fixture commit check step in core, ruleset, and app CI workflows to --slice net5 from each repo's Network slice 5 start head, and added CHANGELOG.md entries.
+
+## Mutation branches
+None
+
+## Red runs on main
+None
+
+## Resets
+None
+
+## Next
+Begin Step 2 in the app repo: write failing tests first and implement Fixes 2.1 through 2.5 for legacy vault/roster import stamps, full-log event skipping, UTC event timestamps, and future-skew event filtering.
+
+## Open issues and deviations
+- Core and ruleset pubspec.yaml were updated in Step 1 (dev_dependencies test floor raised to ^1.34.0) because Fix 1.2's 14-day dependency look-ahead reported D6 on test 1.33.0 vs lockfile 1.34.0; lib/ and all git pins remain untouched.
+- Local gh CLI does not expose an attempt field in gh run view --json, so run_attempt is recorded separately via gh api alongside the gh run view JSON.
