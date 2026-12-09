@@ -2009,7 +2009,7 @@ class PartyRoomService {
         if (profile == null) return;
         if (profile.roomState.roomCode.trim().toUpperCase() != clean) return;
         _checkLostClaimRaces(clean, profile);
-        _emitLootForProfile(clean, profile);
+        if (profile.id.isEmpty) _emitLootForProfile(clean, profile);
       });
     });
 
