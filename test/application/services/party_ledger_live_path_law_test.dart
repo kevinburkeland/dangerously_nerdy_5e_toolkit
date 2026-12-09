@@ -151,7 +151,6 @@ void main() {
         hostKeyHash: 'hash',
         partyPurse: displayedReserve,
         memberPurses: displayedMemberPurses,
-        activePlayers: const [],
         characterRoster: profile.partyRoster.activeValues,
         lastUpdated: DateTime.utc(2026),
         expiresAt: DateTime.utc(2026, 2),

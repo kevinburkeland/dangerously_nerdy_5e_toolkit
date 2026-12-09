@@ -12,32 +12,28 @@ class PartyRoomLobby {
   final String? rulesetId;
   final String campaignName;
   final String hostKeyHash;
-  final List<String> activePlayers;
   final int version;
   final DateTime createdAt;
   final DateTime lastUpdated;
   final DateTime expiresAt;
 
-  PartyRoomLobby({
+  const PartyRoomLobby({
     required this.roomCode,
     this.campaignId,
     this.rulesetId,
     required this.campaignName,
     required this.hostKeyHash,
-    List<String> activePlayers = const [],
     this.version = 1,
     DateTime? createdAt,
     required this.lastUpdated,
     required this.expiresAt,
-  })  : activePlayers = List<String>.unmodifiable(activePlayers),
-        createdAt = createdAt ?? lastUpdated;
+  }) : createdAt = createdAt ?? lastUpdated;
 
   PartyRoomLobby copyWith({
     String? roomCode,
     String? rulesetId,
     String? campaignName,
     String? hostKeyHash,
-    List<String>? activePlayers,
     int? version,
     DateTime? createdAt,
     DateTime? lastUpdated,
@@ -49,7 +45,6 @@ class PartyRoomLobby {
       rulesetId: rulesetId ?? this.rulesetId,
       campaignName: campaignName ?? this.campaignName,
       hostKeyHash: hostKeyHash ?? this.hostKeyHash,
-      activePlayers: activePlayers ?? this.activePlayers,
       version: version ?? this.version,
       createdAt: createdAt ?? this.createdAt,
       lastUpdated: lastUpdated ?? this.lastUpdated,
@@ -67,7 +62,6 @@ class PartyRoomLobby {
         'rulesetId': rulesetId!.trim(),
       'campaignName': campaignName,
       'hostKeyHash': hostKeyHash,
-      'activePlayers': activePlayers,
       'version': version,
       'createdAt': createdAt.toIso8601String(),
       'lastUpdated': lastUpdated.toIso8601String(),
@@ -80,12 +74,8 @@ class PartyRoomLobby {
     final rawCampaignId = map['campaignId'] as String?;
     final rawRulesetId = map['rulesetId'] as String?;
 
-    final active = (map['activePlayers'] as List? ?? [])
-        .whereType<String>()
-        .toList();
-
-    // Legacy room documents may still contain 'partyTelemetry' and 'sharedCharacters';
-    // both are intentionally ignored since Network slice 3 (status syncs via CampaignProfile.partyStatus).
+    // Legacy room documents may still contain activePlayers, 'partyTelemetry' and
+    // 'sharedCharacters'; all are intentionally ignored.
 
     final now = DateTime.now();
     DateTime lastUp = now;
@@ -116,7 +106,6 @@ class PartyRoomLobby {
           : null,
       campaignName: map['campaignName']?.toString() ?? 'Party Campaign',
       hostKeyHash: map['hostKeyHash']?.toString() ?? '',
-      activePlayers: active,
       version: (map['version'] as num?)?.toInt() ?? 1,
       createdAt: cr,
       lastUpdated: lastUp,

@@ -385,7 +385,6 @@ void main() {
         roomCode: 'HOST-ROOM',
         campaignName: 'Host Realm',
         hostKeyHash: 'hash',
-        activePlayers: const ['DM'],
         characterRoster: const ['Aldric'],
         lastUpdated: DateTime.utc(2026, 1, 1),
         expiresAt: DateTime.utc(2026, 2, 1),

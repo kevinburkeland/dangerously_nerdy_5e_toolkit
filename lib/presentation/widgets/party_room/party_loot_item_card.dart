@@ -205,7 +205,6 @@ class PartyLootItemCard extends StatelessWidget {
                       itemName: item.name,
                       currentActiveName: playerName,
                       roster: session?.characterRoster ?? const [],
-                      activePlayers: session?.activePlayers ?? const [],
                     );
                     if (chosen == null) return;
                     if (chosen == '__unclaim__') {

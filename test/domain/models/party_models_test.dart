@@ -136,7 +136,6 @@ void main() {
         campaignName: 'Crown City Vault Heist',
         hostKeyHash: 'hash-abc-123',
         partyPurse: PartyPurse(gp: 500),
-        activePlayers: ['Alice', 'Bob'],
         characterRoster: ['Alice (Rogue)', 'Bob (Cleric)', 'Charlie (Wizard)'],
         version: 3,
         lastUpdated: now,
@@ -148,7 +147,6 @@ void main() {
       expect(restored.roomCode, equals('ROOM-ABCDEF'));
       expect(restored.version, equals(3));
       expect(restored.partyPurse.gp, equals(500));
-      expect(restored.activePlayers.length, equals(2));
       expect(restored.characterRoster, contains('Charlie (Wizard)'));
     });
 

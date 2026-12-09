@@ -24,7 +24,6 @@ void main() {
         campaignName: "Kevin's Campaign",
         hostKeyHash:
             '2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824',
-        activePlayers: const ['Thorin', 'Gandalf'],
         version: 1,
         createdAt: DateTime.utc(2026, 10, 20, 12, 0, 0),
         lastUpdated: DateTime.utc(2026, 10, 20, 12, 0, 0),
@@ -42,7 +41,6 @@ void main() {
         roomCode: 'GOLDEN2',
         campaignName: 'Dice Room GOLDEN2',
         hostKeyHash: '',
-        activePlayers: const ['Thorin'],
         version: 1,
         createdAt: DateTime.utc(2026, 10, 20, 12, 0, 0),
         lastUpdated: DateTime.utc(2026, 10, 20, 12, 0, 0),

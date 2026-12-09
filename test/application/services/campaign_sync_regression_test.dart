@@ -282,7 +282,6 @@ void main() {
         rulesetId: 'v2024',
         campaignName: 'Dashboard Campaign',
         hostKeyHash: 'hash',
-        activePlayers: const [],
         lastUpdated: DateTime.now(),
         expiresAt: DateTime.now().add(const Duration(hours: 1)),
       ));

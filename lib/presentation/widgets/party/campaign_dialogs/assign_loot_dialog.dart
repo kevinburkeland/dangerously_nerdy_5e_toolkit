@@ -4,14 +4,12 @@ class AssignLootDialog extends StatelessWidget {
   final String itemName;
   final String currentActiveName;
   final List<String> roster;
-  final List<String> activePlayers;
 
   const AssignLootDialog({
     super.key,
     required this.itemName,
     required this.currentActiveName,
     this.roster = const [],
-    this.activePlayers = const [],
   });
 
   static Future<String?> show(
@@ -19,7 +17,6 @@ class AssignLootDialog extends StatelessWidget {
     required String itemName,
     required String currentActiveName,
     List<String> roster = const [],
-    List<String> activePlayers = const [],
   }) {
     return showDialog<String>(
       context: context,
@@ -27,7 +24,6 @@ class AssignLootDialog extends StatelessWidget {
         itemName: itemName,
         currentActiveName: currentActiveName,
         roster: roster,
-        activePlayers: activePlayers,
       ),
     );
   }

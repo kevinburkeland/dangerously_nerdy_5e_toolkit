@@ -612,7 +612,6 @@ class PartyRoomService {
       roomCode: clean,
       campaignName: existingSession?.campaignName ?? 'Campaign $clean',
       hostKeyHash: existingSession?.hostKeyHash ?? '',
-      activePlayers: existingSession?.activePlayers ?? const [],
       version: existingSession?.version ?? 1,
       lastUpdated: DateTime.now(),
       expiresAt: DateTime.now().add(defaultLootExpiration),
@@ -687,7 +686,6 @@ class PartyRoomService {
       hostKeyHash: lobby.hostKeyHash,
       partyPurse: displayedReserve,
       memberPurses: displayedMemberPurses,
-      activePlayers: lobby.activePlayers,
       characterRoster: displayedRoster,
       partyTelemetry: validatedTelemetry,
       version: lobby.version,
@@ -783,7 +781,6 @@ class PartyRoomService {
       roomCode: roomCode,
       campaignName: cleanName,
       hostKeyHash: hostKeyHash,
-      activePlayers: [cleanPlayer],
       version: 1,
       lastUpdated: now,
       expiresAt: expiresAt,
@@ -938,7 +935,6 @@ class PartyRoomService {
             roomCode: code,
             campaignName: s.campaignName,
             hostKeyHash: s.hostKeyHash,
-            activePlayers: s.activePlayers,
             version: s.version,
             lastUpdated: s.lastUpdated,
             expiresAt: s.expiresAt,
@@ -967,7 +963,6 @@ class PartyRoomService {
               roomCode: matchedCode,
               campaignName: 'Party Campaign ($matchedCode)',
               hostKeyHash: '',
-              activePlayers: const [],
               lastUpdated: DateTime.now(),
               expiresAt: DateTime.now().add(defaultLootExpiration),
             );
@@ -986,7 +981,6 @@ class PartyRoomService {
               roomCode: matchedCode,
               campaignName: 'Party Campaign ($matchedCode)',
               hostKeyHash: '',
-              activePlayers: const [],
               lastUpdated: DateTime.now(),
               expiresAt: DateTime.now().add(defaultLootExpiration),
             );
@@ -1057,11 +1051,6 @@ class PartyRoomService {
       }
 
       // Update lobby fields
-      final updatedPlayers = List<String>.from(cloudLobby.activePlayers);
-      if (!updatedPlayers.contains(cleanPlayer)) {
-        updatedPlayers.add(cleanPlayer);
-      }
-
       if (characterSnapshot != null) {
         final statusJson =
             encodeCharacterStatus(characterSnapshot.toTelemetryDto());
@@ -1099,7 +1088,6 @@ class PartyRoomService {
       final expiresAt = now.add(defaultLootExpiration);
 
       final updatedLobby = cloudLobby.copyWith(
-        activePlayers: updatedPlayers,
         version: cloudLobby.version + 1,
         lastUpdated: now,
         expiresAt: expiresAt,
@@ -1192,7 +1180,6 @@ class PartyRoomService {
             roomCode: cleanCode,
             campaignName: cName,
             hostKeyHash: hostKeyHash,
-            activePlayers: const [],
             version: 1,
             lastUpdated: now,
             expiresAt: expiresAt,
@@ -1304,14 +1291,8 @@ class PartyRoomService {
       ).withEvent(buildPartyEvent(roomCode: clean, type: 'characterLinked', playerName: targetName, details: '$targetName (${character.name}) linked to campaign session', timestamp: DateTime.now()));
     });
 
-    // 4. Update lobby state (presence only)
-    final updatedPlayers = List<String>.from(lobby.activePlayers);
-    if (!updatedPlayers.contains(targetName)) {
-      updatedPlayers.add(targetName);
-    }
-
+    // 4. Update lobby state
     final updatedLobby = lobby.copyWith(
-      activePlayers: updatedPlayers,
       version: lobby.version + 1,
       lastUpdated: DateTime.now(),
     );
@@ -1322,7 +1303,7 @@ class PartyRoomService {
     _emitSession(clean);
     _emitEventsForProfile(clean, updatedProfile);
 
-    // 5. Cloud update: write only lobby fields (NO ledger or character status fields)
+    // 5. Cloud update: write only lobby fields (NO ledger, player list, or character status fields)
     if (isFirebaseAvailable) {
       try {
         final docRef =
@@ -1331,7 +1312,6 @@ class PartyRoomService {
           'roomCode': clean,
           'code': clean,
           'campaignName': current.campaignName,
-          'activePlayers': current.activePlayers,
           'version': FieldValue.increment(1),
           'lastUpdated': DateTime.now().toIso8601String(),
           'expiresAt': current.expiresAt.toIso8601String(),
@@ -1530,7 +1510,6 @@ class PartyRoomService {
         ? existingLobby.copyWith(
             campaignName: cName,
             hostKeyHash: hostKeyHash,
-            activePlayers: [playerName],
             version: existingLobby.version + 1,
             lastUpdated: now,
             expiresAt: expiresAt,
@@ -1539,7 +1518,6 @@ class PartyRoomService {
             roomCode: cleanCode,
             campaignName: cName,
             hostKeyHash: hostKeyHash,
-            activePlayers: [playerName],
             version: 1,
             lastUpdated: now,
             expiresAt: expiresAt,
@@ -1622,9 +1600,7 @@ class PartyRoomService {
       );
     });
 
-    final updatedPlayers = List<String>.from(lobby.activePlayers)
-      ..remove(trimmedPlayer);
-    final updatedLobby = lobby.copyWith(activePlayers: updatedPlayers);
+    final updatedLobby = lobby;
     _localLobbies[clean] = updatedLobby;
 
     final current = _buildSessionState(updatedLobby, updatedProfile);
@@ -1640,7 +1616,7 @@ class PartyRoomService {
       details: '$trimmedPlayer left the campaign session.',
     );
 
-    // 4. Update Firestore
+    // 4. Update Firestore (lease renewal only; no player names)
     if (isFirebaseAvailable) {
       try {
         final docRef =
@@ -1649,7 +1625,6 @@ class PartyRoomService {
           'roomCode': clean,
           'code': clean,
           'campaignName': current.campaignName,
-          'activePlayers': FieldValue.arrayRemove([trimmedPlayer]),
           'lastUpdated': DateTime.now().toIso8601String(),
         }, SetOptions(merge: true));
       } catch (e, st) {
@@ -2176,7 +2151,6 @@ class PartyRoomService {
         campaignName: membership?.campaignName ?? 'Party Campaign',
         hostKeyHash: '',
         partyPurse: const PartyPurse.empty(),
-        activePlayers: [trimmedName],
         characterRoster: [trimmedName],
         version: 1,
         lastUpdated: DateTime.now(),
@@ -2185,18 +2159,9 @@ class PartyRoomService {
       _localRooms[clean] = current;
       _emitSession(clean);
     } else {
-      final updatedPlayers = List<String>.from(current.activePlayers);
-      if (!updatedPlayers.contains(trimmedName)) {
-        updatedPlayers.add(trimmedName);
-      }
       _localRooms[clean] = current.copyWith(
-        activePlayers: updatedPlayers,
         lastUpdated: DateTime.now(),
       );
-      final lobby = _localLobbies[clean];
-      if (lobby != null) {
-        _localLobbies[clean] = lobby.copyWith(activePlayers: updatedPlayers);
-      }
       _emitSession(clean);
     }
 
@@ -2207,7 +2172,7 @@ class PartyRoomService {
       details: '$trimmedName is now active in the campaign session',
     );
 
-    // Firestore update
+    // Firestore update (lease renewal only; no player names)
     if (isFirebaseAvailable) {
       try {
         final docRef =
@@ -2217,7 +2182,6 @@ class PartyRoomService {
           'roomCode': clean,
           'code': clean,
           if (session != null) 'campaignName': session.campaignName,
-          'activePlayers': FieldValue.arrayUnion([trimmedName]),
           'lastUpdated': DateTime.now().toIso8601String(),
         }, SetOptions(merge: true));
       } catch (e, st) {

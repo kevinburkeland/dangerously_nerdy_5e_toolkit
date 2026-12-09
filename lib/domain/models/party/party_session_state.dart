@@ -9,7 +9,6 @@ class PartySessionState {
   final String hostKeyHash;
   final PartyPurse partyPurse;
   final Map<String, PartyPurse> memberPurses;
-  final List<String> activePlayers;
   final List<String> characterRoster;
   final Map<String, CharacterTelemetryDto> partyTelemetry;
   final int version;
@@ -22,7 +21,6 @@ class PartySessionState {
     required this.hostKeyHash,
     this.partyPurse = const PartyPurse.empty(),
     Map<String, PartyPurse> memberPurses = const {},
-    List<String> activePlayers = const [],
     List<String> characterRoster = const [],
     Map<String, CharacterTelemetryDto> partyTelemetry = const {},
     this.version = 1,
@@ -30,7 +28,6 @@ class PartySessionState {
     required this.expiresAt,
   })  : memberPurses = Map<String, PartyPurse>.unmodifiable(
             Map<String, PartyPurse>.from(memberPurses)),
-        activePlayers = List<String>.unmodifiable(activePlayers),
         characterRoster = List<String>.unmodifiable(characterRoster),
         partyTelemetry = Map<String, CharacterTelemetryDto>.unmodifiable(
             Map<String, CharacterTelemetryDto>.from(partyTelemetry));
@@ -51,7 +48,6 @@ class PartySessionState {
     String? hostKeyHash,
     PartyPurse? partyPurse,
     Map<String, PartyPurse>? memberPurses,
-    List<String>? activePlayers,
     List<String>? characterRoster,
     Map<String, CharacterTelemetryDto>? partyTelemetry,
     int? version,
@@ -64,7 +60,6 @@ class PartySessionState {
       hostKeyHash: hostKeyHash ?? this.hostKeyHash,
       partyPurse: partyPurse ?? this.partyPurse,
       memberPurses: memberPurses ?? this.memberPurses,
-      activePlayers: activePlayers ?? this.activePlayers,
       characterRoster: characterRoster ?? this.characterRoster,
       partyTelemetry: partyTelemetry ?? this.partyTelemetry,
       version: version ?? this.version,
@@ -81,7 +76,6 @@ class PartySessionState {
       'hostKeyHash': hostKeyHash,
       'partyPurse': partyPurse.toMap(),
       'memberPurses': memberPurses.map((k, v) => MapEntry(k, v.toMap())),
-      'activePlayers': activePlayers,
       'characterRoster': characterRoster,
       'telemetry': partyTelemetry.map((k, v) => MapEntry(k, v.toMap())),
       'version': version,
@@ -110,11 +104,6 @@ class PartySessionState {
       });
     }
 
-    final rawPlayers = map['activePlayers'];
-    final players = rawPlayers is List
-        ? rawPlayers.map((e) => e.toString()).toList()
-        : <String>[];
-
     final rawRoster = map['characterRoster'];
     final roster = rawRoster is List
         ? rawRoster.map((e) => e.toString()).toList()
@@ -137,7 +126,6 @@ class PartySessionState {
       hostKeyHash: map['hostKeyHash'] as String? ?? '',
       partyPurse: purse,
       memberPurses: memberPurses,
-      activePlayers: players,
       characterRoster: roster,
       partyTelemetry: partyTelemetry,
       version: (map['version'] as num?)?.toInt() ?? 1,

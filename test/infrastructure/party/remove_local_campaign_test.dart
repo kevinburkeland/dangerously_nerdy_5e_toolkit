@@ -203,7 +203,6 @@ void main() {
         roomCode: 'ROOMX1',
         campaignName: 'Room X1',
         hostKeyHash: 'some_hash',
-        activePlayers: const [],
         version: 1,
         lastUpdated: DateTime.now(),
         expiresAt: DateTime.now().add(const Duration(hours: 1)),

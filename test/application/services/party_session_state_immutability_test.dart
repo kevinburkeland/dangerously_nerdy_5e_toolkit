@@ -9,7 +9,6 @@ void main() {
       final memberPurses = <String, PartyPurse>{
         'Fighter': const PartyPurse.empty(),
       };
-      final activePlayers = <String>['Alice'];
       final characterRoster = <String>['Char1'];
       final partyTelemetry = <String, CharacterTelemetryDto>{
         'Char1': CharacterTelemetryDto(
@@ -32,7 +31,6 @@ void main() {
         campaignName: 'Test Campaign',
         hostKeyHash: 'hash123',
         memberPurses: memberPurses,
-        activePlayers: activePlayers,
         characterRoster: characterRoster,
         partyTelemetry: partyTelemetry,
         lastUpdated: DateTime(2026, 1, 1),
@@ -41,7 +39,6 @@ void main() {
 
       // Mutate inputs after construction
       memberPurses['Wizard'] = const PartyPurse.empty();
-      activePlayers.add('Bob');
       characterRoster.add('Char2');
       partyTelemetry['Char2'] = CharacterTelemetryDto(
         id: 'Char2',
@@ -59,7 +56,6 @@ void main() {
 
       // Verify state was not affected
       expect(state.memberPurses.keys, ['Fighter']);
-      expect(state.activePlayers, ['Alice']);
       expect(state.characterRoster, ['Char1']);
       expect(state.partyTelemetry.keys, ['Char1']);
     });
@@ -74,8 +70,6 @@ void main() {
       );
 
       expect(() => state.memberPurses['X'] = const PartyPurse.empty(),
-          throwsUnsupportedError);
-      expect(() => (state.activePlayers as dynamic).add('Alice'),
           throwsUnsupportedError);
       expect(() => (state.characterRoster as dynamic).add('Char1'),
           throwsUnsupportedError);
@@ -105,12 +99,12 @@ void main() {
         expiresAt: DateTime(2026, 1, 2),
       );
 
-      final newPlayers = <String>['Charlie'];
-      final copied = state.copyWith(activePlayers: newPlayers);
-      newPlayers.add('Dave');
+      final newRoster = <String>['Charlie'];
+      final copied = state.copyWith(characterRoster: newRoster);
+      newRoster.add('Dave');
 
-      expect(copied.activePlayers, ['Charlie']);
-      expect(() => (copied.activePlayers as dynamic).add('Eve'),
+      expect(copied.characterRoster, ['Charlie']);
+      expect(() => (copied.characterRoster as dynamic).add('Eve'),
           throwsUnsupportedError);
     });
   });

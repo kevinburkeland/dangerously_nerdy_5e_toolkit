@@ -75,7 +75,6 @@ void main() {
       expect(session.roomCode, startsWith('ROOM-'));
       expect(session.campaignName, equals('Crown City Vault Heist'));
       expect(session.hostKeyHash.length, equals(64));
-      expect(session.activePlayers, contains('DM Kevin'));
 
       // Check registry
       final membership = registry.getMembership(session.roomCode);
@@ -99,7 +98,6 @@ void main() {
       );
 
       expect(joined.roomCode, equals(created.roomCode));
-      expect(joined.activePlayers, contains('Dr. Seward'));
 
       // Player registry check
       final playerMembership = registry.getMembership(created.roomCode);
@@ -113,7 +111,6 @@ void main() {
         playerName: 'Ezmerelda',
       );
       expect(joinedRaw.roomCode, equals(created.roomCode));
-      expect(joinedRaw.activePlayers, contains('Ezmerelda'));
     });
 
     test(
@@ -421,7 +418,6 @@ void main() {
       );
 
       liveSession = await partyService.streamSession(session.roomCode).first;
-      expect(liveSession?.activePlayers, contains('Thorek (Fighter)'));
 
       // Verify membership characterId updated
       final membership = registry.getMembership(session.roomCode);
@@ -872,8 +868,7 @@ void main() {
       );
 
       var cached = partyService.getCachedSession(session.roomCode);
-      expect(cached!.activePlayers, contains('Aramil'));
-      expect(cached.characterRoster, contains('Aramil'));
+      expect(cached!.characterRoster, contains('Aramil'));
 
       // Player leaves campaign
       await partyService.leaveCampaign(
@@ -882,8 +877,7 @@ void main() {
       );
 
       cached = partyService.getCachedSession(session.roomCode);
-      expect(cached!.activePlayers, isNot(contains('Aramil')));
-      expect(cached.characterRoster, isNot(contains('Aramil')));
+      expect(cached!.characterRoster, isNot(contains('Aramil')));
       expect(registry.getMembership(session.roomCode), isNull);
     });
 
