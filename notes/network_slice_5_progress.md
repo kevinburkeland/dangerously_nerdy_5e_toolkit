@@ -1,7 +1,7 @@
 # Network slice 5 progress notes
 Status: IN PROGRESS
 Start heads: core ae3aed4124edddbfce22e5d2d642b57451444535, ruleset 977ed8b428445204b31374d949fa3ba8720fd56b, app 40cc8eb3ca335e356c1df63ea263a94623238950
-Last pushed heads (CI green): core 99e08b3b0df1805d0ba3f1552213fd7322780967, ruleset 88a814d779b3aa76a9f428afeab35733d9656ebc, app 6f10b4f9f7048a86883993bdcf93054a952caa18
+Last pushed heads (CI green): core 99e08b3b0df1805d0ba3f1552213fd7322780967, ruleset 88a814d779b3aa76a9f428afeab35733d9656ebc, app c44f23e8aa9b1e4cfcccaf916725fca216b9fecb
 Pins now: ruleset -> core ae3aed4124edddbfce22e5d2d642b57451444535; app -> core ae3aed4124edddbfce22e5d2d642b57451444535, ruleset 977ed8b428445204b31374d949fa3ba8720fd56b
 Fix ids: 1.1 1.2 1.3 2.1 2.2 2.3 2.4 2.5 3.1 3.2 3.3 4.1 4.2 4.3 5.1 5.2 6.1 6.2 6.3
 Mutation ids: L1 R1 E1 U1 Z1 A1 P1 H1 C1 M1
@@ -29,7 +29,7 @@ Fix 6.3: The mutation table for this slice is committed
 
 ## Steps
 - [x] Step 1 Retire, look-ahead and fixture check baseline: core 99e08b3b0df1805d0ba3f1552213fd7322780967 run 48415113667, ruleset 88a814d779b3aa76a9f428afeab35733d9656ebc run 48415116097, app 6f10b4f9f7048a86883993bdcf93054a952caa18 run 48415119317
-- [ ] Step 2 Import and event time fixes from Network slice 4
+- [x] Step 2 Import and event time fixes from Network slice 4: app c44f23e8aa9b1e4cfcccaf916725fca216b9fecb run 48423702799
 - [ ] Step 3 The room record stops holding player names
 - [ ] Step 4 The Firestore rules shrink
 - [ ] Step 5 Old copies are read once and deleted by the DM's device
@@ -40,6 +40,11 @@ Fix 6.3: The mutation table for this slice is committed
 Fix 1.1 done: [Retire net4] Retired net4 mutation branches in core and app (ruleset had none) via scripts/retire_mutation_branches.sh, archived patches and tags, and verified zero mutation branches remain.
 Fix 1.2 done: [A look-ahead run of the dependency check] Ran 14-day look-ahead in all three repos; updated dev_dependency test floor in core and ruleset pubspec.yaml, updated pubspec.yaml, pubspec.lock, dependency_exceptions.tsv, firestore_rules_test/package.json, and firestore_rules_test/package-lock.json in app, and verified look-ahead passes in all three.
 Fix 1.3 done: [CI checks this slice's fixture commits from its start head] Updated the fixture commit check step in core, ruleset, and app CI workflows to --slice net5 from each repo's Network slice 5 start head, and added CHANGELOG.md entries.
+Fix 2.1 done: [An imported old vault item never beats a real change] Added legacyImportTimestamp using fixed physicalTime 1 and SHA-256 content prefix in legacy_vault_import.dart, removed nextTimestamp from importLegacyVaultAndHistory, and verified with two-device merge tests in legacy_import_and_event_time_test.dart.
+Fix 2.2 done: [An imported old roster entry never beats a real change] Updated PartyLedgerLegacyImport.importLegacyLedger in party_ledger_legacy_import.dart to stamp roster adds with fixed low legacyRosterStamp, and verified with late-import removal test.
+Fix 2.3 done: [The import skips old events that a full history would drop] Updated importLegacyVaultAndHistory in legacy_vault_import.dart to skip old events sorting at or before the oldest kept event of a full 200-event log and skip updateProfile when nothing survives, verified with repeated-run tests.
+Fix 2.4 done: [New party events are stamped in UTC] Updated buildPartyEvent in party_event_helpers.dart and logCampaignEvent in campaign_profile_service.dart to stamp UTC while preserving zone-less PartyEvent.fromMap/toMap round-trips, verified with writer and round-trip tests.
+Fix 2.5 done: [Events dated too far ahead are refused] Added kMaxEventFutureSkew and filterIncomingFutureEvents in party_event_filter.dart, exposed PartyLootLimits.maxEventFutureSkew in party_loot_limits.dart, filtered future-dated events in room_sync_orchestrator.dart and legacy_vault_import.dart, and added 300-seed VM/Chrome law future_event_skew_law_test.dart to release.yml.
 
 ## Mutation branches
 None
@@ -53,7 +58,7 @@ c2dfb0030010fef02465c79b36cc7d7d6cf795b8 red run 48419693192
 None
 
 ## Next
-Begin Step 2 in the app repo: write failing tests first and implement Fixes 2.1 through 2.5 for legacy vault/roster import stamps, full-log event skipping, UTC event timestamps, and future-skew event filtering.
+Begin Step 3 in the app repo: remove activePlayers from PartyRoomLobby, PartySessionState, AssignLootDialog, PartyRoomService, and DiceRoomService, add the Fix 3.2 source bar, and update the two lobby golden fixtures via fixture_change_allowlist.tsv.
 
 ## Open issues and deviations
 - Core and ruleset pubspec.yaml were updated in Step 1 (dev_dependencies test floor raised to ^1.34.0) because Fix 1.2's 14-day dependency look-ahead reported D6 on test 1.33.0 vs lockfile 1.34.0; lib/ and all git pins remain untouched.
