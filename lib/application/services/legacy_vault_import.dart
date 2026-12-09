@@ -5,9 +5,11 @@ import 'package:vtt_engine_core/vtt_engine_core.dart';
 
 import '../../domain/models/party/party_loot_item.dart';
 import '../../domain/utils/crypto_utils.dart';
+import '../ports/legacy_copies_marker_store.dart';
 import '../ports/log_sink.dart';
 import 'party_event_filter.dart';
 import 'party_loot_writer.dart';
+import 'room_document_port.dart';
 
 /// Lowest physical timestamp accepted by core CRDT writers (which reject `0`).
 const int kLegacyImportPhysicalTime = 1;
@@ -270,4 +272,73 @@ Future<LegacyVaultImportResult> importLegacyVaultAndHistory({
   );
 
   return result;
+}
+
+/// Orchestrates one-time legacy Firestore copies import and, when this device
+/// holds the room's host key, host-proven deletion of the old copies before
+/// setting the device-local completion marker.
+///
+/// Returns `true` if the profile was updated during the import.
+Future<bool> runLegacyCopiesImportAndCleanup({
+  required String roomCode,
+  required String profileId,
+  required ICampaignRepository repo,
+  required IRoomDocumentPort roomDocPort,
+  required ILegacyCopiesMarkerStore markerStore,
+  required int nowMs,
+  required String? hostKey,
+  required String fallbackHostKeyHash,
+  required String Function(PartyLootItem item) encodeItem,
+  required LootCheckOutcome Function({
+    required String lootId,
+    required String itemJson,
+  }) checkItem,
+  required Future<void> Function(Map<String, dynamic> rawDoc) applyLegacyLedger,
+  LogSink? logSink,
+}) async {
+  if (await markerStore.isDone(roomCode)) return false;
+
+  final rawLoot = await roomDocPort.getLegacyLootDocuments(roomCode: roomCode);
+  final rawEvents = await roomDocPort.getLegacyEventDocuments(
+    roomCode: roomCode,
+    limit: CampaignProfile.maxChangeLogEvents,
+  );
+  var didWrite = false;
+  if (rawLoot.isNotEmpty || rawEvents.isNotEmpty) {
+    final res = await importLegacyVaultAndHistory(
+      repo: repo,
+      profileId: profileId,
+      rawLootDocs: rawLoot,
+      rawEventDocs: rawEvents,
+      nowMs: nowMs,
+      encodeItem: encodeItem,
+      checkItem: checkItem,
+      logSink: logSink,
+    );
+    didWrite = res.didWrite;
+  }
+
+  final rawDoc = await roomDocPort.getRoomDocument(roomCode: roomCode);
+  if (rawDoc != null) {
+    await applyLegacyLedger(rawDoc);
+  }
+
+  final expectedHash =
+      (rawDoc?['hostKeyHash'] as String? ?? fallbackHostKeyHash).trim();
+  final isMatchingHost = hostKey != null &&
+      hostKey.trim().isNotEmpty &&
+      expectedHash.isNotEmpty &&
+      CryptoUtils.sha256Hex(CryptoUtils.extractHostKey(hostKey))
+              .toLowerCase() ==
+          expectedHash.toLowerCase();
+
+  if (isMatchingHost) {
+    await roomDocPort.deleteLegacyRoomCopies(
+      roomCode: roomCode,
+      hostKey: hostKey,
+    );
+  }
+
+  await markerStore.markDone(roomCode);
+  return didWrite;
 }

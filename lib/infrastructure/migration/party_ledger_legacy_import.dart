@@ -18,6 +18,18 @@ import '../services/logging_service.dart';
 /// 4. Synchronizes roster, pruning unshared adoption entries.
 /// 5. Appends audit entry to profile changeLog.
 class PartyLedgerLegacyImport {
+  /// All legacy top-level keys on a Firestore room document that the DM's
+  /// device removes with host proof once imported (matches `legacyLobbyKeys()`
+  /// in `firestore.rules`).
+  static const List<String> legacyRoomDocKeys = [
+    'activePlayers',
+    'partyTelemetry',
+    'sharedCharacters',
+    'partyPurse',
+    'memberPurses',
+    'characterRoster',
+  ];
+
   /// Fixed low HLC stamp for legacy roster adds so real removals always win.
   static final HybridLogicalClock legacyRosterStamp =
       HybridLogicalClock.fromMap({

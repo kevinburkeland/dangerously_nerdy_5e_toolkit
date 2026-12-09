@@ -18,9 +18,11 @@ import '../migration/party_ledger_legacy_import.dart';
 import '../di/injection_container.dart';
 import '../../domain/utils/crypto_utils.dart';
 import '../../application/services/character_status_writer.dart';
+import '../../application/ports/legacy_copies_marker_store.dart';
 import '../../application/services/legacy_vault_import.dart';
 import '../../application/services/party_loot_writer.dart';
 import '../../application/services/room_document_port.dart';
+import '../adapters/storage/shared_prefs_legacy_copies_marker_store.dart';
 import '../services/logging_service.dart';
 import '../services/dice_room_service.dart';
 import '../persistence/character_persistence_service.dart';
@@ -140,6 +142,11 @@ class PartyRoomService {
     }
   }
 
+  static ILegacyCopiesMarkerStore _defaultMarkerStore() =>
+      sl.isRegistered<ILegacyCopiesMarkerStore>()
+          ? sl<ILegacyCopiesMarkerStore>()
+          : const SharedPrefsLegacyCopiesMarkerStore();
+
   factory PartyRoomService({
     ReplicaId? replicaId,
     StatefulHlcClock? clock,
@@ -148,12 +155,14 @@ class PartyRoomService {
     CharacterPersistenceService? characterPersistenceService,
     CampaignProfileService? campaignProfileService,
     IRoomDocumentPort? roomDocumentPort,
+    ILegacyCopiesMarkerStore? legacyMarkerStore,
   }) {
     if (replicaId != null) {
       return PartyRoomService._internal(
         replicaId: replicaId,
         clock: clock ?? sl<StatefulHlcClock>(),
         roomDocumentPort: roomDocumentPort ?? sl<IRoomDocumentPort>(),
+        legacyMarkerStore: legacyMarkerStore ?? _defaultMarkerStore(),
         registry: registry,
         diceRoomService: diceRoomService,
         characterPersistenceService: characterPersistenceService,
@@ -172,17 +181,21 @@ class PartyRoomService {
   final CharacterPersistenceService _characterPersistenceService;
   final CampaignProfileService _campaignProfileService;
   final IRoomDocumentPort _roomDocPort;
+  final ILegacyCopiesMarkerStore _legacyMarkerStore;
   IRoomDocumentPort get roomDocPort => _roomDocPort;
 
   PartyRoomService._internal({
     required this.replicaId,
     required this._clock,
     required IRoomDocumentPort roomDocumentPort,
+    ILegacyCopiesMarkerStore? legacyMarkerStore,
     CampaignRegistryService? registry,
     DiceRoomService? diceRoomService,
     CharacterPersistenceService? characterPersistenceService,
     CampaignProfileService? campaignProfileService,
   })  : _roomDocPort = roomDocumentPort,
+        _legacyMarkerStore =
+            legacyMarkerStore ?? const SharedPrefsLegacyCopiesMarkerStore(),
         _registry = registry ?? CampaignRegistryService(),
         _diceRoomService = diceRoomService ?? DiceRoomService(),
         _characterPersistenceService =
@@ -202,6 +215,7 @@ class PartyRoomService {
     ReplicaId? replicaId,
     StatefulHlcClock? clock,
     IRoomDocumentPort? roomDocumentPort,
+    ILegacyCopiesMarkerStore? legacyMarkerStore,
     CampaignRegistryService? registry,
     DiceRoomService? diceRoomService,
     CharacterPersistenceService? characterPersistenceService,
@@ -217,6 +231,7 @@ class PartyRoomService {
               'Pass clock explicitly.',
             )),
         _roomDocPort = roomDocumentPort ?? sl<IRoomDocumentPort>(),
+        _legacyMarkerStore = legacyMarkerStore ?? _defaultMarkerStore(),
         _registry = registry ??
             // ignore: invalid_use_of_visible_for_testing_member
             CampaignRegistryService.newInstance(),
@@ -1844,11 +1859,7 @@ class PartyRoomService {
           try {
             final lobby = PartyRoomLobby.fromMap(snap.data()!);
             _localLobbies[clean] = lobby;
-            final profile = await profileForRoom(
-      clean,
-      lobbyCampaignId: lobby.campaignId,
-      allowCreate: false,
-    );
+            final profile = await profileForRoom(clean, lobbyCampaignId: lobby.campaignId, allowCreate: false);
             final state = _buildSessionState(lobby, profile);
             _localRooms[clean] = state;
             if (!controller.isClosed) controller.add(state);
@@ -1898,11 +1909,7 @@ class PartyRoomService {
         } else {
           try {
             final lobby = await _getOrFetchLobby(clean);
-            final profile = await profileForRoom(
-      clean,
-      lobbyCampaignId: lobby.campaignId,
-      allowCreate: false,
-    );
+            final profile = await profileForRoom(clean, lobbyCampaignId: lobby.campaignId, allowCreate: false);
             final state = _buildSessionState(lobby, profile);
             _localRooms[clean] = state;
             if (!controller.isClosed) controller.add(state);
@@ -1927,36 +1934,27 @@ class PartyRoomService {
         _legacyVaultImportedRooms.remove(clean);
         return;
       }
-      final rawLoot = await _roomDocPort.getLegacyLootDocuments(roomCode: clean);
-      final rawEvents = await _roomDocPort.getLegacyEventDocuments(
-        roomCode: clean,
-        limit: CampaignProfile.maxChangeLogEvents,
-      );
-      if (rawLoot.isEmpty && rawEvents.isEmpty) return;
-      final res = await importLegacyVaultAndHistory(
-        repo: _campaignProfileService.repo,
-        profileId: profile.id,
-        rawLootDocs: rawLoot,
-        rawEventDocs: rawEvents,
+      final didWrite = await runLegacyCopiesImportAndCleanup(
+        roomCode: clean, profileId: profile.id, repo: _campaignProfileService.repo,
+        roomDocPort: _roomDocPort, markerStore: _legacyMarkerStore,
         nowMs: _clock.nextTimestamp().physicalTime,
-        encodeItem: encodeLootItem,
-        checkItem: checkLootItemForWriter,
+        hostKey: _registry.getMembership(clean)?.hostKey,
+        fallbackHostKeyHash: _localLobbies[clean]?.hostKeyHash ?? '',
+        encodeItem: encodeLootItem, checkItem: checkLootItemForWriter,
+        applyLegacyLedger: (rawDoc) async {
+          if (!PartyLedgerLegacyImport.hasLegacyLedgerFields(rawDoc)) return;
+          await _campaignProfileService.repo.updateProfile(profile.id,
+            (p) => PartyLedgerLegacyImport.importLegacyLedger(profile: p, rawDoc: rawDoc, clock: _clock));
+        },
         logSink: LoggingService.installedSink,
       );
-      if (res.didWrite) {
+      if (didWrite) {
         final updated = await _campaignProfileService.repo.getProfile(profile.id);
-        if (updated != null) {
-          _emitLootForProfile(clean, updated);
-          _emitEventsForProfile(clean, updated);
-        }
+        if (updated != null) { _emitLootForProfile(clean, updated); _emitEventsForProfile(clean, updated); }
       }
     } catch (e, st) {
       _legacyVaultImportedRooms.remove(clean);
-      LoggingService().logNonFatal(
-        e,
-        st,
-        reason: 'Legacy Firestore vault/history import failed for $clean',
-      );
+      LoggingService().logNonFatal(e, st, reason: 'Legacy Firestore vault/history import or cleanup failed for $clean');
     }
   }
 

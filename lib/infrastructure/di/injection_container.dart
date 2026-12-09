@@ -20,7 +20,9 @@ import '../adapters/p2p/firebase_signaling_adapter.dart';
 import '../adapters/p2p/local_wifi_adapter.dart';
 import '../adapters/p2p/webrtc_mesh_adapter.dart';
 import '../adapters/storage/campaign_snapshot_serializer_adapter.dart';
+import '../../application/ports/legacy_copies_marker_store.dart';
 import '../adapters/storage/firestore_room_document_adapter.dart';
+import '../adapters/storage/shared_prefs_legacy_copies_marker_store.dart';
 import '../../application/services/room_document_port.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../modules/dnd5e/dnd5e_ruleset_catalog.dart';
@@ -54,6 +56,7 @@ Future<void> initServiceLocator({
   IStorageDurabilityPort? storageDurabilityPort,
   IPhysicalSnapshotPort? physicalSnapshotPort,
   IRoomDocumentPort? roomDocumentPort,
+  ILegacyCopiesMarkerStore? legacyCopiesMarkerStore,
   ReplicaId? replicaId,
   BlobStorePort? blobStore,
   BlobChannelPort? blobChannel,
@@ -127,6 +130,10 @@ Future<void> initServiceLocator({
       roomDocumentPort ?? const FirestoreRoomDocumentAdapter();
   sl.registerSingleton<IRoomDocumentPort>(roomDocPort);
 
+  final markerStore =
+      legacyCopiesMarkerStore ?? const SharedPrefsLegacyCopiesMarkerStore();
+  sl.registerSingleton<ILegacyCopiesMarkerStore>(markerStore);
+
   sl.registerLazySingleton<ICombatResolver>(() => const Dnd5eCombatResolver());
 
   sl.registerLazySingleton<CombatEncounterService>(() => CombatEncounterService(
@@ -142,6 +149,7 @@ Future<void> initServiceLocator({
     replicaId: resolvedReplicaId,
     clock: sl<StatefulHlcClock>(),
     roomDocumentPort: roomDocPort,
+    legacyMarkerStore: markerStore,
   );
   sl.registerSingleton<PartyRoomService>(partyRoomService);
 

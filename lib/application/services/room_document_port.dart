@@ -39,6 +39,19 @@ RoomDeletePlan planRoomDelete(
   return RoomDeletePlan.proofAndDelete;
 }
 
+/// Counts returned by [IRoomDocumentPort.deleteLegacyRoomCopies].
+class LegacyCopiesDeleteResult {
+  final int deletedLoot;
+  final int deletedEvents;
+  final int removedRoomKeys;
+
+  const LegacyCopiesDeleteResult({
+    required this.deletedLoot,
+    required this.deletedEvents,
+    required this.removedRoomKeys,
+  });
+}
+
 /// Abstract port defining room-document persistence operations
 /// for lobby creation, lease renewals, and host-proven deletions.
 abstract class IRoomDocumentPort {
@@ -87,6 +100,15 @@ abstract class IRoomDocumentPort {
   Future<List<Map<String, dynamic>>> getLegacyEventDocuments({
     required String roomCode,
     required int limit,
+  });
+
+  /// Deletes all legacy documents under `rooms/{roomCode}/loot` and
+  /// `rooms/{roomCode}/events` and removes all legacy keys from the room
+  /// document, writing a fresh host proof in every batch.
+  /// Throws [UnauthorizedHostActionException] on permission denial.
+  Future<LegacyCopiesDeleteResult> deleteLegacyRoomCopies({
+    required String roomCode,
+    required String hostKey,
   });
 }
 

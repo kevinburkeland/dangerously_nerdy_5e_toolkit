@@ -2,6 +2,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
 
 import '../../../application/services/room_document_port.dart';
+import '../../migration/party_ledger_legacy_import.dart';
 import '../../services/logging_service.dart';
 import '../../party/party_room_service.dart';
 import '../../../domain/utils/crypto_utils.dart';
@@ -17,6 +18,10 @@ Map<String, dynamic> buildHostProofPayload(String hostKey) {
 
 /// Concrete Firestore implementation of [IRoomDocumentPort].
 class FirestoreRoomDocumentAdapter implements IRoomDocumentPort {
+  /// Maximum number of legacy subcollection document deletes committed in one
+  /// host-proven write batch (verified against Firestore emulator rules in Step 4).
+  static const int maxLegacyDeleteBatchSize = 400;
+
   final FirebaseFirestore? _firestore;
 
   const FirestoreRoomDocumentAdapter({this._firestore});
@@ -190,5 +195,99 @@ class FirestoreRoomDocumentAdapter implements IRoomDocumentPort {
         .limit(limit)
         .get();
     return snap.docs.map((d) => Map<String, dynamic>.from(d.data())).toList();
+  }
+
+  Future<List<DocumentReference<Map<String, dynamic>>>> _collectAllDocRefs(
+    CollectionReference<Map<String, dynamic>> col,
+  ) async {
+    final refs = <DocumentReference<Map<String, dynamic>>>[];
+    DocumentSnapshot<Map<String, dynamic>>? lastDoc;
+    while (true) {
+      var query = col
+          .orderBy(FieldPath.documentId)
+          .limit(maxLegacyDeleteBatchSize);
+      if (lastDoc != null) {
+        query = query.startAfterDocument(lastDoc);
+      }
+      final snap = await query.get();
+      if (snap.docs.isEmpty) break;
+      for (final d in snap.docs) {
+        refs.add(d.reference);
+      }
+      if (snap.docs.length < maxLegacyDeleteBatchSize) break;
+      lastDoc = snap.docs.last;
+    }
+    return refs;
+  }
+
+  @override
+  Future<LegacyCopiesDeleteResult> deleteLegacyRoomCopies({
+    required String roomCode,
+    required String hostKey,
+  }) async {
+    if (_firestore == null && Firebase.apps.isEmpty) {
+      return const LegacyCopiesDeleteResult(
+        deletedLoot: 0,
+        deletedEvents: 0,
+        removedRoomKeys: 0,
+      );
+    }
+    final clean = roomCode.trim().toUpperCase();
+    final roomRef = _effectiveFirestore.collection('rooms').doc(clean);
+    final proofRef = roomRef.collection('hostProof').doc('current');
+
+    try {
+      final lootRefs = await _collectAllDocRefs(roomRef.collection('loot'));
+      final eventRefs = await _collectAllDocRefs(roomRef.collection('events'));
+      final allSubRefs = <DocumentReference<Map<String, dynamic>>>[
+        ...lootRefs,
+        ...eventRefs,
+      ];
+
+      for (var i = 0; i < allSubRefs.length; i += maxLegacyDeleteBatchSize) {
+        final end = (i + maxLegacyDeleteBatchSize < allSubRefs.length)
+            ? i + maxLegacyDeleteBatchSize
+            : allSubRefs.length;
+        final chunk = allSubRefs.sublist(i, end);
+        final batch = _effectiveFirestore.batch();
+        batch.set(proofRef, buildHostProofPayload(hostKey));
+        for (final ref in chunk) {
+          batch.delete(ref);
+        }
+        await batch.commit();
+      }
+
+      var removedRoomKeys = 0;
+      final roomSnap = await roomRef.get();
+      if (roomSnap.exists && roomSnap.data() != null) {
+        final data = roomSnap.data()!;
+        final updates = <String, Object?>{};
+        for (final key in PartyLedgerLegacyImport.legacyRoomDocKeys) {
+          if (data.containsKey(key)) {
+            updates[key] = FieldValue.delete();
+          }
+        }
+        if (updates.isNotEmpty) {
+          final batch = _effectiveFirestore.batch();
+          batch.set(proofRef, buildHostProofPayload(hostKey));
+          batch.update(roomRef, updates);
+          await batch.commit();
+          removedRoomKeys = updates.length;
+        }
+      }
+
+      return LegacyCopiesDeleteResult(
+        deletedLoot: lootRefs.length,
+        deletedEvents: eventRefs.length,
+        removedRoomKeys: removedRoomKeys,
+      );
+    } on FirebaseException catch (e) {
+      if (e.code == 'permission-denied') {
+        throw UnauthorizedHostActionException(
+          'Server denied legacy copies cleanup for $clean: invalid host proof or rules not yet updated.',
+        );
+      }
+      rethrow;
+    }
   }
 }

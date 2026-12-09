@@ -108,7 +108,31 @@ class RecordingRoomDocumentPort implements IRoomDocumentPort {
 
   final Map<String, List<Map<String, dynamic>>> legacyLootDocs = {};
   final Map<String, List<Map<String, dynamic>>> legacyEventDocs = {};
+  final List<({String roomCode, String hostKey})> deleteLegacyRoomCopiesCalls =
+      [];
   Object? shouldThrowOnLegacyRead;
+  Object? shouldThrowOnLegacyDelete;
+  void Function(String roomCode, String hostKey)? onDeleteLegacyRoomCopies;
+
+  @override
+  Future<LegacyCopiesDeleteResult> deleteLegacyRoomCopies({
+    required String roomCode,
+    required String hostKey,
+  }) async {
+    final clean = roomCode.trim().toUpperCase();
+    deleteLegacyRoomCopiesCalls.add((roomCode: clean, hostKey: hostKey));
+    onDeleteLegacyRoomCopies?.call(clean, hostKey);
+    if (shouldThrowOnLegacyDelete != null) {
+      throw shouldThrowOnLegacyDelete!;
+    }
+    final lootCount = legacyLootDocs.remove(clean)?.length ?? 0;
+    final eventCount = legacyEventDocs.remove(clean)?.length ?? 0;
+    return LegacyCopiesDeleteResult(
+      deletedLoot: lootCount,
+      deletedEvents: eventCount,
+      removedRoomKeys: 0,
+    );
+  }
 
   @override
   Future<List<Map<String, dynamic>>> getLegacyLootDocuments({

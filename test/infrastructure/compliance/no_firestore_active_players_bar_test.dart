@@ -5,9 +5,11 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Fix 3.2 source bar: no file under `lib/` may contain the string literal
-/// `'activePlayers'` or `"activePlayers"` (either quote style), except any
-/// explicitly allowlisted legacy-cleanup file.
-const Set<String> _allowlist = {};
+/// `'activePlayers'` or `"activePlayers"` (either quote style), except the
+/// single legacy-cleanup key list allowlisted in Fix 5.2.
+const Set<String> _allowlist = {
+  'lib/infrastructure/migration/party_ledger_legacy_import.dart',
+};
 
 final RegExp _forbiddenActivePlayersLiteral = RegExp(
   "['\"]activePlayers['\"]",
