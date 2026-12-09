@@ -1,7 +1,7 @@
 # Network slice 5 progress notes
 Status: IN PROGRESS
 Start heads: core ae3aed4124edddbfce22e5d2d642b57451444535, ruleset 977ed8b428445204b31374d949fa3ba8720fd56b, app 40cc8eb3ca335e356c1df63ea263a94623238950
-Last pushed heads (CI green): core 99e08b3b0df1805d0ba3f1552213fd7322780967, ruleset 88a814d779b3aa76a9f428afeab35733d9656ebc, app c44f23e8aa9b1e4cfcccaf916725fca216b9fecb
+Last pushed heads (CI green): core 99e08b3b0df1805d0ba3f1552213fd7322780967, ruleset 88a814d779b3aa76a9f428afeab35733d9656ebc, app 1d2d00944a512e62d3fadb7fe69cda34912bbd2e
 Pins now: ruleset -> core ae3aed4124edddbfce22e5d2d642b57451444535; app -> core ae3aed4124edddbfce22e5d2d642b57451444535, ruleset 977ed8b428445204b31374d949fa3ba8720fd56b
 Fix ids: 1.1 1.2 1.3 2.1 2.2 2.3 2.4 2.5 3.1 3.2 3.3 4.1 4.2 4.3 5.1 5.2 6.1 6.2 6.3
 Mutation ids: L1 R1 E1 U1 Z1 A1 P1 H1 C1 M1
@@ -30,7 +30,7 @@ Fix 6.3: The mutation table for this slice is committed
 ## Steps
 - [x] Step 1 Retire, look-ahead and fixture check baseline: core 99e08b3b0df1805d0ba3f1552213fd7322780967 run 48415113667, ruleset 88a814d779b3aa76a9f428afeab35733d9656ebc run 48415116097, app 6f10b4f9f7048a86883993bdcf93054a952caa18 run 48415119317
 - [x] Step 2 Import and event time fixes from Network slice 4: app c44f23e8aa9b1e4cfcccaf916725fca216b9fecb run 48423702799
-- [ ] Step 3 The room record stops holding player names
+- [x] Step 3 The room record stops holding player names: app 1d2d00944a512e62d3fadb7fe69cda34912bbd2e run 48426622783
 - [ ] Step 4 The Firestore rules shrink
 - [ ] Step 5 Old copies are read once and deleted by the DM's device
 - [ ] Step 6 Docs, privacy page and mutation table
@@ -45,6 +45,9 @@ Fix 2.2 done: [An imported old roster entry never beats a real change] Updated P
 Fix 2.3 done: [The import skips old events that a full history would drop] Updated importLegacyVaultAndHistory in legacy_vault_import.dart to skip old events sorting at or before the oldest kept event of a full 200-event log and skip updateProfile when nothing survives, verified with repeated-run tests.
 Fix 2.4 done: [New party events are stamped in UTC] Updated buildPartyEvent in party_event_helpers.dart and logCampaignEvent in campaign_profile_service.dart to stamp UTC while preserving zone-less PartyEvent.fromMap/toMap round-trips, verified with writer and round-trip tests.
 Fix 2.5 done: [Events dated too far ahead are refused] Added kMaxEventFutureSkew and filterIncomingFutureEvents in party_event_filter.dart, exposed PartyLootLimits.maxEventFutureSkew in party_loot_limits.dart, filtered future-dated events in room_sync_orchestrator.dart and legacy_vault_import.dart, and added 300-seed VM/Chrome law future_event_skew_law_test.dart to release.yml.
+Fix 3.1 done: [The room record model has no player list] Removed activePlayers from PartyRoomLobby, PartySessionState, AssignLootDialog, and party_loot_item_card.dart while keeping legacy fromMap tolerance, verified by room_record_no_player_list_test.dart.
+Fix 3.2 done: [No app code writes player names to the room record] Removed activePlayers Firestore writes from party_room_service.dart and dice_room_service.dart, lowered party_room_service.dart line ratchet to 3440, and added no_firestore_active_players_bar_test.dart.
+Fix 3.3 done: [The two lobby goldens drop the player list] Added net5 Fix 3.3 rows to fixture_change_allowlist.tsv, updated golden_firestore_payloads_test.dart, and dropped activePlayers from lobby_hostless.json and lobby_hosted.json in a dedicated fixture change commit.
 
 ## Mutation branches
 None
@@ -58,7 +61,7 @@ c2dfb0030010fef02465c79b36cc7d7d6cf795b8 red run 48419693192
 None
 
 ## Next
-Begin Step 3 in the app repo: remove activePlayers from PartyRoomLobby, PartySessionState, AssignLootDialog, PartyRoomService, and DiceRoomService, add the Fix 3.2 source bar, and update the two lobby golden fixtures via fixture_change_allowlist.tsv.
+Begin Step 4 in the app repo: write the shrunk Firestore rules tests first, shrink firestore.rules to the room record, host proof, signals, relay, and host-proof cleanup of old copies, update existing rules tests per exceptions, and remove the rolls exemption from privacy_policy_truth_test.dart.
 
 ## Open issues and deviations
 - Core and ruleset pubspec.yaml were updated in Step 1 (dev_dependencies test floor raised to ^1.34.0) because Fix 1.2's 14-day dependency look-ahead reported D6 on test 1.33.0 vs lockfile 1.34.0; lib/ and all git pins remain untouched.
