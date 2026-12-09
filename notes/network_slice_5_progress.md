@@ -45,7 +45,8 @@ Fix 1.3 done: [CI checks this slice's fixture commits from its start head] Updat
 None
 
 ## Red runs on main
-None
+c2dfb0030010fef02465c79b36cc7d7d6cf795b8 red run 48419693192
+378bad58101df8887424a0d5372bc4a844cf2be2 red run 48421202897
 
 ## Resets
 None
@@ -56,3 +57,5 @@ Begin Step 2 in the app repo: write failing tests first and implement Fixes 2.1 
 ## Open issues and deviations
 - Core and ruleset pubspec.yaml were updated in Step 1 (dev_dependencies test floor raised to ^1.34.0) because Fix 1.2's 14-day dependency look-ahead reported D6 on test 1.33.0 vs lockfile 1.34.0; lib/ and all git pins remain untouched.
 - Local gh CLI does not expose an attempt field in gh run view --json, so run_attempt is recorded separately via gh api alongside the gh run view JSON.
+Run 48419693192 cause: unused dayMs local variable in future_event_skew_law_test.dart, party_room_service.dart line count 3483 exceeded ceiling 3476, and direct HybridLogicalClock construction in legacy_vault_import.dart and party_ledger_legacy_import.dart failed Section J static audit; fixed by 378bad58101df8887424a0d5372bc4a844cf2be2
+Run 48421202897 cause: notes-shas failed because red run 48419693192 was not yet disclosed in notes/network_slice_5_progress.md; fixed by b9a0a6d253b251edbbf5eee694b611ab1bfed446
