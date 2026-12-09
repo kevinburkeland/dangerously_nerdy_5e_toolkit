@@ -19,11 +19,12 @@ import '../services/logging_service.dart';
 /// 5. Appends audit entry to profile changeLog.
 class PartyLedgerLegacyImport {
   /// Fixed low HLC stamp for legacy roster adds so real removals always win.
-  static const HybridLogicalClock legacyRosterStamp = HybridLogicalClock(
-    physicalTime: kLegacyImportPhysicalTime,
-    logicalCounter: 0,
-    nodeId: '${kLegacyImportNodeIdPrefix}roster',
-  );
+  static final HybridLogicalClock legacyRosterStamp =
+      HybridLogicalClock.fromMap({
+    'pt': kLegacyImportPhysicalTime,
+    'lc': 0,
+    'nodeId': '${kLegacyImportNodeIdPrefix}roster',
+  });
 
   /// Evaluates whether the raw room document holds legacy ledger fields.
   static bool hasLegacyLedgerFields(Map<String, dynamic> rawDoc) {

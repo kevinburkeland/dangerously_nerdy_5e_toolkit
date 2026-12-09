@@ -25,7 +25,6 @@ void main() {
   final cutoffMs = nowMs + maxSkew.inMilliseconds;
 
   test('Fix 2.5 law (300 seeds): future-dated remote events are refused', () {
-    const int dayMs = 24 * 60 * 60 * 1000;
     for (var seed = 0; seed < 300; seed++) {
       final rng = Random(seed);
       final localCount = rng.nextInt(151); // 0..150

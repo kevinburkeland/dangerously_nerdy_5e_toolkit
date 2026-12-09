@@ -21,11 +21,11 @@ const String kLegacyImportNodeIdPrefix = 'legacy-import-';
 /// without throwing a CRDT collision error.
 HybridLogicalClock legacyImportTimestamp(String encodedItem) {
   final digestPrefix = CryptoUtils.sha256Hex(encodedItem).substring(0, 16);
-  return HybridLogicalClock(
-    physicalTime: kLegacyImportPhysicalTime,
-    logicalCounter: 0,
-    nodeId: '$kLegacyImportNodeIdPrefix$digestPrefix',
-  );
+  return HybridLogicalClock.fromMap({
+    'pt': kLegacyImportPhysicalTime,
+    'lc': 0,
+    'nodeId': '$kLegacyImportNodeIdPrefix$digestPrefix',
+  });
 }
 
 /// Summary counts from a one-time legacy Firestore vault and history import.
