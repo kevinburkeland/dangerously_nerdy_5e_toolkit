@@ -3059,6 +3059,7 @@ class PartyRoomService {
     );
 
     if (result.status == LootWriteStatus.written) {
+      await logEvent(roomCode: clean, type: 'itemAdd', playerName: playerName, details: 'Extra event write.');
       final updated = await _campaignProfileService.repo.getProfile(profile.id);
       if (updated != null) {
         _emitLootForProfile(clean, updated);
