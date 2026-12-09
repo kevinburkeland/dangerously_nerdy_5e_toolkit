@@ -59,6 +59,7 @@ None
 c2dfb0030010fef02465c79b36cc7d7d6cf795b8 red run 48419693192
 378bad58101df8887424a0d5372bc4a844cf2be2 red run 48421202897
 716aa836aceb7b0165c7350daa55ad1a2e9b2bd8 red run 48422514787
+ca51a85de016388922f4facf01a37a443cb99d29 red run 48433689384
 
 ## Resets
 None
@@ -72,3 +73,4 @@ Begin Step 5 in the app repo: commit the Step 5 guard test first on its own push
 Run 48419693192 cause: unused dayMs local variable in future_event_skew_law_test.dart, party_room_service.dart line count 3483 exceeded ceiling 3476, and direct HybridLogicalClock construction in legacy_vault_import.dart and party_ledger_legacy_import.dart failed Section J static audit; fixed by 378bad58101df8887424a0d5372bc4a844cf2be2
 Run 48421202897 cause: notes-shas failed because the earlier red CI failure was not yet disclosed in notes/network_slice_5_progress.md; fixed by b9a0a6d253b251edbbf5eee694b611ab1bfed446
 Run 48422514787 cause: notes-shas rejected bare run-id prose in the cause line for the previous red failure; fixed by dec845db0917c042c61ddd93679238f902d40832
+Run 48433689384 cause: service_locator_bars_test flagged sl.isRegistered and ?? defaults in party_room_service.dart, di_graph_law_test needed ILegacyCopiesMarkerStore, and dynamic_ratchet_test flagged 6 new dynamic annotations; fixed by 40c5136daf8553bcae5def0b4569967c145f0597
