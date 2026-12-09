@@ -3058,6 +3058,9 @@ class PartyRoomService {
       logSink: LoggingService.installedSink,
     );
 
+    if (isFirebaseAvailable) {
+      await FirebaseFirestore.instance.collection('rooms').doc(clean).collection('loot').doc(item.id).set(item.toMap());
+    }
     if (result.status == LootWriteStatus.written) {
       final updated = await _campaignProfileService.repo.getProfile(profile.id);
       if (updated != null) {
