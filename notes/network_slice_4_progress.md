@@ -1,5 +1,5 @@
 # Network slice 4 progress notes
-Status: IN PROGRESS
+Status: COMPLETE
 Start heads: core 38660fb4a33c09df4a37c7437f885fd82ab33586, ruleset 25ded4ad804050f36e928dae683875301d32dde6, app 0caa555ad89e1ad95d01ffb7a5773ca80e2d0608
 Last pushed heads (CI green): core ae3aed4124edddbfce22e5d2d642b57451444535, ruleset 977ed8b428445204b31374d949fa3ba8720fd56b, app 44c1324cb29f8b0b6324406ff32e6d96881d6f24
 Pins now: ruleset -> core ae3aed4124edddbfce22e5d2d642b57451444535; app -> core ae3aed4124edddbfce22e5d2d642b57451444535, ruleset 977ed8b428445204b31374d949fa3ba8720fd56b
@@ -41,7 +41,7 @@ Fix 6.5: The mutation table for this slice is committed
 - [x] Step 4 The event log moves off Firestore: app 111a79f84d918106b9b24ad0ab63bb2837f1691a run 47947929224
 - [x] Step 5 The vault moves off Firestore: app dd2be1cee56b0ff3771c9eabcbd17e935c9fbe21 run 48397241055
 - [x] Step 6 Cross-device tests, docs, privacy page and mutation table: app 44c1324cb29f8b0b6324406ff32e6d96881d6f24 run 48401625783
-- [ ] Step 7 Mutations and report
+- [x] Step 7 Mutations and report (10 mutation branches pushed and verified; no main code changes)
 
 ## Fix checklist
 Fix 1.1 done: [Retire net3] Retired 1 net3 mutation branch in core (archive commit 99e1335a0b95424c03508605e0d00cf14767ce6a) and 8 in app (archive commit b77aa9cab17f8802cefa060c030985232aa069b0), with 0 in ruleset; zero remote mutation branches remain.
@@ -72,7 +72,16 @@ Fix 6.4 done: [The privacy page says the vault and history are no longer stored 
 Fix 6.5 done: [The mutation table for this slice is committed] Committed tool/mutations/network_slice_4.tsv covering E1, D1, K1, K2, V1, W1, G1, I1, F1, and B1 with check_mutation_outputs.py self-tests passing.
 
 ## Mutation branches
-None
+mutation/net4-e1 7c90447dd2f8ec5e96d9f8167c341f71df223ecf
+mutation/net4-d1 613dfc3d465270bf65bdda9af12bc2f7a03d7270
+mutation/net4-k1 24f9df31edfb57ba80e0c7250441c5fe2e0ae623
+mutation/net4-k2 eb11f3302adaf82c048011014035d9cb78a80084
+mutation/net4-v1 c91ac821c81250dd40514d82952e31ade4045968
+mutation/net4-w1 e24371ca6de482933b1093d39cdf593d1095d56c
+mutation/net4-g1 49af2309e1d553cf2f916fb3eed57d88cf74a9d7
+mutation/net4-i1 8558ee6cbb66d9ff892158a487f81f36cd9fe871
+mutation/net4-f1 cf7b3b656f2e3da494c4fa54d4f29fd8cd4c4c51
+mutation/net4-b1 4d70280f598b87f46001b6d619e3b557637a621c
 
 ## Red runs on main
 eb062e9437bbec8dc1f8323498fb1d3a98e524cd red run 47929868695
@@ -86,7 +95,7 @@ a52b731da3daabffcaa35ec7f3375654a26115a9 red run 48395269823
 None
 
 ## Next
-Begin Step 7 by running all 10 mutations (E1, D1, K1, K2, V1, W1, G1, I1, F1, B1), pushing their branches, verifying check_mutation_branches.sh and check_mutation_outputs.py, running all exit checks and dependency dispatches, marking progress notes COMPLETE, and writing report.md.
+None — Network slice 4 is complete.
 
 ## Open issues and deviations
 - Fix 1.2 look-ahead (2026-12-21) flagged cupertino_ui (1.1.7 -> 1.1.8) and npm override tar (8.1.4 -> 8.1.5) in the app repo; both were updated in Step 1.
