@@ -293,7 +293,7 @@ Future<bool> runLegacyCopiesImportAndCleanup({
     required String lootId,
     required String itemJson,
   }) checkItem,
-  required Future<void> Function(Map<String, dynamic> rawDoc) applyLegacyLedger,
+  required Future<void> Function(Map<String, Object?> rawDoc) applyLegacyLedger,
   LogSink? logSink,
 }) async {
   if (await markerStore.isDone(roomCode)) return false;

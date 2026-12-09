@@ -142,11 +142,6 @@ class PartyRoomService {
     }
   }
 
-  static ILegacyCopiesMarkerStore _defaultMarkerStore() =>
-      sl.isRegistered<ILegacyCopiesMarkerStore>()
-          ? sl<ILegacyCopiesMarkerStore>()
-          : const SharedPrefsLegacyCopiesMarkerStore();
-
   factory PartyRoomService({
     ReplicaId? replicaId,
     StatefulHlcClock? clock,
@@ -155,14 +150,15 @@ class PartyRoomService {
     CharacterPersistenceService? characterPersistenceService,
     CampaignProfileService? campaignProfileService,
     IRoomDocumentPort? roomDocumentPort,
-    ILegacyCopiesMarkerStore? legacyMarkerStore,
+    ILegacyCopiesMarkerStore legacyMarkerStore =
+        const SharedPrefsLegacyCopiesMarkerStore(),
   }) {
     if (replicaId != null) {
       return PartyRoomService._internal(
         replicaId: replicaId,
         clock: clock ?? sl<StatefulHlcClock>(),
         roomDocumentPort: roomDocumentPort ?? sl<IRoomDocumentPort>(),
-        legacyMarkerStore: legacyMarkerStore ?? _defaultMarkerStore(),
+        legacyMarkerStore: legacyMarkerStore,
         registry: registry,
         diceRoomService: diceRoomService,
         characterPersistenceService: characterPersistenceService,
@@ -181,21 +177,19 @@ class PartyRoomService {
   final CharacterPersistenceService _characterPersistenceService;
   final CampaignProfileService _campaignProfileService;
   final IRoomDocumentPort _roomDocPort;
-  final ILegacyCopiesMarkerStore _legacyMarkerStore;
+  final ILegacyCopiesMarkerStore legacyMarkerStore;
   IRoomDocumentPort get roomDocPort => _roomDocPort;
 
   PartyRoomService._internal({
     required this.replicaId,
     required this._clock,
     required IRoomDocumentPort roomDocumentPort,
-    ILegacyCopiesMarkerStore? legacyMarkerStore,
+    this.legacyMarkerStore = const SharedPrefsLegacyCopiesMarkerStore(),
     CampaignRegistryService? registry,
     DiceRoomService? diceRoomService,
     CharacterPersistenceService? characterPersistenceService,
     CampaignProfileService? campaignProfileService,
   })  : _roomDocPort = roomDocumentPort,
-        _legacyMarkerStore =
-            legacyMarkerStore ?? const SharedPrefsLegacyCopiesMarkerStore(),
         _registry = registry ?? CampaignRegistryService(),
         _diceRoomService = diceRoomService ?? DiceRoomService(),
         _characterPersistenceService =
@@ -215,7 +209,7 @@ class PartyRoomService {
     ReplicaId? replicaId,
     StatefulHlcClock? clock,
     IRoomDocumentPort? roomDocumentPort,
-    ILegacyCopiesMarkerStore? legacyMarkerStore,
+    this.legacyMarkerStore = const SharedPrefsLegacyCopiesMarkerStore(),
     CampaignRegistryService? registry,
     DiceRoomService? diceRoomService,
     CharacterPersistenceService? characterPersistenceService,
@@ -231,7 +225,6 @@ class PartyRoomService {
               'Pass clock explicitly.',
             )),
         _roomDocPort = roomDocumentPort ?? sl<IRoomDocumentPort>(),
-        _legacyMarkerStore = legacyMarkerStore ?? _defaultMarkerStore(),
         _registry = registry ??
             // ignore: invalid_use_of_visible_for_testing_member
             CampaignRegistryService.newInstance(),
@@ -1936,7 +1929,7 @@ class PartyRoomService {
       }
       final didWrite = await runLegacyCopiesImportAndCleanup(
         roomCode: clean, profileId: profile.id, repo: _campaignProfileService.repo,
-        roomDocPort: _roomDocPort, markerStore: _legacyMarkerStore,
+        roomDocPort: _roomDocPort, markerStore: legacyMarkerStore,
         nowMs: _clock.nextTimestamp().physicalTime,
         hostKey: _registry.getMembership(clean)?.hostKey,
         fallbackHostKeyHash: _localLobbies[clean]?.hostKeyHash ?? '',

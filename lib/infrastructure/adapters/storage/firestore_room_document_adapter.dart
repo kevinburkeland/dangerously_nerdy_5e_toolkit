@@ -197,11 +197,11 @@ class FirestoreRoomDocumentAdapter implements IRoomDocumentPort {
     return snap.docs.map((d) => Map<String, dynamic>.from(d.data())).toList();
   }
 
-  Future<List<DocumentReference<Map<String, dynamic>>>> _collectAllDocRefs(
-    CollectionReference<Map<String, dynamic>> col,
+  Future<List<DocumentReference<Object?>>> _collectAllDocRefs(
+    CollectionReference<Object?> col,
   ) async {
-    final refs = <DocumentReference<Map<String, dynamic>>>[];
-    DocumentSnapshot<Map<String, dynamic>>? lastDoc;
+    final refs = <DocumentReference<Object?>>[];
+    DocumentSnapshot<Object?>? lastDoc;
     while (true) {
       var query = col
           .orderBy(FieldPath.documentId)
@@ -239,7 +239,7 @@ class FirestoreRoomDocumentAdapter implements IRoomDocumentPort {
     try {
       final lootRefs = await _collectAllDocRefs(roomRef.collection('loot'));
       final eventRefs = await _collectAllDocRefs(roomRef.collection('events'));
-      final allSubRefs = <DocumentReference<Map<String, dynamic>>>[
+      final allSubRefs = <DocumentReference<Object?>>[
         ...lootRefs,
         ...eventRefs,
       ];

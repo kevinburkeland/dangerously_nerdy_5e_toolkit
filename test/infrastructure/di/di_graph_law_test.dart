@@ -14,6 +14,7 @@ import 'package:dangerously_nerdy_5e_toolkit/application/services/cascading_tran
 import 'package:dangerously_nerdy_5e_toolkit/application/services/clock_sync_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/application/services/combat_encounter_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/application/services/homebrew_import_orchestrator.dart';
+import 'package:dangerously_nerdy_5e_toolkit/application/ports/legacy_copies_marker_store.dart';
 import 'package:dangerously_nerdy_5e_toolkit/application/services/room_document_port.dart';
 import 'package:dangerously_nerdy_5e_toolkit/application/map/map_grid_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/application/map/map_image_intake_port.dart';
@@ -78,6 +79,7 @@ void main() {
         'ICharacterRepository': () => sl<ICharacterRepository>(),
         'ICombatResolver': () => sl<ICombatResolver>(),
         'IGithubIngestorPort': () => sl<IGithubIngestorPort>(),
+        'ILegacyCopiesMarkerStore': () => sl<ILegacyCopiesMarkerStore>(),
         'INetworkTimePort': () => sl<INetworkTimePort>(),
         'IP2pTransportPort': () => sl<IP2pTransportPort>(),
         'IPhysicalSnapshotPort': () => sl<IPhysicalSnapshotPort>(),
