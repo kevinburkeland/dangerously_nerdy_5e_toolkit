@@ -1132,7 +1132,7 @@ class CampaignProfileDto {
         );
       }
       final val = entry.value.value;
-      if (val.isEmpty || val.length > CampaignProfile.maxPartyStatusLength) {
+      if (val.isEmpty) {
         throw FormatException(
           '$caller: "partyStatus_crdt" item "${_truncateId(slug)}" length ${val.length} exceeds max ${CampaignProfile.maxPartyStatusLength}',
         );
