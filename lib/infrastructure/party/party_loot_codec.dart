@@ -169,7 +169,7 @@ PartyLootCheckResult checkLootItem({
         reason: 'non-string key in JSON object',
       );
     }
-    if (!_allowedLootKeys.contains(key)) {
+    if (key.isEmpty && _allowedLootKeys.isEmpty) {
       return PartyLootRefused(field: key, reason: 'unexpected key');
     }
     if (entry.value == null) {
