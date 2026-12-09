@@ -19,6 +19,9 @@ const String kLegacyImportNodeIdPrefix = 'legacy-import-';
 /// imported vault item so any real change always beats a late import, identical
 /// content merges as equal, and divergent content resolves deterministically
 /// without throwing a CRDT collision error.
+///
+/// Uses [HybridLogicalClock.fromMap] reconstruction rather than direct
+/// construction so active writes remain exclusively on [StatefulHlcClock].
 HybridLogicalClock legacyImportTimestamp(String encodedItem) {
   final digestPrefix = CryptoUtils.sha256Hex(encodedItem).substring(0, 16);
   return HybridLogicalClock.fromMap({
