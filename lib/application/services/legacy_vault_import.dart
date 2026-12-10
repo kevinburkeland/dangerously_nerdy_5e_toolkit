@@ -339,6 +339,5 @@ Future<bool> runLegacyCopiesImportAndCleanup({
     );
   }
 
-  await markerStore.markDone(roomCode);
   return didWrite;
 }
