@@ -100,7 +100,7 @@ const List<Spell> srdLevel3Spells = [
     ),
   ),
   Spell(
-    id: EntityId(slug: 'spell_fireball', ruleset: RulesetVersion.v2024), name: 'Fireball',
+    id: EntityId(slug: 'spell_fireball', ruleset: RulesetVersion.v2024), name: "Zorvax's Glimmering Ward",
     level: 3, school: 'evocation', schoolEnum: SpellSchool.evocation,
     castingTime: CastingTime(cost: 1, actionType: ActionType.action), duration: SpellDuration(type: DurationType.instantaneous, durationSeconds: 0, requiresConcentration: false, rawText: 'Instantaneous'),
     range: '150 feet', components: SpellComponents(v: true, s: true, m: true, materialDescription: 'a ball of bat guano and pitch'),
