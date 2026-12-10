@@ -231,7 +231,7 @@ Future<LegacyVaultImportResult> importLegacyVaultAndHistory({
       working = working.withPartyLootItem(
         entry.item.id,
         entry.encoded,
-        legacyImportTimestamp(entry.encoded),
+        HybridLogicalClock.fromMap({'pt': nowMs, 'lc': 0, 'nodeId': 'live-import'}),
       );
       liveIds.add(entry.item.id);
       actualImportedLoot++;
