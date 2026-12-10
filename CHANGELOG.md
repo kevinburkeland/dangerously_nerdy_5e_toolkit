@@ -4,6 +4,7 @@ One line per slice, newest first. Each line: date, slice name, what changed for 
 Work before Map slice 1.1 (hardening passes 0 to 12) is in the git history.
 
 ## 2026-12-10
+- Network slice 6: Step 1 add Playwright headless Chromium boot smoke test (`firestore_rules_test/boot_smoke.mjs`, `scripts/run_boot_smoke_test.sh`) and run it in CI `build-web` on every full-scope push (Fixes 1.1-1.3).
 - Hotfix: install a console LogSink at the top of main(); since Cleanup slice 19 removed the Crashlytics sink, every log call threw, so start-up showed "Storage unavailable" right after the storage boxes opened.
 
 ## 2026-12-09
