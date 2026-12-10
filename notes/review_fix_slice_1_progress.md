@@ -1,8 +1,8 @@
 # Review fix slice 1 progress notes
 Status: IN PROGRESS
 Start heads: core d2cae4c2bdd6d73bba5c9a9c4c6afc73db2dfb67, ruleset 03b2c19c7b1899f3b66d84a88b2d0376e637914d, app 3a84543912cc6e7e1c122edbd291ad647e4e02c1
-Last pushed heads (CI green): core 4e72231ed3cec3cf59897470dfa9387fdfde5638, ruleset 40780f82805f5c185ade0581038f21856457f829, app b1c41356bf2050ca09d84fb3a07dfee0ecb36e99
-Pins now: ruleset -> core ae3aed4124edddbfce22e5d2d642b57451444535; app -> core ae3aed4124edddbfce22e5d2d642b57451444535, ruleset 977ed8b428445204b31374d949fa3ba8720fd56b
+Last pushed heads (CI green): core 87dc22e60b12dd9ba10a387e5a8d218dfc6b189e, ruleset 750020439625bcf2c7556f26e8e09d66423e36f9, app d43b7e0addb377416ecc27d3e4c610a3d2609204
+Pins now: ruleset -> core ae3aed4124edddbfce22e5d2d642b57451444535; app -> core ae3aed4124edddbfce22e5d2d642b57451444535, ruleset 750020439625bcf2c7556f26e8e09d66423e36f9
 Fix ids: 1.1 1.2 1.3 2.1 2.2 2.3 2.4 3.1 3.2 3.3 3.4 3.5 3.6 4.1 4.2 4.3 4.4 4.5
 Mutation ids: E1 I1 L1 V1 C1 N1
 
@@ -29,7 +29,7 @@ Fix 4.5: The mutation table for this slice is committed
 ## Steps
 - [x] Step 1 The strict gate works again: app 9483b1735e08d08057798ecc2e795e6746866731 run 48650730179
 - [x] Step 2 Retire, look-ahead, fixture check baseline and OK lines: core 4e72231ed3cec3cf59897470dfa9387fdfde5638 run 48653930140, ruleset 40780f82805f5c185ade0581038f21856457f829 run 48653935812, app b1c41356bf2050ca09d84fb3a07dfee0ecb36e99 run 48656135724
-- [ ] Step 3 No silent skips and no non-SRD leaks
+- [x] Step 3 No silent skips and no non-SRD leaks: core 87dc22e60b12dd9ba10a387e5a8d218dfc6b189e run 48658744392, ruleset 750020439625bcf2c7556f26e8e09d66423e36f9 run 48658737438, app d43b7e0addb377416ecc27d3e4c610a3d2609204 run 48659973042
 - [ ] Step 4 Bundled names are checked against the SRD index
 - [ ] Step 5 Mutations and report
 
@@ -41,6 +41,12 @@ Fix 2.1 done: [Retire net6] Retired 4 net6 mutation branches in app into mutatio
 Fix 2.2 done: [A look-ahead run of the dependency check] Ran 14-day look-ahead (--today 2026-12-24) across all three repos; core and ruleset passed; updated hive_ce, hive_ce_flutter, playwright, tar override, and dependency_exceptions.tsv in app and re-verified passing.
 Fix 2.3 done: [CI checks this slice's fixture commits from its start head] Advanced check_fixture_commits.py to --slice rfix1 from each repo's start head in .github/workflows/ci.yml (core, ruleset) and .github/workflows/release.yml (app).
 Fix 2.4 done: [Core and ruleset CI check their strict gate's OK line] Updated the strict analysis canary step in core and ruleset .github/workflows/ci.yml to tee output and fail unless the last line starts with OK:.
+Fix 3.1 done: [Compliance tests fail when a file they check is missing] Added test/infrastructure/compliance/no_silent_skip_bar_test.dart and replaced all 23 silent-skip existsSync() guards across 11 compliance test files with explicit failures.
+Fix 3.2 done: [The legal test reads the real legal dialog file] Updated tests 8 and 9 in test/infrastructure/compliance/srd_legal_compliance_test.dart to read lib/presentation/widgets/dialogs/legal_dialogs.dart and require every checked file to exist.
+Fix 3.3 done: [The ruleset has one SRD citation and it is CC-BY only] Unified RulesetEdition.srdCitation as CC-BY-4.0 only in lib/src/rules/ruleset_edition.dart, delegated Dnd5eRulesetModule.srdCitation and legalCitation to it in lib/src/modules/dnd5e_ruleset_module.dart, added test/compliance/srd_citation_test.dart in ruleset, and re-pinned ruleset in app pubspec.yaml.
+Fix 3.4 done: [The crab apparatus has its SRD name in both editions] Changed name2014 and comment to Apparatus of the Crab in lib/domain/models/magic_items/items/wondrous_items.dart, regenerated test/fixtures/catalog_goldens/item_catalog_golden.json under fixture_change_allowlist.tsv, and verified Apparatus of the Crab in the official SRD 5.1 PDF.
+Fix 3.5 done: [The reaction spells entry names only SRD spells] Replaced a non-SRD reaction spell with Hellish Rebuke in action_reaction_spells in lib/domain/models/dm_screen_data.dart.
+Fix 3.6 done: [The denylist knows the two removed names] Added the crab apparatus's old 2014 name keyword and a non-SRD reaction spell to compliance/srd_denylist.txt byte-identically across core, ruleset, and app.
 
 ## Mutation branches
 None
@@ -53,7 +59,7 @@ e48790009e024485a7744c4db1828e87496f443f red run 48649057248
 None
 
 ## Next
-Run Step 3: unify the ruleset SRD citation to CC-BY only, add the two removed names to the shared denylist in all three repos, re-pin the ruleset in the app, add the no-silent-skip compliance bar and fix silent skips, fix the legal dialog path, and fix the crab apparatus 2014 name and reaction spells entry.
+Run Step 4: commit the official SRD source checksums, build and test the SRD name index generator, add the SRD name compliance bar and frozen exceptions file, replace the hand-written SRD allowlist, and commit the mutation table for this slice.
 
 ## Open issues and deviations
 Run 48460333060 attempt 1 cause: runner hung while cloning sibling repos at the end of Network slice 6, before this slice; fixed by 3a84543912cc6e7e1c122edbd291ad647e4e02c1
