@@ -319,19 +319,13 @@ Future<bool> runLegacyCopiesImportAndCleanup({
   }
 
   final lookup = await roomDocPort.lookupRoomDocument(roomCode: roomCode);
-  if (lookup.isConfirmedGone) {
-    await markerStore.markDone(roomCode);
-    logSink?.info(
-      'Room $roomCode document no longer exists; marked legacy copies import done without delete.',
-    );
-    return didWrite;
+  final rawDoc = lookup.isFound ? lookup.data : null;
+  if (rawDoc != null) {
+    await applyLegacyLedger(rawDoc);
   }
 
-  final rawDoc = lookup.data!;
-  await applyLegacyLedger(rawDoc);
-
   final expectedHash =
-      (rawDoc['hostKeyHash'] as String? ?? fallbackHostKeyHash).trim();
+      (rawDoc?['hostKeyHash'] as String? ?? fallbackHostKeyHash).trim();
   final isMatchingHost = hostKey != null &&
       hostKey.trim().isNotEmpty &&
       expectedHash.isNotEmpty &&
