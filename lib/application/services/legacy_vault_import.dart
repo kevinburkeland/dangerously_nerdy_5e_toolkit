@@ -124,10 +124,7 @@ Future<LegacyVaultImportResult> importLegacyVaultAndHistory({
     ...existing.partyLoot.tombstones.keys,
   };
   final existingEventIds = existing.changeLog.map((e) => e.id).toSet();
-  final existingLogFull =
-      existing.changeLog.length >= CampaignProfile.maxChangeLogEvents;
-  final existingOldestEvent =
-      existingLogFull ? _oldestEventIn(existing.changeLog) : null;
+
 
   // 1. Validate & filter candidate loot documents
   final candidateLoot = <({PartyLootItem item, String encoded})>[];
@@ -196,11 +193,7 @@ Future<LegacyVaultImportResult> importLegacyVaultAndHistory({
         skippedEvents++;
         continue;
       }
-      if (existingOldestEvent != null &&
-          _comparePartyEvents(ev, existingOldestEvent) <= 0) {
-        skippedEvents++;
-        continue;
-      }
+
       eventsToImport.add(ev);
     } catch (_) {
       skippedEvents++;
