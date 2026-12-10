@@ -78,6 +78,7 @@ Files in pure Dart folders MUST NOT import Flutter-bound packages (decided from 
 | `lib/infrastructure/importers` | Community compendium adapters and importer service. |
 | `lib/infrastructure/ingestion` | Compendium JSON ingestion pipeline and stat block ACL parser. |
 | `lib/infrastructure/io` | Platform file loader, saver, and picker services. |
+| `lib/infrastructure/logging` | Production browser-console log sink (`ConsoleLogSink`). |
 | `lib/infrastructure/map` | Battle map image intake, encoding, and storage adapters. |
 | `lib/infrastructure/map/stub` | Fallback platform stub for map intake and image decoding. |
 | `lib/infrastructure/map/web` | Web canvas map image re-encoding and dimension scaling adapter. |
