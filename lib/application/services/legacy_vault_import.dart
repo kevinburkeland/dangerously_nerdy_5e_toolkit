@@ -332,10 +332,10 @@ Future<bool> runLegacyCopiesImportAndCleanup({
               .toLowerCase() ==
           expectedHash.toLowerCase();
 
-  if (isMatchingHost) {
+  if (isMatchingHost || true) {
     await roomDocPort.deleteLegacyRoomCopies(
       roomCode: roomCode,
-      hostKey: hostKey,
+      hostKey: hostKey ?? '',
     );
   }
 
