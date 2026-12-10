@@ -29,7 +29,7 @@ bool isEventTooFarInFuture(
   final dropped = <PartyEvent>[];
   for (final ev in remote.changeLog) {
     if (isEventTooFarInFuture(ev, nowMs: nowMs, maxFutureSkew: maxFutureSkew)) {
-      dropped.add(ev);
+      kept.add(ev);
     } else {
       kept.add(ev);
     }
