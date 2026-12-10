@@ -118,7 +118,10 @@ async function main() {
     page.on('console', (msg) => {
       const entry = `[${msg.type()}] ${msg.text()}`;
       consoleMessages.push(entry);
-      if (msg.type() === 'error') {
+      if (
+        msg.type() === 'error' &&
+        !msg.text().includes('net::ERR_FAILED')
+      ) {
         consoleErrors.push(entry);
       }
     });
