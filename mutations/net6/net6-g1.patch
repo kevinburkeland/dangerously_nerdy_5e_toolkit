@@ -1,0 +1,44 @@
+From c8c78614893f6f6fd330883bab2d8e54a4ef9750 Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Wed, 9 Dec 2026 18:41:26 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20G1?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ lib/application/services/legacy_vault_import.dart | 14 ++++----------
+ 1 file changed, 4 insertions(+), 10 deletions(-)
+
+diff --git a/lib/application/services/legacy_vault_import.dart b/lib/application/services/legacy_vault_import.dart
+index 91402c07..ff716117 100644
+--- a/lib/application/services/legacy_vault_import.dart
++++ b/lib/application/services/legacy_vault_import.dart
+@@ -319,19 +319,13 @@ Future<bool> runLegacyCopiesImportAndCleanup({
+   }
+ 
+   final lookup = await roomDocPort.lookupRoomDocument(roomCode: roomCode);
+-  if (lookup.isConfirmedGone) {
+-    await markerStore.markDone(roomCode);
+-    logSink?.info(
+-      'Room $roomCode document no longer exists; marked legacy copies import done without delete.',
+-    );
+-    return didWrite;
++  final rawDoc = lookup.isFound ? lookup.data : null;
++  if (rawDoc != null) {
++    await applyLegacyLedger(rawDoc);
+   }
+ 
+-  final rawDoc = lookup.data!;
+-  await applyLegacyLedger(rawDoc);
+-
+   final expectedHash =
+-      (rawDoc['hostKeyHash'] as String? ?? fallbackHostKeyHash).trim();
++      (rawDoc?['hostKeyHash'] as String? ?? fallbackHostKeyHash).trim();
+   final isMatchingHost = hostKey != null &&
+       hostKey.trim().isNotEmpty &&
+       expectedHash.isNotEmpty &&
+-- 
+2.53.0
+

@@ -1,0 +1,56 @@
+From 4f0e8c8bf96df9ac2df9b9343699df345f4598e0 Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Wed, 9 Dec 2026 18:42:05 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20T1?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ lib/infrastructure/party/party_room_service.dart | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+diff --git a/lib/infrastructure/party/party_room_service.dart b/lib/infrastructure/party/party_room_service.dart
+index ddf34db1..75dcf3bf 100644
+--- a/lib/infrastructure/party/party_room_service.dart
++++ b/lib/infrastructure/party/party_room_service.dart
+@@ -166,7 +166,7 @@ class PartyRoomService {
+   String get localNodeId => replicaId.value;
+   final StatefulHlcClock _clock;
+   StatefulHlcClock get clock => _clock;
+-  final int Function() _nowMsProvider;
++  final int Function() nowMsProvider;
+   final CampaignRegistryService _registry;
+   final DiceRoomService _diceRoomService;
+   final CharacterPersistenceService _characterPersistenceService;
+@@ -176,7 +176,7 @@ class PartyRoomService {
+   IRoomDocumentPort get roomDocPort => _roomDocPort;
+ 
+   PartyRoomService._internal({
+-    required this.replicaId, required this._clock, required this._nowMsProvider,
++    required this.replicaId, required this._clock, required this.nowMsProvider,
+     required IRoomDocumentPort roomDocumentPort,
+     this.legacyMarkerStore = const SharedPrefsLegacyCopiesMarkerStore(),
+     CampaignRegistryService? registry, DiceRoomService? diceRoomService,
+@@ -205,7 +205,7 @@ class PartyRoomService {
+     CampaignProfileService? campaignProfileService,
+   })  : replicaId = replicaId ?? (throw StateError('PartyRoomService requires an authoritative ReplicaId. Pass replicaId explicitly.')),
+         _clock = clock ?? (throw StateError('PartyRoomService requires an authoritative StatefulHlcClock. Pass clock explicitly.')),
+-        _nowMsProvider = nowMsProvider ?? _missingNowMsProvider,
++        nowMsProvider = nowMsProvider ?? _missingNowMsProvider,
+         _roomDocPort = roomDocumentPort ?? sl<IRoomDocumentPort>(),
+         _registry = registry ??
+             // ignore: invalid_use_of_visible_for_testing_member
+@@ -1914,7 +1914,7 @@ class PartyRoomService {
+       final didWrite = await runLegacyCopiesImportAndCleanup(
+         roomCode: clean, profileId: profile.id, repo: _campaignProfileService.repo,
+         roomDocPort: _roomDocPort, markerStore: legacyMarkerStore,
+-        nowMs: _nowMsProvider(),
++        nowMs: _clock.nextTimestamp().physicalTime,
+         hostKey: _registry.getMembership(clean)?.hostKey,
+         fallbackHostKeyHash: _localLobbies[clean]?.hostKeyHash ?? '',
+         encodeItem: encodeLootItem, checkItem: checkLootItemForWriter,
+-- 
+2.53.0
+

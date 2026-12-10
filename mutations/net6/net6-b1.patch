@@ -1,0 +1,36 @@
+From 8dddcb32fc2b4d8428b0c500e93f9a3f37e7bdfc Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Wed, 9 Dec 2026 18:52:43 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20B1?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ lib/main.dart | 2 --
+ 1 file changed, 2 deletions(-)
+
+diff --git a/lib/main.dart b/lib/main.dart
+index 38e2ff72..9e64cef6 100644
+--- a/lib/main.dart
++++ b/lib/main.dart
+@@ -13,7 +13,6 @@ import 'presentation/providers/settings_provider.dart';
+ import 'presentation/screens/landing_screen.dart';
+ import 'infrastructure/services/app_services.dart';
+ import 'infrastructure/services/logging_service.dart';
+-import 'infrastructure/logging/console_log_sink.dart';
+ import 'infrastructure/party/campaign_registry_service.dart';
+ import 'infrastructure/persistence/app_database_service.dart';
+ import 'infrastructure/persistence/character_persistence_service.dart';
+@@ -448,7 +447,6 @@ class _StorageUnavailablePageState extends State<StorageUnavailablePage> {
+ void main() {
+   // Install the production log sink first: every LoggingService call throws
+   // until a sink is installed, and storage start-up logs on success.
+-  LoggingService.installSink(const ConsoleLogSink());
+   runZonedGuarded<Future<void>>(() async {
+     WidgetsFlutterBinding.ensureInitialized();
+ 
+-- 
+2.53.0
+

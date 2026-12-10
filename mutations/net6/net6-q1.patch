@@ -1,0 +1,35 @@
+From ef6426c02a596128cb695f8c62cb87147b5d296c Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Wed, 9 Dec 2026 18:41:44 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20Q1?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ .../migration/party_ledger_legacy_import.dart             | 8 --------
+ 1 file changed, 8 deletions(-)
+
+diff --git a/lib/infrastructure/migration/party_ledger_legacy_import.dart b/lib/infrastructure/migration/party_ledger_legacy_import.dart
+index 275f2678..50be93d1 100644
+--- a/lib/infrastructure/migration/party_ledger_legacy_import.dart
++++ b/lib/infrastructure/migration/party_ledger_legacy_import.dart
+@@ -56,14 +56,6 @@ class PartyLedgerLegacyImport {
+     required StatefulHlcClock clock,
+   }) async {
+     if (!hasLegacyLedgerFields(rawDoc)) return;
+-    final current = await repo.getProfile(profileId);
+-    if (current == null) return;
+-    final preview = importLegacyLedger(
+-      profile: current,
+-      rawDoc: rawDoc,
+-      clock: clock,
+-    );
+-    if (identical(preview, current)) return;
+     await repo.updateProfile(
+       profileId,
+       (p) => importLegacyLedger(profile: p, rawDoc: rawDoc, clock: clock),
+-- 
+2.53.0
+
