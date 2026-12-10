@@ -17270,7 +17270,7 @@
     "item_apparatus_of_the_crab": {
       "id": "item_apparatus_of_the_crab",
       "name": "Apparatus of the Crab",
-      "name2014": "Apparatus of Kwalish",
+      "name2014": "Apparatus of the Crab",
       "name2024": "Apparatus of the Crab",
       "category": "wondrousItem",
       "rarity": "legendary",
@@ -17300,7 +17300,7 @@
         "Instance of 'ActionTraitRing'"
       ],
       "v2014": {
-        "editionName": "Apparatus of Kwalish",
+        "editionName": "Apparatus of the Crab",
         "matchesName": true,
         "rules": {
           "summary": "Large iron barrel that transforms into a piloted mechanical lobster/crab submersible holding up to 2 medium creatures with 10 levers.",
