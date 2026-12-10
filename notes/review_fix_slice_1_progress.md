@@ -1,7 +1,7 @@
 # Review fix slice 1 progress notes
-Status: IN PROGRESS
+Status: COMPLETE
 Start heads: core d2cae4c2bdd6d73bba5c9a9c4c6afc73db2dfb67, ruleset 03b2c19c7b1899f3b66d84a88b2d0376e637914d, app 3a84543912cc6e7e1c122edbd291ad647e4e02c1
-Last pushed heads (CI green): core 87dc22e60b12dd9ba10a387e5a8d218dfc6b189e, ruleset 750020439625bcf2c7556f26e8e09d66423e36f9, app 1fb0de2ad0c75a499cea78e88b48b0435048f579
+Last pushed heads (CI green): core 87dc22e60b12dd9ba10a387e5a8d218dfc6b189e, ruleset 750020439625bcf2c7556f26e8e09d66423e36f9, app 38f38f95aeeb8e876f46b68e58e096d4087be61f
 Pins now: ruleset -> core ae3aed4124edddbfce22e5d2d642b57451444535; app -> core ae3aed4124edddbfce22e5d2d642b57451444535, ruleset 750020439625bcf2c7556f26e8e09d66423e36f9
 Fix ids: 1.1 1.2 1.3 2.1 2.2 2.3 2.4 3.1 3.2 3.3 3.4 3.5 3.6 4.1 4.2 4.3 4.4 4.5
 Mutation ids: E1 I1 L1 V1 C1 N1
@@ -31,7 +31,7 @@ Fix 4.5: The mutation table for this slice is committed
 - [x] Step 2 Retire, look-ahead, fixture check baseline and OK lines: core 4e72231ed3cec3cf59897470dfa9387fdfde5638 run 48653930140, ruleset 40780f82805f5c185ade0581038f21856457f829 run 48653935812, app b1c41356bf2050ca09d84fb3a07dfee0ecb36e99 run 48656135724
 - [x] Step 3 No silent skips and no non-SRD leaks: core 87dc22e60b12dd9ba10a387e5a8d218dfc6b189e run 48658744392, ruleset 750020439625bcf2c7556f26e8e09d66423e36f9 run 48658737438, app d43b7e0addb377416ecc27d3e4c610a3d2609204 run 48659973042
 - [x] Step 4 Bundled names are checked against the SRD index: app 1fb0de2ad0c75a499cea78e88b48b0435048f579 run 48664061463
-- [ ] Step 5 Mutations and report
+- [x] Step 5 Mutations and report: app 38f38f95aeeb8e876f46b68e58e096d4087be61f run 48666899490
 
 ## Fix checklist
 Fix 1.1 done: [The app strict gate runs again with today's counts] Restored scripts/check_strict_analysis.sh from 8e1a246 with RAW_TYPE_CEILING=57 and replaced the 10 added print/ignore pairs with printOnFailure in test/application/rules/dice/remote_roll_validator_law_test.dart, test/infrastructure/adapters/transport_fallback_browser_test.dart, and test/infrastructure/services/dice_p2p_browser_test.dart.
@@ -54,7 +54,12 @@ Fix 4.4 done: [The hand-written SRD allowlist is replaced by the index] Rewrote 
 Fix 4.5 done: [The mutation table for this slice is committed] Committed tool/mutations/review_fix_slice_1.tsv with all 6 mutation rows (E1, I1, L1, V1, C1, N1) and documented the SRD index bar in AGENTS.md.
 
 ## Mutation branches
-None
+mutation/rfix1-e1 3440e5d01397191dd3d56fe8ddab4a1b32e2d62a
+mutation/rfix1-i1 c148b5b729013c74e18eb2680859babff65072de
+mutation/rfix1-l1 e476e2a8cea5cf668dcc5ba369c84e979ad2041e
+mutation/rfix1-v1 160054c34bef905aad7c6eaba612e9d1ec0783ad
+mutation/rfix1-c1 4af0575b3266cb2861f92fad51c74fcdfa97426a
+mutation/rfix1-n1 3b44fce157ba12efd93e0c99ba0178af55f96da4
 
 ## Red runs on main
 3a84543912cc6e7e1c122edbd291ad647e4e02c1 red run 48460333060 attempt 1
@@ -64,7 +69,7 @@ e48790009e024485a7744c4db1828e87496f443f red run 48649057248
 None
 
 ## Next
-Run Step 5: execute the 6 mutations, run the full exit check and workflow_dispatch dependency checks across all three repos, mark progress notes COMPLETE, and write the final report.
+None; Review fix slice 1 is complete.
 
 ## Open issues and deviations
 Run 48460333060 attempt 1 cause: runner hung while cloning sibling repos at the end of Network slice 6, before this slice; fixed by 3a84543912cc6e7e1c122edbd291ad647e4e02c1
