@@ -1,0 +1,30 @@
+From c148b5b729013c74e18eb2680859babff65072de Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Thu, 10 Dec 2026 14:51:37 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20I1?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ .../application/rules/dice/remote_roll_validator_law_test.dart | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/test/application/rules/dice/remote_roll_validator_law_test.dart b/test/application/rules/dice/remote_roll_validator_law_test.dart
+index b925cb8e..54c6236d 100644
+--- a/test/application/rules/dice/remote_roll_validator_law_test.dart
++++ b/test/application/rules/dice/remote_roll_validator_law_test.dart
+@@ -237,7 +237,8 @@ void main() {
+           }
+         }
+ 
+-        printOnFailure('Fix 4.1 mutation draw counts: $counts');
++        // ignore: avoid_print
++        print('Fix 4.1 mutation draw counts: $counts');
+         for (final entry in counts.entries) {
+           expect(
+             entry.value,
+-- 
+2.53.0
+

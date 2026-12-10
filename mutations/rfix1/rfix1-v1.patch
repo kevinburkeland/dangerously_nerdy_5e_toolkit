@@ -1,0 +1,40 @@
+From 160054c34bef905aad7c6eaba612e9d1ec0783ad Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Thu, 10 Dec 2026 14:51:48 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20V1?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ .../compliance/map_slice_1_2_source_bars_test.dart  | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
+
+diff --git a/test/infrastructure/compliance/map_slice_1_2_source_bars_test.dart b/test/infrastructure/compliance/map_slice_1_2_source_bars_test.dart
+index 82314235..62c13f3d 100644
+--- a/test/infrastructure/compliance/map_slice_1_2_source_bars_test.dart
++++ b/test/infrastructure/compliance/map_slice_1_2_source_bars_test.dart
+@@ -47,14 +47,11 @@ void main() {
+ 
+       final filesToCheck = <File>[];
+       final blobAppDir = Directory('lib/application/blob');
+-      expect(
+-        blobAppDir.existsSync(),
+-        isTrue,
+-        reason: 'lib/application/blob must exist',
+-      );
+-      for (final f in blobAppDir.listSync()) {
+-        if (f is File && f.path.endsWith('.dart')) {
+-          filesToCheck.add(f);
++      if (blobAppDir.existsSync()) {
++        for (final f in blobAppDir.listSync()) {
++          if (f is File && f.path.endsWith('.dart')) {
++            filesToCheck.add(f);
++          }
+         }
+       }
+       filesToCheck.add(File('lib/infrastructure/storage/web/web_blob_store_adapter.dart'));
+-- 
+2.53.0
+

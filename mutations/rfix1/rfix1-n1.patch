@@ -1,0 +1,29 @@
+From 3b44fce157ba12efd93e0c99ba0178af55f96da4 Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Thu, 10 Dec 2026 14:51:58 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20N1?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ lib/domain/models/spells/level_3_spells.dart | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/domain/models/spells/level_3_spells.dart b/lib/domain/models/spells/level_3_spells.dart
+index 1e373f49..04146bc3 100644
+--- a/lib/domain/models/spells/level_3_spells.dart
++++ b/lib/domain/models/spells/level_3_spells.dart
+@@ -100,7 +100,7 @@ const List<Spell> srdLevel3Spells = [
+     ),
+   ),
+   Spell(
+-    id: EntityId(slug: 'spell_fireball', ruleset: RulesetVersion.v2024), name: 'Fireball',
++    id: EntityId(slug: 'spell_fireball', ruleset: RulesetVersion.v2024), name: "Zorvax's Glimmering Ward",
+     level: 3, school: 'evocation', schoolEnum: SpellSchool.evocation,
+     castingTime: CastingTime(cost: 1, actionType: ActionType.action), duration: SpellDuration(type: DurationType.instantaneous, durationSeconds: 0, requiresConcentration: false, rawText: 'Instantaneous'),
+     range: '150 feet', components: SpellComponents(v: true, s: true, m: true, materialDescription: 'a ball of bat guano and pitch'),
+-- 
+2.53.0
+

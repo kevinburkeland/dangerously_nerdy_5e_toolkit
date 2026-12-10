@@ -1,0 +1,29 @@
+From e476e2a8cea5cf668dcc5ba369c84e979ad2041e Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Thu, 10 Dec 2026 14:51:41 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20L1?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ test/infrastructure/compliance/srd_legal_compliance_test.dart | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/test/infrastructure/compliance/srd_legal_compliance_test.dart b/test/infrastructure/compliance/srd_legal_compliance_test.dart
+index 4b8124b8..28c2f28c 100644
+--- a/test/infrastructure/compliance/srd_legal_compliance_test.dart
++++ b/test/infrastructure/compliance/srd_legal_compliance_test.dart
+@@ -547,7 +547,7 @@ void main() {
+           File('LEGAL_ATTRIBUTION_MODAL.md'),
+           File('web/legal/LEGAL_ATTRIBUTION_MODAL.md'),
+           File('LICENSE'),
+-          File('lib/presentation/widgets/dialogs/legal_dialogs.dart'),
++          File('lib/widgets/dialogs/legal_dialogs.dart'),
+         ];
+ 
+         final obsoletePattern = RegExp(r'SRD 5\.2[^.0-9]');
+-- 
+2.53.0
+
