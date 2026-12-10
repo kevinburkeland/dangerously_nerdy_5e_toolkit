@@ -1,7 +1,7 @@
 # Review fix slice 1 progress notes
 Status: IN PROGRESS
 Start heads: core d2cae4c2bdd6d73bba5c9a9c4c6afc73db2dfb67, ruleset 03b2c19c7b1899f3b66d84a88b2d0376e637914d, app 3a84543912cc6e7e1c122edbd291ad647e4e02c1
-Last pushed heads (CI green): core d2cae4c2bdd6d73bba5c9a9c4c6afc73db2dfb67, ruleset 03b2c19c7b1899f3b66d84a88b2d0376e637914d, app 9483b1735e08d08057798ecc2e795e6746866731
+Last pushed heads (CI green): core 4e72231ed3cec3cf59897470dfa9387fdfde5638, ruleset 40780f82805f5c185ade0581038f21856457f829, app b1c41356bf2050ca09d84fb3a07dfee0ecb36e99
 Pins now: ruleset -> core ae3aed4124edddbfce22e5d2d642b57451444535; app -> core ae3aed4124edddbfce22e5d2d642b57451444535, ruleset 977ed8b428445204b31374d949fa3ba8720fd56b
 Fix ids: 1.1 1.2 1.3 2.1 2.2 2.3 2.4 3.1 3.2 3.3 3.4 3.5 3.6 4.1 4.2 4.3 4.4 4.5
 Mutation ids: E1 I1 L1 V1 C1 N1
@@ -28,7 +28,7 @@ Fix 4.5: The mutation table for this slice is committed
 
 ## Steps
 - [x] Step 1 The strict gate works again: app 9483b1735e08d08057798ecc2e795e6746866731 run 48650730179
-- [ ] Step 2 Retire, look-ahead, fixture check baseline and OK lines
+- [x] Step 2 Retire, look-ahead, fixture check baseline and OK lines: core 4e72231ed3cec3cf59897470dfa9387fdfde5638 run 48653930140, ruleset 40780f82805f5c185ade0581038f21856457f829 run 48653935812, app b1c41356bf2050ca09d84fb3a07dfee0ecb36e99 run 48656135724
 - [ ] Step 3 No silent skips and no non-SRD leaks
 - [ ] Step 4 Bundled names are checked against the SRD index
 - [ ] Step 5 Mutations and report
@@ -37,6 +37,10 @@ Fix 4.5: The mutation table for this slice is committed
 Fix 1.1 done: [The app strict gate runs again with today's counts] Restored scripts/check_strict_analysis.sh from 8e1a246 with RAW_TYPE_CEILING=57 and replaced the 10 added print/ignore pairs with printOnFailure in test/application/rules/dice/remote_roll_validator_law_test.dart, test/infrastructure/adapters/transport_fallback_browser_test.dart, and test/infrastructure/services/dice_p2p_browser_test.dart.
 Fix 1.2 done: [CI fails when the strict gate does not end with its OK line] Updated the strict analysis step in .github/workflows/release.yml to tee output and fail unless the last line is exactly OK.
 Fix 1.3 done: [A test fails when a script that CI runs is empty] Added test/infrastructure/compliance/ci_scripts_not_empty_test.dart with example tests and a real-repo check over .github/workflows/.
+Fix 2.1 done: [Retire net6] Retired 4 net6 mutation branches in app into mutations/net6/ and mutations/MANIFEST.tsv with archive tags; confirmed 0 net6 branches in core and ruleset.
+Fix 2.2 done: [A look-ahead run of the dependency check] Ran 14-day look-ahead (--today 2026-12-24) across all three repos; core and ruleset passed; updated hive_ce, hive_ce_flutter, playwright, tar override, and dependency_exceptions.tsv in app and re-verified passing.
+Fix 2.3 done: [CI checks this slice's fixture commits from its start head] Advanced check_fixture_commits.py to --slice rfix1 from each repo's start head in .github/workflows/ci.yml (core, ruleset) and .github/workflows/release.yml (app).
+Fix 2.4 done: [Core and ruleset CI check their strict gate's OK line] Updated the strict analysis canary step in core and ruleset .github/workflows/ci.yml to tee output and fail unless the last line starts with OK:.
 
 ## Mutation branches
 None
@@ -49,7 +53,7 @@ e48790009e024485a7744c4db1828e87496f443f red run 48649057248
 None
 
 ## Next
-Run Step 2: retire net6 mutation branches, update newly behind app packages from the 14-day dependency look-ahead, advance the fixture commit check baseline in all three repos, and add the strict gate OK-line check to core and ruleset CI.
+Run Step 3: unify the ruleset SRD citation to CC-BY only, add the two removed names to the shared denylist in all three repos, re-pin the ruleset in the app, add the no-silent-skip compliance bar and fix silent skips, fix the legal dialog path, and fix the crab apparatus 2014 name and reaction spells entry.
 
 ## Open issues and deviations
 Run 48460333060 attempt 1 cause: runner hung while cloning sibling repos at the end of Network slice 6, before this slice; fixed by 3a84543912cc6e7e1c122edbd291ad647e4e02c1
