@@ -56,14 +56,6 @@ class PartyLedgerLegacyImport {
     required StatefulHlcClock clock,
   }) async {
     if (!hasLegacyLedgerFields(rawDoc)) return;
-    final current = await repo.getProfile(profileId);
-    if (current == null) return;
-    final preview = importLegacyLedger(
-      profile: current,
-      rawDoc: rawDoc,
-      clock: clock,
-    );
-    if (identical(preview, current)) return;
     await repo.updateProfile(
       profileId,
       (p) => importLegacyLedger(profile: p, rawDoc: rawDoc, clock: clock),
