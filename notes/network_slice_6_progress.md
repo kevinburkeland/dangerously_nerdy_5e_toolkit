@@ -47,6 +47,7 @@ fb04987248ec12b159ea7a505180f175227cf1cd red run 48446342790
 94b5b5f71659f83653a4698d4552344ad60d9184 red run 48453730866
 7f446536ece13bd107a1eeff9e9bde5562072fb3 red run 48454699184
 8d79fbce1747500f9a234fbc66af614d97ae7d4d red run 48455894356
+3a84543912cc6e7e1c122edbd291ad647e4e02c1 red run 48460333060 attempt 1
 
 ## Resets
 None
@@ -59,6 +60,7 @@ Run 48446342790 cause: docs_truth_test.dart failed because the Fix 1.1 patch add
 Run 48453730866 cause: legacy_copies_import_guard_test.dart needed nowMsProvider after Fix 3.3 and dynamic_ratchet_test.dart exceeded 981 by 3 from Map<String, dynamic> in Fix 3.1/3.2; fixed by 7f446536ece13bd107a1eeff9e9bde5562072fb3
 Run 48454699184 cause: notes-shas failed because the prior Step 3 red run was not yet disclosed in notes/network_slice_6_progress.md; fixed by cb689d4fc6060103e09b6adda727cb0b361c924e
 Run 48455894356 cause: notes-shas failed because the prior cause line contained a bare run id without its head SHA; fixed by 61d9e6f463955e9eb962e814a5a26c9980501089
+Run 48460333060 attempt 1 cause: runner hung while cloning sibling repos at the end of Network slice 6, before Review fix slice 1; fixed by 3a84543912cc6e7e1c122edbd291ad647e4e02c1
 - Fix 1.2 deviation: boot_smoke.mjs allows requests under www.gstatic.com/firebasejs/ (static Firebase JS modules) because blocking them caused start-up to hang on dynamic import of firebase-app.js; all other non-local hosts remain aborted.
 - Note on docs/ARCHITECTURE.md: ARCHITECTURE.md does not describe CI jobs, so no CI sentence was added there; only the lib/infrastructure/logging folder row required by docs_truth_test.dart was added.
 - Mutation deviations: B1 also removed the unused console_log_sink.dart import in lib/main.dart so flutter analyze reports No issues found!; T1 renamed unused private field _nowMsProvider to nowMsProvider so flutter analyze reports No issues found!.
