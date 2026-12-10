@@ -1,7 +1,7 @@
 # Network slice 6 progress notes
 Status: IN PROGRESS
 Start heads: core 99e08b3b0df1805d0ba3f1552213fd7322780967, ruleset 88a814d779b3aa76a9f428afeab35733d9656ebc, app 103d59f34c1d6adb24c93a2d6af2e369e4b0a77e
-Last pushed heads (CI green): core d2cae4c2bdd6d73bba5c9a9c4c6afc73db2dfb67, ruleset 03b2c19c7b1899f3b66d84a88b2d0376e637914d, app a1ec814fb786f796f019117f73414237ebfecc2d
+Last pushed heads (CI green): core d2cae4c2bdd6d73bba5c9a9c4c6afc73db2dfb67, ruleset 03b2c19c7b1899f3b66d84a88b2d0376e637914d, app f94de8845d13e72a9bc16ec816e04f5cbc4915b4
 Pins now: ruleset -> core ae3aed4124edddbfce22e5d2d642b57451444535; app -> core ae3aed4124edddbfce22e5d2d642b57451444535, ruleset 977ed8b428445204b31374d949fa3ba8720fd56b
 Fix ids: 1.1 1.2 1.3 2.1 2.2 2.3 3.1 3.2 3.3 3.4
 Mutation ids: B1 G1 Q1 T1
@@ -21,7 +21,7 @@ Fix 3.4: The mutation table for this slice is committed
 ## Steps
 - [x] Step 1 The live site starts again and a boot smoke test proves it: app d772b970f97eaa75d3e87dfb124247528a5b6377 run 48447577858
 - [x] Step 2 Retire, look-ahead and fixture check baseline: core d2cae4c2bdd6d73bba5c9a9c4c6afc73db2dfb67 run 48450167574, ruleset 03b2c19c7b1899f3b66d84a88b2d0376e637914d run 48450188669, app a1ec814fb786f796f019117f73414237ebfecc2d run 48451090032
-- [ ] Step 3 Old-copies cleanup leftovers from Network slice 5
+- [x] Step 3 Old-copies cleanup leftovers from Network slice 5: app f94de8845d13e72a9bc16ec816e04f5cbc4915b4 run 48456764878
 - [ ] Step 4 Mutations and report
 
 ## Fix checklist
@@ -31,6 +31,10 @@ Fix 1.3 done: [CI runs the boot smoke test on every full-scope push] wired Node 
 Fix 2.1 done: [Retire net5] retired all 10 net5 mutation branches in the app via scripts/retire_mutation_branches.sh (core and ruleset had 0) and verified 0 remaining mutation branches in all three repos
 Fix 2.2 done: [A look-ahead run of the dependency check] ran 14-day look-ahead (--today 2026-12-24) in all three repos; core and ruleset passed; updated firebase-tools to ^15.39.0 in firestore_rules_test/package.json and firestore_rules_test/package-lock.json so app look-ahead passes
 Fix 2.3 done: [CI checks this slice's fixture commits from its start head] updated the fixture commit check step in .github/workflows/release.yml and in core and ruleset workflows to --slice net6 from each repo's start head and updated CHANGELOG.md in all three repos
+Fix 3.1 done: [A room whose document is gone stops retrying the old-copies delete] added lookupRoomDocument and RoomDocumentLookupResult on IRoomDocumentPort in lib/application/services/room_document_port.dart and lib/infrastructure/adapters/storage/firestore_room_document_adapter.dart, updated runLegacyCopiesImportAndCleanup in lib/application/services/legacy_vault_import.dart to mark done and log info without deleting when confirmed gone, and added tests in test/infrastructure/party/legacy_copies_net6_leftovers_test.dart
+Fix 3.2 done: [The old ledger import writes nothing when nothing changed] added PartyLedgerLegacyImport.applyLegacyLedgerIfChanged in lib/infrastructure/migration/party_ledger_legacy_import.dart, wired it into lib/infrastructure/party/party_room_service.dart, and added pass-2/pass-3 no-write and control tests in test/infrastructure/party/legacy_copies_net6_leftovers_test.dart
+Fix 3.3 done: [The old-copies import reads now from the service's time source] added nowMsProvider to PartyRoomService in lib/infrastructure/party/party_room_service.dart, wired ClockSyncService.currentNetworkTimeMs in lib/infrastructure/di/injection_container.dart, passed nowMsProvider in tests calling the factory or legacy import, lowered party_room_service.dart ratchet in test/infrastructure/compliance/big_file_ratchet_test.dart, and added future-event and clock-not-ticked tests in test/infrastructure/party/legacy_copies_net6_leftovers_test.dart
+Fix 3.4 done: [The mutation table for this slice is committed] committed tool/mutations/network_slice_6.tsv with B1, G1, Q1, and T1 rows
 
 ## Mutation branches
 None
@@ -45,7 +49,7 @@ fb04987248ec12b159ea7a505180f175227cf1cd red run 48446342790
 None
 
 ## Next
-Implement Step 3 fixes M1, M2, and M3 test-first in the app and commit the mutation table for this slice.
+Execute Step 4 mutations B1, G1, Q1, and T1 on mutation branches, run the exit check across all three repos including workflow_dispatch dependency runs, finalize progress notes, and write the report.
 
 ## Open issues and deviations
 Run 48446342790 cause: docs_truth_test.dart failed because the Fix 1.1 patch added lib/infrastructure/logging without listing it in docs/ARCHITECTURE.md or refreshing .agents/rules/codebase_map.md; fixed by d772b970f97eaa75d3e87dfb124247528a5b6377
