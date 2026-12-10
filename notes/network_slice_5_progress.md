@@ -1,7 +1,7 @@
 # Network slice 5 progress notes
-Status: IN PROGRESS
+Status: COMPLETE
 Start heads: core ae3aed4124edddbfce22e5d2d642b57451444535, ruleset 977ed8b428445204b31374d949fa3ba8720fd56b, app 40cc8eb3ca335e356c1df63ea263a94623238950
-Last pushed heads (CI green): core 99e08b3b0df1805d0ba3f1552213fd7322780967, ruleset 88a814d779b3aa76a9f428afeab35733d9656ebc, app 9131c7ef625f0b046268f7e06c325bb7727b4982
+Last pushed heads (CI green): core 99e08b3b0df1805d0ba3f1552213fd7322780967, ruleset 88a814d779b3aa76a9f428afeab35733d9656ebc, app fa90324ff032f05bfcecb1e214a0b8e442e47006
 Pins now: ruleset -> core ae3aed4124edddbfce22e5d2d642b57451444535; app -> core ae3aed4124edddbfce22e5d2d642b57451444535, ruleset 977ed8b428445204b31374d949fa3ba8720fd56b
 Fix ids: 1.1 1.2 1.3 2.1 2.2 2.3 2.4 2.5 3.1 3.2 3.3 4.1 4.2 4.3 5.1 5.2 6.1 6.2 6.3
 Mutation ids: L1 R1 E1 U1 Z1 A1 P1 H1 C1 M1
@@ -34,7 +34,7 @@ Fix 6.3: The mutation table for this slice is committed
 - [x] Step 4 The Firestore rules shrink: app 78b54f15a2602cc4e994c12dc8165de9dce17a67 run 48429503895
 - [x] Step 5 Old copies are read once and deleted by the DM's device: app d12d303ae5063c9a9e57c0be72bc29d4c3446099 run 48434793895
 - [x] Step 6 Docs, privacy page and mutation table: app 9131c7ef625f0b046268f7e06c325bb7727b4982 run 48437184040
-- [ ] Step 7 Mutations and report
+- [x] Step 7 Mutations and report: app fa90324ff032f05bfcecb1e214a0b8e442e47006 run 48440294818
 
 ## Fix checklist
 Fix 1.1 done: [Retire net4] Retired net4 mutation branches in core and app (ruleset had none) via scripts/retire_mutation_branches.sh, archived patches and tags, and verified zero mutation branches remain.
@@ -58,7 +58,16 @@ Fix 6.2 done: [The privacy page says what Firestore holds now] Applied the exact
 Fix 6.3 done: [The mutation table for this slice is committed] Committed tool/mutations/network_slice_5.tsv covering all 10 mutations (L1, R1, E1, U1, Z1, A1, P1, H1, C1, M1) and verified check_mutation_outputs self-tests pass.
 
 ## Mutation branches
-None
+mutation/net5-l1 17eaa976efa6b8eb9e370a35d497cf4c0aa24585
+mutation/net5-r1 84095e6b3a67646056f1b190e2abe7c3d9e36cdf
+mutation/net5-e1 299ecd15f4016914165af11fe1f33e8671ebc19c
+mutation/net5-u1 d108ad7364e78c2eff1be4aa4a5a31271bc22568
+mutation/net5-z1 6a5fc5b845015e9209ab284802a77b53239cdb73
+mutation/net5-a1 eb41a4fdf86e0008be3e9251dd2ec44ede231728
+mutation/net5-p1 5268d6e255146751494f8c04d98bee8ab4c310b5
+mutation/net5-h1 29fb1fe373df10bdacebc3dec819276b6e6b009d
+mutation/net5-c1 7344e1a955930eb03317df959aac976c98fd9c97
+mutation/net5-m1 e120975c122e06f49db630fb071769eec4a1f002
 
 ## Red runs on main
 c2dfb0030010fef02465c79b36cc7d7d6cf795b8 red run 48419693192
@@ -70,7 +79,7 @@ ca51a85de016388922f4facf01a37a443cb99d29 red run 48433689384
 None
 
 ## Next
-Begin Step 7 in the app repo: execute all 10 mutations (L1, R1, E1, U1, Z1, A1, P1, H1, C1, M1) on net5 mutation branches, verify check_mutation_outputs.py, run the exit check and dependency dispatch workflows, mark notes COMPLETE, and write the final report.
+Network slice 5 is complete. Final report written to the outputs folder.
 
 ## Open issues and deviations
 - Core and ruleset pubspec.yaml were updated in Step 1 (dev_dependencies test floor raised to ^1.34.0) because Fix 1.2's 14-day dependency look-ahead reported D6 on test 1.33.0 vs lockfile 1.34.0; lib/ and all git pins remain untouched.
@@ -79,3 +88,4 @@ Run 48419693192 cause: unused dayMs local variable in future_event_skew_law_test
 Run 48421202897 cause: notes-shas failed because the earlier red CI failure was not yet disclosed in notes/network_slice_5_progress.md; fixed by b9a0a6d253b251edbbf5eee694b611ab1bfed446
 Run 48422514787 cause: notes-shas rejected bare run-id prose in the cause line for the previous red failure; fixed by dec845db0917c042c61ddd93679238f902d40832
 Run 48433689384 cause: service_locator_bars_test flagged sl.isRegistered and ?? defaults in party_room_service.dart, di_graph_law_test needed ILegacyCopiesMarkerStore, and dynamic_ratchet_test flagged 6 new dynamic annotations; fixed by 40c5136daf8553bcae5def0b4569967c145f0597
+- Added Node TAP subtest failure recognition to scripts/check_mutation_outputs.py with self-tests MO24-MO25 so Firestore rules mutations P1 and H1 validate cleanly under rule 5, and included the parent test name in the Node --test-name-pattern of tool/mutations/network_slice_5.tsv.
