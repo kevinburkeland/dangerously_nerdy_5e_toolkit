@@ -166,7 +166,7 @@ class PartyRoomService {
   String get localNodeId => replicaId.value;
   final StatefulHlcClock _clock;
   StatefulHlcClock get clock => _clock;
-  final int Function() _nowMsProvider;
+  final int Function() nowMsProvider;
   final CampaignRegistryService _registry;
   final DiceRoomService _diceRoomService;
   final CharacterPersistenceService _characterPersistenceService;
@@ -176,7 +176,7 @@ class PartyRoomService {
   IRoomDocumentPort get roomDocPort => _roomDocPort;
 
   PartyRoomService._internal({
-    required this.replicaId, required this._clock, required this._nowMsProvider,
+    required this.replicaId, required this._clock, required this.nowMsProvider,
     required IRoomDocumentPort roomDocumentPort,
     this.legacyMarkerStore = const SharedPrefsLegacyCopiesMarkerStore(),
     CampaignRegistryService? registry, DiceRoomService? diceRoomService,
@@ -205,7 +205,7 @@ class PartyRoomService {
     CampaignProfileService? campaignProfileService,
   })  : replicaId = replicaId ?? (throw StateError('PartyRoomService requires an authoritative ReplicaId. Pass replicaId explicitly.')),
         _clock = clock ?? (throw StateError('PartyRoomService requires an authoritative StatefulHlcClock. Pass clock explicitly.')),
-        _nowMsProvider = nowMsProvider ?? _missingNowMsProvider,
+        nowMsProvider = nowMsProvider ?? _missingNowMsProvider,
         _roomDocPort = roomDocumentPort ?? sl<IRoomDocumentPort>(),
         _registry = registry ??
             // ignore: invalid_use_of_visible_for_testing_member
@@ -1914,7 +1914,7 @@ class PartyRoomService {
       final didWrite = await runLegacyCopiesImportAndCleanup(
         roomCode: clean, profileId: profile.id, repo: _campaignProfileService.repo,
         roomDocPort: _roomDocPort, markerStore: legacyMarkerStore,
-        nowMs: _nowMsProvider(),
+        nowMs: _clock.nextTimestamp().physicalTime,
         hostKey: _registry.getMembership(clean)?.hostKey,
         fallbackHostKeyHash: _localLobbies[clean]?.hostKeyHash ?? '',
         encodeItem: encodeLootItem, checkItem: checkLootItemForWriter,
