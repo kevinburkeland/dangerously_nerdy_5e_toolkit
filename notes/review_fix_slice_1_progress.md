@@ -1,7 +1,7 @@
 # Review fix slice 1 progress notes
 Status: IN PROGRESS
 Start heads: core d2cae4c2bdd6d73bba5c9a9c4c6afc73db2dfb67, ruleset 03b2c19c7b1899f3b66d84a88b2d0376e637914d, app 3a84543912cc6e7e1c122edbd291ad647e4e02c1
-Last pushed heads (CI green): core 87dc22e60b12dd9ba10a387e5a8d218dfc6b189e, ruleset 750020439625bcf2c7556f26e8e09d66423e36f9, app d43b7e0addb377416ecc27d3e4c610a3d2609204
+Last pushed heads (CI green): core 87dc22e60b12dd9ba10a387e5a8d218dfc6b189e, ruleset 750020439625bcf2c7556f26e8e09d66423e36f9, app 1fb0de2ad0c75a499cea78e88b48b0435048f579
 Pins now: ruleset -> core ae3aed4124edddbfce22e5d2d642b57451444535; app -> core ae3aed4124edddbfce22e5d2d642b57451444535, ruleset 750020439625bcf2c7556f26e8e09d66423e36f9
 Fix ids: 1.1 1.2 1.3 2.1 2.2 2.3 2.4 3.1 3.2 3.3 3.4 3.5 3.6 4.1 4.2 4.3 4.4 4.5
 Mutation ids: E1 I1 L1 V1 C1 N1
@@ -30,7 +30,7 @@ Fix 4.5: The mutation table for this slice is committed
 - [x] Step 1 The strict gate works again: app 9483b1735e08d08057798ecc2e795e6746866731 run 48650730179
 - [x] Step 2 Retire, look-ahead, fixture check baseline and OK lines: core 4e72231ed3cec3cf59897470dfa9387fdfde5638 run 48653930140, ruleset 40780f82805f5c185ade0581038f21856457f829 run 48653935812, app b1c41356bf2050ca09d84fb3a07dfee0ecb36e99 run 48656135724
 - [x] Step 3 No silent skips and no non-SRD leaks: core 87dc22e60b12dd9ba10a387e5a8d218dfc6b189e run 48658744392, ruleset 750020439625bcf2c7556f26e8e09d66423e36f9 run 48658737438, app d43b7e0addb377416ecc27d3e4c610a3d2609204 run 48659973042
-- [ ] Step 4 Bundled names are checked against the SRD index
+- [x] Step 4 Bundled names are checked against the SRD index: app 1fb0de2ad0c75a499cea78e88b48b0435048f579 run 48664061463
 - [ ] Step 5 Mutations and report
 
 ## Fix checklist
@@ -47,6 +47,11 @@ Fix 3.3 done: [The ruleset has one SRD citation and it is CC-BY only] Unified Ru
 Fix 3.4 done: [The crab apparatus has its SRD name in both editions] Changed name2014 and comment to Apparatus of the Crab in lib/domain/models/magic_items/items/wondrous_items.dart, regenerated test/fixtures/catalog_goldens/item_catalog_golden.json under fixture_change_allowlist.tsv, and verified Apparatus of the Crab in the official SRD 5.1 PDF.
 Fix 3.5 done: [The reaction spells entry names only SRD spells] Replaced a non-SRD reaction spell with Hellish Rebuke in action_reaction_spells in lib/domain/models/dm_screen_data.dart.
 Fix 3.6 done: [The denylist knows the two removed names] Added the crab apparatus's old 2014 name keyword and a non-SRD reaction spell to compliance/srd_denylist.txt byte-identically across core, ruleset, and app.
+Fix 4.1 done: [The two SRD source documents are recorded with checksums] Downloaded the official SRD 5.1 and SRD 5.2.1 CC-BY-4.0 PDFs outside the repo, converted them with pdftotext -layout, and recorded their URLs, sizes, SHA-256 checksums, and attribution statements in compliance/srd_index/SOURCES.md.
+Fix 4.2 done: [An SRD name index is generated from the source documents] Added tool/srd_index/build_srd_name_index.py, tool/srd_index/small_kinds_seed.tsv, tool/srd_index/test_build_srd_name_index.sh (wired into .github/workflows/release.yml with an OK-line check), and generated compliance/srd_index/srd_5_1_names.tsv and compliance/srd_index/srd_5_2_1_names.tsv.
+Fix 4.3 done: [Every bundled name is in the SRD index or a frozen exception] Added test/support/srd_name_index_loader.dart, test/infrastructure/compliance/srd_name_index_bar_test.dart, and seeded compliance/srd_index/srd_name_exceptions.tsv with kNotInSrdCeiling frozen at 30.
+Fix 4.4 done: [The hand-written SRD allowlist is replaced by the index] Rewrote the Canonical SRD Dataset Allowlist Verification tests in test/infrastructure/compliance/srd_legal_compliance_test.dart to use the generated SRD index and deleted canonical_srd_allowlists.dart.
+Fix 4.5 done: [The mutation table for this slice is committed] Committed tool/mutations/review_fix_slice_1.tsv with all 6 mutation rows (E1, I1, L1, V1, C1, N1) and documented the SRD index bar in AGENTS.md.
 
 ## Mutation branches
 None
@@ -59,7 +64,7 @@ e48790009e024485a7744c4db1828e87496f443f red run 48649057248
 None
 
 ## Next
-Run Step 4: commit the official SRD source checksums, build and test the SRD name index generator, add the SRD name compliance bar and frozen exceptions file, replace the hand-written SRD allowlist, and commit the mutation table for this slice.
+Run Step 5: execute the 6 mutations, run the full exit check and workflow_dispatch dependency checks across all three repos, mark progress notes COMPLETE, and write the final report.
 
 ## Open issues and deviations
 Run 48460333060 attempt 1 cause: runner hung while cloning sibling repos at the end of Network slice 6, before this slice; fixed by 3a84543912cc6e7e1c122edbd291ad647e4e02c1
