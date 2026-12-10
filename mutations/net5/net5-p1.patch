@@ -1,0 +1,30 @@
+From 5268d6e255146751494f8c04d98bee8ab4c310b5 Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Wed, 9 Dec 2026 16:24:34 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20P1?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ firestore.rules | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/firestore.rules b/firestore.rules
+index 1c025722..72048f07 100644
+--- a/firestore.rules
++++ b/firestore.rules
+@@ -166,7 +166,8 @@ service cloud.firestore {
+       // --- SUBCOLLECTION: LEGACY LOOT VAULT (Read-once import + host-proof delete only) ---
+       match /loot/{lootId} {
+         allow get, list: if true;
+-        allow create, update: if false;
++        allow create: if true;
++        allow update: if false;
+         allow delete: if exists(roomPath(roomCode))
+                       && hasHostProof(roomCode, effectiveHash(get(roomPath(roomCode)).data));
+       }
+-- 
+2.53.0
+

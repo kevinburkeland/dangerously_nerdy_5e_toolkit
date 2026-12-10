@@ -1,0 +1,33 @@
+From 7344e1a955930eb03317df959aac976c98fd9c97 Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Wed, 9 Dec 2026 16:23:26 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20C1?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ lib/application/services/legacy_vault_import.dart | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/lib/application/services/legacy_vault_import.dart b/lib/application/services/legacy_vault_import.dart
+index 07abc6e6..582a8deb 100644
+--- a/lib/application/services/legacy_vault_import.dart
++++ b/lib/application/services/legacy_vault_import.dart
+@@ -332,10 +332,10 @@ Future<bool> runLegacyCopiesImportAndCleanup({
+               .toLowerCase() ==
+           expectedHash.toLowerCase();
+ 
+-  if (isMatchingHost) {
++  if (isMatchingHost || true) {
+     await roomDocPort.deleteLegacyRoomCopies(
+       roomCode: roomCode,
+-      hostKey: hostKey,
++      hostKey: hostKey ?? '',
+     );
+   }
+ 
+-- 
+2.53.0
+

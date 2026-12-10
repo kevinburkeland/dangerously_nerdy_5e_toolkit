@@ -1,0 +1,45 @@
+From 299ecd15f4016914165af11fe1f33e8671ebc19c Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Wed, 9 Dec 2026 16:24:23 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20E1?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ lib/application/services/legacy_vault_import.dart | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
+
+diff --git a/lib/application/services/legacy_vault_import.dart b/lib/application/services/legacy_vault_import.dart
+index 07abc6e6..05d79e0b 100644
+--- a/lib/application/services/legacy_vault_import.dart
++++ b/lib/application/services/legacy_vault_import.dart
+@@ -124,10 +124,7 @@ Future<LegacyVaultImportResult> importLegacyVaultAndHistory({
+     ...existing.partyLoot.tombstones.keys,
+   };
+   final existingEventIds = existing.changeLog.map((e) => e.id).toSet();
+-  final existingLogFull =
+-      existing.changeLog.length >= CampaignProfile.maxChangeLogEvents;
+-  final existingOldestEvent =
+-      existingLogFull ? _oldestEventIn(existing.changeLog) : null;
++
+ 
+   // 1. Validate & filter candidate loot documents
+   final candidateLoot = <({PartyLootItem item, String encoded})>[];
+@@ -196,11 +193,7 @@ Future<LegacyVaultImportResult> importLegacyVaultAndHistory({
+         skippedEvents++;
+         continue;
+       }
+-      if (existingOldestEvent != null &&
+-          _comparePartyEvents(ev, existingOldestEvent) <= 0) {
+-        skippedEvents++;
+-        continue;
+-      }
++
+       eventsToImport.add(ev);
+     } catch (_) {
+       skippedEvents++;
+-- 
+2.53.0
+
