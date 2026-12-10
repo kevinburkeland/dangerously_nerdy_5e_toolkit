@@ -52,7 +52,7 @@ class PartyLedgerLegacyImport {
   static Future<void> applyLegacyLedgerIfChanged({
     required ICampaignRepository repo,
     required String profileId,
-    required Map<String, dynamic> rawDoc,
+    required Map<String, Object?> rawDoc,
     required StatefulHlcClock clock,
   }) async {
     if (!hasLegacyLedgerFields(rawDoc)) return;

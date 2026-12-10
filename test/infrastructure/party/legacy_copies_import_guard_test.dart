@@ -47,6 +47,8 @@ void main() {
     partyService = PartyRoomService.newInstance(
       replicaId: replica,
       clock: clock,
+      nowMsProvider: () =>
+          DateTime.utc(2026, 12, 10, 12, 0, 0).millisecondsSinceEpoch,
       roomDocumentPort: fakePort,
       diceRoomService: createBoundTestDiceRoomService(),
     );

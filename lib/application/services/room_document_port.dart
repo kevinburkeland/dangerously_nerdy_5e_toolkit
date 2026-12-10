@@ -127,9 +127,9 @@ enum RoomDocumentLookupStatus { found, confirmedGone }
 /// confirmed-absent document from an unreachable backend.
 class RoomDocumentLookupResult {
   final RoomDocumentLookupStatus status;
-  final Map<String, dynamic>? data;
+  final Map<String, Object?>? data;
 
-  const RoomDocumentLookupResult.found(Map<String, dynamic> this.data)
+  const RoomDocumentLookupResult.found(Map<String, Object?> this.data)
       : status = RoomDocumentLookupStatus.found;
 
   const RoomDocumentLookupResult.confirmedGone()
