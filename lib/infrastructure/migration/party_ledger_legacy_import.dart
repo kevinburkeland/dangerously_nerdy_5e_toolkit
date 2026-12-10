@@ -266,7 +266,7 @@ class PartyLedgerLegacyImport {
       for (final slug in resolvedRoomSlugs) {
         if (!updatedRoster.activeValues.contains(slug) &&
             !updatedRoster.tombstones.containsKey(slug)) {
-          updatedRoster = updatedRoster.add(slug, slug, legacyRosterStamp);
+          updatedRoster = updatedRoster.add(slug, slug, clock.nextTimestamp());
           mutated = true;
           auditNotes.add('Roster add: $slug');
         }
