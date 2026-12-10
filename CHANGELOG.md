@@ -3,6 +3,9 @@
 One line per slice, newest first. Each line: date, slice name, what changed for a user or a developer.
 Work before Map slice 1.1 (hardening passes 0 to 12) is in the git history.
 
+## 2026-12-10
+- Hotfix: install a console LogSink at the top of main(); since Cleanup slice 19 removed the Crashlytics sink, every log call threw, so start-up showed "Storage unavailable" right after the storage boxes opened.
+
 ## 2026-12-09
 - Network slice 5: Step 6 update docs/ARCHITECTURE.md, PRIVACY_POLICY.md, and web/legal/PRIVACY_POLICY.md to reflect shrunk Firestore room records and DM-side legacy cleanup, and commit tool/mutations/network_slice_5.tsv (Fixes 6.1-6.3).
 - Network slice 5: Step 5 add device-local ILegacyCopiesMarkerStore (SharedPreferences) so each device reads old Firestore vault/event copies at most once, add host-proven deleteLegacyRoomCopies (400-delete batches plus room legacy key removal) in FirestoreRoomDocumentAdapter, orchestrate DM cleanup after import in runLegacyCopiesImportAndCleanup, allowlist party_ledger_legacy_import.dart in the Fix 3.2 bar, and lower party_room_service.dart ratchet to 3431 (Fixes 5.1, 5.2).

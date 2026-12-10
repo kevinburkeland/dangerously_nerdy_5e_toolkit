@@ -13,6 +13,7 @@ import 'presentation/providers/settings_provider.dart';
 import 'presentation/screens/landing_screen.dart';
 import 'infrastructure/services/app_services.dart';
 import 'infrastructure/services/logging_service.dart';
+import 'infrastructure/logging/console_log_sink.dart';
 import 'infrastructure/party/campaign_registry_service.dart';
 import 'infrastructure/persistence/app_database_service.dart';
 import 'infrastructure/persistence/character_persistence_service.dart';
@@ -445,6 +446,9 @@ class _StorageUnavailablePageState extends State<StorageUnavailablePage> {
 }
 
 void main() {
+  // Install the production log sink first: every LoggingService call throws
+  // until a sink is installed, and storage start-up logs on success.
+  LoggingService.installSink(const ConsoleLogSink());
   runZonedGuarded<Future<void>>(() async {
     WidgetsFlutterBinding.ensureInitialized();
 
