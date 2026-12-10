@@ -60,22 +60,23 @@ Set<String> expandImportsThroughBarrels(
     final libPath = resolveAppLibPath(uri, fromFilePath);
     if (libPath != null && !visited.contains(libPath)) {
       final file = File('$repoRoot/$libPath');
-      if (file.existsSync()) {
-        final source = file.readAsStringSync();
-        if (isPurePackageReexportBarrel(source)) {
-          visited.add(libPath);
-          final directives = parseDartDirectives(source);
-          final exportedUris = directives.expand((d) => d.uris).toList();
-          resolved.addAll(
-            expandImportsThroughBarrels(
-              exportedUris,
-              libPath,
-              repoRoot: repoRoot,
-              visitedBarrels: visited,
-            ),
-          );
-          continue;
-        }
+      if (!file.existsSync()) {
+        throw StateError('Imported app library does not exist: ${file.path}');
+      }
+      final source = file.readAsStringSync();
+      if (isPurePackageReexportBarrel(source)) {
+        visited.add(libPath);
+        final directives = parseDartDirectives(source);
+        final exportedUris = directives.expand((d) => d.uris).toList();
+        resolved.addAll(
+          expandImportsThroughBarrels(
+            exportedUris,
+            libPath,
+            repoRoot: repoRoot,
+            visitedBarrels: visited,
+          ),
+        );
+        continue;
       }
     }
     resolved.add(uri);
@@ -127,7 +128,9 @@ String? checkTestSourceForPureRulesetImports(
 
 List<String> scanForPureRulesetTests({String repoRoot = '.'}) {
   final testDir = Directory('$repoRoot/test');
-  if (!testDir.existsSync()) return const [];
+  if (!testDir.existsSync()) {
+    throw StateError('test directory does not exist: ${testDir.path}');
+  }
 
   final testFiles = testDir
       .listSync(recursive: true)
@@ -193,7 +196,7 @@ void main() {}
 
     test('control: in-memory test importing an app widget is not flagged', () {
       const source = '''
-import 'package:dangerously_nerdy_5e_toolkit/widgets/room_banner_widget.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/room_connection_badge.dart';
 void main() {}
 ''';
       final result = checkTestSourceForPureRulesetImports(

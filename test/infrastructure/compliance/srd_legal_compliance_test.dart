@@ -533,20 +533,23 @@ void main() {
           File('LEGAL_ATTRIBUTION_MODAL.md'),
           File('web/legal/LEGAL_ATTRIBUTION_MODAL.md'),
           File('LICENSE'),
-          File('lib/widgets/dialogs/legal_dialogs.dart'),
+          File('lib/presentation/widgets/dialogs/legal_dialogs.dart'),
         ];
 
         final obsoletePattern = RegExp(r'SRD 5\.2[^.0-9]');
         for (final file in filesToCheck) {
-          if (file.existsSync()) {
-            final text = file.readAsStringSync();
-            expect(
-              obsoletePattern.hasMatch(text),
-              isFalse,
-              reason:
-                  'File "${file.path}" contains obsolete "SRD 5.2" instead of "SRD 5.2.1".',
-            );
-          }
+          expect(
+            file.existsSync(),
+            isTrue,
+            reason: '${file.path} must exist',
+          );
+          final text = file.readAsStringSync();
+          expect(
+            obsoletePattern.hasMatch(text),
+            isFalse,
+            reason:
+                'File "${file.path}" contains obsolete "SRD 5.2" instead of "SRD 5.2.1".',
+          );
         }
       });
 
@@ -557,7 +560,7 @@ void main() {
           File('LEGAL_ATTRIBUTION_MODAL.md'),
           File('web/legal/LEGAL_ATTRIBUTION_MODAL.md'),
           File('LICENSE'),
-          File('lib/widgets/dialogs/legal_dialogs.dart'),
+          File('lib/presentation/widgets/dialogs/legal_dialogs.dart'),
         ];
 
         const obsoleteAuthorTokens = [
@@ -569,16 +572,19 @@ void main() {
         ];
 
         for (final file in filesToCheck) {
-          if (file.existsSync()) {
-            final text = file.readAsStringSync();
-            for (final token in obsoleteAuthorTokens) {
-              expect(
-                text.contains(token),
-                isFalse,
-                reason:
-                    'File "${file.path}" contains obsolete author/Hasbro attribution token "$token".',
-              );
-            }
+          expect(
+            file.existsSync(),
+            isTrue,
+            reason: '${file.path} must exist',
+          );
+          final text = file.readAsStringSync();
+          for (final token in obsoleteAuthorTokens) {
+            expect(
+              text.contains(token),
+              isFalse,
+              reason:
+                  'File "${file.path}" contains obsolete author/Hasbro attribution token "$token".',
+            );
           }
         }
       });

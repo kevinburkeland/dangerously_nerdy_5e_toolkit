@@ -152,7 +152,7 @@ void main() {
 
       for (final relPath in forbiddenFiles) {
         final file = File(relPath);
-        if (!file.existsSync()) continue;
+        expect(file.existsSync(), isTrue, reason: '$relPath must exist');
         final lines = file.readAsLinesSync();
         for (var i = 0; i < lines.length; i++) {
           final line = lines[i];

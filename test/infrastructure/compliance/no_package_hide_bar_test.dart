@@ -148,7 +148,7 @@ import 'package:vtt_engine_core/vtt_engine_core.dart'
       final violations = <String>[];
       for (final root in ['lib', 'test']) {
         final dir = Directory(root);
-        if (!dir.existsSync()) continue;
+        expect(dir.existsSync(), isTrue, reason: '$root directory must exist');
         final files = dir
             .listSync(recursive: true)
             .whereType<File>()

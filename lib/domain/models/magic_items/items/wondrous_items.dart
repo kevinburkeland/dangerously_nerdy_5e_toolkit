@@ -1535,10 +1535,10 @@ class SrdWondrousItems {
       customProperties: { 'cost': null, 'category': 'wondrousItem', 'tags': ['wondrous', 'robe', 'useful items', 'patches', 'utility'] },
     ),
 
-    // Apparatus of the Crab (Apparatus of Kwalish)
+    // Apparatus of the Crab
     EquipmentItem(
       id: EntityId(slug: 'item_apparatus_of_the_crab', ruleset: RulesetVersion.v2024), name: 'Apparatus of the Crab',
-      name2014: 'Apparatus of Kwalish', name2024: 'Apparatus of the Crab',
+      name2014: 'Apparatus of the Crab', name2024: 'Apparatus of the Crab',
       itemType: 'wondrousItem', category: ItemCategory.wondrousItem, rarity: 'legendary', rarityTier: ItemRarity.legendary,
       requiresAttunement: false,
       descriptionMarkdown: 'Piloted mechanical crab vehicle with swim speed, heavy pincers, and sealed life support.',

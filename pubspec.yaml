@@ -24,7 +24,7 @@ dependencies:
   vtt_ruleset_dnd5e:
     git:
       url: https://github.com/kevinburkeland/vtt-ruleset-dnd5e.git
-      ref: 977ed8b428445204b31374d949fa3ba8720fd56b
+      ref: 750020439625bcf2c7556f26e8e09d66423e36f9
   meta: ^1.19.0
   uuid: ^4.7.0
   flutter_webrtc: ^1.7.0

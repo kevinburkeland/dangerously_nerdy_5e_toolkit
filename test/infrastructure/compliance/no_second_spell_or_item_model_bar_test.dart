@@ -374,9 +374,7 @@ void main() {
     final rulesetLib = _findRulesetLibDir();
     final spellFile = File('${rulesetLib.path}/src/models/spell.dart');
     final itemFile = File('${rulesetLib.path}/src/models/equipment_item.dart');
-    final monsterFile = File('${rulesetLib.path}/src/models/monster.dart').existsSync()
-        ? File('${rulesetLib.path}/src/models/monster.dart')
-        : File('${rulesetLib.path}/src/models/spell_monster_equipment.dart');
+    final monsterFile = File('${rulesetLib.path}/src/models/monster.dart');
     final statBlockFile =
         File('${rulesetLib.path}/src/models/monster_stat_block.dart');
     expect(spellFile.existsSync(), isTrue);

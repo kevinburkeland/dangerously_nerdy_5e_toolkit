@@ -1103,10 +1103,10 @@ class DmScreenLibrary {
       subCategory: 'Reaction',
       cost: '1 Reaction',
       summary:
-          'Triggered magical defenses like Shield, Absorb Elements, or Counterspell.',
+          'Triggered magical defenses like Shield, Hellish Rebuke, or Counterspell.',
       tags: [
         'shield',
-        'absorb elements',
+        'hellish rebuke',
         'counterspell',
         'feather fall',
         'reaction',
@@ -1114,10 +1114,10 @@ class DmScreenLibrary {
       ],
       isChangedIn2024: false,
       rules2014: [
-        'Triggered by specific circumstances (e.g. Shield triggered by being hit, Absorb Elements by taking elemental damage, Counterspell by seeing a creature cast a spell).',
+        'Triggered by specific circumstances (e.g. Shield triggered by being hit, Hellish Rebuke by taking damage from a creature you can see, Counterspell by seeing a creature cast a spell).',
       ],
       rules2024: [
-        'Triggered by specific circumstances (e.g. Shield triggered by being hit, Absorb Elements by taking elemental damage, Counterspell by seeing a creature cast a spell).',
+        'Triggered by specific circumstances (e.g. Shield triggered by being hit, Hellish Rebuke by taking damage from a creature you can see, Counterspell by seeing a creature cast a spell).',
       ],
     ),
     DmReferenceItem(

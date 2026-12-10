@@ -31,7 +31,9 @@ String _normalizeRelPath(String repoRoot, String fullPath) {
 
 List<String> requiredArchitectureFolders(String repoRoot) {
   final libDir = Directory('$repoRoot/lib');
-  if (!libDir.existsSync()) return [];
+  if (!libDir.existsSync()) {
+    throw StateError('Required lib directory does not exist: ${libDir.path}');
+  }
 
   final folders = <String>{};
 
@@ -52,7 +54,9 @@ List<String> requiredArchitectureFolders(String repoRoot) {
 
   for (final base in layered) {
     final baseDir = Directory(base);
-    if (!baseDir.existsSync()) continue;
+    if (!baseDir.existsSync()) {
+      throw StateError('Required architecture directory does not exist: ${baseDir.path}');
+    }
     for (final child in baseDir.listSync(followLinks: false)) {
       if (child is Directory) {
         folders.add(_normalizeRelPath(repoRoot, child.path));
@@ -99,19 +103,21 @@ List<String> missingPathProblems(String doc, String repoRoot) {
       final dirPart = parts.sublist(0, parts.length - 1).join('/');
       final filePattern = parts.last;
       final targetDir = Directory('$repoRoot/$dirPart');
+      if (!targetDir.existsSync()) {
+        problems.add('Glob directory does not exist: $token');
+        continue;
+      }
       bool matched = false;
-      if (targetDir.existsSync()) {
-        final regexStr = '^${RegExp.escape(filePattern).replaceAll(r'\*', '.*')}\$';
-        final fileRegex = RegExp(regexStr);
-        for (final entity in targetDir.listSync(followLinks: false)) {
-          final segs = entity.uri.pathSegments;
-          final name = segs.isNotEmpty
-              ? segs[segs.length - (entity is Directory ? 2 : 1)]
-              : '';
-          if (fileRegex.hasMatch(name)) {
-            matched = true;
-            break;
-          }
+      final regexStr = '^${RegExp.escape(filePattern).replaceAll(r'\*', '.*')}\$';
+      final fileRegex = RegExp(regexStr);
+      for (final entity in targetDir.listSync(followLinks: false)) {
+        final segs = entity.uri.pathSegments;
+        final name = segs.isNotEmpty
+            ? segs[segs.length - (entity is Directory ? 2 : 1)]
+            : '';
+        if (fileRegex.hasMatch(name)) {
+          matched = true;
+          break;
         }
       }
       if (!matched) {
@@ -367,11 +373,14 @@ bool isFrozenNotesFile(String relPath, String content) {
       ];
 
       final decisionsDir = Directory('docs/decisions');
-      if (decisionsDir.existsSync()) {
-        for (final f in decisionsDir.listSync().whereType<File>()) {
-          if (f.path.endsWith('.md')) {
-            targetFiles.add(f.path.replaceAll('\\', '/'));
-          }
+      expect(
+        decisionsDir.existsSync(),
+        isTrue,
+        reason: 'docs/decisions directory must exist',
+      );
+      for (final f in decisionsDir.listSync().whereType<File>()) {
+        if (f.path.endsWith('.md')) {
+          targetFiles.add(f.path.replaceAll('\\', '/'));
         }
       }
 

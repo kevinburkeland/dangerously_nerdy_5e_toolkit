@@ -1018,18 +1018,11 @@ class InjectionContainer {
 
     test('lib/infrastructure/di/service_container.dart exists and knows no services', () {
       final file = File(kServiceContainerTarget);
-      if (!file.existsSync()) {
-        final fallbackFile = File(kInjectionContainerTarget);
-        final fallbackViolations = fallbackFile.existsSync()
-            ? findServiceContainerViolations(
-                kInjectionContainerTarget,
-                fallbackFile.readAsStringSync(),
-              )
-            : <String>[];
-        fail(
-          'Missing $kServiceContainerTarget (container is still in $kInjectionContainerTarget with ${fallbackViolations.length} violations:\n${fallbackViolations.take(10).join('\n')})',
-        );
-      }
+      expect(
+        file.existsSync(),
+        isTrue,
+        reason: 'Missing $kServiceContainerTarget',
+      );
 
       final content = file.readAsStringSync();
       final violations = findServiceContainerViolations(

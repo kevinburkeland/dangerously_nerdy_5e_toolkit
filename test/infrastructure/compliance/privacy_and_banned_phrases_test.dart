@@ -59,62 +59,58 @@ void main() {
 
       // 1. Scan all Dart files in lib/
       final libDir = Directory('lib');
-      if (libDir.existsSync()) {
-        filesToScan.addAll(
-          libDir
-              .listSync(recursive: true)
-              .whereType<File>()
-              .where((f) => f.path.endsWith('.dart')),
-        );
-      }
+      expect(libDir.existsSync(), isTrue, reason: 'lib/ must exist');
+      filesToScan.addAll(
+        libDir
+            .listSync(recursive: true)
+            .whereType<File>()
+            .where((f) => f.path.endsWith('.dart')),
+      );
 
       // 2. Scan all Markdown files in docs/
       final docsDir = Directory('docs');
-      if (docsDir.existsSync()) {
-        filesToScan.addAll(
-          docsDir
-              .listSync(recursive: true)
-              .whereType<File>()
-              .where((f) => f.path.endsWith('.md')),
-        );
-      }
+      expect(docsDir.existsSync(), isTrue, reason: 'docs/ must exist');
+      filesToScan.addAll(
+        docsDir
+            .listSync(recursive: true)
+            .whereType<File>()
+            .where((f) => f.path.endsWith('.md')),
+      );
 
       // 3. Scan pubspec.yaml
       final pubspec = File('pubspec.yaml');
-      if (pubspec.existsSync()) {
-        filesToScan.add(pubspec);
-      }
+      expect(pubspec.existsSync(), isTrue, reason: 'pubspec.yaml must exist');
+      filesToScan.add(pubspec);
 
       // 4. Scan web manifest and index.html
       final webIndex = File('web/index.html');
-      if (webIndex.existsSync()) {
-        filesToScan.add(webIndex);
-      }
+      expect(webIndex.existsSync(), isTrue, reason: 'web/index.html must exist');
+      filesToScan.add(webIndex);
       final webManifest = File('web/manifest.json');
-      if (webManifest.existsSync()) {
-        filesToScan.add(webManifest);
-      }
+      expect(
+        webManifest.existsSync(),
+        isTrue,
+        reason: 'web/manifest.json must exist',
+      );
+      filesToScan.add(webManifest);
 
       // 5. Scan README.md and AGENTS.md
       final readme = File('README.md');
-      if (readme.existsSync()) {
-        filesToScan.add(readme);
-      }
+      expect(readme.existsSync(), isTrue, reason: 'README.md must exist');
+      filesToScan.add(readme);
       final agents = File('AGENTS.md');
-      if (agents.existsSync()) {
-        filesToScan.add(agents);
-      }
+      expect(agents.existsSync(), isTrue, reason: 'AGENTS.md must exist');
+      filesToScan.add(agents);
 
       // 6. Scan .agents/rules/*.md
       final rulesDir = Directory('.agents/rules');
-      if (rulesDir.existsSync()) {
-        filesToScan.addAll(
-          rulesDir
-              .listSync(recursive: true)
-              .whereType<File>()
-              .where((f) => f.path.endsWith('.md')),
-        );
-      }
+      expect(rulesDir.existsSync(), isTrue, reason: '.agents/rules must exist');
+      filesToScan.addAll(
+        rulesDir
+            .listSync(recursive: true)
+            .whereType<File>()
+            .where((f) => f.path.endsWith('.md')),
+      );
 
       expect(filesToScan, isNotEmpty, reason: 'Expected to find files to scan');
 

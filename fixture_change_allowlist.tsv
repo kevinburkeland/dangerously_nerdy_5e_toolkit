@@ -13,3 +13,4 @@ net3	4.5	test/fixtures/firestore_payloads/lobby_hostless.json	PartyRoomLobby no 
 net4	5.7	test/fixtures/firestore_payloads/party_loot_item.json	PartyLootItem no longer carries hasConflict or conflictPayload (Network slice 4)
 net5	3.3	test/fixtures/firestore_payloads/lobby_hostless.json	PartyRoomLobby no longer carries activePlayers (Network slice 5)
 net5	3.3	test/fixtures/firestore_payloads/lobby_hosted.json	PartyRoomLobby no longer carries activePlayers (Network slice 5)
+rfix1	3.4	test/fixtures/catalog_goldens/item_catalog_golden.json	Apparatus of the Crab uses its SRD 5.1 name in the 2014 edition too (Review fix slice 1 Fix 3.4)

@@ -177,14 +177,17 @@ String foo(String s) {
         File('lib/presentation/screens/character_builder_screen.dart'),
       ];
       final builderDir = Directory('lib/presentation/widgets/character_builder');
-      if (builderDir.existsSync()) {
-        targets.addAll(
-          builderDir
-              .listSync(recursive: true)
-              .whereType<File>()
-              .where((f) => f.path.endsWith('.dart')),
-        );
-      }
+      expect(
+        builderDir.existsSync(),
+        isTrue,
+        reason: 'lib/presentation/widgets/character_builder must exist',
+      );
+      targets.addAll(
+        builderDir
+            .listSync(recursive: true)
+            .whereType<File>()
+            .where((f) => f.path.endsWith('.dart')),
+      );
       targets.sort((a, b) => a.path.compareTo(b.path));
 
       final failures = <String>[];

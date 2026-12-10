@@ -109,7 +109,9 @@ void main() {
       List<String> readUris(String libRelPath) {
         return cache.putIfAbsent(libRelPath, () {
           final f = File(libRelPath);
-          if (!f.existsSync()) return const [];
+          if (!f.existsSync()) {
+            fail('Referenced local Dart file does not exist: $libRelPath');
+          }
           final directives = parseDartDirectivesFromFile(f);
           return [for (final d in directives) ...d.uris];
         });
