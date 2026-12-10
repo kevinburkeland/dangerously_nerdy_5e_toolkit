@@ -246,7 +246,7 @@ void main() {
       );
 
       final partyService = PartyRoomService(
-        replicaId: authoritativeId,
+        nowMsProvider: () => DateTime.utc(2026, 12, 10).millisecondsSinceEpoch, replicaId: authoritativeId,
         clock: StatefulHlcClock(replicaId: authoritativeId),
       );
 
@@ -469,7 +469,7 @@ void main() {
 
       // Persistence PartyRoomService
       final persistencePartyService = PartyRoomService(
-        replicaId: authoritativeId,
+        nowMsProvider: () => DateTime.utc(2026, 12, 10).millisecondsSinceEpoch, replicaId: authoritativeId,
         roomDocumentPort: RecordingRoomDocumentPort(),
       );
       expect(persistencePartyService.replicaId, equals(authoritativeId));
@@ -577,7 +577,7 @@ void main() {
       );
 
       final party = PartyRoomService(
-        replicaId: authoritativeId,
+        nowMsProvider: () => DateTime.utc(2026, 12, 10).millisecondsSinceEpoch, replicaId: authoritativeId,
         clock: sharedClock,
         roomDocumentPort: RecordingRoomDocumentPort(),
       );

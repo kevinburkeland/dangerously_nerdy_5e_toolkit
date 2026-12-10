@@ -89,6 +89,14 @@ abstract class IRoomDocumentPort {
     required String roomCode,
   });
 
+  /// Fetches a room document and distinguishes [RoomDocumentLookupResult.found]
+  /// from [RoomDocumentLookupResult.confirmedGone].
+  /// Throws when the backend cannot be checked (for example when Firebase is
+  /// not initialised or a network/permission error occurs).
+  Future<RoomDocumentLookupResult> lookupRoomDocument({
+    required String roomCode,
+  });
+
   /// Read-only legacy import helper: reads all raw documents under
   /// `rooms/{roomCode}/loot` from older app versions. Never writes.
   Future<List<Map<String, dynamic>>> getLegacyLootDocuments({
@@ -110,6 +118,26 @@ abstract class IRoomDocumentPort {
     required String roomCode,
     required String hostKey,
   });
+}
+
+/// Outcome of [IRoomDocumentPort.lookupRoomDocument].
+enum RoomDocumentLookupStatus { found, confirmedGone }
+
+/// Result of reading a room document when callers need to distinguish a
+/// confirmed-absent document from an unreachable backend.
+class RoomDocumentLookupResult {
+  final RoomDocumentLookupStatus status;
+  final Map<String, dynamic>? data;
+
+  const RoomDocumentLookupResult.found(Map<String, dynamic> this.data)
+      : status = RoomDocumentLookupStatus.found;
+
+  const RoomDocumentLookupResult.confirmedGone()
+      : status = RoomDocumentLookupStatus.confirmedGone,
+        data = null;
+
+  bool get isFound => status == RoomDocumentLookupStatus.found;
+  bool get isConfirmedGone => status == RoomDocumentLookupStatus.confirmedGone;
 }
 
 /// Thrown when an attempt is made to create a room whose code is already in use.

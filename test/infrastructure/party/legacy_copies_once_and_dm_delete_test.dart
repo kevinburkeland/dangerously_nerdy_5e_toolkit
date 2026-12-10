@@ -240,6 +240,8 @@ void main() {
   PartyRoomService makeService() => PartyRoomService.newInstance(
         replicaId: replica,
         clock: clock,
+        nowMsProvider: () =>
+            DateTime.utc(2026, 12, 10, 12, 0, 0).millisecondsSinceEpoch,
         roomDocumentPort: fakePort,
         legacyMarkerStore: markerStore,
         registry: registry,
@@ -323,6 +325,11 @@ void main() {
         (p) => p.roomState.roomCode.toUpperCase() == session.roomCode,
       );
 
+      fakePort.roomDataByCode[roomCode] = {
+        'roomCode': roomCode,
+        'campaignName': 'DM Campaign',
+        'hostKeyHash': session.hostKeyHash,
+      };
       fakePort.legacyLootDocs[roomCode] = _twoOldLootDocs();
       fakePort.legacyEventDocs[roomCode] = _twoOldEventDocs(roomCode);
       callOrder.clear();

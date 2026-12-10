@@ -486,7 +486,7 @@ void main() {
       );
 
       final roomService = PartyRoomService(
-        replicaId: repId,
+        nowMsProvider: () => DateTime.utc(2026, 12, 10).millisecondsSinceEpoch, replicaId: repId,
         clock: clock,
       );
       sl.registerSingleton<PartyRoomService>(roomService);

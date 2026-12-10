@@ -131,14 +131,14 @@ void main() {
       );
 
       final partyA = PartyRoomService(
-        replicaId: replicaA,
+        nowMsProvider: () => DateTime.utc(2026, 12, 10).millisecondsSinceEpoch, replicaId: replicaA,
         clock: clockA,
         registry: regA,
         campaignProfileService: profSvcA,
         diceRoomService: createBoundTestDiceRoomService(),
       );
       final partyB = PartyRoomService(
-        replicaId: replicaB,
+        nowMsProvider: () => DateTime.utc(2026, 12, 10).millisecondsSinceEpoch, replicaId: replicaB,
         clock: clockB,
         registry: regB,
         campaignProfileService: profSvcB,

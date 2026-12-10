@@ -117,7 +117,7 @@ void main() {
       clock: clock,
     );
 
-    service = PartyRoomService(replicaId: rep, clock: clock);
+    service = PartyRoomService(nowMsProvider: () => DateTime.utc(2026, 12, 10).millisecondsSinceEpoch, replicaId: rep, clock: clock);
   });
 
   String randomText(Random rng, List<String> defaults) {

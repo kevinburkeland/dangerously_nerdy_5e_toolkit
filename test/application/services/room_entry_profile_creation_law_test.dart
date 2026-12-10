@@ -129,7 +129,7 @@ void main() {
     sl.registerSingleton<IRoomDocumentPort>(recordingPort);
     configureTestServices(repository: repo, replicaId: rep, clock: clock);
 
-    service = PartyRoomService(replicaId: rep, clock: clock);
+    service = PartyRoomService(nowMsProvider: () => DateTime.utc(2026, 12, 10).millisecondsSinceEpoch, replicaId: rep, clock: clock);
   });
 
   tearDown(() async {

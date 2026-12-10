@@ -163,6 +163,24 @@ class FirestoreRoomDocumentAdapter implements IRoomDocumentPort {
   }
 
   @override
+  Future<RoomDocumentLookupResult> lookupRoomDocument({
+    required String roomCode,
+  }) async {
+    if (_firestore == null && Firebase.apps.isEmpty) {
+      throw StateError(
+        'Cannot look up room document for $roomCode: Firebase is not initialised.',
+      );
+    }
+    final clean = roomCode.trim().toUpperCase();
+    final docRef = _effectiveFirestore.collection('rooms').doc(clean);
+    final snap = await docRef.get();
+    if (!snap.exists) {
+      return const RoomDocumentLookupResult.confirmedGone();
+    }
+    return RoomDocumentLookupResult.found(snap.data() ?? const {});
+  }
+
+  @override
   Future<List<Map<String, dynamic>>> getLegacyLootDocuments({
     required String roomCode,
   }) async {

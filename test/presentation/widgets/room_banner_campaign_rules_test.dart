@@ -170,7 +170,7 @@ void main() {
       );
 
     party = PartyRoomService(
-      replicaId: rep,
+      nowMsProvider: () => DateTime.utc(2026, 12, 10).millisecondsSinceEpoch, replicaId: rep,
       clock: clock,
       roomDocumentPort: port,
       diceRoomService: diceService,

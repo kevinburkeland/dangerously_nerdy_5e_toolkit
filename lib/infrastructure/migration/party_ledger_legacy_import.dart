@@ -4,6 +4,7 @@ import 'package:vtt_engine_core/crdt/pn_counter.dart';
 import 'package:vtt_engine_core/crdt/stateful_hlc_clock.dart';
 import 'package:vtt_engine_core/models/campaign_profile.dart';
 import 'package:vtt_engine_core/models/party_purse.dart';
+import 'package:vtt_engine_core/ports/i_campaign_repository.dart';
 import '../../application/services/legacy_vault_import.dart';
 import '../../infrastructure/dtos/character_telemetry_dto.dart';
 import 'package:vtt_engine_core/models/party_event.dart';
@@ -43,6 +44,30 @@ class PartyLedgerLegacyImport {
     return rawDoc.containsKey('partyPurse') ||
         rawDoc.containsKey('memberPurses') ||
         rawDoc.containsKey('characterRoster');
+  }
+
+  /// Imports legacy ledger fields into [profileId] only when the transform
+  /// would actually change the profile. When nothing changes, makes no
+  /// `updateProfile` call.
+  static Future<void> applyLegacyLedgerIfChanged({
+    required ICampaignRepository repo,
+    required String profileId,
+    required Map<String, dynamic> rawDoc,
+    required StatefulHlcClock clock,
+  }) async {
+    if (!hasLegacyLedgerFields(rawDoc)) return;
+    final current = await repo.getProfile(profileId);
+    if (current == null) return;
+    final preview = importLegacyLedger(
+      profile: current,
+      rawDoc: rawDoc,
+      clock: clock,
+    );
+    if (identical(preview, current)) return;
+    await repo.updateProfile(
+      profileId,
+      (p) => importLegacyLedger(profile: p, rawDoc: rawDoc, clock: clock),
+    );
   }
 
   /// Executes the legacy ledger import transformation on [profile].

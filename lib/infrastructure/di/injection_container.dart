@@ -148,6 +148,7 @@ Future<void> initServiceLocator({
   final partyRoomService = PartyRoomService(
     replicaId: resolvedReplicaId,
     clock: sl<StatefulHlcClock>(),
+    nowMsProvider: () => sl<ClockSyncService>().currentNetworkTimeMs,
     roomDocumentPort: roomDocPort,
     legacyMarkerStore: markerStore,
   );

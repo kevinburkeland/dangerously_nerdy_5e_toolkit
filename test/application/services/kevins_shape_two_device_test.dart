@@ -229,7 +229,7 @@ void main() {
       sl.registerSingleton<StatefulHlcClock>(clockA);
       configureTestServices(repository: repoA, replicaId: repA, clock: clockA);
 
-      final serviceA = PartyRoomService(replicaId: repA, clock: clockA);
+      final serviceA = PartyRoomService(nowMsProvider: () => DateTime.utc(2026, 12, 10).millisecondsSinceEpoch, replicaId: repA, clock: clockA);
       var resolvedA = await serviceA.openRoomProfile(roomCode);
       expect(resolvedA.id, equals('campaign_$roomCode'), reason: 'Device A resolves adopted campaign_<ROOMCODE>');
 
@@ -253,7 +253,7 @@ void main() {
       sl.registerSingleton<StatefulHlcClock>(clockB);
       configureTestServices(repository: repoB, replicaId: repB, clock: clockB);
 
-      final serviceB = PartyRoomService(replicaId: repB, clock: clockB);
+      final serviceB = PartyRoomService(nowMsProvider: () => DateTime.utc(2026, 12, 10).millisecondsSinceEpoch, replicaId: repB, clock: clockB);
       var resolvedB = await serviceB.openRoomProfile(roomCode);
       expect(resolvedB.id, equals('campaign_$roomCode'), reason: 'Device B resolves campaign_<ROOMCODE>');
 

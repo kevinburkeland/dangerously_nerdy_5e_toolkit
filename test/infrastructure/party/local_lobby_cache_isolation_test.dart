@@ -128,7 +128,7 @@ void main() {
 
     CampaignProfileService.resetForTesting();
     configureTestServices(repository: repo, replicaId: rep, clock: clock);
-    service = PartyRoomService(replicaId: rep, clock: clock);
+    service = PartyRoomService(nowMsProvider: () => DateTime.utc(2026, 12, 10).millisecondsSinceEpoch, replicaId: rep, clock: clock);
   });
 
   group('Cold Iron Birdcage — Pass 9.1 F2: Local Lobby Cache Isolation', () {
@@ -165,7 +165,7 @@ void main() {
       sl.registerSingleton<IRoomDocumentPort>(freshPort);
       CampaignProfileService.resetForTesting();
       configureTestServices(repository: freshRepo, replicaId: rep, clock: clock);
-      final freshService = PartyRoomService(replicaId: rep, clock: clock);
+      final freshService = PartyRoomService(nowMsProvider: () => DateTime.utc(2026, 12, 10).millisecondsSinceEpoch, replicaId: rep, clock: clock);
 
       await expectLater(
         () => freshService.openRoomProfile('CR-W'),
@@ -295,7 +295,7 @@ void main() {
         sl.registerSingleton<IRoomDocumentPort>(freshPort);
         CampaignProfileService.resetForTesting();
         configureTestServices(repository: freshRepo, replicaId: rep, clock: clock);
-        final testService = PartyRoomService(replicaId: rep, clock: clock);
+        final testService = PartyRoomService(nowMsProvider: () => DateTime.utc(2026, 12, 10).millisecondsSinceEpoch, replicaId: rep, clock: clock);
 
         final roomCode = 'ROOM_$seed';
         final seqLength = 1 + rng.nextInt(6); // 1 to 6 calls

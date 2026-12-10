@@ -207,21 +207,21 @@ void main() {
         );
 
         final serviceA = PartyRoomService(
-          replicaId: repIdA,
+          nowMsProvider: () => DateTime.utc(2026, 12, 10).millisecondsSinceEpoch, replicaId: repIdA,
           clock: clockA,
           registry: regA,
           diceRoomService: createBoundTestDiceRoomService(),
           campaignProfileService: profileServiceA,
         );
         final serviceB = PartyRoomService(
-          replicaId: repIdB,
+          nowMsProvider: () => DateTime.utc(2026, 12, 10).millisecondsSinceEpoch, replicaId: repIdB,
           clock: clockB,
           registry: regB,
           diceRoomService: createBoundTestDiceRoomService(),
           campaignProfileService: profileServiceB,
         );
         final serviceC = PartyRoomService(
-          replicaId: repIdC,
+          nowMsProvider: () => DateTime.utc(2026, 12, 10).millisecondsSinceEpoch, replicaId: repIdC,
           clock: clockC,
           registry: regC,
           diceRoomService: createBoundTestDiceRoomService(),

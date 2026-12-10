@@ -238,7 +238,7 @@ void main() {
       await repo.putProfile(genesisProfile);
       repo.updateProfileCalls = 0; // reset after initial setup
 
-      final partyService = PartyRoomService(replicaId: rep, clock: clock);
+      final partyService = PartyRoomService(nowMsProvider: () => DateTime.utc(2026, 12, 10).millisecondsSinceEpoch, replicaId: rep, clock: clock);
       await partyService.openRoomProfile('OPEN1');
       expect(repo.updateProfileCalls, equals(0));
 
@@ -256,7 +256,7 @@ void main() {
       sl.registerSingleton<StatefulHlcClock>(clock);
       configureTestServices(repository: repo, replicaId: rep, clock: clock);
 
-      final partyService = PartyRoomService(replicaId: rep, clock: clock);
+      final partyService = PartyRoomService(nowMsProvider: () => DateTime.utc(2026, 12, 10).millisecondsSinceEpoch, replicaId: rep, clock: clock);
 
       // Case 1: No profile claiming CR-X, no cached lobby, no Firestore -> Expected: throws, no profile created
       expect(() => partyService.openRoomProfile('CR-X'), throwsA(isA<StateError>()));
@@ -339,7 +339,7 @@ void main() {
       sl.registerSingleton<RoomSyncOrchestrator>(NoOpRoomSyncOrchestrator());
       configureTestServices(repository: repo, replicaId: rep, clock: clock);
 
-      final partyService = PartyRoomService(replicaId: rep, clock: clock);
+      final partyService = PartyRoomService(nowMsProvider: () => DateTime.utc(2026, 12, 10).millisecondsSinceEpoch, replicaId: rep, clock: clock);
       PartyRoomService.setCustomInstanceForTesting(partyService);
 
       final defaultProfile = CampaignProfile.defaultProfile(
@@ -394,7 +394,7 @@ void main() {
       sl.registerSingleton<RoomSyncOrchestrator>(NoOpRoomSyncOrchestrator());
       configureTestServices(repository: repo, replicaId: rep, clock: clock);
 
-      final partyService = PartyRoomService(replicaId: rep, clock: clock);
+      final partyService = PartyRoomService(nowMsProvider: () => DateTime.utc(2026, 12, 10).millisecondsSinceEpoch, replicaId: rep, clock: clock);
       PartyRoomService.setCustomInstanceForTesting(partyService);
 
       final roomlessProfile = CampaignProfile.defaultProfile(

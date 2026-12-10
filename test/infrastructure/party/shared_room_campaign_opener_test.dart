@@ -142,7 +142,7 @@ void main() {
 
     CampaignProfileService.resetForTesting();
     configureTestServices(repository: repo, replicaId: rep, clock: clock);
-    party = PartyRoomService(replicaId: rep, clock: clock);
+    party = PartyRoomService(nowMsProvider: () => DateTime.utc(2026, 12, 10).millisecondsSinceEpoch, replicaId: rep, clock: clock);
     opener = SharedRoomCampaignOpener(
       party: party,
       campaignRepo: repo,
@@ -332,7 +332,7 @@ void main() {
           clock: caseClock,
         );
         final caseParty = PartyRoomService(
-          replicaId: caseRep,
+          nowMsProvider: () => DateTime.utc(2026, 12, 10).millisecondsSinceEpoch, replicaId: caseRep,
           clock: caseClock,
           roomDocumentPort: casePort,
         );

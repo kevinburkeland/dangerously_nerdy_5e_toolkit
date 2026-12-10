@@ -143,26 +143,20 @@ class PartyRoomService {
   }
 
   factory PartyRoomService({
-    ReplicaId? replicaId,
-    StatefulHlcClock? clock,
-    CampaignRegistryService? registry,
-    DiceRoomService? diceRoomService,
+    ReplicaId? replicaId, StatefulHlcClock? clock, int Function()? nowMsProvider,
+    CampaignRegistryService? registry, DiceRoomService? diceRoomService,
     CharacterPersistenceService? characterPersistenceService,
     CampaignProfileService? campaignProfileService,
     IRoomDocumentPort? roomDocumentPort,
-    ILegacyCopiesMarkerStore legacyMarkerStore =
-        const SharedPrefsLegacyCopiesMarkerStore(),
+    ILegacyCopiesMarkerStore legacyMarkerStore = const SharedPrefsLegacyCopiesMarkerStore(),
   }) {
     if (replicaId != null) {
+      if (nowMsProvider == null) throw ArgumentError.notNull('nowMsProvider');
       return PartyRoomService._internal(
-        replicaId: replicaId,
-        clock: clock ?? sl<StatefulHlcClock>(),
-        roomDocumentPort: roomDocumentPort ?? sl<IRoomDocumentPort>(),
-        legacyMarkerStore: legacyMarkerStore,
-        registry: registry,
-        diceRoomService: diceRoomService,
-        characterPersistenceService: characterPersistenceService,
-        campaignProfileService: campaignProfileService,
+        replicaId: replicaId, clock: clock ?? sl<StatefulHlcClock>(),
+        nowMsProvider: nowMsProvider, roomDocumentPort: roomDocumentPort ?? sl<IRoomDocumentPort>(),
+        legacyMarkerStore: legacyMarkerStore, registry: registry, diceRoomService: diceRoomService,
+        characterPersistenceService: characterPersistenceService, campaignProfileService: campaignProfileService,
       );
     }
     return _instance;
@@ -172,6 +166,7 @@ class PartyRoomService {
   String get localNodeId => replicaId.value;
   final StatefulHlcClock _clock;
   StatefulHlcClock get clock => _clock;
+  final int Function() _nowMsProvider;
   final CampaignRegistryService _registry;
   final DiceRoomService _diceRoomService;
   final CharacterPersistenceService _characterPersistenceService;
@@ -181,21 +176,17 @@ class PartyRoomService {
   IRoomDocumentPort get roomDocPort => _roomDocPort;
 
   PartyRoomService._internal({
-    required this.replicaId,
-    required this._clock,
+    required this.replicaId, required this._clock, required this._nowMsProvider,
     required IRoomDocumentPort roomDocumentPort,
     this.legacyMarkerStore = const SharedPrefsLegacyCopiesMarkerStore(),
-    CampaignRegistryService? registry,
-    DiceRoomService? diceRoomService,
+    CampaignRegistryService? registry, DiceRoomService? diceRoomService,
     CharacterPersistenceService? characterPersistenceService,
     CampaignProfileService? campaignProfileService,
   })  : _roomDocPort = roomDocumentPort,
         _registry = registry ?? CampaignRegistryService(),
         _diceRoomService = diceRoomService ?? DiceRoomService(),
-        _characterPersistenceService =
-            characterPersistenceService ?? CharacterPersistenceService(),
-        _campaignProfileService =
-            campaignProfileService ?? CampaignProfileService() {
+        _characterPersistenceService = characterPersistenceService ?? CharacterPersistenceService(),
+        _campaignProfileService = campaignProfileService ?? CampaignProfileService() {
     if (_clock.replicaId != replicaId) {
       throw ArgumentError(
         'PartyRoomService writer identity mismatch: '
@@ -206,33 +197,22 @@ class PartyRoomService {
 
   @visibleForTesting
   PartyRoomService.newInstance({
-    ReplicaId? replicaId,
-    StatefulHlcClock? clock,
+    ReplicaId? replicaId, StatefulHlcClock? clock, int Function()? nowMsProvider,
     IRoomDocumentPort? roomDocumentPort,
     this.legacyMarkerStore = const SharedPrefsLegacyCopiesMarkerStore(),
-    CampaignRegistryService? registry,
-    DiceRoomService? diceRoomService,
+    CampaignRegistryService? registry, DiceRoomService? diceRoomService,
     CharacterPersistenceService? characterPersistenceService,
     CampaignProfileService? campaignProfileService,
-  })  : replicaId = replicaId ??
-            (throw StateError(
-              'PartyRoomService requires an authoritative ReplicaId. '
-              'Pass replicaId explicitly.',
-            )),
-        _clock = clock ??
-            (throw StateError(
-              'PartyRoomService requires an authoritative StatefulHlcClock. '
-              'Pass clock explicitly.',
-            )),
+  })  : replicaId = replicaId ?? (throw StateError('PartyRoomService requires an authoritative ReplicaId. Pass replicaId explicitly.')),
+        _clock = clock ?? (throw StateError('PartyRoomService requires an authoritative StatefulHlcClock. Pass clock explicitly.')),
+        _nowMsProvider = nowMsProvider ?? _missingNowMsProvider,
         _roomDocPort = roomDocumentPort ?? sl<IRoomDocumentPort>(),
         _registry = registry ??
             // ignore: invalid_use_of_visible_for_testing_member
             CampaignRegistryService.newInstance(),
         _diceRoomService = diceRoomService ?? DiceRoomService.newInstance(),
-        _characterPersistenceService =
-            characterPersistenceService ?? CharacterPersistenceService(),
-        _campaignProfileService =
-            campaignProfileService ?? CampaignProfileService() {
+        _characterPersistenceService = characterPersistenceService ?? CharacterPersistenceService(),
+        _campaignProfileService = campaignProfileService ?? CampaignProfileService() {
     if (_clock.replicaId != this.replicaId) {
       throw ArgumentError(
         'PartyRoomService writer identity mismatch: '
@@ -240,6 +220,10 @@ class PartyRoomService {
       );
     }
   }
+
+  static int _missingNowMsProvider() => throw StateError(
+        'PartyRoomService requires a nowMsProvider time source for legacy import.',
+      );
 
   static void resetCustomInstanceForTesting() {
     sl.unregister<PartyRoomService>();
@@ -1930,15 +1914,13 @@ class PartyRoomService {
       final didWrite = await runLegacyCopiesImportAndCleanup(
         roomCode: clean, profileId: profile.id, repo: _campaignProfileService.repo,
         roomDocPort: _roomDocPort, markerStore: legacyMarkerStore,
-        nowMs: _clock.nextTimestamp().physicalTime,
+        nowMs: _nowMsProvider(),
         hostKey: _registry.getMembership(clean)?.hostKey,
         fallbackHostKeyHash: _localLobbies[clean]?.hostKeyHash ?? '',
         encodeItem: encodeLootItem, checkItem: checkLootItemForWriter,
-        applyLegacyLedger: (rawDoc) async {
-          if (!PartyLedgerLegacyImport.hasLegacyLedgerFields(rawDoc)) return;
-          await _campaignProfileService.repo.updateProfile(profile.id,
-            (p) => PartyLedgerLegacyImport.importLegacyLedger(profile: p, rawDoc: rawDoc, clock: _clock));
-        },
+        applyLegacyLedger: (rawDoc) => PartyLedgerLegacyImport.applyLegacyLedgerIfChanged(
+          repo: _campaignProfileService.repo, profileId: profile.id, rawDoc: rawDoc, clock: _clock,
+        ),
         logSink: LoggingService.installedSink,
       );
       if (didWrite) {

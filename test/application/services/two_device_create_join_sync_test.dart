@@ -148,7 +148,7 @@ void main() {
       final regA = CampaignRegistryService.newInstance();
       final regB = CampaignRegistryService.newInstance();
       final serviceA = PartyRoomService(
-        replicaId: repA,
+        nowMsProvider: () => DateTime.utc(2026, 12, 10).millisecondsSinceEpoch, replicaId: repA,
         clock: clockA,
         registry: regA,
         diceRoomService: createBoundTestDiceRoomService(),
@@ -161,7 +161,7 @@ void main() {
         ),
       );
       final serviceB = PartyRoomService(
-        replicaId: repB,
+        nowMsProvider: () => DateTime.utc(2026, 12, 10).millisecondsSinceEpoch, replicaId: repB,
         clock: clockB,
         registry: regB,
         diceRoomService: createBoundTestDiceRoomService(),
@@ -272,14 +272,14 @@ void main() {
         blobStoreProvider: () => FakeBlobStore(),
       );
       final serviceA = PartyRoomService(
-        replicaId: repA,
+        nowMsProvider: () => DateTime.utc(2026, 12, 10).millisecondsSinceEpoch, replicaId: repA,
         clock: clockA,
         registry: regA,
         diceRoomService: createBoundTestDiceRoomService(),
         campaignProfileService: profileServiceA,
       );
       final serviceB = PartyRoomService(
-        replicaId: repB,
+        nowMsProvider: () => DateTime.utc(2026, 12, 10).millisecondsSinceEpoch, replicaId: repB,
         clock: clockB,
         registry: regB,
         diceRoomService: createBoundTestDiceRoomService(),
@@ -386,7 +386,7 @@ void main() {
       final regA = CampaignRegistryService.newInstance();
       final regB = CampaignRegistryService.newInstance();
       final serviceA = PartyRoomService(
-        replicaId: repA,
+        nowMsProvider: () => DateTime.utc(2026, 12, 10).millisecondsSinceEpoch, replicaId: repA,
         clock: clockA,
         registry: regA,
         diceRoomService: createBoundTestDiceRoomService(),
@@ -399,7 +399,7 @@ void main() {
         ),
       );
       final serviceB = PartyRoomService(
-        replicaId: repB,
+        nowMsProvider: () => DateTime.utc(2026, 12, 10).millisecondsSinceEpoch, replicaId: repB,
         clock: clockB,
         registry: regB,
         diceRoomService: createBoundTestDiceRoomService(),

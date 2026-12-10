@@ -41,7 +41,7 @@ void main() {
     sl.registerSingleton<ICharacterRepository>(charRepo);
     sl.registerSingleton<PartyRoomService>(
       PartyRoomService(
-        replicaId: replica,
+        nowMsProvider: () => DateTime.utc(2026, 12, 10).millisecondsSinceEpoch, replicaId: replica,
         clock: clock,
         roomDocumentPort: RecordingRoomDocumentPort(),
       ),

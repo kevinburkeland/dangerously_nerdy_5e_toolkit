@@ -131,7 +131,7 @@ void main() {
       configureTestServices(repository: repoA, replicaId: repA, clock: clockA);
 
       final partyServiceA = PartyRoomService(
-        replicaId: repA,
+        nowMsProvider: () => DateTime.utc(2026, 12, 10).millisecondsSinceEpoch, replicaId: repA,
         clock: clockA,
       );
 
@@ -225,7 +225,7 @@ void main() {
       configureTestServices(repository: repoA, replicaId: repA, clock: clockA);
 
       final partyServiceA = PartyRoomService(
-        replicaId: repA,
+        nowMsProvider: () => DateTime.utc(2026, 12, 10).millisecondsSinceEpoch, replicaId: repA,
         clock: clockA,
       );
 
@@ -276,7 +276,7 @@ void main() {
       configureTestServices(repository: repoB, replicaId: repB, clock: clockB);
 
       final partyServiceB = PartyRoomService(
-        replicaId: repB,
+        nowMsProvider: () => DateTime.utc(2026, 12, 10).millisecondsSinceEpoch, replicaId: repB,
         clock: clockB,
       );
 
@@ -347,7 +347,7 @@ void main() {
       configureTestServices(repository: repoA, replicaId: repA, clock: clockA);
 
       final partyService = PartyRoomService(
-        replicaId: repA,
+        nowMsProvider: () => DateTime.utc(2026, 12, 10).millisecondsSinceEpoch, replicaId: repA,
         clock: clockA,
       );
 
@@ -398,7 +398,7 @@ void main() {
       configureTestServices(repository: repo, replicaId: rep, clock: clock);
 
       final partyService = PartyRoomService(
-        replicaId: rep,
+        nowMsProvider: () => DateTime.utc(2026, 12, 10).millisecondsSinceEpoch, replicaId: rep,
         clock: clock,
       );
 
@@ -474,7 +474,7 @@ void main() {
       configureTestServices(repository: repoB, replicaId: repB, clock: clockB);
 
       final partyServiceB = PartyRoomService(
-        replicaId: repB,
+        nowMsProvider: () => DateTime.utc(2026, 12, 10).millisecondsSinceEpoch, replicaId: repB,
         clock: clockB,
       );
 
@@ -511,7 +511,7 @@ void main() {
       configureTestServices(repository: repo, replicaId: rep, clock: clock);
 
       final partyService = PartyRoomService(
-        replicaId: rep,
+        nowMsProvider: () => DateTime.utc(2026, 12, 10).millisecondsSinceEpoch, replicaId: rep,
         clock: clock,
       );
 
@@ -552,7 +552,7 @@ void main() {
       configureTestServices(repository: repo, replicaId: rep, clock: clock);
 
       final partyService = PartyRoomService(
-        replicaId: rep,
+        nowMsProvider: () => DateTime.utc(2026, 12, 10).millisecondsSinceEpoch, replicaId: rep,
         clock: clock,
       );
 
