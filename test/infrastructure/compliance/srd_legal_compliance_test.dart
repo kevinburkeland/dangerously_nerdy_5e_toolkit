@@ -547,7 +547,7 @@ void main() {
           File('LEGAL_ATTRIBUTION_MODAL.md'),
           File('web/legal/LEGAL_ATTRIBUTION_MODAL.md'),
           File('LICENSE'),
-          File('lib/presentation/widgets/dialogs/legal_dialogs.dart'),
+          File('lib/widgets/dialogs/legal_dialogs.dart'),
         ];
 
         final obsoletePattern = RegExp(r'SRD 5\.2[^.0-9]');
