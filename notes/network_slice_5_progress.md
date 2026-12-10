@@ -1,7 +1,7 @@
 # Network slice 5 progress notes
 Status: IN PROGRESS
 Start heads: core ae3aed4124edddbfce22e5d2d642b57451444535, ruleset 977ed8b428445204b31374d949fa3ba8720fd56b, app 40cc8eb3ca335e356c1df63ea263a94623238950
-Last pushed heads (CI green): core 99e08b3b0df1805d0ba3f1552213fd7322780967, ruleset 88a814d779b3aa76a9f428afeab35733d9656ebc, app 78b54f15a2602cc4e994c12dc8165de9dce17a67
+Last pushed heads (CI green): core 99e08b3b0df1805d0ba3f1552213fd7322780967, ruleset 88a814d779b3aa76a9f428afeab35733d9656ebc, app d12d303ae5063c9a9e57c0be72bc29d4c3446099
 Pins now: ruleset -> core ae3aed4124edddbfce22e5d2d642b57451444535; app -> core ae3aed4124edddbfce22e5d2d642b57451444535, ruleset 977ed8b428445204b31374d949fa3ba8720fd56b
 Fix ids: 1.1 1.2 1.3 2.1 2.2 2.3 2.4 2.5 3.1 3.2 3.3 4.1 4.2 4.3 5.1 5.2 6.1 6.2 6.3
 Mutation ids: L1 R1 E1 U1 Z1 A1 P1 H1 C1 M1
@@ -32,7 +32,7 @@ Fix 6.3: The mutation table for this slice is committed
 - [x] Step 2 Import and event time fixes from Network slice 4: app c44f23e8aa9b1e4cfcccaf916725fca216b9fecb run 48423702799
 - [x] Step 3 The room record stops holding player names: app 1d2d00944a512e62d3fadb7fe69cda34912bbd2e run 48426622783
 - [x] Step 4 The Firestore rules shrink: app 78b54f15a2602cc4e994c12dc8165de9dce17a67 run 48429503895
-- [ ] Step 5 Old copies are read once and deleted by the DM's device
+- [x] Step 5 Old copies are read once and deleted by the DM's device: app d12d303ae5063c9a9e57c0be72bc29d4c3446099 run 48434793895
 - [ ] Step 6 Docs, privacy page and mutation table
 - [ ] Step 7 Mutations and report
 
@@ -51,6 +51,8 @@ Fix 3.3 done: [The two lobby goldens drop the player list] Added net5 Fix 3.3 ro
 Fix 4.1 done: [The Firestore rules allow only the room record, host proof, signals, relay and the cleanup of old copies] Shrunk firestore.rules to drop activePlayers, partyTelemetry, and sharedCharacters from allowedLobbyKeys, allow host-proof full removal of legacyLobbyKeys, restrict loot and events to read and host-proof delete, and remove rolls and signaling blocks.
 Fix 4.2 done: [Rules tests for the smaller rules] Added 21 emulator rules tests in shrunk_rules_and_old_copies.test.js (including a 400-delete batch with host proof) and updated existing rules tests for the newly denied legacy writes while keeping H8 unchanged.
 Fix 4.3 done: [The privacy page's collection list matches the rules with no exemption] Removed legacyRuleOnlyCollections from privacy_policy_truth_test.dart and dropped signaling from the Firestore collections list in PRIVACY_POLICY.md and web/legal/PRIVACY_POLICY.md.
+Fix 5.1 done: [Each device reads the old copies at most once] Added ILegacyCopiesMarkerStore and SharedPrefsLegacyCopiesMarkerStore wired in injection_container.dart and checked in runLegacyCopiesImportAndCleanup so each device reads old Firestore copies at most once, verified by legacy_copies_once_and_dm_delete_test.dart.
+Fix 5.2 done: [The DM's device deletes the old copies with host proof] Added legacyRoomDocKeys in party_ledger_legacy_import.dart (allowlisted in no_firestore_active_players_bar_test.dart), added deleteLegacyRoomCopies in room_document_port.dart and firestore_room_document_adapter.dart (400-delete batches plus legacy room key removal with fresh host proof), and orchestrated DM-only cleanup after import in runLegacyCopiesImportAndCleanup.
 
 ## Mutation branches
 None
@@ -65,7 +67,7 @@ ca51a85de016388922f4facf01a37a443cb99d29 red run 48433689384
 None
 
 ## Next
-Begin Step 5 in the app repo: commit the Step 5 guard test first on its own push, then add the device-local legacy-copies marker store, deleteLegacyRoomCopies with host proof in FirestoreRoomDocumentAdapter, and DM cleanup orchestration in PartyRoomService.
+Begin Step 6 in the app repo: update docs/ARCHITECTURE.md, PRIVACY_POLICY.md, and web/legal/PRIVACY_POLICY.md with the exact wording for what Firestore holds now, commit tool/mutations/network_slice_5.tsv, and run docs, privacy, shard, legacy load law, and build_web checks.
 
 ## Open issues and deviations
 - Core and ruleset pubspec.yaml were updated in Step 1 (dev_dependencies test floor raised to ^1.34.0) because Fix 1.2's 14-day dependency look-ahead reported D6 on test 1.33.0 vs lockfile 1.34.0; lib/ and all git pins remain untouched.
