@@ -1,0 +1,143 @@
+kind	field	bundled name	class	srd name	note
+magic_item	name	Ammunition +1	display-variant	Ammunition, +1, +2, or +3	Per-bonus variant of SRD family entry
+magic_item	name	Ammunition +2	display-variant	Ammunition, +1, +2, or +3	Per-bonus variant of SRD family entry
+magic_item	name	Ammunition +3	display-variant	Ammunition, +1, +2, or +3	Per-bonus variant of SRD family entry
+magic_item	name	Armor +1	display-variant	Armor, +1, +2, or +3	Per-armor/bonus variant of SRD family entry
+magic_item	name	Armor +2	display-variant	Armor, +1, +2, or +3	Per-armor/bonus variant of SRD family entry
+magic_item	name	Armor +3	display-variant	Armor, +1, +2, or +3	Per-armor/bonus variant of SRD family entry
+magic_item	name	Arrow of Slaying	display-variant	Ammunition of Slaying	SRD 5.1 name kept on v2024 entity; renamed Ammunition of Slaying in SRD 5.2.1
+magic_item	name	Bag of Tricks (Gray)	display-variant	Bag of Tricks	Per-color variant of SRD Bag of Tricks entry
+magic_item	name	Bag of Tricks (Rust)	display-variant	Bag of Tricks	Per-color variant of SRD Bag of Tricks entry
+magic_item	name	Bag of Tricks (Tan)	display-variant	Bag of Tricks	Per-color variant of SRD Bag of Tricks entry
+magic_item	name	Belt of Fire Giant Strength	display-variant	Belt of Giant Strength	Per-giant-type variant of SRD Belt of Giant Strength entry
+magic_item	name	Belt of Frost Giant Strength	display-variant	Belt of Giant Strength	Per-giant-type variant of SRD Belt of Giant Strength entry
+magic_item	name	Belt of Hill Giant Strength	display-variant	Belt of Giant Strength	Per-giant-type variant of SRD Belt of Giant Strength entry
+magic_item	name	Belt of Storm Giant Strength	display-variant	Belt of Giant Strength	Per-giant-type variant of SRD Belt of Giant Strength entry
+magic_item	name	Black Dragon Scale Mail	display-variant	Dragon Scale Mail	Per-dragon-type variant of SRD family entry
+magic_item	name	Blue Dragon Scale Mail	display-variant	Dragon Scale Mail	Per-dragon-type variant of SRD family entry
+magic_item	name	Brass Dragon Scale Mail	display-variant	Dragon Scale Mail	Per-dragon-type variant of SRD family entry
+magic_item	name	Breastplate +1	display-variant	Armor, +1, +2, or +3	Per-armor/bonus variant of SRD family entry
+magic_item	name	Breastplate +2	display-variant	Armor, +1, +2, or +3	Per-armor/bonus variant of SRD family entry
+magic_item	name	Bronze Dragon Scale Mail	display-variant	Dragon Scale Mail	Per-dragon-type variant of SRD family entry
+magic_item	name	Chain Mail +1	display-variant	Armor, +1, +2, or +3	Per-armor/bonus variant of SRD family entry
+magic_item	name	Chain Shirt +1	display-variant	Armor, +1, +2, or +3	Per-armor/bonus variant of SRD family entry
+magic_item	name	Copper Dragon Scale Mail	display-variant	Dragon Scale Mail	Per-dragon-type variant of SRD family entry
+magic_item	name	Dagger +1	display-variant	Weapon, +1, +2, or +3	Per-weapon/bonus variant of SRD family entry
+magic_item	name	Elemental Gem (Blue Sapphire)	display-variant	Elemental Gem	Per-gem variant of SRD Elemental Gem entry
+magic_item	name	Elemental Gem (Emerald)	display-variant	Elemental Gem	Per-gem variant of SRD Elemental Gem entry
+magic_item	name	Elemental Gem (Red Corundum)	display-variant	Elemental Gem	Per-gem variant of SRD Elemental Gem entry
+magic_item	name	Elemental Gem (Yellow Diamond)	display-variant	Elemental Gem	Per-gem variant of SRD Elemental Gem entry
+magic_item	name	Figurine of Wondrous Power (Bronze Griffon)	display-variant	Figurine of Wondrous Power	Per-figurine variant of SRD Figurine of Wondrous Power entry
+magic_item	name	Figurine of Wondrous Power (Ebony Fly)	display-variant	Figurine of Wondrous Power	Per-figurine variant of SRD Figurine of Wondrous Power entry
+magic_item	name	Figurine of Wondrous Power (Golden Lions)	display-variant	Figurine of Wondrous Power	Per-figurine variant of SRD Figurine of Wondrous Power entry
+magic_item	name	Figurine of Wondrous Power (Ivory Goats)	display-variant	Figurine of Wondrous Power	Per-figurine variant of SRD Figurine of Wondrous Power entry
+magic_item	name	Figurine of Wondrous Power (Marble Elephant)	display-variant	Figurine of Wondrous Power	Per-figurine variant of SRD Figurine of Wondrous Power entry
+magic_item	name	Figurine of Wondrous Power (Obsidian Steed)	display-variant	Figurine of Wondrous Power	Per-figurine variant of SRD Figurine of Wondrous Power entry
+magic_item	name	Figurine of Wondrous Power (Onyx Dog)	display-variant	Figurine of Wondrous Power	Per-figurine variant of SRD Figurine of Wondrous Power entry
+magic_item	name	Figurine of Wondrous Power (Serpentine Owl)	display-variant	Figurine of Wondrous Power	Per-figurine variant of SRD Figurine of Wondrous Power entry
+magic_item	name	Figurine of Wondrous Power (Silver Raven)	display-variant	Figurine of Wondrous Power	Per-figurine variant of SRD Figurine of Wondrous Power entry
+magic_item	name	Gold Dragon Scale Mail	display-variant	Dragon Scale Mail	Per-dragon-type variant of SRD family entry
+magic_item	name	Greataxe +1	display-variant	Weapon, +1, +2, or +3	Per-weapon/bonus variant of SRD family entry
+magic_item	name	Greatsword +1	display-variant	Weapon, +1, +2, or +3	Per-weapon/bonus variant of SRD family entry
+magic_item	name	Greatsword +2	display-variant	Weapon, +1, +2, or +3	Per-weapon/bonus variant of SRD family entry
+magic_item	name	Greatsword +3	display-variant	Weapon, +1, +2, or +3	Per-weapon/bonus variant of SRD family entry
+magic_item	name	Green Dragon Scale Mail	display-variant	Dragon Scale Mail	Per-dragon-type variant of SRD family entry
+magic_item	name	Half Plate +1	display-variant	Armor, +1, +2, or +3	Per-armor/bonus variant of SRD family entry
+magic_item	name	Half Plate +2	display-variant	Armor, +1, +2, or +3	Per-armor/bonus variant of SRD family entry
+magic_item	name	Heavy Crossbow +1	display-variant	Weapon, +1, +2, or +3	Per-weapon/bonus variant of SRD family entry
+magic_item	name	Ioun Stone (Clear Spindle)	display-variant	Ioun Stone	Per-stone variant of SRD Ioun Stone entry
+magic_item	name	Ioun Stone (Deep Red)	display-variant	Ioun Stone	Per-stone variant of SRD Ioun Stone entry
+magic_item	name	Ioun Stone (Dusty Rose)	display-variant	Ioun Stone	Per-stone variant of SRD Ioun Stone entry
+magic_item	name	Ioun Stone (Incandescent Blue)	display-variant	Ioun Stone	Per-stone variant of SRD Ioun Stone entry
+magic_item	name	Ioun Stone (Pale Green)	display-variant	Ioun Stone	Per-stone variant of SRD Ioun Stone entry
+magic_item	name	Ioun Stone (Reserve)	display-variant	Ioun Stone	Per-stone variant of SRD Ioun Stone entry
+magic_item	name	Iron Horn of Valhalla	display-variant	Horn of Valhalla	Per-material variant of SRD Horn of Valhalla entry
+magic_item	name	Longbow +1	display-variant	Weapon, +1, +2, or +3	Per-weapon/bonus variant of SRD family entry
+magic_item	name	Longbow +2	display-variant	Weapon, +1, +2, or +3	Per-weapon/bonus variant of SRD family entry
+magic_item	name	Longsword +1	display-variant	Weapon, +1, +2, or +3	Per-weapon/bonus variant of SRD family entry
+magic_item	name	Longsword +2	display-variant	Weapon, +1, +2, or +3	Per-weapon/bonus variant of SRD family entry
+magic_item	name	Longsword +3	display-variant	Weapon, +1, +2, or +3	Per-weapon/bonus variant of SRD family entry
+magic_item	name	Manual of Golems (Clay)	display-variant	Manual of Golems	Per-golem-type variant of SRD Manual of Golems entry
+magic_item	name	Manual of Golems (Flesh)	display-variant	Manual of Golems	Per-golem-type variant of SRD Manual of Golems entry
+magic_item	name	Manual of Golems (Iron)	display-variant	Manual of Golems	Per-golem-type variant of SRD Manual of Golems entry
+magic_item	name	Manual of Golems (Stone)	display-variant	Manual of Golems	Per-golem-type variant of SRD Manual of Golems entry
+magic_item	name	Plate Armor +1	display-variant	Armor, +1, +2, or +3	Per-armor/bonus variant of SRD family entry
+magic_item	name	Plate Armor +2	display-variant	Armor, +1, +2, or +3	Per-armor/bonus variant of SRD family entry
+magic_item	name	Plate Armor +3	display-variant	Armor, +1, +2, or +3	Per-armor/bonus variant of SRD family entry
+magic_item	name	Potion of Greater Healing	display-variant	Potions of Healing	Per-potency variant of SRD 5.2.1 Potions of Healing entry
+magic_item	name	Potion of Healing	display-variant	Potions of Healing	Per-potency variant of SRD 5.2.1 Potions of Healing entry
+magic_item	name	Potion of Superior Healing	display-variant	Potions of Healing	Per-potency variant of SRD 5.2.1 Potions of Healing entry
+magic_item	name	Potion of Supreme Healing	display-variant	Potions of Healing	Per-potency variant of SRD 5.2.1 Potions of Healing entry
+magic_item	name	Rapier +1	display-variant	Weapon, +1, +2, or +3	Per-weapon/bonus variant of SRD family entry
+magic_item	name	Rapier +2	display-variant	Weapon, +1, +2, or +3	Per-weapon/bonus variant of SRD family entry
+magic_item	name	Red Dragon Scale Mail	display-variant	Dragon Scale Mail	Per-dragon-type variant of SRD family entry
+magic_item	name	Ring of Elemental Command (Air / Earth / Fire / Water)	display-variant	Ring of Elemental Command	Combined element label for SRD Ring of Elemental Command
+magic_item	name	Robe of the Archmagi (Black)	display-variant	Robe of the Archmagi	Per-color variant of SRD Robe of the Archmagi entry
+magic_item	name	Robe of the Archmagi (Gray)	display-variant	Robe of the Archmagi	Per-color variant of SRD Robe of the Archmagi entry
+magic_item	name	Robe of the Archmagi (White)	display-variant	Robe of the Archmagi	Per-color variant of SRD Robe of the Archmagi entry
+magic_item	name	Shield +1	display-variant	Shield, +1, +2, or +3	Per-bonus variant of SRD family entry
+magic_item	name	Shield +2	display-variant	Shield, +1, +2, or +3	Per-bonus variant of SRD family entry
+magic_item	name	Shield +3	display-variant	Shield, +1, +2, or +3	Per-bonus variant of SRD family entry
+magic_item	name	Silver Dragon Scale Mail	display-variant	Dragon Scale Mail	Per-dragon-type variant of SRD family entry
+magic_item	name	Silver Horn of Valhalla	display-variant	Horn of Valhalla	Per-material variant of SRD Horn of Valhalla entry
+magic_item	name	Spell Scroll (1st Level)	display-variant	Spell Scroll	Per-spell-level variant of SRD Spell Scroll entry
+magic_item	name	Spell Scroll (2nd Level)	display-variant	Spell Scroll	Per-spell-level variant of SRD Spell Scroll entry
+magic_item	name	Spell Scroll (3rd Level)	display-variant	Spell Scroll	Per-spell-level variant of SRD Spell Scroll entry
+magic_item	name	Spell Scroll (4th Level)	display-variant	Spell Scroll	Per-spell-level variant of SRD Spell Scroll entry
+magic_item	name	Spell Scroll (5th Level)	display-variant	Spell Scroll	Per-spell-level variant of SRD Spell Scroll entry
+magic_item	name	Spell Scroll (6th Level)	display-variant	Spell Scroll	Per-spell-level variant of SRD Spell Scroll entry
+magic_item	name	Spell Scroll (7th Level)	display-variant	Spell Scroll	Per-spell-level variant of SRD Spell Scroll entry
+magic_item	name	Spell Scroll (8th Level)	display-variant	Spell Scroll	Per-spell-level variant of SRD Spell Scroll entry
+magic_item	name	Spell Scroll (9th Level)	display-variant	Spell Scroll	Per-spell-level variant of SRD Spell Scroll entry
+magic_item	name	Spell Scroll (Cantrip)	display-variant	Spell Scroll	Per-spell-level variant of SRD Spell Scroll entry
+magic_item	name	Studded Leather +1	display-variant	Armor, +1, +2, or +3	Per-armor/bonus variant of SRD family entry
+magic_item	name	Studded Leather +2	display-variant	Armor, +1, +2, or +3	Per-armor/bonus variant of SRD family entry
+magic_item	name	Wand of the War Mage +1	display-variant	Wand of the War Mage, +1, +2, or +3	Per-bonus variant of SRD family entry
+magic_item	name	Wand of the War Mage +2	display-variant	Wand of the War Mage, +1, +2, or +3	Per-bonus variant of SRD family entry
+magic_item	name	Wand of the War Mage +3	display-variant	Wand of the War Mage, +1, +2, or +3	Per-bonus variant of SRD family entry
+magic_item	name	Weapon +1	display-variant	Weapon, +1, +2, or +3	Per-weapon/bonus variant of SRD family entry
+magic_item	name	Weapon +2	display-variant	Weapon, +1, +2, or +3	Per-weapon/bonus variant of SRD family entry
+magic_item	name	Weapon +3	display-variant	Weapon, +1, +2, or +3	Per-weapon/bonus variant of SRD family entry
+magic_item	name	White Dragon Scale Mail	display-variant	Dragon Scale Mail	Per-dragon-type variant of SRD family entry
+magic_item	name	Bracers of Armor	not-in-srd		Magic item not present in SRD 5.1 or SRD 5.2.1
+magic_item	name	Cap of Water Breathing	not-in-srd		Magic item not present in SRD 5.1 or SRD 5.2.1
+magic_item	name	Deck of Many Things	not-in-srd		Present in SRD 5.1 only; bundled entity is tagged v2024 and item is absent from SRD 5.2.1
+magic_item	name	Driftglobe	not-in-srd		Magic item not present in SRD 5.1 or SRD 5.2.1
+magic_item	name	Incense of Obsession	not-in-srd		Magic item not present in SRD 5.1 or SRD 5.2.1
+magic_item	name	Iron Bands of Binding	not-in-srd		Present in SRD 5.1 only; bundled entity is tagged v2024 and item is absent from SRD 5.2.1
+magic_item	name	Moonblade	not-in-srd		Magic item not present in SRD 5.1 or SRD 5.2.1
+magic_item	name	Restorative Ointment	not-in-srd		Present in SRD 5.1 only; bundled entity is tagged v2024 and item is absent from SRD 5.2.1
+magic_item	name	Rod of the Pact Keeper +1	not-in-srd		Magic rod not present in SRD 5.1 or SRD 5.2.1
+magic_item	name	Rod of the Pact Keeper +2	not-in-srd		Magic rod not present in SRD 5.1 or SRD 5.2.1
+magic_item	name	Rod of the Pact Keeper +3	not-in-srd		Magic rod not present in SRD 5.1 or SRD 5.2.1
+magic_item	name	Scroll of Protection	not-in-srd		Magic item not present in SRD 5.1 or SRD 5.2.1
+magic_item	name	Staff of the Adder	not-in-srd		Magic item not present in SRD 5.1 or SRD 5.2.1
+magic_item	name	Sword of Vengeance	not-in-srd		Magic item not present in SRD 5.1 or SRD 5.2.1
+magic_item	name	Wand of Pyrotechnics	not-in-srd		Magic item not present in SRD 5.1 or SRD 5.2.1
+monster	name	Drow	display-variant	Elf, Drow	Short display label for SRD 5.1 Elf, Drow
+monster	name	Giant Rat (Diseased)	display-variant	Giant Rat	SRD 5.1 variant sidebar under Giant Rat
+monster	name	Allosaurus	not-in-srd		Present in SRD 5.2.1 only; bundled entity is tagged v2014 and absent from SRD 5.1
+monster	name	Ankylosaurus	not-in-srd		Present in SRD 5.2.1 only; bundled entity is tagged v2014 and absent from SRD 5.1
+monster	name	Cyclops	not-in-srd		Monster stat block not present in SRD 5.1
+monster	name	Deep Gnome (Svirfneblin)	display-variant	Gnome, Deep (Svirfneblin)	Reordered display label for SRD 5.1 Gnome, Deep (Svirfneblin)
+monster	name	Half-Red Dragon Veteran	not-in-srd		Monster stat block not present in SRD 5.1
+monster	name	Saber-Toothed Tiger	not-in-srd		Present in SRD 5.2.1 only; bundled entity is tagged v2014 and absent from SRD 5.1
+monster	name	Swarm of Beetles	display-variant	Swarm of Insects	SRD 5.1 insect swarm variant under Swarm of Insects
+monster	name	Swarm of Centipedes	display-variant	Swarm of Insects	SRD 5.1 insect swarm variant under Swarm of Insects
+monster	name	Swarm of Spiders	display-variant	Swarm of Insects	SRD 5.1 insect swarm variant under Swarm of Insects
+monster	name	Swarm of Wasps	display-variant	Swarm of Insects	SRD 5.1 insect swarm variant under Swarm of Insects
+monster	name	Will-o'-Wisp	not-in-srd		Present in SRD 5.2.1 only; bundled entity is tagged v2014 and absent from SRD 5.1
+species	name	Half-Orc / Orc	display-variant	Half-Orc	Combined 2014/2024 display label for SRD 5.1 Half-Orc
+species	name	Human (Variant)	not-in-srd		Variant species option not present in SRD 5.1 or SRD 5.2.1
+spell	name	Feeblemind	display-variant	Befuddlement	SRD 5.1 name on v2024 entity; renamed Befuddlement in SRD 5.2.1
+spell	name2024	Befuddle	display-variant	Befuddlement	Shortened 2024 display label for SRD 5.2.1 Befuddlement
+spell	name	Arcane Gate	not-in-srd		Spell not present in SRD 5.1 or SRD 5.2.1
+spell	name	Blade Ward	not-in-srd		Spell not present in SRD 5.1 or SRD 5.2.1
+spell	name	Feign Death	not-in-srd		Spell not present in SRD 5.1 or SRD 5.2.1
+spell	name	Friends	not-in-srd		Spell not present in SRD 5.1 or SRD 5.2.1
+subclass	name	School of Evocation	display-variant	Evoker	SRD 5.1 subclass name on v2024 entity; SRD 5.2.1 calls it Evoker
+subclass	name	The Fiend	display-variant	Fiend Patron	SRD 5.1 subclass name on v2024 entity; SRD 5.2.1 calls it Fiend Patron
+subspecies	name	Hill Dwarf	not-in-srd		SRD 5.1 subrace tagged v2024; subraces were removed in SRD 5.2.1
+subspecies	name	Lightfoot Halfling	not-in-srd		SRD 5.1 subrace tagged v2024; subraces were removed in SRD 5.2.1
+subspecies	name	Mountain Dwarf	not-in-srd		Subrace not present in SRD 5.1 or SRD 5.2.1
+subspecies	name	Stout Halfling	not-in-srd		Subrace not present in SRD 5.1 or SRD 5.2.1

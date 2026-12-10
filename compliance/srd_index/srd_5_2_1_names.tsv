@@ -1,0 +1,998 @@
+# source=System Reference Document 5.2.1 | pdf_sha256=8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87 | generator=python3 -I tool/srd_index/build_srd_name_index.py
+kind	name	page
+background	Acolyte	83
+background	Criminal	83
+background	Sage	83
+background	Soldier	83
+class	Barbarian	28
+class	Bard	31
+class	Cleric	36
+class	Druid	41
+class	Fighter	47
+class	Monk	49
+class	Paladin	53
+class	Ranger	57
+class	Rogue	61
+class	Sorcerer	64
+class	Warlock	70
+class	Wizard	77
+feat	Ability Score Improvement	87
+feat	Alert	87
+feat	Archery	87
+feat	Boon of Combat Prowess	88
+feat	Boon of Dimensional Travel	88
+feat	Boon of Fate	88
+feat	Boon of Irresistible Offense	88
+feat	Boon of Spell Recall	88
+feat	Boon of the Night Spirit	88
+feat	Boon of Truesight	88
+feat	Defense	88
+feat	Grappler	87
+feat	Great Weapon Fighting	88
+feat	Magic Initiate	87
+feat	Savage Attacker	87
+feat	Skilled	87
+feat	Two-Weapon Fighting	88
+magic_item	Adamantine Armor	209
+magic_item	Ammunition of Slaying	209
+magic_item	Ammunition, +1, +2, or +3	209
+magic_item	Amulet of Health	209
+magic_item	Amulet of Proof against Detection and Location	209
+magic_item	Amulet of the Planes	209
+magic_item	Animated Shield	209
+magic_item	Apparatus of the Crab	210
+magic_item	Armor of Invulnerability	210
+magic_item	Armor of Resistance	210
+magic_item	Armor of Vulnerability	211
+magic_item	Armor, +1, +2, or +3	210
+magic_item	Arrow-Catching Shield	211
+magic_item	Bag of Beans	211
+magic_item	Bag of Devouring	212
+magic_item	Bag of Holding	212
+magic_item	Bag of Tricks	212
+magic_item	Bead of Force	212
+magic_item	Bead of Nourishment	213
+magic_item	Belt of Dwarvenkind	213
+magic_item	Belt of Giant Strength	213
+magic_item	Berserker Axe	213
+magic_item	Boots of Elvenkind	213
+magic_item	Boots of Levitation	213
+magic_item	Boots of Speed	214
+magic_item	Boots of Striding and Springing	214
+magic_item	Boots of the Winterlands	214
+magic_item	Bowl of Commanding Water Elementals	214
+magic_item	Bracers of Archery	214
+magic_item	Bracers of Defense	214
+magic_item	Brazier of Commanding Fire Elementals	214
+magic_item	Brooch of Shielding	214
+magic_item	Broom of Flying	214
+magic_item	Candle of Invocation	214
+magic_item	Cape of the Mountebank	215
+magic_item	Carpet of Flying	215
+magic_item	Censer of Controlling Air Elementals	215
+magic_item	Chime of Opening	215
+magic_item	Circlet of Blasting	215
+magic_item	Cloak of Arachnida	215
+magic_item	Cloak of Displacement	215
+magic_item	Cloak of Elvenkind	215
+magic_item	Cloak of Invisibility	215
+magic_item	Cloak of Protection	216
+magic_item	Cloak of the Bat	216
+magic_item	Cloak of the Manta Ray	216
+magic_item	Crystal Ball	216
+magic_item	Crystal Ball of Mind Reading	216
+magic_item	Crystal Ball of Telepathy	216
+magic_item	Crystal Ball of True Seeing	216
+magic_item	Cube of Force	216
+magic_item	Cubic Gate	216
+magic_item	Dagger of Venom	216
+magic_item	Dancing Sword	217
+magic_item	Decanter of Endless Water	217
+magic_item	Deck of Illusions	217
+magic_item	Defender	218
+magic_item	Demon Armor	218
+magic_item	Dimensional Shackles	218
+magic_item	Dragon Orb	218
+magic_item	Dragon Scale Mail	218
+magic_item	Dragon Slayer	219
+magic_item	Dust of Disappearance	219
+magic_item	Dust of Dryness	219
+magic_item	Dust of Sneezing and Choking	219
+magic_item	Dwarven Plate	219
+magic_item	Dwarven Thrower	219
+magic_item	Efficient Quiver	219
+magic_item	Efreeti Bottle	220
+magic_item	Elemental Gem	220
+magic_item	Elixir of Health	220
+magic_item	Elven Chain	220
+magic_item	Energy Bow	220
+magic_item	Eversmoking Bottle	220
+magic_item	Eyes of Charming	221
+magic_item	Eyes of Minute Seeing	221
+magic_item	Eyes of the Eagle	221
+magic_item	Feather Token	221
+magic_item	Figurine of Wondrous Power	221
+magic_item	Flame Tongue	223
+magic_item	Folding Boat	223
+magic_item	Frost Brand	223
+magic_item	Gauntlets of Ogre Power	223
+magic_item	Gem of Brightness	223
+magic_item	Gem of Seeing	223
+magic_item	Giant Slayer	223
+magic_item	Glamoured Studded Leather	223
+magic_item	Gloves of Missile Snaring	224
+magic_item	Gloves of Swimming and Climbing	224
+magic_item	Gloves of Thievery	224
+magic_item	Goggles of Night	224
+magic_item	Hammer of Thunderbolts	224
+magic_item	Handy Haversack	224
+magic_item	Hat of Disguise	224
+magic_item	Hat of Many Spells	224
+magic_item	Headband of Intellect	225
+magic_item	Helm of Brilliance	225
+magic_item	Helm of Comprehending Languages	226
+magic_item	Helm of Telepathy	226
+magic_item	Helm of Teleportation	226
+magic_item	Holy Avenger	226
+magic_item	Horn of Blasting	226
+magic_item	Horn of Valhalla	226
+magic_item	Horseshoes of a Zephyr	226
+magic_item	Horseshoes of Speed	227
+magic_item	Immovable Rod	227
+magic_item	Instant Fortress	227
+magic_item	Ioun Stone	227
+magic_item	Iron Bands	228
+magic_item	Iron Flask	228
+magic_item	Javelin of Lightning	228
+magic_item	Lantern of Revealing	228
+magic_item	Luck Blade	229
+magic_item	Mace of Disruption	229
+magic_item	Mace of Smiting	229
+magic_item	Mace of Terror	229
+magic_item	Mantle of Spell Resistance	229
+magic_item	Manual of Bodily Health	229
+magic_item	Manual of Gainful Exercise	229
+magic_item	Manual of Golems	229
+magic_item	Manual of Quickness of Action	230
+magic_item	Marvelous Pigments	230
+magic_item	Medallion of Thoughts	230
+magic_item	Mirror of Life Trapping	230
+magic_item	Mithral Armor	231
+magic_item	Mysterious Deck	231
+magic_item	Necklace of Adaptation	232
+magic_item	Necklace of Fireballs	233
+magic_item	Necklace of Prayer Beads	233
+magic_item	Nine Lives Stealer	233
+magic_item	Oathbow	233
+magic_item	Oil of Etherealness	233
+magic_item	Oil of Sharpness	233
+magic_item	Oil of Slipperiness	233
+magic_item	Pearl of Power	234
+magic_item	Periapt of Health	234
+magic_item	Periapt of Proof against Poison	234
+magic_item	Periapt of Wound Closure	234
+magic_item	Philter of Love	234
+magic_item	Pipes of Haunting	234
+magic_item	Pipes of the Sewers	234
+magic_item	Plate Armor of Etherealness	234
+magic_item	Portable Hole	234
+magic_item	Potion of Animal Friendship	235
+magic_item	Potion of Clairvoyance	235
+magic_item	Potion of Climbing	235
+magic_item	Potion of Diminution	235
+magic_item	Potion of Flying	235
+magic_item	Potion of Gaseous Form	235
+magic_item	Potion of Giant Strength	235
+magic_item	Potion of Giant Strength (storm) 29 Legendary	235
+magic_item	Potion of Growth	235
+magic_item	Potion of Heroism	236
+magic_item	Potion of Invisibility	236
+magic_item	Potion of Invulnerability	236
+magic_item	Potion of Longevity	236
+magic_item	Potion of Mind Reading	236
+magic_item	Potion of Poison	236
+magic_item	Potion of Resistance	236
+magic_item	Potion of Speed	236
+magic_item	Potion of Vitality	236
+magic_item	Potion of Water Breathing	236
+magic_item	Potions of Healing	236
+magic_item	Quarterstaff of the Acrobat	237
+magic_item	Ring of Animal Influence	237
+magic_item	Ring of Djinni Summoning	237
+magic_item	Ring of Elemental Command	237
+magic_item	Ring of Evasion	238
+magic_item	Ring of Feather Falling	238
+magic_item	Ring of Free Action	238
+magic_item	Ring of Invisibility	238
+magic_item	Ring of Jumping	238
+magic_item	Ring of Mind Shielding	238
+magic_item	Ring of Protection	238
+magic_item	Ring of Regeneration	238
+magic_item	Ring of Resistance	238
+magic_item	Ring of Shooting Stars	238
+magic_item	Ring of Spell Storing	239
+magic_item	Ring of Spell Turning	239
+magic_item	Ring of Swimming	239
+magic_item	Ring of Telekinesis	239
+magic_item	Ring of the Ram	239
+magic_item	Ring of Three Wishes	239
+magic_item	Ring of Warmth	239
+magic_item	Ring of Water Walking	239
+magic_item	Ring of X-ray Vision	239
+magic_item	Robe of Eyes	240
+magic_item	Robe of Scintillating Colors	240
+magic_item	Robe of Stars	240
+magic_item	Robe of the Archmagi	240
+magic_item	Robe of Useful Items	240
+magic_item	Rod of Absorption	241
+magic_item	Rod of Alertness	241
+magic_item	Rod of Lordly Might	241
+magic_item	Rod of Resurrection	242
+magic_item	Rod of Rulership	242
+magic_item	Rod of Security	242
+magic_item	Rope of Climbing	242
+magic_item	Rope of Entanglement	242
+magic_item	Scarab of Protection	243
+magic_item	Scimitar of Speed	243
+magic_item	Sending Stones	243
+magic_item	Sentinel Shield	243
+magic_item	Shield of Missile Attraction	243
+magic_item	Shield of the Cavalier	243
+magic_item	Shield, +1, +2, or +3	243
+magic_item	Slippers of Spider Climbing	244
+magic_item	Sovereign Glue	244
+magic_item	Spell Scroll	244
+magic_item	Spellguard Shield	244
+magic_item	Sphere of Annihilation	244
+magic_item	Staff of Charming	245
+magic_item	Staff of Fire	245
+magic_item	Staff of Frost	245
+magic_item	Staff of Healing	245
+magic_item	Staff of Power	245
+magic_item	Staff of Striking	246
+magic_item	Staff of Swarming Insects	246
+magic_item	Staff of the Magi	246
+magic_item	Staff of the Python	247
+magic_item	Staff of the Woodlands	247
+magic_item	Staff of Thunder and Lightning	247
+magic_item	Staff of Withering	248
+magic_item	Stone of Controlling Earth Elementals	248
+magic_item	Stone of Good Luck (Luckstone)	248
+magic_item	Sun Blade	248
+magic_item	Sword of Life Stealing	248
+magic_item	Sword of Sharpness	248
+magic_item	Sword of Wounding	248
+magic_item	Talisman of Pure Good	248
+magic_item	Talisman of the Sphere	249
+magic_item	Talisman of Ultimate Evil	249
+magic_item	Thunderous Greatclub	249
+magic_item	Tome of Clear Thought	249
+magic_item	Tome of Leadership and Influence	249
+magic_item	Tome of Understanding	250
+magic_item	Trident of Fish Command	250
+magic_item	Universal Solvent	250
+magic_item	Vicious Weapon	250
+magic_item	Vorpal Sword	250
+magic_item	Wand of Binding	250
+magic_item	Wand of Enemy Detection	250
+magic_item	Wand of Fear	250
+magic_item	Wand of Fireballs	250
+magic_item	Wand of Lightning Bolts	251
+magic_item	Wand of Magic Detection	251
+magic_item	Wand of Magic Missiles	251
+magic_item	Wand of Paralysis	251
+magic_item	Wand of Polymorph	251
+magic_item	Wand of Secrets	251
+magic_item	Wand of the War Mage, +1, +2, or +3	251
+magic_item	Wand of Web	251
+magic_item	Wand of Wonder	251
+magic_item	Weapon of Warning	253
+magic_item	Weapon, +1, +2, or +3	253
+magic_item	Well of Many Worlds	253
+magic_item	Wind Fan	253
+magic_item	Winged Boots	253
+magic_item	Wings of Flying	253
+monster	Aboleth	258
+monster	Adult Black Dragon	264
+monster	Adult Blue Dragon	266
+monster	Adult Brass Dragon	268
+monster	Adult Bronze Dragon	270
+monster	Adult Copper Dragon	276
+monster	Adult Gold Dragon	291
+monster	Adult Green Dragon	294
+monster	Adult Red Dragon	318
+monster	Adult Silver Dragon	324
+monster	Adult White Dragon	340
+monster	Air Elemental	258
+monster	Allosaurus	344
+monster	Ancient Black Dragon	265
+monster	Ancient Blue Dragon	267
+monster	Ancient Brass Dragon	269
+monster	Ancient Bronze Dragon	271
+monster	Ancient Copper Dragon	277
+monster	Ancient Gold Dragon	292
+monster	Ancient Green Dragon	294
+monster	Ancient Red Dragon	319
+monster	Ancient Silver Dragon	325
+monster	Ancient White Dragon	341
+monster	Animated Armor	259
+monster	Animated Flying Sword	259
+monster	Animated Rug of Smothering	259
+monster	Ankheg	259
+monster	Ankylosaurus	344
+monster	Ape	344
+monster	Archelon	344
+monster	Archmage	305
+monster	Assassin	260
+monster	Awakened Shrub	260
+monster	Awakened Tree	260
+monster	Axe Beak	260
+monster	Azer Sentinel	261
+monster	Baboon	345
+monster	Badger	345
+monster	Balor	261
+monster	Bandit	261
+monster	Bandit Captain	261
+monster	Barbed Devil	262
+monster	Basilisk	262
+monster	Bat	345
+monster	Bearded Devil	262
+monster	Behir	263
+monster	Berserker	263
+monster	Black Bear	345
+monster	Black Dragon Wyrmling	263
+monster	Black Pudding	265
+monster	Blink Dog	266
+monster	Blood Hawk	345
+monster	Blue Dragon Wyrmling	266
+monster	Boar	346
+monster	Bone Devil	267
+monster	Brass Dragon Wyrmling	268
+monster	Bronze Dragon Wyrmling	269
+monster	Brown Bear	346
+monster	Bugbear Stalker	271
+monster	Bugbear Warrior	272
+monster	Bulette	272
+monster	Camel	346
+monster	Cat	346
+monster	Centaur Trooper	272
+monster	Chain Devil	272
+monster	Chimera	273
+monster	Chuul	273
+monster	Clay Golem	274
+monster	Cloaker	274
+monster	Cloud Giant	275
+monster	Cockatrice	275
+monster	Commoner	275
+monster	Constrictor Snake	346
+monster	Copper Dragon Wyrmling	275
+monster	Couatl	277
+monster	Crab	347
+monster	Crocodile	347
+monster	Cultist	278
+monster	Cultist Fanatic	278
+monster	Darkmantle	278
+monster	Death Dog	279
+monster	Deer	347
+monster	Deva	279
+monster	Dire Wolf	347
+monster	Djinni	280
+monster	Doppelganger	280
+monster	Draft Horse	347
+monster	Dragon Turtle	281
+monster	Dretch	281
+monster	Drider	281
+monster	Druid	282
+monster	Dryad	282
+monster	Dust Mephit	307
+monster	Eagle	348
+monster	Earth Elemental	282
+monster	Efreeti	283
+monster	Elephant	348
+monster	Elk	348
+monster	Erinyes	283
+monster	Ettercap	284
+monster	Ettin	284
+monster	Fire Elemental	284
+monster	Fire Giant	285
+monster	Flesh Golem	285
+monster	Flying Snake	348
+monster	Frog	348
+monster	Frost Giant	285
+monster	Gargoyle	286
+monster	Gelatinous Cube	286
+monster	Ghast	287
+monster	Ghost	287
+monster	Ghoul	288
+monster	Giant Ape	349
+monster	Giant Badger	349
+monster	Giant Bat	349
+monster	Giant Boar	349
+monster	Giant Centipede	349
+monster	Giant Constrictor Snake	350
+monster	Giant Crab	350
+monster	Giant Crocodile	350
+monster	Giant Eagle	350
+monster	Giant Elk	351
+monster	Giant Fire Beetle	351
+monster	Giant Frog	351
+monster	Giant Goat	351
+monster	Giant Hyena	352
+monster	Giant Lizard	352
+monster	Giant Octopus	352
+monster	Giant Owl	352
+monster	Giant Rat	353
+monster	Giant Scorpion	353
+monster	Giant Seahorse	353
+monster	Giant Shark	353
+monster	Giant Spider	353
+monster	Giant Toad	354
+monster	Giant Venomous Snake	354
+monster	Giant Vulture	354
+monster	Giant Wasp	354
+monster	Giant Weasel	355
+monster	Giant Wolf Spider	355
+monster	Gibbering Mouther	288
+monster	Glabrezu	289
+monster	Gladiator	289
+monster	Gnoll Warrior	289
+monster	Goat	355
+monster	Goblin Boss	290
+monster	Goblin Minion	290
+monster	Goblin Warrior	290
+monster	Gold Dragon Wyrmling	290
+monster	Gorgon	292
+monster	Gray Ooze	293
+monster	Green Dragon Wyrmling	293
+monster	Green Hag	295
+monster	Grick	295
+monster	Griffon	295
+monster	Grimlock	296
+monster	Guard	296
+monster	Guard Captain	296
+monster	Guardian Naga	296
+monster	Half-Dragon	297
+monster	Harpy	297
+monster	Hawk	355
+monster	Hell Hound	297
+monster	Hezrou	298
+monster	Hill Giant	298
+monster	Hippogriff	298
+monster	Hippopotamus	355
+monster	Hobgoblin Captain	299
+monster	Hobgoblin Warrior	298
+monster	Homunculus	299
+monster	Horned Devil	299
+monster	Hunter Shark	356
+monster	Hydra	300
+monster	Hyena	356
+monster	Ice Devil	300
+monster	Ice Mephit	307
+monster	Imp	300
+monster	Incubus	301
+monster	Invisible Stalker	301
+monster	Iron Golem	302
+monster	Jackal	356
+monster	Killer Whale	356
+monster	Knight	302
+monster	Kobold Warrior	302
+monster	Kraken	303
+monster	Lamia	303
+monster	Lemure	304
+monster	Lich	304
+monster	Lion	356
+monster	Lizard	357
+monster	Mage	305
+monster	Magma Mephit	307
+monster	Magmin	305
+monster	Mammoth	357
+monster	Manticore	306
+monster	Marilith	306
+monster	Mastiff	357
+monster	Medusa	306
+monster	Merfolk Skirmisher	308
+monster	Merrow	308
+monster	Mimic	308
+monster	Minotaur of Baphomet	309
+monster	Minotaur Skeleton	326
+monster	Mule	357
+monster	Mummy	309
+monster	Mummy Lord	309
+monster	Nalfeshnee	310
+monster	Night Hag	311
+monster	Nightmare	311
+monster	Noble	312
+monster	Ochre Jelly	312
+monster	Octopus	357
+monster	Ogre	312
+monster	Ogre Zombie	344
+monster	Oni	312
+monster	Otyugh	313
+monster	Owl	358
+monster	Owlbear	313
+monster	Panther	358
+monster	Pegasus	313
+monster	Phase Spider	313
+monster	Piranha	358
+monster	Pirate	314
+monster	Pirate Captain	314
+monster	Pit Fiend	314
+monster	Planetar	315
+monster	Plesiosaurus	358
+monster	Polar Bear	359
+monster	Pony	359
+monster	Priest	316
+monster	Priest Acolyte	316
+monster	Pseudodragon	316
+monster	Pteranodon	359
+monster	Purple Worm	316
+monster	Quasit	317
+monster	Rakshasa	317
+monster	Rat	359
+monster	Raven	359
+monster	Red Dragon Wyrmling	318
+monster	Reef Shark	360
+monster	Remorhaz	319
+monster	Rhinoceros	360
+monster	Riding Horse	360
+monster	Roc	320
+monster	Roper	320
+monster	Rust Monster	320
+monster	Saber-Toothed Tiger	360
+monster	Sahuagin Warrior	321
+monster	Salamander	321
+monster	Satyr	321
+monster	Scorpion	360
+monster	Scout	322
+monster	Sea Hag	322
+monster	Seahorse	361
+monster	Shadow	322
+monster	Shambling Mound	323
+monster	Shield Guardian	323
+monster	Shrieker Fungus	286
+monster	Silver Dragon Wyrmling	324
+monster	Skeleton	325
+monster	Solar	326
+monster	Specter	327
+monster	Sphinx of Lore	327
+monster	Sphinx of Valor	328
+monster	Sphinx of Wonder	327
+monster	Spider	361
+monster	Spirit Naga	329
+monster	Sprite	329
+monster	Spy	329
+monster	Steam Mephit	308
+monster	Stirge	329
+monster	Stone Giant	330
+monster	Stone Golem	330
+monster	Storm Giant	330
+monster	Succubus	331
+monster	Swarm of Bats	361
+monster	Swarm of Crawling Claws	278
+monster	Swarm of Insects	361
+monster	Swarm of Piranhas	362
+monster	Swarm of Rats	362
+monster	Swarm of Ravens	362
+monster	Swarm of Venomous Snakes	362
+monster	Tarrasque	331
+monster	Tiger	363
+monster	Tough	332
+monster	Tough Boss	332
+monster	Treant	333
+monster	Triceratops	363
+monster	Troll	333
+monster	Troll Limb	333
+monster	Tyrannosaurus Rex	363
+monster	Unicorn	334
+monster	Vampire	335
+monster	Vampire Familiar	334
+monster	Vampire Spawn	334
+monster	Venomous Snake	363
+monster	Violet Fungus	286
+monster	Vrock	336
+monster	Vulture	363
+monster	Warhorse	364
+monster	Warhorse Skeleton	326
+monster	Warrior Infantry	336
+monster	Warrior Veteran	337
+monster	Water Elemental	337
+monster	Weasel	364
+monster	Werebear	337
+monster	Wereboar	338
+monster	Wererat	338
+monster	Weretiger	339
+monster	Werewolf	339
+monster	White Dragon Wyrmling	339
+monster	Wight	341
+monster	Will-o'-Wisp	341
+monster	Winter Wolf	342
+monster	Wolf	364
+monster	Worg	342
+monster	Wraith	342
+monster	Wyvern	343
+monster	Xorn	343
+monster	Young Black Dragon	264
+monster	Young Blue Dragon	266
+monster	Young Brass Dragon	268
+monster	Young Bronze Dragon	270
+monster	Young Copper Dragon	276
+monster	Young Gold Dragon	291
+monster	Young Green Dragon	293
+monster	Young Red Dragon	318
+monster	Young Silver Dragon	324
+monster	Young White Dragon	340
+monster	Zombie	343
+species	Dragonborn	84
+species	Dwarf	84
+species	Elf	84
+species	Gnome	85
+species	Goliath	85
+species	Halfling	86
+species	Human	86
+species	Orc	86
+species	Tiefling	86
+spell	Acid Arrow	107
+spell	Acid Splash	107
+spell	Aid	107
+spell	Alarm	107
+spell	Alter Self	107
+spell	Animal Friendship	107
+spell	Animal Messenger	108
+spell	Animal Shapes	108
+spell	Animate Dead	108
+spell	Animate Objects	108
+spell	Antilife Shell	109
+spell	Antimagic Field	109
+spell	Antipathy/Sympathy	109
+spell	Arcane Eye	110
+spell	Arcane Hand	110
+spell	Arcane Lock	110
+spell	Arcane Sword	110
+spell	Arcanist's Magic Aura	110
+spell	Astral Projection	111
+spell	Augury	111
+spell	Aura of Life	111
+spell	Awaken	111
+spell	Bane	112
+spell	Banishment	112
+spell	Barkskin	112
+spell	Beacon of Hope	112
+spell	Befuddlement	112
+spell	Bestow Curse	112
+spell	Black Tentacles	113
+spell	Blade Barrier	113
+spell	Bless	113
+spell	Blight	113
+spell	Blindness/Deafness	113
+spell	Blink	113
+spell	Blur	114
+spell	Burning Hands	114
+spell	Call Lightning	114
+spell	Calm Emotions	114
+spell	Chain Lightning	114
+spell	Charm Monster	114
+spell	Charm Person	115
+spell	Chill Touch	115
+spell	Chromatic Orb	115
+spell	Circle of Death	115
+spell	Clairvoyance	115
+spell	Clone	115
+spell	Cloudkill	116
+spell	Color Spray	116
+spell	Command	116
+spell	Commune	116
+spell	Commune with Nature	116
+spell	Comprehend Languages	117
+spell	Compulsion	117
+spell	Cone of Cold	117
+spell	Confusion	117
+spell	Conjure Animals	117
+spell	Conjure Celestial	118
+spell	Conjure Elemental	118
+spell	Conjure Fey	118
+spell	Conjure Minor Elementals	118
+spell	Conjure Woodland Beings	118
+spell	Contact Other Plane	119
+spell	Contagion	119
+spell	Contingency	119
+spell	Continual Flame	119
+spell	Control Water	119
+spell	Control Weather	120
+spell	Counterspell	120
+spell	Create Food and Water	120
+spell	Create or Destroy Water	121
+spell	Create Undead	121
+spell	Creation	121
+spell	Cure Wounds	121
+spell	Dancing Lights	121
+spell	Darkness	122
+spell	Darkvision	122
+spell	Daylight	122
+spell	Death Ward	122
+spell	Delayed Blast Fireball	122
+spell	Demiplane	122
+spell	Detect Evil and Good	123
+spell	Detect Magic	123
+spell	Detect Poison and Disease	123
+spell	Detect Thoughts	123
+spell	Dimension Door	123
+spell	Disguise Self	124
+spell	Disintegrate	124
+spell	Dispel Evil and Good	124
+spell	Dispel Magic	124
+spell	Dissonant Whispers	124
+spell	Divination	125
+spell	Divine Favor	125
+spell	Divine Smite	125
+spell	Divine Word	125
+spell	Dominate Beast	125
+spell	Dominate Monster	125
+spell	Dominate Person	126
+spell	Dragon's Breath	126
+spell	Dream	126
+spell	Druidcraft	126
+spell	Earthquake	127
+spell	Eldritch Blast	127
+spell	Elementalism	127
+spell	Enhance Ability	127
+spell	Enlarge/Reduce	127
+spell	Ensnaring Strike	128
+spell	Entangle	128
+spell	Enthrall	128
+spell	Etherealness	128
+spell	Expeditious Retreat	129
+spell	Eyebite	129
+spell	Fabricate	129
+spell	Faerie Fire	129
+spell	Faithful Hound	129
+spell	False Life	129
+spell	Fear	130
+spell	Feather Fall	130
+spell	Find Familiar	130
+spell	Find Steed	130
+spell	Find the Path	131
+spell	Find Traps	131
+spell	Finger of Death	131
+spell	Fire Bolt	132
+spell	Fire Shield	132
+spell	Fire Storm	132
+spell	Fireball	131
+spell	Flame Blade	132
+spell	Flame Strike	132
+spell	Flaming Sphere	132
+spell	Flesh to Stone	133
+spell	Floating Disk	133
+spell	Fly	133
+spell	Fog Cloud	133
+spell	Forbiddance	133
+spell	Forcecage	134
+spell	Foresight	134
+spell	Freedom of Movement	134
+spell	Freezing Sphere	134
+spell	Gaseous Form	134
+spell	Gate	135
+spell	Geas	135
+spell	Gentle Repose	135
+spell	Giant Insect	135
+spell	Glibness	136
+spell	Globe of Invulnerability	136
+spell	Glyph of Warding	136
+spell	Goodberry	137
+spell	Grease	137
+spell	Greater Invisibility	137
+spell	Greater Restoration	137
+spell	Guardian of Faith	137
+spell	Guards and Wards	137
+spell	Guidance	138
+spell	Guiding Bolt	138
+spell	Gust of Wind	138
+spell	Hallow	138
+spell	Hallucinatory Terrain	139
+spell	Harm	139
+spell	Haste	139
+spell	Heal	139
+spell	Healing Word	139
+spell	Heat Metal	139
+spell	Hellish Rebuke	140
+spell	Heroes' Feast	140
+spell	Heroism	140
+spell	Hex	140
+spell	Hideous Laughter	140
+spell	Hold Monster	140
+spell	Hold Person	141
+spell	Holy Aura	141
+spell	Hunter's Mark	141
+spell	Hypnotic Pattern	141
+spell	Ice Knife	141
+spell	Ice Storm	141
+spell	Identify	142
+spell	Illusory Script	142
+spell	Imprisonment	142
+spell	Incendiary Cloud	142
+spell	Inflict Wounds	143
+spell	Insect Plague	143
+spell	Instant Summons	143
+spell	Invisibility	143
+spell	Irresistible Dance	143
+spell	Jump	143
+spell	Knock	143
+spell	Legend Lore	144
+spell	Lesser Restoration	144
+spell	Levitate	144
+spell	Light	144
+spell	Lightning Bolt	144
+spell	Locate Animals or Plants	144
+spell	Locate Creature	145
+spell	Locate Object	145
+spell	Longstrider	145
+spell	Mage Armor	145
+spell	Mage Hand	145
+spell	Magic Circle	145
+spell	Magic Jar	146
+spell	Magic Missile	146
+spell	Magic Mouth	146
+spell	Magic Weapon	146
+spell	Magnificent Mansion	147
+spell	Major Image	147
+spell	Mass Cure Wounds	147
+spell	Mass Heal	147
+spell	Mass Healing Word	148
+spell	Mass Suggestion	148
+spell	Maze	148
+spell	Meld into Stone	148
+spell	Mending	148
+spell	Message	148
+spell	Meteor Swarm	149
+spell	Mind Blank	149
+spell	Mind Spike	149
+spell	Minor Illusion	149
+spell	Mirage Arcane	149
+spell	Mirror Image	150
+spell	Mislead	150
+spell	Misty Step	150
+spell	Modify Memory	150
+spell	Moonbeam	150
+spell	Move Earth	151
+spell	Nondetection	151
+spell	Pass without Trace	151
+spell	Passwall	151
+spell	Phantasmal Force	151
+spell	Phantasmal Killer	152
+spell	Phantom Steed	152
+spell	Planar Ally	152
+spell	Planar Binding	152
+spell	Plane Shift	153
+spell	Plant Growth	153
+spell	Poison Spray	153
+spell	Polymorph	153
+spell	Power Word Heal	154
+spell	Power Word Kill	154
+spell	Power Word Stun	154
+spell	Prayer of Healing	154
+spell	Prestidigitation	154
+spell	Prismatic Spray	154
+spell	Prismatic Wall	155
+spell	Private Sanctum	156
+spell	Produce Flame	156
+spell	Programmed Illusion	156
+spell	Project Image	156
+spell	Protection from Energy	157
+spell	Protection from Evil and Good	157
+spell	Protection from Poison	157
+spell	Purify Food and Drink	157
+spell	Raise Dead	157
+spell	Ray of Enfeeblement	157
+spell	Ray of Frost	157
+spell	Ray of Sickness	158
+spell	Regenerate	158
+spell	Reincarnate	158
+spell	Remove Curse	158
+spell	Resilient Sphere	158
+spell	Resistance	158
+spell	Resurrection	158
+spell	Reverse Gravity	159
+spell	Revivify	159
+spell	Rope Trick	159
+spell	Sacred Flame	159
+spell	Sanctuary	159
+spell	Scorching Ray	159
+spell	Scrying	160
+spell	Searing Smite	160
+spell	Secret Chest	160
+spell	See Invisibility	160
+spell	Seeming	160
+spell	Sending	161
+spell	Sequester	161
+spell	Shapechange	161
+spell	Shatter	161
+spell	Shield	161
+spell	Shield of Faith	162
+spell	Shillelagh	162
+spell	Shining Smite	162
+spell	Shocking Grasp	162
+spell	Silence	162
+spell	Silent Image	162
+spell	Simulacrum	162
+spell	Sleep	163
+spell	Sleet Storm	163
+spell	Slow	163
+spell	Sorcerous Burst	163
+spell	Spare the Dying	163
+spell	Speak with Animals	164
+spell	Speak with Dead	164
+spell	Speak with Plants	164
+spell	Spider Climb	164
+spell	Spike Growth	164
+spell	Spirit Guardians	164
+spell	Spiritual Weapon	165
+spell	Starry Wisp	165
+spell	Stinking Cloud	165
+spell	Stone Shape	165
+spell	Stoneskin	165
+spell	Storm of Vengeance	165
+spell	Suggestion	166
+spell	Summon Dragon	166
+spell	Sunbeam	166
+spell	Sunburst	167
+spell	Symbol	167
+spell	Telekinesis	167
+spell	Telepathic Bond	168
+spell	Teleport	168
+spell	Teleportation Circle	168
+spell	Thaumaturgy	169
+spell	Thunderwave	169
+spell	Time Stop	169
+spell	Tiny Hut	169
+spell	Tongues	169
+spell	Transport via Plants	170
+spell	Tree Stride	170
+spell	True Polymorph	170
+spell	True Resurrection	170
+spell	True Seeing	171
+spell	True Strike	171
+spell	Tsunami	171
+spell	Unseen Servant	171
+spell	Vampiric Touch	171
+spell	Vicious Mockery	171
+spell	Vitriolic Sphere	172
+spell	Wall of Fire	172
+spell	Wall of Force	172
+spell	Wall of Ice	172
+spell	Wall of Stone	173
+spell	Wall of Thorns	173
+spell	Warding Bond	173
+spell	Water Breathing	173
+spell	Water Walk	173
+spell	Web	174
+spell	Weird	174
+spell	Wind Walk	174
+spell	Wind Wall	174
+spell	Wish	175
+spell	Word of Recall	175
+spell	Zone of Truth	175
+subclass	Champion	49
+subclass	Circle of the Land	46
+subclass	College of Lore	35
+subclass	Draconic Sorcery	69
+subclass	Evoker	82
+subclass	Fiend Patron	76
+subclass	Hunter	61
+subclass	Life Domain	40
+subclass	Oath of Devotion	56
+subclass	Path of the Berserker	30
+subclass	Thief	64
+subclass	Warrior of the Open Hand	52
+subspecies	Abyssal	86
+subspecies	Chthonic	86
+subspecies	Cloud's Jaunt	85
+subspecies	Drow	85
+subspecies	Fire's Burn	85
+subspecies	Forest Gnome	85
+subspecies	Frost's Chill	85
+subspecies	High Elf	85
+subspecies	Hill's Tumble	85
+subspecies	Infernal	86
+subspecies	Rock Gnome	85
+subspecies	Stone's Endurance	85
+subspecies	Storm's Thunder	86
+subspecies	Wood Elf	85

@@ -1,0 +1,108 @@
+edition	kind	name	page	heading
+5.1	class	Barbarian	8	Barbarian
+5.1	class	Bard	11	Bard
+5.1	class	Cleric	15	Cleric
+5.1	class	Druid	19	Druid
+5.1	class	Fighter	24	Fighter
+5.1	class	Monk	26	Monk
+5.1	class	Paladin	30	Paladin
+5.1	class	Ranger	35	Ranger
+5.1	class	Rogue	39	Rogue
+5.1	class	Sorcerer	42	Sorcerer
+5.1	class	Warlock	46	Warlock
+5.1	class	Wizard	52	Wizard
+5.1	subclass	Path of the Berserker	9	Path of the Berserker
+5.1	subclass	College of Lore	13	College of Lore
+5.1	subclass	Life Domain	17	Life Domain
+5.1	subclass	Circle of the Land	21	Circle of the Land
+5.1	subclass	Champion	25	Champion
+5.1	subclass	Way of the Open Hand	28	Way of the Open Hand
+5.1	subclass	Oath of Devotion	32	Oath of Devotion
+5.1	subclass	Hunter	37	Hunter
+5.1	subclass	Thief	40	Thief
+5.1	subclass	Draconic Bloodline	44	Draconic Bloodline
+5.1	subclass	The Fiend	50	The Fiend
+5.1	subclass	School of Evocation	54	School of Evocation
+5.1	species	Dwarf	3	Dwarf
+5.1	species	Elf	4	Elf
+5.1	species	Halfling	4	Halfling
+5.1	species	Human	5	Human
+5.1	species	Dragonborn	5	Dragonborn
+5.1	species	Gnome	6	Gnome
+5.1	species	Half-Elf	6	Half-Elf
+5.1	species	Half-Orc	7	Half-Orc
+5.1	species	Tiefling	7	Tiefling
+5.1	subspecies	Hill Dwarf	4	Hill Dwarf
+5.1	subspecies	High Elf	4	High Elf
+5.1	subspecies	Lightfoot	5	Lightfoot
+5.1	subspecies	Rock Gnome	6	Rock Gnome
+5.1	background	Acolyte	60	Acolyte
+5.1	feat	Grappler	75	Grappler
+5.2.1	class	Barbarian	28	Barbarian
+5.2.1	class	Bard	31	Bard
+5.2.1	class	Cleric	36	Cleric
+5.2.1	class	Druid	41	Druid
+5.2.1	class	Fighter	47	Fighter
+5.2.1	class	Monk	49	Monk
+5.2.1	class	Paladin	53	Paladin
+5.2.1	class	Ranger	57	Ranger
+5.2.1	class	Rogue	61	Rogue
+5.2.1	class	Sorcerer	64	Sorcerer
+5.2.1	class	Warlock	70	Warlock
+5.2.1	class	Wizard	77	Wizard
+5.2.1	subclass	Path of the Berserker	30	Path of the Berserker
+5.2.1	subclass	College of Lore	35	College of Lore
+5.2.1	subclass	Life Domain	40	Cleric Subclass: Life Domain
+5.2.1	subclass	Circle of the Land	46	Circle of the Land
+5.2.1	subclass	Champion	49	Fighter Subclass: Champion
+5.2.1	subclass	Warrior of the Open Hand	52	Monk Subclass: Warrior of the
+5.2.1	subclass	Oath of Devotion	56	Paladin Subclass: Oath of Devotion
+5.2.1	subclass	Hunter	61	Ranger Subclass: Hunter
+5.2.1	subclass	Thief	64	Rogue Subclass: Thief
+5.2.1	subclass	Draconic Sorcery	69	Sorcerer Subclass: Draconic
+5.2.1	subclass	Fiend Patron	76	Warlock Subclass: Fiend Patron
+5.2.1	subclass	Evoker	82	Wizard Subclass: Evoker
+5.2.1	background	Acolyte	83	Acolyte
+5.2.1	background	Criminal	83	Criminal
+5.2.1	background	Sage	83	Sage
+5.2.1	background	Soldier	83	Soldier
+5.2.1	species	Dragonborn	84	Dragonborn
+5.2.1	species	Dwarf	84	Dwarf
+5.2.1	species	Elf	84	Elf
+5.2.1	species	Gnome	85	Gnome
+5.2.1	species	Goliath	85	Goliath
+5.2.1	species	Halfling	86	Halfling
+5.2.1	species	Human	86	Human
+5.2.1	species	Orc	86	Orc
+5.2.1	species	Tiefling	86	Tiefling
+5.2.1	subspecies	Drow	85	Drow
+5.2.1	subspecies	High Elf	85	High Elf
+5.2.1	subspecies	Wood Elf	85	Wood Elf
+5.2.1	subspecies	Forest Gnome	85	Forest Gnome.
+5.2.1	subspecies	Rock Gnome	85	Rock Gnome.
+5.2.1	subspecies	Cloud's Jaunt	85	Cloud’s Jaunt (Cloud Giant).
+5.2.1	subspecies	Fire's Burn	85	Fire’s Burn (Fire Giant).
+5.2.1	subspecies	Frost's Chill	85	Frost’s Chill (Frost Giant).
+5.2.1	subspecies	Hill's Tumble	85	Hill’s Tumble (Hill Giant).
+5.2.1	subspecies	Stone's Endurance	85	Stone’s Endurance (Stone Giant).
+5.2.1	subspecies	Storm's Thunder	86	Storm’s Thunder (Storm Giant).
+5.2.1	subspecies	Abyssal	86	Abyssal
+5.2.1	subspecies	Chthonic	86	Chthonic
+5.2.1	subspecies	Infernal	86	Infernal
+5.2.1	feat	Alert	87	Alert
+5.2.1	feat	Magic Initiate	87	Magic Initiate
+5.2.1	feat	Savage Attacker	87	Savage Attacker
+5.2.1	feat	Skilled	87	Skilled
+5.2.1	feat	Ability Score Improvement	87	Ability Score Improvement
+5.2.1	feat	Grappler	87	Grappler
+5.2.1	feat	Archery	87	Archery
+5.2.1	feat	Defense	88	Defense
+5.2.1	feat	Great Weapon Fighting	88	Great Weapon Fighting
+5.2.1	feat	Two-Weapon Fighting	88	Two-Weapon Fighting
+5.2.1	feat	Boon of Combat Prowess	88	Boon of Combat Prowess
+5.2.1	feat	Boon of Dimensional Travel	88	Boon of Dimensional Travel
+5.2.1	feat	Boon of Fate	88	Boon of Fate
+5.2.1	feat	Boon of Irresistible Offense	88	Boon of Irresistible Offense
+5.2.1	feat	Boon of Spell Recall	88	Boon of Spell Recall
+5.2.1	feat	Boon of the Night Spirit	88	Boon of the Night Spirit
+5.2.1	feat	Boon of Truesight	88	Boon of Truesight

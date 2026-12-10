@@ -13,7 +13,7 @@ import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/domain/homebrew_extended_entities.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/acl/compendium_spell_parser.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/dpr/dpr_models.dart';
-import 'canonical_srd_allowlists.dart';
+import '../../support/srd_name_index_loader.dart';
 
 void main() {
   group('SRD Legal Compliance & Product Identity Invariant Suite', () {
@@ -213,17 +213,30 @@ void main() {
     // CANONICAL SRD DATASET ALLOWLIST AUDIT
     // =========================================================================
     group('Canonical SRD Dataset Allowlist Verification', () {
+      final srdIndex = SrdNameIndex.loadFromRepo();
+      final srdExceptions = SrdNameExceptionRow.loadFromRepo();
+
+      bool isIndexOrException(String kind, String name) {
+        if (srdIndex.contains(kind, name, 'either')) return true;
+        final norm = normalizeSrdName(name);
+        return srdExceptions.any(
+          (row) =>
+              row.kind == kind &&
+              row.field == 'name' &&
+              normalizeSrdName(row.bundledName) == norm,
+        );
+      }
+
       test('Bundled base classes match canonical SRD 5.1/5.2.1 allowlist', () {
         final classes = SrdClassesLibrary.baseClasses;
         expect(classes, isNotEmpty);
 
         for (final cls in classes) {
-          final slug = cls.id.slug.toLowerCase().trim();
           expect(
-            canonicalSrdClasses.contains(slug),
+            isIndexOrException('class', cls.name),
             isTrue,
             reason:
-                'Offending class "$slug" in SrdClassesLibrary is absent from canonical SRD allowlist.',
+                'Offending class "${cls.name}" (${cls.id.slug}) in SrdClassesLibrary is absent from official SRD index.',
           );
         }
       });
@@ -233,15 +246,11 @@ void main() {
         final classes = SrdClassesLibrary.baseClasses;
         for (final cls in classes) {
           for (final sub in cls.subclasses) {
-            final subSlug = sub.id.slug.toLowerCase().trim();
-            final strippedSlug = subSlug.replaceAll('${cls.id.slug}-', '');
-            final matches = canonicalSrdSubclasses.contains(subSlug) ||
-                canonicalSrdSubclasses.contains(strippedSlug);
             expect(
-              matches,
+              isIndexOrException('subclass', sub.name),
               isTrue,
               reason:
-                  'Offending subclass "$subSlug" in class "${cls.name}" is absent from canonical SRD allowlist.',
+                  'Offending subclass "${sub.name}" (${sub.id.slug}) in class "${cls.name}" is absent from official SRD index.',
             );
           }
         }
@@ -252,12 +261,11 @@ void main() {
         expect(speciesList, isNotEmpty);
 
         for (final sp in speciesList) {
-          final slug = sp.id.slug.toLowerCase().trim();
           expect(
-            canonicalSrdSpecies.contains(slug),
+            isIndexOrException('species', sp.name),
             isTrue,
             reason:
-                'Offending species "$slug" in SrdSpeciesLibrary is absent from canonical SRD allowlist.',
+                'Offending species "${sp.name}" (${sp.id.slug}) in SrdSpeciesLibrary is absent from official SRD index or frozen exceptions.',
           );
         }
       });
@@ -267,12 +275,11 @@ void main() {
         expect(feats, isNotEmpty);
 
         for (final feat in feats) {
-          final slug = feat.id.slug.toLowerCase().trim();
           expect(
-            canonicalAllowedFeats.contains(slug),
+            isIndexOrException('feat', feat.name),
             isTrue,
             reason:
-                'Offending feat "$slug" in SrdFeatsLibrary is absent from canonical SRD allowlist.',
+                'Offending feat "${feat.name}" (${feat.id.slug}) in SrdFeatsLibrary is absent from official SRD index.',
           );
         }
       });
@@ -280,23 +287,29 @@ void main() {
       test(
           'The legality allowlist and currently bundled subset are modeled separately',
           () {
+        final indexedFeatSlugs = srdIndex.slugsForKind('feat');
+        final bundledBaseFeatSlugs = SrdFeatsLibrary.baseFeats
+            .map((f) => srdNameToSlug(f.name))
+            .toSet();
         expect(
-          canonicalAllowedFeats.length,
+          indexedFeatSlugs.length,
           greaterThan(bundledBaseFeatSlugs.length),
           reason:
-              'Canonical allowlist must model all permitted SRD feats, not just the currently bundled subset.',
+              'Official SRD index must model all permitted SRD feats, not just the currently bundled subset.',
         );
         expect(
-          canonicalAllowedFeats.containsAll(bundledBaseFeatSlugs),
+          indexedFeatSlugs.containsAll(bundledBaseFeatSlugs),
           isTrue,
           reason:
-              'All bundled base feats must be included in the canonical allowlist.',
+              'All bundled base feats must be included in the official SRD index.',
         );
       });
 
       test(
           'Valid SRD 5.2.1 feats are present in canonical allowlist and not classified as forbidden',
           () {
+        final srd521FeatSlugs =
+            srdIndex.slugsForKind('feat', editionScope: '5.2.1');
         const sampleSrd521Feats = [
           'alert',
           'magic-initiate',
@@ -313,10 +326,10 @@ void main() {
         ];
         for (final feat in sampleSrd521Feats) {
           expect(
-            canonicalAllowedFeats.contains(feat),
+            srd521FeatSlugs.contains(feat),
             isTrue,
             reason:
-                'SRD 5.2.1 feat "$feat" must be recognized as permitted in canonical allowlist.',
+                'SRD 5.2.1 feat "$feat" must be recognized as permitted in the official SRD 5.2.1 index.',
           );
         }
       });
@@ -386,11 +399,12 @@ void main() {
             reason: 'Non-SRD feat "$nonSrd" must not be present in baseFeats.',
           );
         }
+        final indexedFeatSlugs = SrdNameIndex.loadFromRepo().slugsForKind('feat');
         for (final slug in featSlugs) {
           expect(
-            canonicalAllowedFeats.contains(slug),
+            indexedFeatSlugs.contains(slug),
             isTrue,
-            reason: 'Bundled feat "$slug" must exist in canonicalAllowedFeats.',
+            reason: 'Bundled feat "$slug" must exist in official SRD feat index.',
           );
         }
       });
