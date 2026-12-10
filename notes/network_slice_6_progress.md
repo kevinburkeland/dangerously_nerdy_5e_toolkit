@@ -37,6 +37,7 @@ None
 
 ## Red runs on main
 fb04987248ec12b159ea7a505180f175227cf1cd red run 48446342790
+94b5b5f71659f83653a4698d4552344ad60d9184 red run 48453730866
 
 ## Resets
 None
@@ -46,5 +47,6 @@ Implement Step 3 fixes M1, M2, and M3 test-first in the app and commit the mutat
 
 ## Open issues and deviations
 Run 48446342790 cause: docs_truth_test.dart failed because the Fix 1.1 patch added lib/infrastructure/logging without listing it in docs/ARCHITECTURE.md or refreshing .agents/rules/codebase_map.md; fixed by d772b970f97eaa75d3e87dfb124247528a5b6377
+Run 48453730866 cause: legacy_copies_import_guard_test.dart needed nowMsProvider after Fix 3.3 and dynamic_ratchet_test.dart exceeded 981 by 3 from Map<String, dynamic> in Fix 3.1/3.2; fixed by 7f446536ece13bd107a1eeff9e9bde5562072fb3
 - Fix 1.2 deviation: boot_smoke.mjs allows requests under www.gstatic.com/firebasejs/ (static Firebase JS modules) because blocking them caused start-up to hang on dynamic import of firebase-app.js; all other non-local hosts remain aborted.
 - Note on docs/ARCHITECTURE.md: ARCHITECTURE.md does not describe CI jobs, so no CI sentence was added there; only the lib/infrastructure/logging folder row required by docs_truth_test.dart was added.
