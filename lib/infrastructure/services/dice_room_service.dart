@@ -268,6 +268,7 @@ class DiceRoomService implements IRemoteRollIngestor {
       if (snapshot.exists && snapshot.data() != null) {
         // Document already exists (e.g. campaign created with DM's custom campaignName) -> preserve campaignName!
         await docRef.update({
+          'activePlayers': FieldValue.arrayUnion([playerName]),
           'lastUpdated': now.toIso8601String(),
         });
       } else {
