@@ -69,7 +69,14 @@ jobs:
         run: flutter analyze
 
       - name: 🔒 Verify Strict Analysis Ceilings
-        run: ./scripts/check_strict_analysis.sh
+        run: |
+          set -o pipefail
+          ./scripts/check_strict_analysis.sh | tee "$RUNNER_TEMP/strict_gate.txt"
+          last="$(tail -n 1 "$RUNNER_TEMP/strict_gate.txt")"
+          if [ "$last" != "OK" ]; then
+            echo "FAIL: strict gate did not print its OK line (last line: '$last')"
+            exit 1
+          fi
 
       - name: 🧪 Verify Folder Move & Pure Move Scripts
         run: python3 -B -I scripts/test_folder_move.py

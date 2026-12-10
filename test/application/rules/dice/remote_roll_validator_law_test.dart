@@ -237,8 +237,7 @@ void main() {
           }
         }
 
-        // ignore: avoid_print
-        print('Fix 4.1 mutation draw counts: $counts');
+        printOnFailure('Fix 4.1 mutation draw counts: $counts');
         for (final entry in counts.entries) {
           expect(
             entry.value,

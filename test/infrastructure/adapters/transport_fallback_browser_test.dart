@@ -99,8 +99,7 @@ void main() {
         }
 
         await _waitFor(() => gotA.length >= 5 && gotB.length >= 5);
-        // ignore: avoid_print
-        print('TB0: gotA=${gotA.length} gotB=${gotB.length} relayWrites=${relayHub.totalWrites()}');
+        printOnFailure('TB0: gotA=${gotA.length} gotB=${gotB.length} relayWrites=${relayHub.totalWrites()}');
         expect(gotA.length, equals(5));
         expect(gotB.length, equals(5));
         expect(relayHub.totalWrites(), equals(0));
@@ -138,8 +137,7 @@ void main() {
 
         await routerDm.broadcastPayload(jsonEncode({'from': 'node-dm', 'seq': 99}));
         await _waitFor(() => gotPl.any((p) => p.contains('"seq":99')));
-        // ignore: avoid_print
-        print('TB1: gotPl=${gotPl.length} relayWrites=${relayHub.totalWrites()} state=${routerDm.currentState}');
+        printOnFailure('TB1: gotPl=${gotPl.length} relayWrites=${relayHub.totalWrites()} state=${routerDm.currentState}');
         expect(routerDm.currentState, equals(TransportState.webRtc));
         expect(relayHub.totalWrites(), equals(0));
       } finally {
@@ -195,8 +193,7 @@ void main() {
         await Future<void>.delayed(const Duration(seconds: 1));
         final writesAfter = relayHub.totalWrites(byNodeId: 'node-dm');
 
-        // ignore: avoid_print
-        print('TB2: writesDuring=$writesDuring writesAtRecovery=$writesAtRecovery writesAfter=$writesAfter');
+        printOnFailure('TB2: writesDuring=$writesDuring writesAtRecovery=$writesAtRecovery writesAfter=$writesAfter');
         expect(writesDuring, greaterThan(0));
         expect(writesAfter, equals(writesAtRecovery));
       } finally {
@@ -257,8 +254,7 @@ void main() {
           timeout: const Duration(seconds: 10),
         );
 
-        // ignore: avoid_print
-        print('TB3: gotA=${gotA.length} gotB=${gotB.length} gotC=${gotC.length} relayWrites=${relayHub.totalWrites()}');
+        printOnFailure('TB3: gotA=${gotA.length} gotB=${gotB.length} gotC=${gotC.length} relayWrites=${relayHub.totalWrites()}');
         expect(rtcA.openPeers, contains('node-b'));
         expect(rtcB.openPeers, contains('node-a'));
         expect(rtcC.openPeers, isEmpty);
@@ -292,8 +288,7 @@ void main() {
             rtcB.openPeers.contains('node-a'));
         await Future<void>.delayed(const Duration(milliseconds: 500));
 
-        // ignore: avoid_print
-        print('TB4: joinsA=${sigA.joinCount} answersTotal=${sigA.answerCount + sigB.answerCount}');
+        printOnFailure('TB4: joinsA=${sigA.joinCount} answersTotal=${sigA.answerCount + sigB.answerCount}');
         // Only 1 answer should have been sent (either A answered B or B answered A)
         expect(sigA.answerCount + sigB.answerCount, equals(1));
       } finally {
@@ -377,8 +372,7 @@ void main() {
         await Future<void>.delayed(const Duration(milliseconds: 500));
         final writesAfter5s = relayHub.totalWrites(byNodeId: dmId);
 
-        // ignore: avoid_print
-        print(
+        printOnFailure(
           'TB5: ids=($dmId,$plId) droppedOffers=$droppedDmOffers '
           'writesBeforeBlock=$writesBeforeBlock writesWhileBlocked=$writesWhileBlocked '
           'writesAtRecovery=$writesAtRecovery writesAfter5s=$writesAfter5s',

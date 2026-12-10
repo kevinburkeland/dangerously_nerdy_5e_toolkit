@@ -287,8 +287,7 @@ void main() {
           }
 
           await _waitFor(() => ids.every(receivedB.contains));
-          // ignore: avoid_print
-          print(
+          printOnFailure(
             'TD0: receivedB=${receivedB.length} relayWrites=${relayHub.totalWrites()}',
           );
           expect(receivedB, containsAll(ids));
@@ -365,8 +364,7 @@ void main() {
             }
           }).length;
 
-          // ignore: avoid_print
-          print(
+          printOnFailure(
             'TD1: receivedB=${receivedB.length} historyMsgs=$historyMsgs '
             'relayWrites=${relayHub.totalWrites()}',
           );
@@ -493,8 +491,7 @@ void main() {
           final bRollRelay = countRollRelayWrites('node-b', 'td2-from-b');
           final cRollRelay = countRollRelayWrites('node-c', 'td2-from-c');
 
-          // ignore: avoid_print
-          print(
+          printOnFailure(
             'TD2: receivedA=${receivedA.length} receivedB=${receivedB.length} '
             'receivedC=${receivedC.length} '
             'relayRollWrites=(A:$aRollRelay,B:$bRollRelay,C:$cRollRelay) '
