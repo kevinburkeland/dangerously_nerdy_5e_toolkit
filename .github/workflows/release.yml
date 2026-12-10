@@ -309,8 +309,8 @@ jobs:
         run: ./scripts/test_check_fixture_commits.sh
 
       - name: 🔒 Verify Fixture Commits
-        # Baseline is the Network slice 5 start head; --slice names the slice whose rows may be used. Both move at the start of each slice.
-        run: python3 -I scripts/check_fixture_commits.py --slice net5 40cc8eb3ca335e356c1df63ea263a94623238950 HEAD
+        # Baseline is the Network slice 6 start head; --slice names the slice whose rows may be used. Both move at the start of each slice.
+        run: python3 -I scripts/check_fixture_commits.py --slice net6 103d59f34c1d6adb24c93a2d6af2e369e4b0a77e HEAD
 
       - name: 🧪 Run Mutation Branch Script Self-Tests
         run: ./scripts/test_check_mutation_branches.sh
