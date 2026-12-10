@@ -110,6 +110,8 @@ def check_named_failure(run_text: str, named_check: str) -> bool:
             return True
         if line.startswith("FAIL:") and named_check in line:
             return True
+        if re.search(rf"^\s*not ok\s+\d+\s+-\s+{re.escape(named_check)}\b", line):
+            return True
     return False
 
 

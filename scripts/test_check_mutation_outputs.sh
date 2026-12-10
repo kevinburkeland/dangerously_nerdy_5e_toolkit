@@ -256,8 +256,25 @@ write_table "$D23/table.tsv" "$ROW_NET2"
 write_valid_output "$D23/outputs/mutation_T1.txt" "$ROW_NET2" "$D23/repos/app" "$SHA23" "$GOOD_ANALYZE" "$GOOD_RUN" "$CLEAN_STATUS"
 run_case "MO23" "$D23" 1 "mutation/net2-extra.*rule 7"
 
+# MO24: Node TAP subtest failure ('not ok <n> - <named_check>') passes rule 5
+D24="$TMPDIR_ROOT/mo24"
+setup_env "$D24"
+SHA24="$(make_mutation_branch "$D24" app mutation/net5-t1 T1)"
+ROW_NET5="${ROW_T1/mutation\/net1-t1/mutation\/net5-t1}"
+write_table "$D24/table.tsv" "$ROW_NET5"
+write_valid_output "$D24/outputs/mutation_T1.txt" "$ROW_NET5" "$D24/repos/app" "$SHA24" "$GOOD_ANALYZE" "    not ok 12 - my named test" "$CLEAN_STATUS"
+run_case "MO24" "$D24" 0 "Checked 1 mutation"
+
+# MO25: Node TAP passing line ('ok <n> - <named_check>') fails rule 5
+D25="$TMPDIR_ROOT/mo25"
+setup_env "$D25"
+SHA25="$(make_mutation_branch "$D25" app mutation/net5-t1 T1)"
+write_table "$D25/table.tsv" "$ROW_NET5"
+write_valid_output "$D25/outputs/mutation_T1.txt" "$ROW_NET5" "$D25/repos/app" "$SHA25" "$GOOD_ANALYZE" "    ok 12 - my named test" "$CLEAN_STATUS"
+run_case "MO25" "$D25" 1 "does not show named check.*rule 5"
+
 if [ "$FAIL_COUNT" -ne 0 ]; then
   echo "Mutation output checker self-tests FAILED: $PASS_COUNT passed, $FAIL_COUNT failed."
   exit 1
 fi
-echo "All mutation output checker self-tests passed (MO1 - MO23)."
+echo "All mutation output checker self-tests passed (MO1 - MO25)."
