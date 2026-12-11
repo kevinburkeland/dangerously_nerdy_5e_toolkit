@@ -1,5 +1,4 @@
 import 'dart:convert';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vtt_engine_core/ports/i_character_repository.dart';
 import '../../domain/models/characters/srd_equipment_library.dart';
 import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
@@ -7,13 +6,11 @@ import '../services/logging_service.dart';
 import '../../application/rules/character_homebrew_validator.dart';
 import '../../application/rules/character_reparse_engine.dart';
 import 'app_database_service.dart';
+import 'character_roster_store.dart';
 
 /// Persistence service for saving, loading, and deleting characters in local storage.
 /// Implements [ICharacterRepository] for domain port compatibility.
 class CharacterPersistenceService implements ICharacterRepository<Character> {
-  static const String _kSavedRosterKey = 'saved_characters_roster_v1';
-  static const String _kActiveCharacterIdKey = 'saved_active_character_id_v1';
-
   static final CharacterPersistenceService _instance =
       CharacterPersistenceService._internal();
   factory CharacterPersistenceService() => _instance;
@@ -26,73 +23,38 @@ class CharacterPersistenceService implements ICharacterRepository<Character> {
   @override
   Future<List<Character>> loadCharacters() async {
     try {
-      // 1. Check local IndexedDB / Hive database
-      final raw = _db.get(AppDatabaseService.boxCharacters, _kSavedRosterKey);
-      if (raw != null) {
-        final List<dynamic> items;
-        if (raw is List) {
-          items = raw;
-        } else if (raw is String && raw.isNotEmpty) {
-          items = json.decode(raw) as List<dynamic>;
-        } else {
-          items = const [];
-        }
-
-        if (items.isNotEmpty) {
-          final roster = <Character>[];
-          for (var i = 0; i < items.length; i++) {
-            final item = items[i];
-            try {
-              final map = Map<String, dynamic>.from(
-                  item is Map ? item : json.decode(item.toString()) as Map);
-              roster.add(
-                SrdEquipmentLibrary.normalizeCharacterItemIds(
-                  Character.fromMap(map),
-                ),
-              );
-            } catch (e) {
-              final idField = item is Map ? item['id'] : null;
-              final slug = idField is Map ? idField['slug'] : idField?.toString();
-              final identifier = slug ?? (item is Map ? item['name'] : null) ?? 'index $i';
-              LoggingService().logWarning(
-                'Corrupt character record at $identifier could not be loaded: $e',
-                e,
-              );
-            }
-          }
-          return roster;
-        }
-      }
-
-      // 2. Fallback / Migration from legacy SharedPreferences
-      final prefs = await SharedPreferences.getInstance();
-      final rosterJson = prefs.getString(_kSavedRosterKey);
-      if (rosterJson != null && rosterJson.isNotEmpty) {
-        final decoded = json.decode(rosterJson) as List<dynamic>;
-        final list = <Character>[];
-        for (var i = 0; i < decoded.length; i++) {
-          final item = decoded[i];
+      final loaded = await CharacterRosterStore.loadRawRoster(_db);
+      final items = loaded.items;
+      if (items.isNotEmpty) {
+        final roster = <Character>[];
+        for (var i = 0; i < items.length; i++) {
+          final item = items[i];
           try {
-            list.add(
+            final map = Map<String, dynamic>.from(
+              item is Map ? item : json.decode(item.toString()) as Map,
+            );
+            roster.add(
               SrdEquipmentLibrary.normalizeCharacterItemIds(
-                Character.fromMap(Map<String, dynamic>.from(item as Map)),
+                Character.fromMap(map),
               ),
             );
           } catch (e) {
-            final identifier = item is Map
-                ? (item['id']?['slug'] ?? item['id'] ?? item['name'] ?? 'index $i')
-                : 'index $i';
+            final idField = item is Map ? item['id'] : null;
+            final slug = idField is Map ? idField['slug'] : idField?.toString();
+            final identifier =
+                slug ?? (item is Map ? item['name'] : null) ?? 'index $i';
             LoggingService().logWarning(
-              'Corrupt legacy character record at $identifier could not be migrated: $e',
+              'Corrupt character record at $identifier could not be loaded: $e',
               e,
             );
           }
         }
-        if (list.isNotEmpty) {
-          // One-time migration into database - preserve full raw decoded roster including any unparsed entries
-          await _writeRawRosterToDisk(decoded);
-          return list;
+        if (loaded.fromLegacyPrefs && roster.isNotEmpty) {
+          await CharacterRosterStore.enqueueWrite(
+            () => _writeRawRosterToDisk(items),
+          );
         }
+        return roster;
       }
     } catch (e) {
       LoggingService().logWarning(
@@ -103,44 +65,11 @@ class CharacterPersistenceService implements ICharacterRepository<Character> {
     return <Character>[];
   }
 
-  List<dynamic> _loadRawPersistedRoster() {
-    final raw = _db.get(AppDatabaseService.boxCharacters, _kSavedRosterKey);
-    if (raw is List) {
-      return List<dynamic>.from(raw);
-    } else if (raw is String && raw.isNotEmpty) {
-      try {
-        final decoded = json.decode(raw);
-        if (decoded is List) return List<dynamic>.from(decoded);
-      } catch (e, st) {
-        LoggingService().logNonFatal(
-          e,
-          st,
-          reason: 'Failed to JSON decode character roster raw string from database',
-        );
-      }
-    }
-    return <dynamic>[];
-  }
-
-  String? _extractSlug(dynamic item) {
-    if (item is Map) {
-      final idField = item['id'];
-      if (idField is Map && idField['slug'] != null) {
-        return idField['slug'].toString();
-      } else if (idField is String && idField.isNotEmpty) {
-        return idField;
-      }
-      if (item['name'] != null && item['name'].toString().isNotEmpty) {
-        return item['name'].toString();
-      }
-    }
-    return null;
-  }
-
-  bool _isRecordMalformed(dynamic item) {
+  bool _isRecordMalformed(Object? item) {
     try {
       final map = Map<String, dynamic>.from(
-          item is Map ? item : json.decode(item.toString()) as Map);
+        item is Map ? item : json.decode(item.toString()) as Map,
+      );
       Character.fromMap(map);
       return false;
     } catch (_) {
@@ -148,26 +77,13 @@ class CharacterPersistenceService implements ICharacterRepository<Character> {
     }
   }
 
-  Future<void> _writeRawRosterToDisk(List<dynamic> rawList) async {
+  Future<void> _writeRawRosterToDisk(List<Object?> rawList) async {
     try {
-      await _db.put(
-        AppDatabaseService.boxCharacters,
-        _kSavedRosterKey,
+      await CharacterRosterStore.writeRawRoster(
+        _db,
         rawList,
+        mirrorToSharedPrefs: true,
       );
-
-      // Best-effort sync to SharedPreferences for backwards compatibility
-      try {
-        final prefs = await SharedPreferences.getInstance();
-        final encoded = json.encode(rawList);
-        await prefs.setString(_kSavedRosterKey, encoded);
-      } catch (e, st) {
-        LoggingService().logNonFatal(
-          e,
-          st,
-          reason: 'Failed to mirror character roster to SharedPreferences',
-        );
-      }
     } catch (e) {
       LoggingService().logWarning(
         'Failed to save characters roster to persistence: $e',
@@ -180,24 +96,26 @@ class CharacterPersistenceService implements ICharacterRepository<Character> {
   /// Preserves any previously rejected/malformed raw records so an unrelated save cannot destroy data.
   @override
   Future<void> saveRoster(List<Character> roster) async {
-    final rawRoster = _loadRawPersistedRoster();
-    final newSlugs = roster.map((c) => c.id.slug).toSet();
+    await CharacterRosterStore.enqueueWrite(() async {
+      final rawRoster = (await CharacterRosterStore.loadRawRoster(_db)).items;
+      final newSlugs = roster.map((c) => c.id.slug).toSet();
 
-    final preservedMalformed = <dynamic>[];
-    for (final rawItem in rawRoster) {
-      if (_isRecordMalformed(rawItem)) {
-        final slug = _extractSlug(rawItem);
-        if (slug == null || !newSlugs.contains(slug)) {
-          preservedMalformed.add(rawItem);
+      final preservedMalformed = <Object?>[];
+      for (final rawItem in rawRoster) {
+        if (_isRecordMalformed(rawItem)) {
+          final slug = CharacterRosterStore.extractIdSlug(rawItem);
+          if (slug == null || slug.isEmpty || !newSlugs.contains(slug)) {
+            preservedMalformed.add(rawItem);
+          }
         }
       }
-    }
 
-    final listMaps = <dynamic>[
-      ...roster.map((c) => c.toMap()),
-      ...preservedMalformed,
-    ];
-    await _writeRawRosterToDisk(listMaps);
+      final listMaps = <Object?>[
+        ...roster.map((c) => c.toMap()),
+        ...preservedMalformed,
+      ];
+      await _writeRawRosterToDisk(listMaps);
+    });
   }
 
   /// Saves or updates a single character in the roster while preserving raw unparsed entries.
@@ -215,26 +133,20 @@ class CharacterPersistenceService implements ICharacterRepository<Character> {
       }
     }
 
-    final rawRoster = _loadRawPersistedRoster();
-    final targetSlug = charToSave.id.slug;
-    int targetIndex = -1;
+    await CharacterRosterStore.enqueueWrite(() async {
+      final rawRoster = (await CharacterRosterStore.loadRawRoster(_db)).items;
+      final targetIndex =
+          CharacterRosterStore.indexOfSlug(rawRoster, charToSave.id.slug);
 
-    for (var i = 0; i < rawRoster.length; i++) {
-      final slug = _extractSlug(rawRoster[i]);
-      if (slug == targetSlug || (slug == charToSave.name)) {
-        targetIndex = i;
-        break;
+      final charMap = charToSave.toMap();
+      if (targetIndex >= 0) {
+        rawRoster[targetIndex] = charMap;
+      } else {
+        rawRoster.add(charMap);
       }
-    }
 
-    final charMap = charToSave.toMap();
-    if (targetIndex >= 0) {
-      rawRoster[targetIndex] = charMap;
-    } else {
-      rawRoster.add(charMap);
-    }
-
-    await _writeRawRosterToDisk(rawRoster);
+      await _writeRawRosterToDisk(rawRoster);
+    });
   }
 
   /// Fetches characters matching the given IDs/slugs, preserving the order of the requested IDs.
@@ -257,87 +169,56 @@ class CharacterPersistenceService implements ICharacterRepository<Character> {
   @override
   Future<void> saveCharacters(List<Character> characters) async {
     if (characters.isEmpty) return;
-    final rawRoster = _loadRawPersistedRoster();
-    for (final charToSave in characters) {
-      final targetSlug = charToSave.id.slug;
-      int targetIndex = -1;
-      for (var i = 0; i < rawRoster.length; i++) {
-        final slug = _extractSlug(rawRoster[i]);
-        if (slug == targetSlug || (slug == charToSave.name)) {
-          targetIndex = i;
-          break;
+    await CharacterRosterStore.enqueueWrite(() async {
+      final rawRoster = (await CharacterRosterStore.loadRawRoster(_db)).items;
+      for (final charToSave in characters) {
+        final targetIndex =
+            CharacterRosterStore.indexOfSlug(rawRoster, charToSave.id.slug);
+        final charMap = charToSave.toMap();
+        if (targetIndex >= 0) {
+          rawRoster[targetIndex] = charMap;
+        } else {
+          rawRoster.add(charMap);
         }
       }
-      final charMap = charToSave.toMap();
-      if (targetIndex >= 0) {
-        rawRoster[targetIndex] = charMap;
-      } else {
-        rawRoster.add(charMap);
-      }
-    }
-    await _writeRawRosterToDisk(rawRoster);
+      await _writeRawRosterToDisk(rawRoster);
+    });
   }
 
   /// Deletes a character by slug from the roster.
   @override
   Future<void> deleteCharacter(String characterSlug) async {
-    final rawRoster = _loadRawPersistedRoster();
-    rawRoster.removeWhere((item) {
-      final slug = _extractSlug(item);
-      return slug == characterSlug;
+    await CharacterRosterStore.enqueueWrite(() async {
+      final rawRoster = (await CharacterRosterStore.loadRawRoster(_db)).items;
+      rawRoster.removeWhere((item) {
+        final slug = CharacterRosterStore.extractIdSlug(item);
+        return slug != null && slug.isNotEmpty && slug == characterSlug;
+      });
+      await _writeRawRosterToDisk(rawRoster);
     });
-    await _writeRawRosterToDisk(rawRoster);
   }
 
   /// Loads the active character ID.
   @override
-  Future<String?> loadActiveCharacterId() async {
-    try {
-      final dbVal =
-          _db.get(AppDatabaseService.boxCharacters, _kActiveCharacterIdKey);
-      if (dbVal != null && dbVal.toString().isNotEmpty) {
-        return dbVal.toString();
-      }
-      final prefs = await SharedPreferences.getInstance();
-      return prefs.getString(_kActiveCharacterIdKey);
-    } catch (e) {
-      return null;
-    }
-  }
+  Future<String?> loadActiveCharacterId() =>
+      CharacterRosterStore.loadActiveCharacterId(_db);
 
   /// Saves the active character ID.
   @override
-  Future<void> saveActiveCharacterId(String slug) async {
-    try {
-      await _db.put(
-          AppDatabaseService.boxCharacters, _kActiveCharacterIdKey, slug);
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.setString(_kActiveCharacterIdKey, slug);
-    } catch (e, st) {
-      LoggingService().logNonFatal(
-        e,
-        st,
-        reason: 'Failed to save active character ID: $slug',
+  Future<void> saveActiveCharacterId(String slug) =>
+      CharacterRosterStore.saveActiveCharacterId(
+        _db,
+        slug,
+        mirrorToSharedPrefs: true,
       );
-    }
-  }
 
   /// Clears the active character ID.
   @override
-  Future<void> clearActiveCharacterId() async {
-    try {
-      await _db.delete(
-          AppDatabaseService.boxCharacters, _kActiveCharacterIdKey);
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.remove(_kActiveCharacterIdKey);
-    } catch (e, st) {
-      LoggingService().logNonFatal(
-        e,
-        st,
-        reason: 'Failed to clear active character ID from persistence',
+  Future<void> clearActiveCharacterId() =>
+      CharacterRosterStore.clearActiveCharacterId(
+        _db,
+        mirrorToSharedPrefs: true,
       );
-    }
-  }
 
   /// Reparses and updates a single character against current compendiums and rules.
   @override

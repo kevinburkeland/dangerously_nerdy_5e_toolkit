@@ -4,6 +4,7 @@ One line per slice, newest first. Each line: date, slice name, what changed for 
 Work before Map slice 1.1 (hardening passes 0 to 12) is in the git history.
 
 ## 2026-12-10
+- Review fix slice 2: Step 4 extract CharacterRosterStore with id-only matching, serialized write queue, and legacy SharedPreferences migration on first save; delegate CharacterPersistenceService and LocalCharacterRepository to it; add 100-seed additive roster law, legacy/concurrency probes, and source bar; lower kDynamicCeiling from 973 to 947 (Fixes 4.1-4.3).
 - Review fix slice 2: Step 3 delete lenient CrdtOrSetDto.fromMap and CrdtLwwRegisterDto.fromMap, decode synced OR-sets strictly in RoomSyncPayloadMapper (rejecting and logging broken payloads and non-Map side channels), add 150-seed or_set_corruption_law_test.dart, add crdt_no_silent_catch_bar_test.dart, and lower kDynamicCeiling from 981 to 973 (Fixes 3.1-3.3).
 - Review fix slice 2: Step 2 fix SRD 5.1 multi-character hyphen decoding, add odd-character and frozen-name heading controls to tool/srd_index/build_srd_name_index.py (SI1-SI11), add the other-edition class and closure rules to srd_name_index_bar_test.dart, regenerate srd_5_1_names.tsv, reseed srd_name_exceptions.tsv, and lower kNotInSrdCeiling from 30 to 20 (Fixes 2.1-2.5).
 - Review fix slice 2: Step 1 retire 5 rfix1 mutation branches, confirm 14-day dependency look-ahead passes, and advance the fixture commit check baseline to the Review fix slice 2 start head (--slice rfix2) (Fixes 1.1-1.3).
