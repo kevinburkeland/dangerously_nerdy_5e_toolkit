@@ -85,9 +85,8 @@ void main() {
       };
 
       final regNegative =
-          CrdtLwwRegisterDto.fromMap<int>(jsonPayloadNegative, hpDecoder);
-      expect(regNegative, isNotNull);
-      expect(regNegative!.value, equals(0));
+          CrdtLwwRegisterDto.parse<int>(jsonPayloadNegative, hpDecoder);
+      expect(regNegative.value, equals(0));
 
       final jsonPayloadExorbitant = {
         'v': 1500,
@@ -95,9 +94,8 @@ void main() {
       };
 
       final regExorbitant =
-          CrdtLwwRegisterDto.fromMap<int>(jsonPayloadExorbitant, hpDecoder);
-      expect(regExorbitant, isNotNull);
-      expect(regExorbitant!.value, equals(999));
+          CrdtLwwRegisterDto.parse<int>(jsonPayloadExorbitant, hpDecoder);
+      expect(regExorbitant.value, equals(999));
     });
 
     test('fromMap returns null on malformed timestamp or decoder error', () {
@@ -106,9 +104,11 @@ void main() {
         'ts': 'not_a_map',
       };
 
-      final reg =
-          CrdtLwwRegisterDto.fromMap<int>(malformedPayload, (v) => v as int);
-      expect(reg, isNull);
+      // Fix 3.1: lenient CrdtLwwRegisterDto.fromMap was deleted; strict parse throws.
+      expect(
+        () => CrdtLwwRegisterDto.parse<int>(malformedPayload, (v) => v as int),
+        throwsA(isA<FormatException>()),
+      );
     });
   });
 
@@ -142,21 +142,11 @@ void main() {
         },
       };
 
-      final orSet = CrdtOrSetDto.fromMap<int>(jsonPayload, strictIntDecoder);
-
-      // Fault isolation: item-2 was discarded, item-1 and item-3 preserved
-      expect(orSet.items.length, equals(2));
-      expect(orSet.items.containsKey('item-1'), isTrue);
-      expect(orSet.items['item-1']!.value, equals(10));
-      expect(orSet.items.containsKey('item-2'), isFalse);
-      expect(orSet.items.containsKey('item-3'), isTrue);
-      expect(orSet.items['item-3']!.value, equals(30));
-
-      expect(orSet.activeValues, containsAll([10, 30]));
-
-      // Corrupt tombstone discarded, valid tombstone kept
-      expect(orSet.tombstones.length, equals(1));
-      expect(orSet.tombstones.containsKey('tomb-1'), isTrue);
+      // Fix 3.1: lenient CrdtOrSetDto.fromMap was deleted; strict CrdtOrSet.fromMap rejects corruption.
+      expect(
+        () => CrdtOrSet<int>.fromMap(jsonPayload, strictIntDecoder),
+        throwsA(isA<FormatException>()),
+      );
     });
 
     test(
@@ -206,8 +196,8 @@ void main() {
       final jsonString = jsonEncode(rawMap);
       final decodedMap = jsonDecode(jsonString) as Map<String, dynamic>;
 
-      // Deserialize from Map
-      final restoredSet = CrdtOrSetDto.fromMap<AnimatedObjectInstance>(
+      // Deserialize from Map via strict core decoder
+      final restoredSet = CrdtOrSet<AnimatedObjectInstance>.fromMap(
         decodedMap,
         (raw) =>
             AnimatedObjectDto.fromMap(raw as Map<String, dynamic>).toDomain(),
@@ -267,17 +257,16 @@ void main() {
         },
       };
 
-      // Ensure CrdtLwwRegisterDto directly handles <dynamic, dynamic>
-      final register = CrdtLwwRegisterDto.fromMap<int>(
+      // Ensure CrdtLwwRegisterDto.parse directly handles <dynamic, dynamic>
+      final register = CrdtLwwRegisterDto.parse<int>(
         dynamicInnerItem as Map<dynamic, dynamic>,
         (raw) => raw as int,
       );
-      expect(register, isNotNull);
-      expect(register!.value, equals(42));
+      expect(register.value, equals(42));
       expect(register.timestamp.nodeId, equals('dyn-node-1'));
 
-      // Ensure CrdtOrSetDto handles nested <dynamic, dynamic> maps without type erasure crash
-      final crdtSet = CrdtOrSetDto.fromMap<int>(
+      // Ensure CrdtOrSet.fromMap handles nested <dynamic, dynamic> maps without type erasure crash
+      final crdtSet = CrdtOrSet<int>.fromMap(
         dynamicPayload as Map<dynamic, dynamic>,
         (raw) => raw as int,
       );

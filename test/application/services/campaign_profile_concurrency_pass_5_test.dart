@@ -718,7 +718,7 @@ void main() {
                 );
               }
             } else if (bType == 'crdt_or_set_delta') {
-              final bRules = CrdtOrSetDto.fromMap<String>(
+              final bRules = CrdtOrSet<String>.fromMap(
                 bPayload as Map<String, dynamic>,
                 (v) => v.toString(),
               );
@@ -756,7 +756,7 @@ void main() {
               final purse = PartyPurse.fromMap(bPayload as Map<String, dynamic>);
               joinedBroadcastPurse = joinedBroadcastPurse.merge(purse);
             } else if (bType == 'crdt_or_set_delta') {
-              final rules = CrdtOrSetDto.fromMap<String>(
+              final rules = CrdtOrSet<String>.fromMap(
                 bPayload as Map<String, dynamic>,
                 (v) => v.toString(),
               );

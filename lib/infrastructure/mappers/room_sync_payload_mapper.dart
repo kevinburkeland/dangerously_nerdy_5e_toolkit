@@ -71,25 +71,34 @@ class RoomSyncPayloadMapper implements IRoomSyncPayloadPort {
           final domainProfile = profileDto.toDomain();
 
           CrdtOrSet<String>? remoteRulesSet;
-          if (decoded.containsKey('pinned_rules_crdt') &&
-              decoded['pinned_rules_crdt'] is Map) {
-            try {
-              final rulesMap = decoded['pinned_rules_crdt'] as Map;
-              if (rulesMap['items'] is! Map && rulesMap['tombstones'] is! Map) {
-                throw const FormatException(
-                  'Malformed pinned_rules_crdt: missing items and tombstones map',
+          if (decoded.containsKey('pinned_rules_crdt')) {
+            final rawRules = decoded['pinned_rules_crdt'];
+            if (rawRules is! Map) {
+              LoggingService().logNonFatal(
+                const FormatException(
+                  'Malformed pinned_rules_crdt: expected a Map',
+                ),
+                StackTrace.current,
+                reason:
+                    'Failed to decode pinned_rules_crdt in full profile payload',
+              );
+            } else {
+              try {
+                if (rawRules['items'] is! Map &&
+                    rawRules['tombstones'] is! Map) {
+                  throw const FormatException(
+                    'Malformed pinned_rules_crdt: missing items and tombstones map',
+                  );
+                }
+                remoteRulesSet = _parseStrictOrSet(rawRules);
+              } catch (e, st) {
+                LoggingService().logNonFatal(
+                  e,
+                  st,
+                  reason:
+                      'Failed to decode pinned_rules_crdt in full profile payload',
                 );
               }
-              remoteRulesSet = CrdtOrSetDto.fromMap<String>(
-                Map<dynamic, dynamic>.from(rulesMap),
-                (raw) => raw.toString(),
-              );
-            } catch (e, st) {
-              LoggingService().logNonFatal(
-                e,
-                st,
-                reason: 'Failed to decode pinned_rules_crdt in full profile payload',
-              );
             }
           }
 
@@ -136,19 +145,34 @@ class RoomSyncPayloadMapper implements IRoomSyncPayloadPort {
 
         case 'crdt_or_set_delta':
           final payloadData = decoded['payload'];
-          if (payloadData is! Map) return const UnknownSyncMessage();
+          if (payloadData is! Map) {
+            LoggingService().logNonFatal(
+              const FormatException(
+                'Malformed crdt_or_set_delta: payload must be a Map',
+              ),
+              StackTrace.current,
+              reason: 'Failed to decode crdt_or_set_delta payload',
+            );
+            return const UnknownSyncMessage();
+          }
 
-          final set = CrdtOrSetDto.fromMap<String>(
-            Map<dynamic, dynamic>.from(payloadData),
-            (raw) => raw.toString(),
-          );
-          return OrSetDeltaSyncMessage(
-            originNodeId: originNodeId,
-            originSeq: originSeq,
-            timestamp: timestamp,
-            campaignId: decoded['campaign_id']?.toString() ?? '',
-            rulesSet: set,
-          );
+          try {
+            final set = _parseStrictOrSet(payloadData);
+            return OrSetDeltaSyncMessage(
+              originNodeId: originNodeId,
+              originSeq: originSeq,
+              timestamp: timestamp,
+              campaignId: decoded['campaign_id']?.toString() ?? '',
+              rulesSet: set,
+            );
+          } catch (e, st) {
+            LoggingService().logNonFatal(
+              e,
+              st,
+              reason: 'Failed to decode crdt_or_set_delta payload',
+            );
+            return const UnknownSyncMessage();
+          }
 
         case 'dice_roll':
           final payloadData = decoded['payload'];
@@ -277,6 +301,40 @@ class RoomSyncPayloadMapper implements IRoomSyncPayloadPort {
     } catch (_) {
       return const UnknownSyncMessage();
     }
+  }
+
+  static CrdtOrSet<String> _parseStrictOrSet(Map<dynamic, dynamic> map) {
+    final rawItems = map['items'];
+    if (rawItems is Map) {
+      rawItems.forEach((key, val) {
+        if (val is Map) {
+          final rawTs = val['ts'] ?? val['timestamp'];
+          if (rawTs is Map &&
+              rawTs['lc'] == null &&
+              rawTs['logicalCounter'] == null) {
+            throw FormatException(
+              'CrdtOrSet item "$key" timestamp missing required lc/logicalCounter',
+            );
+          }
+        }
+      });
+    }
+    final rawTombstones = map['tombstones'];
+    if (rawTombstones is Map) {
+      rawTombstones.forEach((key, val) {
+        if (val is Map &&
+            val['lc'] == null &&
+            val['logicalCounter'] == null) {
+          throw FormatException(
+            'CrdtOrSet tombstone "$key" missing required lc/logicalCounter',
+          );
+        }
+      });
+    }
+    return CrdtOrSet<String>.fromMap(
+      Map<dynamic, dynamic>.from(map),
+      (raw) => raw.toString(),
+    );
   }
 
   /// Serializes a full campaign profile sync broadcast into an envelope JSON string.

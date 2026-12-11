@@ -40,16 +40,4 @@ class CrdtLwwRegisterDto {
 
     return CrdtLwwRegister<T>(value: value, timestamp: timestamp);
   }
-
-  static CrdtLwwRegister<T>? fromMap<T>(
-    Map<dynamic, dynamic> map,
-    T Function(dynamic) valueDecoder,
-  ) {
-    try {
-      return parse<T>(map, valueDecoder);
-    } catch (_) {
-      // Non-fatal ACL rejection: return null so corrupted register is safely dropped
-      return null;
-    }
-  }
 }
