@@ -1,7 +1,7 @@
 # Review fix slice 2 progress notes
 Status: IN PROGRESS
 Start heads: core 87dc22e60b12dd9ba10a387e5a8d218dfc6b189e, ruleset 750020439625bcf2c7556f26e8e09d66423e36f9, app 3ad3e294fe725b646340b8de952b734dbcec44d8
-Last pushed heads (CI green): core 497d4282adc1f767aad9d0f21db810362a1ddc98, ruleset 7fe337a9338f5df80f3078c9c489d00771fb5729, app ae54e1b8c4495068554d11820d81663399b0e798
+Last pushed heads (CI green): core 497d4282adc1f767aad9d0f21db810362a1ddc98, ruleset 7fe337a9338f5df80f3078c9c489d00771fb5729, app b7416875a32cad09018fa30c774952bfb5ad6164
 Pins now: ruleset -> core ae3aed4124edddbfce22e5d2d642b57451444535; app -> core ae3aed4124edddbfce22e5d2d642b57451444535, ruleset 750020439625bcf2c7556f26e8e09d66423e36f9
 Fix ids: 1.1 1.2 1.3 2.1 2.2 2.3 2.4 2.5 3.1 3.2 3.3 4.1 4.2 4.3 5.1 5.2 5.3 5.4 5.5 5.6
 Mutation ids: H1 R1 T1 S1 W1 B1
@@ -31,7 +31,7 @@ Fix 5.6: The mutation table for this slice is committed
 ## Steps
 - [x] Step 1 Retire, look-ahead and fixture baseline: core 497d4282adc1f767aad9d0f21db810362a1ddc98 run 48675571688, ruleset 7fe337a9338f5df80f3078c9c489d00771fb5729 run 48675583415, app 3377fe9c78102cebcea52ba82356c83387bdace5 run 48675681531
 - [x] Step 2 The SRD index is fixed: app ae54e1b8c4495068554d11820d81663399b0e798 run 48678725058
-- [ ] Step 3 A broken removal marker is rejected
+- [x] Step 3 A broken removal marker is rejected: app b7416875a32cad09018fa30c774952bfb5ad6164 run 48834465698
 - [ ] Step 4 Saving matches by id only
 - [ ] Step 5 Delete Everything and the personal backup
 - [ ] Step 6 Mutations and report
@@ -45,6 +45,9 @@ Fix 2.2 done: [The generator fails on an odd character in a name] Added odd-char
 Fix 2.3 done: [The generator finds every stat block and checks frozen names against the text] Verified SRD 5.1 has no Allosaurus/Ankylosaurus/Pteranodon (they are in SRD 5.2.1), expanded KNOWN_PRESENT, and added check_frozen_names (--exceptions) and REVIEWED_NON_HEADING_HITS in tool/srd_index/build_srd_name_index.py with self-tests SI9-SI11.
 Fix 2.4 done: [The exceptions file has an other-edition class and closure rules] Added other-edition class and closure rules to test/support/srd_name_index_loader.dart with new example tests in test/infrastructure/compliance/srd_name_index_bar_test.dart.
 Fix 2.5 done: [The index and the frozen list are regenerated and the ceiling is lowered] Regenerated compliance/srd_index/srd_5_1_names.tsv (fixing the 3 garbled monster names), reseeded compliance/srd_index/srd_name_exceptions.tsv (3 deleted, 6 other-edition, 1 display-variant), lowered kNotInSrdCeiling from 30 to 20, and updated AGENTS.md and CHANGELOG.md.
+Fix 3.1 done: [Synced sets have one strict decoder] Deleted CrdtOrSetDto.fromMap and CrdtLwwRegisterDto.fromMap, routed RoomSyncPayloadMapper synced OR-set decoding through strict validation + CrdtOrSet.fromMap with non-fatal logging (including non-Map side channels), updated affected tests, and lowered kDynamicCeiling from 981 to 973.
+Fix 3.2 done: [A law shows a corrupted set is rejected and never brings an item back] Added test/infrastructure/dtos/crdt/or_set_corruption_law_test.dart exercising both OrSetDeltaSyncMessage and pinned_rules_crdt side channel across all corruption kinds with controls.
+Fix 3.3 done: [The CRDT decoders have no silent catch] Added repo-text source bar test/infrastructure/dtos/crdt/crdt_no_silent_catch_bar_test.dart with example tests.
 
 ## Mutation branches
 None
@@ -57,7 +60,7 @@ d7ea3bddfda08ecfad0f084ce567a06fa569c595 red run 48832962494
 None
 
 ## Next
-Begin Step 3: delete the lenient CRDT set and register decoders so synced sets use one strict decoder, add the OR-set corruption law, and add the CRDT silent-catch source bar.
+Begin Step 4: extract a single character roster store that matches characters by id only, add the additive roster law, and probe legacy roster migration and concurrent saves.
 
 ## Open issues and deviations
 - Core and ruleset 14-day dependency look-ahead (2026-12-24) initially flagged transitive dependency http_parser 4.1.2 behind 4.1.3 (published 2026-12-10); because pubspec.lock is untracked in core and ruleset, running local dart pub upgrade resolved it without touching pubspec.yaml or any pin.
