@@ -50,7 +50,8 @@ Fix 2.5 done: [The index and the frozen list are regenerated and the ceiling is 
 None
 
 ## Red runs on main
-None
+7230265e115b2411cb08e69dc22959815784c0e1 red run 48831648505
+d7ea3bddfda08ecfad0f084ce567a06fa569c595 red run 48832962494
 
 ## Resets
 None
@@ -63,3 +64,5 @@ Begin Step 3: delete the lenient CRDT set and register decoders so synced sets u
 - This gh CLI version does not expose attempt in gh run list --json or gh run view --json, so run attempts are verified via gh api repos/.../actions/runs/<id>.
 - SRD 5.1 source text does not contain Allosaurus, Ankylosaurus, or Pteranodon (they appear only in SRD 5.2.1 on pages 344 and 359); they were placed under 5.2.1 in KNOWN_PRESENT and Allosaurus/Ankylosaurus were reclassified as other-edition.
 - SRD 5.1 lists the Halfling subrace heading as Lightfoot rather than Lightfoot Halfling; KNOWN_PRESENT checks Lightfoot in 5.1 and Lightfoot Halfling is reclassified as other-edition pointing to Lightfoot.
+Run 48831648505 cause: dynamic_ratchet_test.dart required lowering kDynamicCeiling from 981 to 973 after deleting CrdtOrSetDto.fromMap and CrdtLwwRegisterDto.fromMap; fixed by d7ea3bddfda08ecfad0f084ce567a06fa569c595
+Run 48832962494 cause: notes-shas failed because the prior failure on 7230265e115b2411cb08e69dc22959815784c0e1 was not yet disclosed in notes/review_fix_slice_2_progress.md; fixed by 1f705428f424eefe21c53f7ab6446785ca2d1b09
