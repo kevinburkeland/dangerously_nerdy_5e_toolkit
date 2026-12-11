@@ -1,7 +1,7 @@
 # Review fix slice 2 progress notes
 Status: IN PROGRESS
 Start heads: core 87dc22e60b12dd9ba10a387e5a8d218dfc6b189e, ruleset 750020439625bcf2c7556f26e8e09d66423e36f9, app 3ad3e294fe725b646340b8de952b734dbcec44d8
-Last pushed heads (CI green): core 497d4282adc1f767aad9d0f21db810362a1ddc98, ruleset 7fe337a9338f5df80f3078c9c489d00771fb5729, app 3377fe9c78102cebcea52ba82356c83387bdace5
+Last pushed heads (CI green): core 497d4282adc1f767aad9d0f21db810362a1ddc98, ruleset 7fe337a9338f5df80f3078c9c489d00771fb5729, app ae54e1b8c4495068554d11820d81663399b0e798
 Pins now: ruleset -> core ae3aed4124edddbfce22e5d2d642b57451444535; app -> core ae3aed4124edddbfce22e5d2d642b57451444535, ruleset 750020439625bcf2c7556f26e8e09d66423e36f9
 Fix ids: 1.1 1.2 1.3 2.1 2.2 2.3 2.4 2.5 3.1 3.2 3.3 4.1 4.2 4.3 5.1 5.2 5.3 5.4 5.5 5.6
 Mutation ids: H1 R1 T1 S1 W1 B1
@@ -30,7 +30,7 @@ Fix 5.6: The mutation table for this slice is committed
 
 ## Steps
 - [x] Step 1 Retire, look-ahead and fixture baseline: core 497d4282adc1f767aad9d0f21db810362a1ddc98 run 48675571688, ruleset 7fe337a9338f5df80f3078c9c489d00771fb5729 run 48675583415, app 3377fe9c78102cebcea52ba82356c83387bdace5 run 48675681531
-- [ ] Step 2 The SRD index is fixed
+- [x] Step 2 The SRD index is fixed: app ae54e1b8c4495068554d11820d81663399b0e798 run 48678725058
 - [ ] Step 3 A broken removal marker is rejected
 - [ ] Step 4 Saving matches by id only
 - [ ] Step 5 Delete Everything and the personal backup
@@ -40,6 +40,11 @@ Fix 5.6: The mutation table for this slice is committed
 Fix 1.1 done: [Retire rfix1] Retired rfix1 mutation branches across all three repos (core 0, ruleset 1 archived at c193df629d84a6161ec6276da59958ee5e3126b9, app 5 archived at fa0f433706021104eb869885e3dd974f91524bf0) leaving 0 active mutation branches.
 Fix 1.2 done: [A look-ahead run of the dependency check] Ran 14-day look-ahead (2026-12-24) in all three repos; app passed immediately, and core and ruleset passed after local pub upgrade of untracked pubspec.lock to http_parser 4.1.3.
 Fix 1.3 done: [CI checks this slice's fixture commits from its start head] Updated the Verify Fixture Commits CI step to --slice rfix2 from each repo's start head in core .github/workflows/ci.yml, ruleset .github/workflows/ci.yml, and app .github/workflows/release.yml, and updated CHANGELOG.md in all three repos.
+Fix 2.1 done: [The index generator decodes hyphens correctly] Collapsed ASCII+soft+Unicode hyphen runs (-, U+00AD, U+2010, U+2011) to one hyphen in clean_raw_line in tool/srd_index/build_srd_name_index.py with self-test SI7 in tool/srd_index/test_build_srd_name_index.sh.
+Fix 2.2 done: [The generator fails on an odd character in a name] Added odd-character control in run_controls in tool/srd_index/build_srd_name_index.py with self-test SI8 in tool/srd_index/test_build_srd_name_index.sh.
+Fix 2.3 done: [The generator finds every stat block and checks frozen names against the text] Verified SRD 5.1 has no Allosaurus/Ankylosaurus/Pteranodon (they are in SRD 5.2.1), expanded KNOWN_PRESENT, and added check_frozen_names (--exceptions) and REVIEWED_NON_HEADING_HITS in tool/srd_index/build_srd_name_index.py with self-tests SI9-SI11.
+Fix 2.4 done: [The exceptions file has an other-edition class and closure rules] Added other-edition class and closure rules to test/support/srd_name_index_loader.dart with new example tests in test/infrastructure/compliance/srd_name_index_bar_test.dart.
+Fix 2.5 done: [The index and the frozen list are regenerated and the ceiling is lowered] Regenerated compliance/srd_index/srd_5_1_names.tsv (fixing the 3 garbled monster names), reseeded compliance/srd_index/srd_name_exceptions.tsv (3 deleted, 6 other-edition, 1 display-variant), lowered kNotInSrdCeiling from 30 to 20, and updated AGENTS.md and CHANGELOG.md.
 
 ## Mutation branches
 None
@@ -51,8 +56,10 @@ None
 None
 
 ## Next
-Begin Step 2: fix hyphen decoding, add the odd-character and frozen-name controls to the SRD index generator, add the other-edition class and closure rules to the SRD name index bar, and regenerate the index and exceptions file.
+Begin Step 3: delete the lenient CRDT set and register decoders so synced sets use one strict decoder, add the OR-set corruption law, and add the CRDT silent-catch source bar.
 
 ## Open issues and deviations
 - Core and ruleset 14-day dependency look-ahead (2026-12-24) initially flagged transitive dependency http_parser 4.1.2 behind 4.1.3 (published 2026-12-10); because pubspec.lock is untracked in core and ruleset, running local dart pub upgrade resolved it without touching pubspec.yaml or any pin.
 - This gh CLI version does not expose attempt in gh run list --json or gh run view --json, so run attempts are verified via gh api repos/.../actions/runs/<id>.
+- SRD 5.1 source text does not contain Allosaurus, Ankylosaurus, or Pteranodon (they appear only in SRD 5.2.1 on pages 344 and 359); they were placed under 5.2.1 in KNOWN_PRESENT and Allosaurus/Ankylosaurus were reclassified as other-edition.
+- SRD 5.1 lists the Halfling subrace heading as Lightfoot rather than Lightfoot Halfling; KNOWN_PRESENT checks Lightfoot in 5.1 and Lightfoot Halfling is reclassified as other-edition pointing to Lightfoot.
