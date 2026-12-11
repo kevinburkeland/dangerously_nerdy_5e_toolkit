@@ -187,11 +187,13 @@ class SrdNameValidationResult {
     required this.errors,
     required this.notInSrdCount,
     required this.displayVariantCount,
+    required this.otherEditionCount,
   });
 
   final List<String> errors;
   final int notInSrdCount;
   final int displayVariantCount;
+  final int otherEditionCount;
 }
 
 SrdNameValidationResult validateBundledSrdNames({
@@ -205,13 +207,16 @@ SrdNameValidationResult validateBundledSrdNames({
   final usedKeys = <String>{};
   var notInSrdCount = 0;
   var displayVariantCount = 0;
+  var otherEditionCount = 0;
 
   for (final row in exceptions) {
     if (row.kind.isEmpty || row.field.isEmpty || row.bundledName.isEmpty) {
       errors.add('Malformed exception row at line ${row.lineNumber}: empty required column');
       continue;
     }
-    if (row.exceptionClass != 'display-variant' && row.exceptionClass != 'not-in-srd') {
+    if (row.exceptionClass != 'display-variant' &&
+        row.exceptionClass != 'other-edition' &&
+        row.exceptionClass != 'not-in-srd') {
       errors.add(
         'Malformed exception row at line ${row.lineNumber}: unknown class "${row.exceptionClass}"',
       );
@@ -234,6 +239,35 @@ SrdNameValidationResult validateBundledSrdNames({
           'srd name "${row.srdName}" is not in the $expectedEdition ${row.kind} index',
         );
       }
+      if (expectedEdition != 'either' &&
+          index.contains(row.kind, row.bundledName, expectedEdition)) {
+        errors.add(
+          'Unnecessary display-variant row at line ${row.lineNumber}: '
+          '"${row.bundledName}" is already in the $expectedEdition ${row.kind} index',
+        );
+      }
+    } else if (row.exceptionClass == 'other-edition') {
+      otherEditionCount++;
+      if (row.srdName.isEmpty) {
+        errors.add(
+          'Malformed other-edition row at line ${row.lineNumber}: srd name is required',
+        );
+      } else {
+        final otherEdition = row.field == 'name2014'
+            ? '5.2.1'
+            : (row.field == 'name2024' ? '5.1' : 'either');
+        if (!index.contains(row.kind, row.srdName, otherEdition)) {
+          errors.add(
+            'Invalid other-edition row at line ${row.lineNumber}: '
+            'srd name "${row.srdName}" is not in the $otherEdition ${row.kind} index',
+          );
+        }
+      }
+      if (row.note.isEmpty) {
+        errors.add(
+          'Malformed other-edition row at line ${row.lineNumber}: note is required',
+        );
+      }
     } else {
       notInSrdCount++;
       if (row.srdName.isNotEmpty) {
@@ -244,6 +278,17 @@ SrdNameValidationResult validateBundledSrdNames({
       if (row.note.isEmpty) {
         errors.add(
           'Malformed not-in-srd row at line ${row.lineNumber}: note is required',
+        );
+      }
+      if (index.contains(row.kind, row.bundledName, '5.1')) {
+        errors.add(
+          'Invalid not-in-srd row at line ${row.lineNumber}: '
+          '"${row.bundledName}" is in the SRD 5.1 index; use other-edition or display-variant',
+        );
+      } else if (index.contains(row.kind, row.bundledName, '5.2.1')) {
+        errors.add(
+          'Invalid not-in-srd row at line ${row.lineNumber}: '
+          '"${row.bundledName}" is in the SRD 5.2.1 index; use other-edition or display-variant',
         );
       }
     }
@@ -258,11 +303,20 @@ SrdNameValidationResult validateBundledSrdNames({
   }
 
   for (final check in checks) {
-    if (index.contains(check.kind, check.value, check.editionScope)) {
-      continue;
-    }
     final key = '${check.kind}|${check.field}|${normalizeSrdName(check.value)}';
     final exc = byKey[key];
+    if (index.contains(check.kind, check.value, check.editionScope)) {
+      if (exc != null &&
+          (exc.exceptionClass == 'display-variant' ||
+              exc.exceptionClass == 'other-edition')) {
+        usedKeys.add(key);
+        errors.add(
+          'Unnecessary ${exc.exceptionClass} row at line ${exc.lineNumber}: '
+          '"${exc.bundledName}" is already in the ${check.editionScope} ${check.kind} index',
+        );
+      }
+      continue;
+    }
     if (exc != null) {
       usedKeys.add(key);
       if (exc.exceptionClass == 'display-variant' &&
@@ -272,6 +326,18 @@ SrdNameValidationResult validateBundledSrdNames({
           '(${check.field}="${check.value}") points to "${exc.srdName}" '
           'which is not in the ${check.editionScope} ${check.kind} index',
         );
+      } else if (exc.exceptionClass == 'other-edition') {
+        final otherEdition = check.editionScope == '5.1'
+            ? '5.2.1'
+            : (check.editionScope == '5.2.1' ? '5.1' : '');
+        if (otherEdition.isEmpty ||
+            !index.contains(check.kind, exc.srdName, otherEdition)) {
+          errors.add(
+            'Invalid other-edition row at line ${exc.lineNumber} for ${check.entityId} '
+            '(${check.field}="${check.value}"): srd name "${exc.srdName}" is not in the '
+            '${otherEdition.isEmpty ? "other" : otherEdition} ${check.kind} index',
+          );
+        }
       }
       continue;
     }
@@ -301,5 +367,6 @@ SrdNameValidationResult validateBundledSrdNames({
     errors: errors,
     notInSrdCount: notInSrdCount,
     displayVariantCount: displayVariantCount,
+    otherEditionCount: otherEditionCount,
   );
 }

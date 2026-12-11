@@ -101,12 +101,12 @@ magic_item	name	Weapon +3	display-variant	Weapon, +1, +2, or +3	Per-weapon/bonus
 magic_item	name	White Dragon Scale Mail	display-variant	Dragon Scale Mail	Per-dragon-type variant of SRD family entry
 magic_item	name	Bracers of Armor	not-in-srd		Magic item not present in SRD 5.1 or SRD 5.2.1
 magic_item	name	Cap of Water Breathing	not-in-srd		Magic item not present in SRD 5.1 or SRD 5.2.1
-magic_item	name	Deck of Many Things	not-in-srd		Present in SRD 5.1 only; bundled entity is tagged v2024 and item is absent from SRD 5.2.1
-magic_item	name	Driftglobe	not-in-srd		Magic item not present in SRD 5.1 or SRD 5.2.1
-magic_item	name	Incense of Obsession	not-in-srd		Magic item not present in SRD 5.1 or SRD 5.2.1
-magic_item	name	Iron Bands of Binding	not-in-srd		Present in SRD 5.1 only; bundled entity is tagged v2024 and item is absent from SRD 5.2.1
-magic_item	name	Moonblade	not-in-srd		Magic item not present in SRD 5.1 or SRD 5.2.1
-magic_item	name	Restorative Ointment	not-in-srd		Present in SRD 5.1 only; bundled entity is tagged v2024 and item is absent from SRD 5.2.1
+magic_item	name	Deck of Many Things	other-edition	Deck of Many Things	Bundled entity is tagged v2024; present in SRD 5.1 index and absent from SRD 5.2.1 index
+magic_item	name	Driftglobe	not-in-srd		Bundled entity is tagged v2024; absent from both SRD 5.1 and SRD 5.2.1 indexes
+magic_item	name	Incense of Obsession	not-in-srd		Bundled entity is tagged v2024; absent from both SRD 5.1 and SRD 5.2.1 indexes
+magic_item	name	Iron Bands of Binding	display-variant	Iron Bands	Bundled entity is tagged v2024 using SRD 5.1 name; renamed Iron Bands in SRD 5.2.1 index
+magic_item	name	Moonblade	not-in-srd		Bundled entity is tagged v2024; absent from both SRD 5.1 and SRD 5.2.1 indexes
+magic_item	name	Restorative Ointment	other-edition	Restorative Ointment	Bundled entity is tagged v2024; present in SRD 5.1 index and absent from SRD 5.2.1 index
 magic_item	name	Rod of the Pact Keeper +1	not-in-srd		Magic rod not present in SRD 5.1 or SRD 5.2.1
 magic_item	name	Rod of the Pact Keeper +2	not-in-srd		Magic rod not present in SRD 5.1 or SRD 5.2.1
 magic_item	name	Rod of the Pact Keeper +3	not-in-srd		Magic rod not present in SRD 5.1 or SRD 5.2.1
@@ -116,17 +116,14 @@ magic_item	name	Sword of Vengeance	not-in-srd		Magic item not present in SRD 5.1
 magic_item	name	Wand of Pyrotechnics	not-in-srd		Magic item not present in SRD 5.1 or SRD 5.2.1
 monster	name	Drow	display-variant	Elf, Drow	Short display label for SRD 5.1 Elf, Drow
 monster	name	Giant Rat (Diseased)	display-variant	Giant Rat	SRD 5.1 variant sidebar under Giant Rat
-monster	name	Allosaurus	not-in-srd		Present in SRD 5.2.1 only; bundled entity is tagged v2014 and absent from SRD 5.1
-monster	name	Ankylosaurus	not-in-srd		Present in SRD 5.2.1 only; bundled entity is tagged v2014 and absent from SRD 5.1
-monster	name	Cyclops	not-in-srd		Monster stat block not present in SRD 5.1
+monster	name	Allosaurus	other-edition	Allosaurus	Bundled entity is tagged v2014; present in SRD 5.2.1 index and absent from SRD 5.1 index
+monster	name	Ankylosaurus	other-edition	Ankylosaurus	Bundled entity is tagged v2014; present in SRD 5.2.1 index and absent from SRD 5.1 index
+monster	name	Cyclops	not-in-srd		Bundled entity is tagged v2014; absent from both SRD 5.1 and SRD 5.2.1 indexes
 monster	name	Deep Gnome (Svirfneblin)	display-variant	Gnome, Deep (Svirfneblin)	Reordered display label for SRD 5.1 Gnome, Deep (Svirfneblin)
-monster	name	Half-Red Dragon Veteran	not-in-srd		Monster stat block not present in SRD 5.1
-monster	name	Saber-Toothed Tiger	not-in-srd		Present in SRD 5.2.1 only; bundled entity is tagged v2014 and absent from SRD 5.1
 monster	name	Swarm of Beetles	display-variant	Swarm of Insects	SRD 5.1 insect swarm variant under Swarm of Insects
 monster	name	Swarm of Centipedes	display-variant	Swarm of Insects	SRD 5.1 insect swarm variant under Swarm of Insects
 monster	name	Swarm of Spiders	display-variant	Swarm of Insects	SRD 5.1 insect swarm variant under Swarm of Insects
 monster	name	Swarm of Wasps	display-variant	Swarm of Insects	SRD 5.1 insect swarm variant under Swarm of Insects
-monster	name	Will-o'-Wisp	not-in-srd		Present in SRD 5.2.1 only; bundled entity is tagged v2014 and absent from SRD 5.1
 species	name	Half-Orc / Orc	display-variant	Half-Orc	Combined 2014/2024 display label for SRD 5.1 Half-Orc
 species	name	Human (Variant)	not-in-srd		Variant species option not present in SRD 5.1 or SRD 5.2.1
 spell	name	Feeblemind	display-variant	Befuddlement	SRD 5.1 name on v2024 entity; renamed Befuddlement in SRD 5.2.1
@@ -137,7 +134,7 @@ spell	name	Feign Death	not-in-srd		Spell not present in SRD 5.1 or SRD 5.2.1
 spell	name	Friends	not-in-srd		Spell not present in SRD 5.1 or SRD 5.2.1
 subclass	name	School of Evocation	display-variant	Evoker	SRD 5.1 subclass name on v2024 entity; SRD 5.2.1 calls it Evoker
 subclass	name	The Fiend	display-variant	Fiend Patron	SRD 5.1 subclass name on v2024 entity; SRD 5.2.1 calls it Fiend Patron
-subspecies	name	Hill Dwarf	not-in-srd		SRD 5.1 subrace tagged v2024; subraces were removed in SRD 5.2.1
-subspecies	name	Lightfoot Halfling	not-in-srd		SRD 5.1 subrace tagged v2024; subraces were removed in SRD 5.2.1
-subspecies	name	Mountain Dwarf	not-in-srd		Subrace not present in SRD 5.1 or SRD 5.2.1
-subspecies	name	Stout Halfling	not-in-srd		Subrace not present in SRD 5.1 or SRD 5.2.1
+subspecies	name	Hill Dwarf	other-edition	Hill Dwarf	Bundled entity is tagged v2024; present in SRD 5.1 index and absent from SRD 5.2.1 index
+subspecies	name	Lightfoot Halfling	other-edition	Lightfoot	Bundled entity is tagged v2024; SRD 5.1 index lists it as Lightfoot and it is absent from SRD 5.2.1 index
+subspecies	name	Mountain Dwarf	not-in-srd		Bundled entity is tagged v2024; absent from both SRD 5.1 and SRD 5.2.1 indexes
+subspecies	name	Stout Halfling	not-in-srd		Bundled entity is tagged v2024; absent from both SRD 5.1 and SRD 5.2.1 indexes

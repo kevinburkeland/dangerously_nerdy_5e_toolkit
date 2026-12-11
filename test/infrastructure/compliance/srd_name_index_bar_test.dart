@@ -16,7 +16,7 @@ import '../../support/srd_name_index_loader.dart';
 
 /// Frozen ceiling for bundled names not present in SRD 5.1 or SRD 5.2.1.
 /// This number may only go down as items are removed or renamed in later slices.
-const int kNotInSrdCeiling = 30;
+const int kNotInSrdCeiling = 20;
 
 String _editionScopeFromRuleset(RulesetVersion version) {
   return switch (version) {
@@ -366,6 +366,172 @@ void main() {
       expect(
         normalizeSrdName('Hunter\u2019s Mark'),
         isNot(equals(normalizeSrdName('Hunters Mark'))),
+      );
+    });
+
+    test('a not-in-srd row whose name is in the 5.1 index fails with closure message', () {
+      final res = validateBundledSrdNames(
+        index: sampleIndex,
+        exceptions: const [
+          SrdNameExceptionRow(
+            lineNumber: 2,
+            kind: 'spell',
+            field: 'name',
+            bundledName: "Hunter's Mark",
+            exceptionClass: 'not-in-srd',
+            srdName: '',
+            note: 'tagged 2024 but actually in 5.1',
+          ),
+        ],
+        checks: const [
+          BundledNameCheck(
+            entityId: 'spell_hunters_mark@v2024',
+            kind: 'spell',
+            field: 'name',
+            value: "Hunter's Mark",
+            editionScope: '5.2.1',
+          ),
+        ],
+        notInSrdCeiling: 1,
+      );
+      expect(res.errors, isNotEmpty);
+      expect(
+        res.errors.any(
+          (e) => e.contains(
+            '"Hunter\'s Mark" is in the SRD 5.1 index; use other-edition or display-variant',
+          ),
+        ),
+        isTrue,
+        reason: 'Actual errors: ${res.errors}',
+      );
+    });
+
+    test('an other-edition row passes when its name is only in the other index', () {
+      final res = validateBundledSrdNames(
+        index: sampleIndex,
+        exceptions: const [
+          SrdNameExceptionRow(
+            lineNumber: 2,
+            kind: 'spell',
+            field: 'name',
+            bundledName: "Hunter's Mark",
+            exceptionClass: 'other-edition',
+            srdName: "Hunter's Mark",
+            note: 'SRD 5.1 spell tagged v2024',
+          ),
+        ],
+        checks: const [
+          BundledNameCheck(
+            entityId: 'spell_hunters_mark@v2024',
+            kind: 'spell',
+            field: 'name',
+            value: "Hunter's Mark",
+            editionScope: '5.2.1',
+          ),
+        ],
+        notInSrdCeiling: 0,
+      );
+      expect(res.errors, isEmpty, reason: 'Actual errors: ${res.errors}');
+    });
+
+    test('an other-edition row whose name is in its own edition index fails', () {
+      final res = validateBundledSrdNames(
+        index: sampleIndex,
+        exceptions: const [
+          SrdNameExceptionRow(
+            lineNumber: 2,
+            kind: 'spell',
+            field: 'name',
+            bundledName: 'Fireball',
+            exceptionClass: 'other-edition',
+            srdName: 'Fireball',
+            note: 'unnecessary other-edition row',
+          ),
+        ],
+        checks: const [
+          BundledNameCheck(
+            entityId: 'spell_fireball@v2024',
+            kind: 'spell',
+            field: 'name',
+            value: 'Fireball',
+            editionScope: '5.2.1',
+          ),
+        ],
+        notInSrdCeiling: 0,
+      );
+      expect(res.errors, isNotEmpty);
+      expect(
+        res.errors.any((e) => e.contains('line 2') && e.contains('Fireball')),
+        isTrue,
+        reason: 'Actual errors: ${res.errors}',
+      );
+    });
+
+    test('an other-edition row with an empty srd name fails', () {
+      final res = validateBundledSrdNames(
+        index: sampleIndex,
+        exceptions: const [
+          SrdNameExceptionRow(
+            lineNumber: 2,
+            kind: 'spell',
+            field: 'name',
+            bundledName: "Hunter's Mark",
+            exceptionClass: 'other-edition',
+            srdName: '',
+            note: 'missing srd name',
+          ),
+        ],
+        checks: const [
+          BundledNameCheck(
+            entityId: 'spell_hunters_mark@v2024',
+            kind: 'spell',
+            field: 'name',
+            value: "Hunter's Mark",
+            editionScope: '5.2.1',
+          ),
+        ],
+        notInSrdCeiling: 0,
+      );
+      expect(res.errors, isNotEmpty);
+      expect(
+        res.errors.any((e) => e.contains('line 2') && e.contains('srd name')),
+        isTrue,
+        reason: 'Actual errors: ${res.errors}',
+      );
+    });
+
+    test('a display-variant row whose bundled name is already in the index fails', () {
+      final res = validateBundledSrdNames(
+        index: sampleIndex,
+        exceptions: const [
+          SrdNameExceptionRow(
+            lineNumber: 2,
+            kind: 'spell',
+            field: 'name',
+            bundledName: 'Fireball',
+            exceptionClass: 'display-variant',
+            srdName: 'Fireball',
+            note: 'unnecessary display-variant row',
+          ),
+        ],
+        checks: const [
+          BundledNameCheck(
+            entityId: 'spell_fireball@v2014',
+            kind: 'spell',
+            field: 'name',
+            value: 'Fireball',
+            editionScope: '5.1',
+          ),
+        ],
+        notInSrdCeiling: 0,
+      );
+      expect(res.errors, isNotEmpty);
+      expect(
+        res.errors.any(
+          (e) => e.contains('line 2') && e.contains('already in the 5.1'),
+        ),
+        isTrue,
+        reason: 'Actual errors: ${res.errors}',
       );
     });
   });

@@ -47,8 +47,12 @@ Controls
 --------
 Every run prints counts per kind and edition (failing on 0), the 5.1 spell list
 cross-check differences (failing on any mismatch), known-present checks, known-absent
-checks (stored base64-encoded so this script carries no denylisted terms), and a
-check against `compliance/srd_denylist.txt`.
+checks (stored base64-encoded so this script carries no denylisted terms), an
+odd-character check (allowed characters: Unicode letters including accented letters,
+digits, space, `'`, `-`, `,`, `(`, `)`, `/`, `+`, `.`, `:`, `&`; rejects `--`,
+double spaces, leading/trailing space or hyphen, and control characters), a
+frozen-name heading check against the source texts, and a check against
+`compliance/srd_denylist.txt`.
 """
 
 import argparse
@@ -57,6 +61,7 @@ import hashlib
 import os
 import re
 import sys
+import unicodedata
 
 ALL_KINDS = (
     "background",
@@ -87,10 +92,27 @@ KNOWN_PRESENT = [
     ("both", "species", "Dwarf"),
     ("both", "species", "Tiefling"),
     ("5.1", "monster", "Goblin"),
+    ("5.1", "monster", "Half-Red Dragon Veteran"),
+    ("5.1", "monster", "Saber-Toothed Tiger"),
+    ("5.1", "monster", "Will-o'-Wisp"),
+    ("5.1", "monster", "Swarm of Insects"),
+    ("5.1", "monster", "Giant Rat"),
+    ("5.1", "magic_item", "Iron Bands of Binding"),
+    ("5.1", "magic_item", "Deck of Many Things"),
+    ("5.1", "subspecies", "Hill Dwarf"),
+    ("5.1", "subspecies", "Lightfoot"),
+    ("5.2.1", "monster", "Allosaurus"),
+    ("5.2.1", "monster", "Ankylosaurus"),
+    ("5.2.1", "monster", "Pteranodon"),
+    ("5.2.1", "magic_item", "Iron Bands"),
     ("5.2.1", "species", "Goliath"),
     ("5.2.1", "species", "Orc"),
     ("5.2.1", "feat", "Alert"),
 ]
+
+# Reviewed non-heading hits for the frozen-name heading control (Fix 2.3):
+# (document, page, name, reason)
+REVIEWED_NON_HEADING_HITS: list[tuple[str, int, str, str]] = []
 
 # Known-absent controls, base64-encoded so the generator file contains zero denylisted terms.
 # Entries are (edition_scope, base64_name).
@@ -124,6 +146,12 @@ def clean_display_name(name: str) -> str:
 
 
 def clean_raw_line(line: str) -> str:
+    """Normalize raw pdftotext line spacing and hyphen sequences.
+
+    SRD 5.1 encodes a single hyphen in some headings as ASCII `-` followed by
+    U+00AD (soft hyphen) and U+2010 (Unicode hyphen); collapse any such run
+    into one ASCII `-` while leaving literal `--` intact for controls.
+    """
     s = (
         line.replace("\t\r\xa0", "   ")
         .replace("\r\xa0", "  ")
@@ -132,7 +160,7 @@ def clean_raw_line(line: str) -> str:
         .replace("\t", " ")
         .replace("\u200b", "")
     )
-    s = re.sub(r"[\xad\u2010\u2011]", "-", s)
+    s = re.sub(r"-?[\xad\u2010\u2011]+", "-", s)
     return s
 
 
@@ -642,6 +670,132 @@ def run_controls(
             raise RuntimeError(f"FAIL: known-absent name {decoded!r} unexpectedly present in SRD 5.2.1")
     print(f"=== Known-absent controls: OK ({len(KNOWN_ABSENT_B64)} checks) ===")
 
+    # Odd-character control (Fix 2.2)
+    allowed_punct = set(" '-,()/+.:&")
+    odd_failures: list[str] = []
+    for edition, rows in (("5.1", rows_51), ("5.2.1", rows_521)):
+        for kind, name, page in rows:
+            reasons: list[str] = []
+            if "--" in name:
+                reasons.append("contains '--'")
+            if "  " in name:
+                reasons.append("contains double space")
+            if name.startswith((" ", "-")) or name.endswith((" ", "-")):
+                reasons.append("leading/trailing space or hyphen")
+            for ch in name:
+                cat = unicodedata.category(ch)
+                if cat.startswith("C"):
+                    reasons.append(f"control char {ch!r}")
+                    break
+                if not (ch.isalpha() or ch.isdigit() or ch in allowed_punct):
+                    reasons.append(f"disallowed char {ch!r}")
+                    break
+            if reasons:
+                odd_failures.append(
+                    f"  edition={edition} kind={kind} page={page} name={name!r} ({'; '.join(reasons)})"
+                )
+    if odd_failures:
+        raise RuntimeError(
+            "FAIL: odd character in generated name(s):\n" + "\n".join(odd_failures)
+        )
+    print("=== Odd-character control: OK ===")
+
+
+def check_frozen_names(
+    exceptions_path: str,
+    pages_51: list[list[str]],
+    pages_521: list[list[str]],
+    rows_51: list[tuple[str, str, int]],
+    rows_521: list[tuple[str, str, int]],
+    reviewed_hits: list[tuple[str, int, str, str]] | None = None,
+) -> None:
+    """Fail if a frozen not-in-srd or other-edition name appears as a standalone
+    heading line in a document whose index does not contain it for that kind.
+    """
+    if not os.path.exists(exceptions_path):
+        raise RuntimeError(f"FAIL: missing exceptions file {exceptions_path}")
+
+    frozen_rows: list[tuple[str, str]] = []
+    seen_frozen: set[tuple[str, str]] = set()
+    with open(exceptions_path, "r", encoding="utf-8") as f:
+        for line_num, raw in enumerate(f.read().splitlines(), 1):
+            if not raw.strip() or raw.startswith("#"):
+                continue
+            if raw == "kind\tfield\tbundled name\tclass\tsrd name\tnote":
+                continue
+            parts = raw.split("\t")
+            if len(parts) != 6:
+                raise RuntimeError(
+                    f"FAIL: malformed exceptions row at {exceptions_path}:{line_num}: {raw!r}"
+                )
+            kind, _field, bundled_name, exc_class = (
+                parts[0].strip(),
+                parts[1].strip(),
+                parts[2].strip(),
+                parts[3].strip(),
+            )
+            if exc_class in ("not-in-srd", "other-edition"):
+                key = (kind, normalize_name(bundled_name))
+                if key not in seen_frozen:
+                    seen_frozen.add(key)
+                    frozen_rows.append((kind, bundled_name))
+
+    reviewed = REVIEWED_NON_HEADING_HITS if reviewed_hits is None else reviewed_hits
+    reviewed_map: dict[tuple[str, int, str], str] = {
+        (doc, page, normalize_name(name)): reason for doc, page, name, reason in reviewed
+    }
+
+    idx_51 = {(k, normalize_name(n)) for k, n, _ in rows_51}
+    idx_521 = {(k, normalize_name(n)) for k, n, _ in rows_521}
+
+    # Build normalized line -> sorted list of 1-based pages per document
+    line_pages_51: dict[str, list[int]] = {}
+    for p_idx, lines in enumerate(pages_51, 1):
+        for line in lines:
+            norm = normalize_name(line)
+            if norm:
+                line_pages_51.setdefault(norm, []).append(p_idx)
+
+    line_pages_521: dict[str, list[int]] = {}
+    for p_idx, lines in enumerate(pages_521, 1):
+        for line in lines:
+            norm = normalize_name(line)
+            if norm:
+                line_pages_521.setdefault(norm, []).append(p_idx)
+
+    failures: list[str] = []
+    printed_reviewed: list[str] = []
+    for kind, bundled_name in frozen_rows:
+        norm = normalize_name(bundled_name)
+        for doc, idx_set, line_pages in (
+            ("SRD 5.1", idx_51, line_pages_51),
+            ("SRD 5.2.1", idx_521, line_pages_521),
+        ):
+            if (kind, norm) in idx_set:
+                continue
+            pages = sorted(set(line_pages.get(norm, [])))
+            for page in pages:
+                rev_key = (doc, page, norm)
+                if rev_key in reviewed_map:
+                    printed_reviewed.append(
+                        f'  reviewed non-heading hit: {doc} p.{page} "{bundled_name}" ({kind}) - {reviewed_map[rev_key]}'
+                    )
+                else:
+                    failures.append(
+                        f'FAIL: frozen name "{bundled_name}" ({kind}) appears as a heading '
+                        f"on page {page} of {doc} but is not in its index; "
+                        f"fix the extractor or reclassify the row"
+                    )
+
+    print(
+        f"=== Frozen-name heading control: checked {len(frozen_rows)} frozen row(s), "
+        f"{len(printed_reviewed)} reviewed non-heading hit(s) ==="
+    )
+    for line in printed_reviewed:
+        print(line)
+    if failures:
+        raise RuntimeError("\n".join(failures))
+
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Build SRD 5.1 and 5.2.1 name indexes.")
@@ -650,6 +804,7 @@ def main() -> int:
     parser.add_argument("--seed", default="tool/srd_index/small_kinds_seed.tsv")
     parser.add_argument("--sources", default="compliance/srd_index/SOURCES.md")
     parser.add_argument("--denylist", default="compliance/srd_denylist.txt")
+    parser.add_argument("--exceptions", default="compliance/srd_index/srd_name_exceptions.tsv")
     parser.add_argument("--out-dir", default="compliance/srd_index")
     parser.add_argument("--pdf51", default=None)
     parser.add_argument("--pdf521", default=None)
@@ -703,6 +858,13 @@ def main() -> int:
     )
 
     run_controls(rows_51, rows_521, spells_51, list_spells_51)
+    check_frozen_names(
+        exceptions_path=args.exceptions,
+        pages_51=pages_51,
+        pages_521=pages_521,
+        rows_51=rows_51,
+        rows_521=rows_521,
+    )
     check_denylist(args.denylist, rows_51, rows_521)
 
     out_51 = render_tsv("System Reference Document 5.1", pdf_sha_51, rows_51)
