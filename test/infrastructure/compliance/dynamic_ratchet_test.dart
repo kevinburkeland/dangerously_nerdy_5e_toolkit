@@ -139,7 +139,7 @@ int countDynamic(String source) {
 }
 
 // Network slice 4 Step 5: dynamic ceiling lowered to 981 (removed legacy Firestore loot handlers)
-const kDynamicCeiling = 981;
+const kDynamicCeiling = 973;
 
 void main() {
   group('dynamic ratchet', () {
