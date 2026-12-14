@@ -28,6 +28,8 @@ class _NoopBlobStore implements BlobStorePort {
       Future.error(BlobNotFoundException(sha256Hex));
   @override
   Future<void> releaseCampaign(String campaignId) async {}
+  @override
+  Future<void> clearAll() async {}
 }
 
 class _InMemoryCampaignRepo implements ICampaignRepository {

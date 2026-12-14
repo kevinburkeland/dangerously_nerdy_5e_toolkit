@@ -33,5 +33,8 @@ class BlobStoreAdapter implements BlobStorePort {
     throw const BlobStoreUnavailableException('blob store is only available on web');
   }
 
+  @override
+  Future<void> clearAll() async {}
+
   Future<void> close() async {}
 }

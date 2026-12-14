@@ -30,6 +30,15 @@ class AppDatabaseService {
   static const String boxHomebrewRaw = 'dn_homebrew_raw_v1';
   static const String boxMetadata = 'dn_metadata_v1';
 
+  /// Canonical single list of every Hive box owned by this application.
+  static const List<String> allBoxNames = <String>[
+    boxCharacters,
+    boxCampaignProfiles,
+    boxHomebrew,
+    boxHomebrewRaw,
+    boxMetadata,
+  ];
+
   /// Deprecated historical key for persisted device identity.
   /// Architectural Invariant (Pass 1.3): Must NEVER be used as the active CRDT writer [ReplicaId].
   static const String keyReplicaId = 'dn_replica_id';
@@ -81,18 +90,12 @@ class AppDatabaseService {
 
     try {
       await _hiveInit();
-      final opened = await Future.wait([
-        _hiveBoxOpener(boxCharacters),
-        _hiveBoxOpener(boxCampaignProfiles),
-        _hiveBoxOpener(boxHomebrew),
-        _hiveBoxOpener(boxHomebrewRaw),
-        _hiveBoxOpener(boxMetadata),
-      ]);
-      _openBoxes[boxCharacters] = opened[0];
-      _openBoxes[boxCampaignProfiles] = opened[1];
-      _openBoxes[boxHomebrew] = opened[2];
-      _openBoxes[boxHomebrewRaw] = opened[3];
-      _openBoxes[boxMetadata] = opened[4];
+      final opened = await Future.wait(
+        allBoxNames.map((name) => _hiveBoxOpener(name)),
+      );
+      for (var i = 0; i < allBoxNames.length; i++) {
+        _openBoxes[allBoxNames[i]] = opened[i];
+      }
       _initialized = true;
       _logger.logInfo(
           'AppDatabaseService initialized successfully with Hive/IndexedDB.');

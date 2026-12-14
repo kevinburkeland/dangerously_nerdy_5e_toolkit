@@ -17,6 +17,7 @@ class FakeBlobStore implements BlobStorePort {
   final List<PutAttempt> putAttempts = [];
 
   bool throwOnPut = false;
+  bool throwOnClearAll = false;
   Exception? putException;
   Duration? putDelay;
   Duration? addOwnerDelay;
@@ -124,6 +125,15 @@ class FakeBlobStore implements BlobStorePort {
       _blobs.remove(hash);
       _owners.remove(hash);
     }
+  }
+
+  @override
+  Future<void> clearAll() async {
+    if (throwOnClearAll) {
+      throw StateError('FakeBlobStore: simulated failure on clearAll');
+    }
+    _blobs.clear();
+    _owners.clear();
   }
 
   Set<String> getOwners(String sha256Hex) =>

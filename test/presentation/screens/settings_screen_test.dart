@@ -177,7 +177,7 @@ void main() {
       equals(FantasyAccent.paladinGold),
     );
 
-    final importBtn = find.text('Import Full Backup');
+    final importBtn = find.text('Import Characters & Homebrew');
     await tester.scrollUntilVisible(
       importBtn,
       300,
@@ -198,7 +198,7 @@ void main() {
     });
 
     await tester.enterText(find.byType(TextField), backupPayload);
-    await tester.tap(find.text('Restore Backup'));
+    await tester.tap(find.text('Restore Characters & Homebrew'));
     await tester.pumpAndSettle();
 
     expect(settingsProvider.settings.themeMode, equals(ThemeMode.light));

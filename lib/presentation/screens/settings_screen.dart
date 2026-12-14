@@ -4,7 +4,10 @@ import '../visual/visual_ui.dart';
 import '../providers/settings_provider.dart';
 import 'homebrew_studio_screen.dart';
 import '../../infrastructure/services/haptic_service.dart';
+import '../../application/ports/app_restart_port.dart';
+import '../../infrastructure/di/injection_container.dart' as di;
 import '../../infrastructure/persistence/app_backup_service.dart';
+import '../../infrastructure/persistence/local_storage_inventory.dart';
 import '../widgets/dm_reference/rules_edition_toggle.dart';
 import '../widgets/fx/critical_effect_overlay.dart';
 import '../widgets/homebrew/homebrew_bulk_deleter_dialog.dart';
@@ -453,13 +456,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           onPressed: _exportAppBackup,
                           icon: const Icon(Icons.file_download_outlined,
                               size: 18),
-                          label: const Text('Export Full Backup'),
+                          label: const Text('Export Characters & Homebrew'),
                         ),
                         FilledButton.tonalIcon(
                           onPressed: _importAppBackup,
                           icon:
                               const Icon(Icons.file_upload_outlined, size: 18),
-                          label: const Text('Import Full Backup'),
+                          label: const Text('Import Characters & Homebrew'),
                         ),
                         OutlinedButton.icon(
                           onPressed: _confirmResetSettings,
@@ -491,7 +494,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Future<void> _exportAppBackup() async {
     HapticService.selectionTick(context);
     final settings = SettingsScope.of(context).settings;
-    final jsonStr = await AppBackupService().exportFullBackupJson(settings);
+    final exportResult =
+        await AppBackupService().exportPersonalBackupWithDiagnostics(settings);
+    final summaryLine = buildPersonalBackupSummaryLine();
 
     if (!mounted) return;
     showDialog(
@@ -501,7 +506,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           children: [
             Icon(Icons.file_download_outlined, color: Colors.amber),
             SizedBox(width: 8),
-            Text('Backup JSON Payload'),
+            Expanded(child: Text('Export Characters & Homebrew')),
           ],
         ),
         content: SizedBox(
@@ -510,10 +515,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Text(
-                'Copy your full app backup JSON payload to save it safely or transfer to another device:',
-                style: TextStyle(fontSize: 12),
+              Text(
+                summaryLine,
+                style: const TextStyle(fontSize: 12),
               ),
+              if (exportResult.omittedMalformedCharactersCount > 0) ...[
+                const SizedBox(height: 6),
+                Text(
+                  '${exportResult.omittedMalformedCharactersCount} unreadable character record(s) could not be exported.',
+                  style: TextStyle(
+                    fontSize: 12,
+                    color: Theme.of(context).colorScheme.error,
+                  ),
+                ),
+              ],
               const SizedBox(height: 10),
               Container(
                 height: 160,
@@ -524,7 +539,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
                 child: SingleChildScrollView(
                   child: SelectableText(
-                    jsonStr,
+                    exportResult.json,
                     style:
                         const TextStyle(fontFamily: 'monospace', fontSize: 11),
                   ),
@@ -554,7 +569,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           children: [
             Icon(Icons.file_upload_outlined, color: Colors.cyan),
             SizedBox(width: 8),
-            Text('Import Backup JSON'),
+            Expanded(child: Text('Import Characters & Homebrew')),
           ],
         ),
         content: SizedBox(
@@ -564,7 +579,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               const Text(
-                'Paste your exported backup JSON payload below to restore presets and character builds:',
+                'Paste your exported Characters & Homebrew JSON below to restore characters, presets, builds, notes, settings, and homebrew:',
                 style: TextStyle(fontSize: 12),
               ),
               const SizedBox(height: 10),
@@ -574,7 +589,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 style: const TextStyle(fontFamily: 'monospace', fontSize: 11),
                 decoration: const InputDecoration(
                   border: OutlineInputBorder(),
-                  hintText: '{\n  "schemaVersion": 2,\n  ...\n}',
+                  hintText: '{\n  "schemaVersion": 4,\n  ...\n}',
                 ),
               ),
             ],
@@ -587,7 +602,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
           FilledButton(
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text('Restore Backup'),
+            child: const Text('Restore Characters & Homebrew'),
           ),
         ],
       ),
@@ -602,6 +617,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
       if (!mounted) return;
       if (restoreResult.success) {
         HapticService.mediumImpact(context);
+        final charsSuffix = restoreResult.restoredCharactersCount > 0
+            ? '${restoreResult.restoredCharactersCount} characters, '
+            : '';
         final settingsSuffix =
             restoreResult.restoredSettingsCount > 0 ? ', settings' : '';
         final homebrewCount = restoreResult.restoredHomebrewSpellsCount +
@@ -615,7 +633,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-              'Successfully restored ${restoreResult.restoredPresetsCount} presets, ${restoreResult.restoredDprProfilesCount} character builds$settingsSuffix$homebrewSuffix$skippedSuffix!',
+              'Successfully restored $charsSuffix${restoreResult.restoredPresetsCount} presets, ${restoreResult.restoredDprProfilesCount} damage calculator builds$settingsSuffix$homebrewSuffix$skippedSuffix!',
             ),
           ),
         );
@@ -671,9 +689,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final confirm = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Clear All Local Data?'),
+        title: const Text('Delete everything on this device?'),
         content: const Text(
-          'WARNING: This will permanently delete all saved custom dice presets, character builds, active minion sessions, and reset settings.',
+          "This permanently deletes everything this app keeps in this browser: characters, campaigns (including the host keys for campaigns you run), homebrew, notes, dice presets, damage calculator builds, minion sessions, map images and settings. It can't be undone.\n\n"
+          "It does not delete room data on the server or anything on other players' devices.\n\n"
+          'If you might want any of it back, use Export Characters & Homebrew and Export Campaign Snapshot first.',
         ),
         actions: [
           TextButton(
@@ -692,13 +712,20 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
 
     if (confirm == true && mounted) {
-      final settingsProvider = SettingsScope.of(context);
       final messenger = ScaffoldMessenger.of(context);
-      await AppBackupService().clearAllAppData();
-      await settingsProvider.updateSettings(const AppSettings());
-      if (mounted) {
+      final wipeResult = await AppBackupService().clearAllAppData();
+      if (wipeResult.succeeded) {
+        if (di.sl.isRegistered<AppRestartPort>()) {
+          di.sl<AppRestartPort>().restart();
+        }
+      } else if (mounted) {
         messenger.showSnackBar(
-          const SnackBar(content: Text('All local data cleared successfully')),
+          SnackBar(
+            backgroundColor: theme.colorScheme.error,
+            content: Text(
+              'Some data could not be deleted: ${wipeResult.storesFailed.join(', ')}. Nothing was restarted.',
+            ),
+          ),
         );
       }
     }

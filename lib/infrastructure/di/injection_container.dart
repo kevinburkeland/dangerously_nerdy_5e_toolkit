@@ -35,6 +35,7 @@ import '../storage/physical_snapshot_adapter.dart';
 import '../storage/storage_durability_adapter.dart';
 import '../../application/blob/blob_channel_port.dart';
 import '../../application/blob/blob_store_port.dart';
+import '../../application/ports/app_restart_port.dart';
 import '../../application/blob/blob_transfer_service.dart';
 import '../../application/map/active_map_controller.dart';
 import '../../application/map/map_image_intake_port.dart';
@@ -43,6 +44,7 @@ import '../../application/map/map_grid_service.dart';
 import '../../application/map/map_token_service.dart';
 import '../map/map_image_intake_adapter.dart';
 import '../storage/blob_store_adapter.dart';
+import '../storage/app_restart_adapter.dart';
 import 'service_container.dart';
 
 export 'service_container.dart';
@@ -61,6 +63,7 @@ Future<void> initServiceLocator({
   BlobStorePort? blobStore,
   BlobChannelPort? blobChannel,
   MapImageIntakePort? mapImageIntake,
+  AppRestartPort? appRestart,
 }) async {
   installRulesetCatalog();
 
@@ -211,6 +214,10 @@ Future<void> initServiceLocator({
 
   sl.registerLazySingleton<MapImageIntakePort>(
     () => mapImageIntake ?? const MapImageIntakeAdapter(),
+  );
+
+  sl.registerLazySingleton<AppRestartPort>(
+    () => appRestart ?? const AppRestartAdapter(),
   );
 
   sl.registerLazySingleton<BlobTransferService>(

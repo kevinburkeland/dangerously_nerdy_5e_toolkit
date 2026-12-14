@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../application/blob/blob_store_port.dart';
 import '../../domain/models/app_settings.dart';
 import '../../domain/models/custom_preset.dart';
 import '../../domain/models/characters/srd_backgrounds_library.dart';
@@ -10,19 +11,48 @@ import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../../domain/models/domain/homebrew_extended_entities.dart';
 import '../../domain/models/dpr/dpr_serialization.dart';
 import '../../presentation/providers/settings_provider.dart';
+import '../di/injection_container.dart' as di;
 import '../fluff/entity_fluff_service.dart';
 import '../services/logging_service.dart';
 import '../services/minion_session_service.dart';
 import '../services/preset_service.dart';
 import 'app_backup_settings_codec.dart';
+import 'app_database_service.dart';
+import 'character_persistence_service.dart';
+import 'character_roster_store.dart';
 import 'dpr_persistence_service.dart';
 import 'homebrew_persistence_service.dart';
 
-/// Backup archive payload representing all user preferences, presets, builds, and custom homebrew compendium entities.
+/// Diagnostic result of exporting the personal backup ("Export Characters & Homebrew").
+class PersonalBackupExportResult {
+  const PersonalBackupExportResult({
+    required this.json,
+    this.omittedMalformedCharactersCount = 0,
+  });
+
+  final String json;
+  final int omittedMalformedCharactersCount;
+}
+
+/// Result of wiping all local stores via Delete Everything.
+class WipeAllDataResult {
+  const WipeAllDataResult({
+    required this.storesWiped,
+    required this.storesFailed,
+  });
+
+  final List<String> storesWiped;
+  final List<String> storesFailed;
+
+  bool get succeeded => storesFailed.isEmpty;
+}
+
+/// Backup archive payload representing user characters, preferences, presets, builds, and custom homebrew compendium entities.
 class AppBackupPayload {
   final int schemaVersion;
   final DateTime exportedAt;
-  final Map<String, dynamic> settings;
+  final Map<String, Object?> settings;
+  final List<Map<String, Object?>> characters;
   final List<Map<String, dynamic>> dicePresets;
   final List<Map<String, dynamic>> dprProfiles;
   final List<Map<String, dynamic>> customSpells;
@@ -42,6 +72,7 @@ class AppBackupPayload {
     required this.schemaVersion,
     required this.exportedAt,
     required this.settings,
+    this.characters = const [],
     required this.dicePresets,
     required this.dprProfiles,
     this.customSpells = const [],
@@ -58,10 +89,11 @@ class AppBackupPayload {
     this.userNotesData = const {},
   });
 
-  Map<String, dynamic> toMap() => {
+  Map<String, Object?> toMap() => {
         'schemaVersion': schemaVersion,
         'exportedAt': exportedAt.toIso8601String(),
         'settings': settings,
+        'characters': characters,
         'dicePresets': dicePresets,
         'dprProfiles': dprProfiles,
         'customSpells': customSpells,
@@ -83,7 +115,11 @@ class AppBackupPayload {
       schemaVersion: (map['schemaVersion'] as num?)?.toInt() ?? 1,
       exportedAt: DateTime.tryParse(map['exportedAt']?.toString() ?? '') ??
           DateTime.now(),
-      settings: Map<String, dynamic>.from(map['settings'] as Map? ?? {}),
+      settings: Map<String, Object?>.from(map['settings'] as Map? ?? {}),
+      characters: (map['characters'] as List? ?? [])
+          .whereType<Map<Object?, Object?>>()
+          .map((e) => Map<String, Object?>.from(e))
+          .toList(),
       dicePresets: (map['dicePresets'] as List? ?? [])
           .whereType<Map>()
           .map((e) => Map<String, dynamic>.from(e))
@@ -143,6 +179,7 @@ class AppBackupPayload {
 class BackupRestoreResult {
   final bool success;
   final int restoredSettingsCount;
+  final int restoredCharactersCount;
   final int restoredPresetsCount;
   final int restoredDprProfilesCount;
   final int restoredHomebrewSpellsCount;
@@ -161,6 +198,7 @@ class BackupRestoreResult {
   const BackupRestoreResult({
     required this.success,
     this.restoredSettingsCount = 0,
+    this.restoredCharactersCount = 0,
     this.restoredPresetsCount = 0,
     this.restoredDprProfilesCount = 0,
     this.restoredHomebrewSpellsCount = 0,
@@ -178,6 +216,7 @@ class BackupRestoreResult {
   });
 
   int get totalRestoredEntities =>
+      restoredCharactersCount +
       restoredPresetsCount +
       restoredDprProfilesCount +
       restoredHomebrewSpellsCount +
@@ -192,14 +231,43 @@ class BackupRestoreResult {
 }
 
 class AppBackupService {
-  static const int currentSchemaVersion = 3;
+  static const int currentSchemaVersion = 4;
 
   static final AppBackupService _instance = AppBackupService._internal();
   factory AppBackupService() => _instance;
   AppBackupService._internal();
 
-  /// Generates a complete JSON backup archive of all settings, presets, DPR builds, and homebrew compendium entities.
-  Future<String> exportFullBackupJson(AppSettings currentSettings) async {
+  /// Generates a JSON personal backup archive with diagnostics (characters, settings, presets, DPR builds, notes, and homebrew).
+  Future<PersonalBackupExportResult> exportPersonalBackupWithDiagnostics(
+    AppSettings currentSettings,
+  ) async {
+    final exportedCharacters = <Map<String, Object?>>[];
+    var omittedMalformedCharacters = 0;
+    if (AppDatabaseService.instance.isInitialized) {
+      final rawRoster =
+          (await CharacterRosterStore.loadRawRoster(AppDatabaseService.instance))
+              .items;
+      for (final rawItem in rawRoster) {
+        try {
+          final rawMap = rawItem is Map<Object?, Object?>
+              ? rawItem
+              : json.decode(rawItem.toString()) as Map<Object?, Object?>;
+          final map = Map<String, dynamic>.from(rawMap);
+          Character.fromMap(map);
+          exportedCharacters.add(Map<String, Object?>.from(rawMap));
+        } catch (e, st) {
+          omittedMalformedCharacters++;
+          if (LoggingService.installedSink != null) {
+            LoggingService().logNonFatal(
+              e,
+              st,
+              reason: 'Omitted malformed character record from personal backup',
+            );
+          }
+        }
+      }
+    }
+
     final customPresets = await PresetService().loadCustomPresets();
     final dprProfiles = await DprPersistenceService().loadSavedProfiles();
     final customSpells = await HomebrewPersistenceService().loadCustomSpells();
@@ -263,6 +331,7 @@ class AppBackupService {
       schemaVersion: currentSchemaVersion,
       exportedAt: DateTime.now(),
       settings: encodeAppBackupSettings(currentSettings),
+      characters: exportedCharacters,
       dicePresets: customPresets.map((p) => p.toMap()).toList(),
       dprProfiles: dprProfiles.map((p) => p.toMap()).toList(),
       customSpells: customSpells.map((s) => s.toMap()).toList(),
@@ -279,7 +348,16 @@ class AppBackupService {
       userNotesData: EntityFluffService().exportUserNotesMap(),
     );
 
-    return const JsonEncoder.withIndent('  ').convert(payload.toMap());
+    return PersonalBackupExportResult(
+      json: const JsonEncoder.withIndent('  ').convert(payload.toMap()),
+      omittedMalformedCharactersCount: omittedMalformedCharacters,
+    );
+  }
+
+  /// Generates a JSON personal backup archive of characters, settings, presets, DPR builds, notes, and homebrew.
+  Future<String> exportFullBackupJson(AppSettings currentSettings) async {
+    final result = await exportPersonalBackupWithDiagnostics(currentSettings);
+    return result.json;
   }
 
   /// Restores complete app state from a backup JSON payload with sanity validation
@@ -314,6 +392,19 @@ class AppBackupService {
 
       int skippedCount = 0;
       final skipReasons = <String>[];
+
+      int charactersRestored = 0;
+      for (int i = 0; i < backup.characters.length; i++) {
+        final rawChar = backup.characters[i];
+        try {
+          final character = Character.fromMap(Map<String, dynamic>.from(rawChar));
+          await CharacterPersistenceService().saveCharacter(character);
+          charactersRestored++;
+        } catch (e) {
+          skippedCount++;
+          skipReasons.add('characters[$i]: $e');
+        }
+      }
 
       int presetsRestored = 0;
       for (int i = 0; i < backup.dicePresets.length; i++) {
@@ -548,6 +639,7 @@ class AppBackupService {
       return BackupRestoreResult(
         success: true,
         restoredSettingsCount: settingsRestored,
+        restoredCharactersCount: charactersRestored,
         restoredPresetsCount: presetsRestored,
         restoredDprProfilesCount: profilesRestored,
         restoredHomebrewSpellsCount: spellsRestored,
@@ -575,19 +667,76 @@ class AppBackupService {
     }
   }
 
-  /// Storage Hygiene: Purges all persistent app keys and caches cleanly
-  Future<void> clearAllAppData() async {
+  /// Storage Hygiene: Purges every local Hive box, SharedPreferences, the map
+  /// image blob store, and in-memory caches. Continues across all stores if one
+  /// fails and reports every store wiped and every store that failed.
+  Future<WipeAllDataResult> clearAllAppData({
+    AppDatabaseService? db,
+    BlobStorePort? blobStore,
+  }) async {
+    final database = db ?? AppDatabaseService.instance;
+    final storesWiped = <String>[];
+    final storesFailed = <String>[];
+
+    // 1. Clear every Hive box (leaving boxes open)
+    for (final boxName in AppDatabaseService.allBoxNames) {
+      try {
+        await database.clearBox(boxName);
+        storesWiped.add(boxName);
+      } catch (e, stackTrace) {
+        storesFailed.add(boxName);
+        if (LoggingService.installedSink != null) {
+          LoggingService().logNonFatal(
+            e,
+            stackTrace,
+            reason: 'Failed to clear Hive box $boxName during Delete Everything',
+          );
+        }
+      }
+    }
+
+    // 2. Clear SharedPreferences
     try {
       final prefs = await SharedPreferences.getInstance();
       await prefs.clear();
-      PresetService().clearCache();
-      MinionSessionService().clearCache();
+      storesWiped.add('shared_preferences');
     } catch (e, stackTrace) {
-      LoggingService().logNonFatal(
-        e,
-        stackTrace,
-        reason: 'Failed to clear all app data from SharedPreferences',
-      );
+      storesFailed.add('shared_preferences');
+      if (LoggingService.installedSink != null) {
+        LoggingService().logNonFatal(
+          e,
+          stackTrace,
+          reason:
+              'Failed to clear SharedPreferences during Delete Everything',
+        );
+      }
     }
+
+    // 3. Clear the map image blob store
+    final resolvedBlobStore = blobStore ??
+        (di.sl.isRegistered<BlobStorePort>() ? di.sl<BlobStorePort>() : null);
+    if (resolvedBlobStore != null) {
+      try {
+        await resolvedBlobStore.clearAll();
+        storesWiped.add('blob_store');
+      } catch (e, stackTrace) {
+        storesFailed.add('blob_store');
+        if (LoggingService.installedSink != null) {
+          LoggingService().logNonFatal(
+            e,
+            stackTrace,
+            reason: 'Failed to clear blob store during Delete Everything',
+          );
+        }
+      }
+    }
+
+    PresetService().clearCache();
+    MinionSessionService().clearCache();
+
+    return WipeAllDataResult(
+      storesWiped: storesWiped,
+      storesFailed: storesFailed,
+    );
   }
 }

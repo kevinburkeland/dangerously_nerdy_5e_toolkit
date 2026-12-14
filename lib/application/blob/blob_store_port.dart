@@ -82,4 +82,7 @@ abstract interface class BlobStorePort {
 
   /// Removes [campaignId] from every entry's owners and deletes entries left with none.
   Future<void> releaseCampaign(String campaignId);
+
+  /// Deletes every stored blob and owner record from this device.
+  Future<void> clearAll();
 }

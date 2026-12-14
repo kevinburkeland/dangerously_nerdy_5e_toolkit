@@ -256,7 +256,7 @@ void main() {
       final exportedDifferent =
           await AppBackupService().exportFullBackupJson(different);
       final decoded = json.decode(exportedDifferent) as Map<String, dynamic>;
-      decoded['schemaVersion'] = 4;
+      decoded['schemaVersion'] = AppBackupService.currentSchemaVersion + 1;
 
       final result =
           await AppBackupService().importFullBackupJson(json.encode(decoded));

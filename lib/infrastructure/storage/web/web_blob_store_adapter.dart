@@ -395,6 +395,13 @@ class BlobStoreAdapter implements BlobStorePort {
     });
   }
 
+  @override
+  Future<void> clearAll() async {
+    await _runTransaction<void>('readwrite', (store, deliver, bind, tx) {
+      store.clear();
+    });
+  }
+
   Future<void> close() async {
     if (_dbFuture != null) {
       try {

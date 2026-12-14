@@ -87,7 +87,7 @@ void main() {
       expect(backupJson, isNotEmpty);
 
       final decoded = json.decode(backupJson) as Map<String, dynamic>;
-      expect(decoded['schemaVersion'], equals(3));
+      expect(decoded['schemaVersion'], equals(AppBackupService.currentSchemaVersion));
       expect((decoded['customSpells'] as List).length, equals(1));
       expect((decoded['customMonsters'] as List).length, equals(1));
       expect((decoded['customItems'] as List).length, equals(1));
