@@ -22,32 +22,25 @@ class CharacterRosterStore {
   /// `CharacterPersistenceService` and `LocalCharacterRepository` so async
   /// legacy migration and Hive writes cannot interleave and drop updates.
   ///
-  /// Starts `null` and resets to `null` when idle so no `Future` from an
-  /// earlier zone (such as Flutter's `testWidgets` `FakeAsync` zone) leaks
-  /// across tests.
-  static Future<void>? _writeTail;
+  /// Uses a non-nullable list that drains to empty when idle so no `Future`
+  /// from an earlier zone (such as Flutter's `testWidgets` `FakeAsync` zone)
+  /// leaks across tests.
+  static final List<Future<void>> _writeQueue = <Future<void>>[];
 
   static Future<T> enqueueWrite<T>(Future<T> Function() action) {
-    final prev = _writeTail;
-    late final Future<T> result;
+    final prev = _writeQueue.isEmpty ? null : _writeQueue.last;
     Future<T> run() async {
       if (prev != null) {
-        try {
-          await prev;
-        } catch (_) {
-          // Previous write failed; do not block subsequent queued writes.
-        }
+        await prev;
       }
       return action();
     }
 
-    result = run();
+    final result = run();
     final tail = result.then<void>((_) {}, onError: (_) {});
-    _writeTail = tail;
+    _writeQueue.add(tail);
     tail.whenComplete(() {
-      if (identical(_writeTail, tail)) {
-        _writeTail = null;
-      }
+      _writeQueue.remove(tail);
     });
     return result;
   }
@@ -116,10 +109,10 @@ class CharacterRosterStore {
       return (items: <Object?>[], fromLegacyPrefs: false);
     }
 
-    final prefs = await SharedPreferences.getInstance();
-    final rosterJson = prefs.getString(kSavedRosterKey);
-    if (rosterJson != null && rosterJson.isNotEmpty) {
-      try {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      final rosterJson = prefs.getString(kSavedRosterKey);
+      if (rosterJson != null && rosterJson.isNotEmpty) {
         final decoded = json.decode(rosterJson);
         if (decoded is List) {
           return (
@@ -127,12 +120,14 @@ class CharacterRosterStore {
             fromLegacyPrefs: true,
           );
         }
-      } catch (e, st) {
+      }
+    } catch (e, st) {
+      if (LoggingService.installedSink != null) {
         LoggingService().logNonFatal(
           e,
           st,
           reason:
-              'Failed to JSON decode legacy character roster from SharedPreferences',
+              'Failed to read legacy character roster from SharedPreferences',
         );
       }
     }
