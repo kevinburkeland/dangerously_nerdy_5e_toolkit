@@ -55,6 +55,7 @@ None
 ## Red runs on main
 7230265e115b2411cb08e69dc22959815784c0e1 red run 48831648505
 d7ea3bddfda08ecfad0f084ce567a06fa569c595 red run 48832962494
+45798c5e28744bf4b4aa81ad7349704a5fe02dd1 red run 48843417732
 
 ## Resets
 None
@@ -69,3 +70,4 @@ Begin Step 4: extract a single character roster store that matches characters by
 - SRD 5.1 lists the Halfling subrace heading as Lightfoot rather than Lightfoot Halfling; KNOWN_PRESENT checks Lightfoot in 5.1 and Lightfoot Halfling is reclassified as other-edition pointing to Lightfoot.
 Run 48831648505 cause: dynamic_ratchet_test.dart required lowering kDynamicCeiling from 981 to 973 after deleting CrdtOrSetDto.fromMap and CrdtLwwRegisterDto.fromMap; fixed by d7ea3bddfda08ecfad0f084ce567a06fa569c595
 Run 48832962494 cause: notes-shas failed because the prior failure on 7230265e115b2411cb08e69dc22959815784c0e1 was not yet disclosed in notes/review_fix_slice_2_progress.md; fixed by 1f705428f424eefe21c53f7ab6446785ca2d1b09
+Run 48843417732 cause: static Future _writeTail in CharacterRosterStore leaked across testWidgets FakeAsync zones and synchronized 3.6.1+2 fell behind 3.6.1+3; fixed by 80a23948a45ed60a930ba5856de0545b512db59c
