@@ -1,7 +1,7 @@
 # Review fix slice 2 progress notes
 Status: IN PROGRESS
 Start heads: core 87dc22e60b12dd9ba10a387e5a8d218dfc6b189e, ruleset 750020439625bcf2c7556f26e8e09d66423e36f9, app 3ad3e294fe725b646340b8de952b734dbcec44d8
-Last pushed heads (CI green): core 497d4282adc1f767aad9d0f21db810362a1ddc98, ruleset 7fe337a9338f5df80f3078c9c489d00771fb5729, app b7416875a32cad09018fa30c774952bfb5ad6164
+Last pushed heads (CI green): core 497d4282adc1f767aad9d0f21db810362a1ddc98, ruleset 7fe337a9338f5df80f3078c9c489d00771fb5729, app deda055fcaf32647f0fec06c0a09bdd393155791
 Pins now: ruleset -> core ae3aed4124edddbfce22e5d2d642b57451444535; app -> core ae3aed4124edddbfce22e5d2d642b57451444535, ruleset 750020439625bcf2c7556f26e8e09d66423e36f9
 Fix ids: 1.1 1.2 1.3 2.1 2.2 2.3 2.4 2.5 3.1 3.2 3.3 4.1 4.2 4.3 5.1 5.2 5.3 5.4 5.5 5.6
 Mutation ids: H1 R1 T1 S1 W1 B1
@@ -32,7 +32,7 @@ Fix 5.6: The mutation table for this slice is committed
 - [x] Step 1 Retire, look-ahead and fixture baseline: core 497d4282adc1f767aad9d0f21db810362a1ddc98 run 48675571688, ruleset 7fe337a9338f5df80f3078c9c489d00771fb5729 run 48675583415, app 3377fe9c78102cebcea52ba82356c83387bdace5 run 48675681531
 - [x] Step 2 The SRD index is fixed: app ae54e1b8c4495068554d11820d81663399b0e798 run 48678725058
 - [x] Step 3 A broken removal marker is rejected: app b7416875a32cad09018fa30c774952bfb5ad6164 run 48834465698
-- [ ] Step 4 Saving matches by id only
+- [x] Step 4 Saving matches by id only: app deda055fcaf32647f0fec06c0a09bdd393155791 run 49416593657
 - [ ] Step 5 Delete Everything and the personal backup
 - [ ] Step 6 Mutations and report
 
@@ -48,6 +48,9 @@ Fix 2.5 done: [The index and the frozen list are regenerated and the ceiling is 
 Fix 3.1 done: [Synced sets have one strict decoder] Deleted CrdtOrSetDto.fromMap and CrdtLwwRegisterDto.fromMap, routed RoomSyncPayloadMapper synced OR-set decoding through strict validation + CrdtOrSet.fromMap with non-fatal logging (including non-Map side channels), updated affected tests, and lowered kDynamicCeiling from 981 to 973.
 Fix 3.2 done: [A law shows a corrupted set is rejected and never brings an item back] Added test/infrastructure/dtos/crdt/or_set_corruption_law_test.dart exercising both OrSetDeltaSyncMessage and pinned_rules_crdt side channel across all corruption kinds with controls.
 Fix 3.3 done: [The CRDT decoders have no silent catch] Added repo-text source bar test/infrastructure/dtos/crdt/crdt_no_silent_catch_bar_test.dart with example tests.
+Fix 4.1 done: [One roster store matches characters by id only] Added lib/infrastructure/persistence/character_roster_store.dart with id-only indexOfSlug matching, delegated CharacterPersistenceService and LocalCharacterRepository to it, updated codebase_map.md, lowered kDynamicCeiling to 947, and added test/infrastructure/persistence/character_roster_source_bar_test.dart.
+Fix 4.2 done: [A law shows saving a character never changes another one] Added test/infrastructure/persistence/character_roster_additive_law_test.dart exercising single and batch saves across both stores with Carbon probe 5D control.
+Fix 4.3 done: [The legacy roster and concurrent saves are probed] Added test/infrastructure/persistence/character_roster_probes_test.dart; Probe (a) failed at start head and was fixed via legacy SharedPreferences fallback in CharacterRosterStore.loadRawRoster; Probe (b) passed and is guarded by a zone-safe serialized write queue in CharacterRosterStore.enqueueWrite.
 
 ## Mutation branches
 None
@@ -62,7 +65,7 @@ ef09e8619908ae19d0c3b4ec50d72bb2317e44f1 red run 49414940067
 None
 
 ## Next
-Begin Step 4: extract a single character roster store that matches characters by id only, add the additive roster law, and probe legacy roster migration and concurrent saves.
+Begin Step 5: unify local storage inventory, make Delete Everything wipe all Hive boxes, SharedPreferences, and the blob store then restart, rename the personal backup and add characters (schema v4) without campaign secrets, and commit the slice mutation table.
 
 ## Open issues and deviations
 - Core and ruleset 14-day dependency look-ahead (2026-12-24) initially flagged transitive dependency http_parser 4.1.2 behind 4.1.3 (published 2026-12-10); because pubspec.lock is untracked in core and ruleset, running local dart pub upgrade resolved it without touching pubspec.yaml or any pin.
