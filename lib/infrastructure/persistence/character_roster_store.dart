@@ -21,21 +21,34 @@ class CharacterRosterStore {
   /// Serializes all read-modify-write operations across both
   /// `CharacterPersistenceService` and `LocalCharacterRepository` so async
   /// legacy migration and Hive writes cannot interleave and drop updates.
-  static Future<void> _writeTail = Future<void>.value();
+  ///
+  /// Starts `null` and resets to `null` when idle so no `Future` from an
+  /// earlier zone (such as Flutter's `testWidgets` `FakeAsync` zone) leaks
+  /// across tests.
+  static Future<void>? _writeTail;
 
   static Future<T> enqueueWrite<T>(Future<T> Function() action) {
     final prev = _writeTail;
+    late final Future<T> result;
     Future<T> run() async {
-      try {
-        await prev;
-      } catch (_) {
-        // Previous write failed; do not block subsequent queued writes.
+      if (prev != null) {
+        try {
+          await prev;
+        } catch (_) {
+          // Previous write failed; do not block subsequent queued writes.
+        }
       }
       return action();
     }
 
-    final result = run();
-    _writeTail = result.then<void>((_) {}, onError: (_) {});
+    result = run();
+    final tail = result.then<void>((_) {}, onError: (_) {});
+    _writeTail = tail;
+    tail.whenComplete(() {
+      if (identical(_writeTail, tail)) {
+        _writeTail = null;
+      }
+    });
     return result;
   }
 
