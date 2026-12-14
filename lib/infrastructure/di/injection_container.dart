@@ -12,6 +12,7 @@ import '../../application/services/room_sync_orchestrator.dart';
 import '../../application/services/room_session_starter.dart';
 import '../../application/storage/storage_durability_coordinator.dart';
 import '../services/dice_room_service.dart';
+import '../persistence/app_backup_service.dart';
 import '../persistence/app_database_service.dart';
 import '../persistence/campaign_profile_service.dart';
 import '../persistence/dm_backup_service.dart';
@@ -207,17 +208,20 @@ Future<void> initServiceLocator({
         () => sl<CascadingTransportRouter>());
   }
 
-  sl.registerLazySingleton<BlobStorePort>(
-    // ignore: prefer_const_constructors
-    () => blobStore ?? BlobStoreAdapter(),
-  );
+  // ignore: prefer_const_constructors
+  final resolvedBlobStore = blobStore ?? BlobStoreAdapter();
+  sl.registerLazySingleton<BlobStorePort>(() => resolvedBlobStore);
 
   sl.registerLazySingleton<MapImageIntakePort>(
     () => mapImageIntake ?? const MapImageIntakeAdapter(),
   );
 
-  sl.registerLazySingleton<AppRestartPort>(
-    () => appRestart ?? const AppRestartAdapter(),
+  final resolvedAppRestart = appRestart ?? const AppRestartAdapter();
+  sl.registerLazySingleton<AppRestartPort>(() => resolvedAppRestart);
+
+  AppBackupService().configure(
+    blobStore: resolvedBlobStore,
+    appRestart: resolvedAppRestart,
   );
 
   sl.registerLazySingleton<BlobTransferService>(

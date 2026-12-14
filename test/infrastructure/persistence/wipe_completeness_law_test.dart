@@ -1,13 +1,11 @@
 import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
-import 'package:dangerously_nerdy_5e_toolkit/application/blob/blob_store_port.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/app_settings.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/custom_preset.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/dice_roll.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/dpr/dpr_models.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/party/campaign_membership.dart';
-import 'package:dangerously_nerdy_5e_toolkit/infrastructure/di/injection_container.dart' as di;
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/fluff/entity_fluff_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/party/campaign_registry_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/persistence/app_backup_service.dart';
@@ -182,16 +180,11 @@ void main() {
     SharedPreferences.setMockInitialValues(<String, Object>{});
     await harness.setUp('wipe_law_');
     blobStore = FakeBlobStore();
-    if (di.sl.isRegistered<BlobStorePort>()) {
-      di.sl.unregister<BlobStorePort>();
-    }
-    di.sl.registerSingleton<BlobStorePort>(blobStore);
+    AppBackupService().configure(blobStore: blobStore);
   });
 
   tearDown(() async {
-    if (di.sl.isRegistered<BlobStorePort>()) {
-      di.sl.unregister<BlobStorePort>();
-    }
+    AppBackupService().configure();
     await harness.tearDown();
   });
 

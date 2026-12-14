@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../application/blob/blob_store_port.dart';
+import '../../application/ports/app_restart_port.dart';
 import '../../domain/models/app_settings.dart';
 import '../../domain/models/custom_preset.dart';
 import '../../domain/models/characters/srd_backgrounds_library.dart';
@@ -11,7 +12,6 @@ import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../../domain/models/domain/homebrew_extended_entities.dart';
 import '../../domain/models/dpr/dpr_serialization.dart';
 import '../../presentation/providers/settings_provider.dart';
-import '../di/injection_container.dart' as di;
 import '../fluff/entity_fluff_service.dart';
 import '../services/logging_service.dart';
 import '../services/minion_session_service.dart';
@@ -236,6 +236,21 @@ class AppBackupService {
   static final AppBackupService _instance = AppBackupService._internal();
   factory AppBackupService() => _instance;
   AppBackupService._internal();
+
+  BlobStorePort? _configuredBlobStore;
+  AppRestartPort? _configuredAppRestart;
+
+  BlobStorePort? get configuredBlobStore => _configuredBlobStore;
+  AppRestartPort? get configuredAppRestart => _configuredAppRestart;
+
+  /// Configures platform ports used by Delete Everything (wired at startup).
+  void configure({
+    BlobStorePort? blobStore,
+    AppRestartPort? appRestart,
+  }) {
+    _configuredBlobStore = blobStore;
+    _configuredAppRestart = appRestart;
+  }
 
   /// Generates a JSON personal backup archive with diagnostics (characters, settings, presets, DPR builds, notes, and homebrew).
   Future<PersonalBackupExportResult> exportPersonalBackupWithDiagnostics(
@@ -674,7 +689,12 @@ class AppBackupService {
     AppDatabaseService? db,
     BlobStorePort? blobStore,
   }) async {
-    final database = db ?? AppDatabaseService.instance;
+    final AppDatabaseService database;
+    if (db != null) {
+      database = db;
+    } else {
+      database = AppDatabaseService.instance;
+    }
     final storesWiped = <String>[];
     final storesFailed = <String>[];
 
@@ -713,8 +733,12 @@ class AppBackupService {
     }
 
     // 3. Clear the map image blob store
-    final resolvedBlobStore = blobStore ??
-        (di.sl.isRegistered<BlobStorePort>() ? di.sl<BlobStorePort>() : null);
+    final BlobStorePort? resolvedBlobStore;
+    if (blobStore != null) {
+      resolvedBlobStore = blobStore;
+    } else {
+      resolvedBlobStore = _configuredBlobStore;
+    }
     if (resolvedBlobStore != null) {
       try {
         await resolvedBlobStore.clearAll();

@@ -1,6 +1,4 @@
-import 'package:dangerously_nerdy_5e_toolkit/application/blob/blob_store_port.dart';
 import 'package:dangerously_nerdy_5e_toolkit/application/ports/app_restart_port.dart';
-import 'package:dangerously_nerdy_5e_toolkit/infrastructure/di/injection_container.dart' as di;
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/persistence/app_database_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/persistence/local_storage_inventory.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/providers/settings_provider.dart';
@@ -77,31 +75,20 @@ void main() {
 
     blobStore = FakeBlobStore();
     restartPort = _FakeAppRestartPort();
-    if (di.sl.isRegistered<BlobStorePort>()) {
-      di.sl.unregister<BlobStorePort>();
-    }
-    if (di.sl.isRegistered<AppRestartPort>()) {
-      di.sl.unregister<AppRestartPort>();
-    }
-    di.sl.registerSingleton<BlobStorePort>(blobStore);
-    di.sl.registerSingleton<AppRestartPort>(restartPort);
   });
 
   tearDown(() async {
-    if (di.sl.isRegistered<BlobStorePort>()) {
-      di.sl.unregister<BlobStorePort>();
-    }
-    if (di.sl.isRegistered<AppRestartPort>()) {
-      di.sl.unregister<AppRestartPort>();
-    }
     AppDatabaseService.instance = previousDb;
   });
 
   Widget buildSubject(SettingsProvider provider) {
     return SettingsScope(
       notifier: provider,
-      child: const MaterialApp(
-        home: SettingsScreen(),
+      child: MaterialApp(
+        home: SettingsScreen(
+          appRestartPort: restartPort,
+          blobStore: blobStore,
+        ),
       ),
     );
   }

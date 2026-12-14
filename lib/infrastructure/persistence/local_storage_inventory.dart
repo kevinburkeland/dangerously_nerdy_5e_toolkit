@@ -69,7 +69,7 @@ const List<LocalStorageInventoryEntry> kLocalStorageInventory =
     containsCampaignSecret: true,
   ),
   LocalStorageInventoryEntry(
-    id: AppDatabaseService.boxCampaignProfiles,
+    id: 'dn_campaign_profiles_v1',
     kind: LocalStorageStoreKind.hiveBox,
     label: 'campaigns',
     inFullBackup: false,

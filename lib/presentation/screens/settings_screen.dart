@@ -4,8 +4,8 @@ import '../visual/visual_ui.dart';
 import '../providers/settings_provider.dart';
 import 'homebrew_studio_screen.dart';
 import '../../infrastructure/services/haptic_service.dart';
+import '../../application/blob/blob_store_port.dart';
 import '../../application/ports/app_restart_port.dart';
-import '../../infrastructure/di/injection_container.dart' as di;
 import '../../infrastructure/persistence/app_backup_service.dart';
 import '../../infrastructure/persistence/local_storage_inventory.dart';
 import '../widgets/dm_reference/rules_edition_toggle.dart';
@@ -18,7 +18,14 @@ import '../widgets/interactive/pressable_card.dart';
 import '../widgets/meters/animated_resource_meter.dart';
 
 class SettingsScreen extends StatefulWidget {
-  const SettingsScreen({super.key});
+  const SettingsScreen({
+    super.key,
+    this.appRestartPort,
+    this.blobStore,
+  });
+
+  final AppRestartPort? appRestartPort;
+  final BlobStorePort? blobStore;
 
   @override
   State<SettingsScreen> createState() => _SettingsScreenState();
@@ -713,11 +720,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
     if (confirm == true && mounted) {
       final messenger = ScaffoldMessenger.of(context);
-      final wipeResult = await AppBackupService().clearAllAppData();
+      final wipeResult = await AppBackupService().clearAllAppData(
+        blobStore: widget.blobStore,
+      );
       if (wipeResult.succeeded) {
-        if (di.sl.isRegistered<AppRestartPort>()) {
-          di.sl<AppRestartPort>().restart();
+        final AppRestartPort? restartPort;
+        if (widget.appRestartPort != null) {
+          restartPort = widget.appRestartPort;
+        } else {
+          restartPort = AppBackupService().configuredAppRestart;
         }
+        restartPort?.restart();
       } else if (mounted) {
         messenger.showSnackBar(
           SnackBar(
