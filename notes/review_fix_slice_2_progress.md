@@ -1,7 +1,7 @@
 # Review fix slice 2 progress notes
-Status: IN PROGRESS
+Status: COMPLETE
 Start heads: core 87dc22e60b12dd9ba10a387e5a8d218dfc6b189e, ruleset 750020439625bcf2c7556f26e8e09d66423e36f9, app 3ad3e294fe725b646340b8de952b734dbcec44d8
-Last pushed heads (CI green): core 497d4282adc1f767aad9d0f21db810362a1ddc98, ruleset 7fe337a9338f5df80f3078c9c489d00771fb5729, app c40d0534c5a8c417441e3d0676650e613e3c45f8
+Last pushed heads (CI green): core 497d4282adc1f767aad9d0f21db810362a1ddc98, ruleset 7fe337a9338f5df80f3078c9c489d00771fb5729, app 16335a18a8178f5d20b7dd7a5fe3232091707661
 Pins now: ruleset -> core ae3aed4124edddbfce22e5d2d642b57451444535; app -> core ae3aed4124edddbfce22e5d2d642b57451444535, ruleset 750020439625bcf2c7556f26e8e09d66423e36f9
 Fix ids: 1.1 1.2 1.3 2.1 2.2 2.3 2.4 2.5 3.1 3.2 3.3 4.1 4.2 4.3 5.1 5.2 5.3 5.4 5.5 5.6
 Mutation ids: H1 R1 T1 S1 W1 B1
@@ -34,7 +34,7 @@ Fix 5.6: The mutation table for this slice is committed
 - [x] Step 3 A broken removal marker is rejected: app b7416875a32cad09018fa30c774952bfb5ad6164 run 48834465698
 - [x] Step 4 Saving matches by id only: app deda055fcaf32647f0fec06c0a09bdd393155791 run 49416593657
 - [x] Step 5 Delete Everything and the personal backup: app c40d0534c5a8c417441e3d0676650e613e3c45f8 run 49424552949
-- [ ] Step 6 Mutations and report
+- [x] Step 6 Mutations and report: app 16335a18a8178f5d20b7dd7a5fe3232091707661 run 49441040055
 
 ## Fix checklist
 Fix 1.1 done: [Retire rfix1] Retired rfix1 mutation branches across all three repos (core 0, ruleset 1 archived at c193df629d84a6161ec6276da59958ee5e3126b9, app 5 archived at fa0f433706021104eb869885e3dd974f91524bf0) leaving 0 active mutation branches.
@@ -51,7 +51,7 @@ Fix 3.3 done: [The CRDT decoders have no silent catch] Added repo-text source ba
 Fix 4.1 done: [One roster store matches characters by id only] Added lib/infrastructure/persistence/character_roster_store.dart with id-only indexOfSlug matching, delegated CharacterPersistenceService and LocalCharacterRepository to it, updated codebase_map.md, lowered kDynamicCeiling to 947, and added test/infrastructure/persistence/character_roster_source_bar_test.dart.
 Fix 4.2 done: [A law shows saving a character never changes another one] Added test/infrastructure/persistence/character_roster_additive_law_test.dart exercising single and batch saves across both stores with Carbon probe 5D control.
 Fix 4.3 done: [The legacy roster and concurrent saves are probed] Added test/infrastructure/persistence/character_roster_probes_test.dart; Probe (a) failed at start head and was fixed via legacy SharedPreferences fallback in CharacterRosterStore.loadRawRoster; Probe (b) passed and is guarded by a zone-safe serialized write queue in CharacterRosterStore.enqueueWrite.
-Fix 5.1 done: [One list of local stores] Added AppDatabaseService.allBoxNames with loop-based init in lib/infrastructure/persistence/app_database_service.dart, added lib/infrastructure/persistence/local_storage_inventory.dart, and added test/infrastructure/persistence/local_stores_source_bar_test.dart.
+Fix 5.1 done: [One list of local stores] Added AppDatabaseService.allBoxNames with loop-based init in lib/infrastructure/persistence/app_database_service.dart, added lib/infrastructure/persistence/local_storage_inventory.dart, and added test/infrastructure/persistence/local_storage_inventory_bar_test.dart.
 Fix 5.2 done: [Delete Everything clears every local store and restarts the app] Updated AppBackupService.clearAllAppData to clear every Hive box, SharedPreferences, and BlobStorePort.clearAll() without swallowing errors, added AppRestartPort (web and stub adapters) wired via injection_container.dart, and updated settings_screen.dart to restart on success or report failed stores.
 Fix 5.3 done: [A law shows nothing survives Delete Everything] Added test/infrastructure/persistence/wipe_completeness_law_test.dart seeding every local store plus raw keys and verifying nothing survives clearAllAppData, with an un-wiped control.
 Fix 5.4 done: [The dialogs say exactly what they do and the backup is named for what it holds] Updated Delete Everything and personal backup dialogs in lib/presentation/screens/settings_screen.dart using LocalStorageInventory labels, renamed Full Backup to Characters & Homebrew across lib/ and README.md, and added test/presentation/screens/settings_delete_and_backup_dialog_test.dart.
@@ -59,7 +59,12 @@ Fix 5.5 done: [The personal backup includes characters and never a campaign secr
 Fix 5.6 done: [The mutation table for this slice is committed] Committed tool/mutations/review_fix_slice_2.tsv with all six app mutations (H1, R1, T1, S1, W1, B1) and updated CHANGELOG.md.
 
 ## Mutation branches
-None
+mutation/rfix2-h1 35e4f9a4c4753a7e459621cfbc092a23cd5c4b85
+mutation/rfix2-r1 1722eb48612b6c628a9727dc5c89fd7494ab7169
+mutation/rfix2-t1 8c2ede460f5ce1328edf60efeed738c084b1dd67
+mutation/rfix2-s1 804555d757fd0ae16bbd296e23262156228de22a
+mutation/rfix2-w1 2b831b51a6c052e0f6b0729b1bc97b48cd2104a4
+mutation/rfix2-b1 e4a0fae4fe8137d549ed69275aad6c8f4a136c80
 
 ## Red runs on main
 7230265e115b2411cb08e69dc22959815784c0e1 red run 48831648505
@@ -72,7 +77,7 @@ cf40da69632d7fb8b583fc5f39275e8c757ba24a red run 49422371496
 None
 
 ## Next
-Verify the notes-only CI run for this Step 5 progress notes commit is green and save its run record and scope line, then execute Step 6 (push the six app mutation branches, run the mutation checks, complete the exit check across all three repos including dependencies workflow dispatches, mark the notes COMPLETE, and write the final report).
+None; Review fix slice 2 is complete.
 
 ## Open issues and deviations
 - Core and ruleset 14-day dependency look-ahead (2026-12-24) initially flagged transitive dependency http_parser 4.1.2 behind 4.1.3 (published 2026-12-10); because pubspec.lock is untracked in core and ruleset, running local dart pub upgrade resolved it without touching pubspec.yaml or any pin.
