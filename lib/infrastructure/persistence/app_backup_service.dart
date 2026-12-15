@@ -346,7 +346,7 @@ class AppBackupService {
       schemaVersion: currentSchemaVersion,
       exportedAt: DateTime.now(),
       settings: encodeAppBackupSettings(currentSettings),
-      characters: exportedCharacters,
+      characters: const <Map<String, Object?>>[],
       dicePresets: customPresets.map((p) => p.toMap()).toList(),
       dprProfiles: dprProfiles.map((p) => p.toMap()).toList(),
       customSpells: customSpells.map((s) => s.toMap()).toList(),
