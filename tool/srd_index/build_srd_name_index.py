@@ -160,7 +160,7 @@ def clean_raw_line(line: str) -> str:
         .replace("\t", " ")
         .replace("\u200b", "")
     )
-    s = re.sub(r"-?[\xad\u2010\u2011]+", "-", s)
+    s = re.sub(r"[\xad\u2010\u2011]", "-", s)
     return s
 
 
