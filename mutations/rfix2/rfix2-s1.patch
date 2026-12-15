@@ -1,0 +1,84 @@
+From 804555d757fd0ae16bbd296e23262156228de22a Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Mon, 14 Dec 2026 17:52:58 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20S1?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ .../persistence/character_persistence_service.dart       | 4 ++--
+ .../persistence/character_roster_store.dart              | 9 +++++++--
+ .../repositories/local_character_repository.dart         | 4 ++--
+ 3 files changed, 11 insertions(+), 6 deletions(-)
+
+diff --git a/lib/infrastructure/persistence/character_persistence_service.dart b/lib/infrastructure/persistence/character_persistence_service.dart
+index e35885ea..5bd425cb 100644
+--- a/lib/infrastructure/persistence/character_persistence_service.dart
++++ b/lib/infrastructure/persistence/character_persistence_service.dart
+@@ -136,7 +136,7 @@ class CharacterPersistenceService implements ICharacterRepository<Character> {
+     await CharacterRosterStore.enqueueWrite(() async {
+       final rawRoster = (await CharacterRosterStore.loadRawRoster(_db)).items;
+       final targetIndex =
+-          CharacterRosterStore.indexOfSlug(rawRoster, charToSave.id.slug);
++          CharacterRosterStore.indexOfSlug(rawRoster, charToSave.id.slug, fallbackName: charToSave.name);
+ 
+       final charMap = charToSave.toMap();
+       if (targetIndex >= 0) {
+@@ -173,7 +173,7 @@ class CharacterPersistenceService implements ICharacterRepository<Character> {
+       final rawRoster = (await CharacterRosterStore.loadRawRoster(_db)).items;
+       for (final charToSave in characters) {
+         final targetIndex =
+-            CharacterRosterStore.indexOfSlug(rawRoster, charToSave.id.slug);
++            CharacterRosterStore.indexOfSlug(rawRoster, charToSave.id.slug, fallbackName: charToSave.name);
+         final charMap = charToSave.toMap();
+         if (targetIndex >= 0) {
+           rawRoster[targetIndex] = charMap;
+diff --git a/lib/infrastructure/persistence/character_roster_store.dart b/lib/infrastructure/persistence/character_roster_store.dart
+index 1afcedc4..936fabfe 100644
+--- a/lib/infrastructure/persistence/character_roster_store.dart
++++ b/lib/infrastructure/persistence/character_roster_store.dart
+@@ -68,10 +68,15 @@ class CharacterRosterStore {
+ 
+   /// Finds the index of the first record in [rawRoster] whose id slug equals
+   /// [slug]. Matches strictly by id, never by display name.
+-  static int indexOfSlug(List<Object?> rawRoster, String slug) {
++  static int indexOfSlug(
++    List<Object?> rawRoster,
++    String slug, {
++    String? fallbackName,
++  }) {
+     if (slug.isEmpty) return -1;
+     for (var i = 0; i < rawRoster.length; i++) {
+-      if (extractIdSlug(rawRoster[i]) == slug) {
++      final existing = extractIdSlug(rawRoster[i]);
++      if (existing == slug || (fallbackName != null && existing == fallbackName)) {
+         return i;
+       }
+     }
+diff --git a/lib/infrastructure/repositories/local_character_repository.dart b/lib/infrastructure/repositories/local_character_repository.dart
+index a3c716a2..a9a94187 100644
+--- a/lib/infrastructure/repositories/local_character_repository.dart
++++ b/lib/infrastructure/repositories/local_character_repository.dart
+@@ -133,7 +133,7 @@ class LocalCharacterRepository implements ICharacterRepository<Character> {
+     await CharacterRosterStore.enqueueWrite(() async {
+       final rawRoster = await _loadRawPersistedRoster();
+       final targetIndex =
+-          CharacterRosterStore.indexOfSlug(rawRoster, character.id.slug);
++          CharacterRosterStore.indexOfSlug(rawRoster, character.id.slug, fallbackName: character.name);
+ 
+       final charMap = CharacterDto.fromDomain(character).toMap();
+       if (targetIndex >= 0) {
+@@ -154,7 +154,7 @@ class LocalCharacterRepository implements ICharacterRepository<Character> {
+       final rawRoster = await _loadRawPersistedRoster();
+       for (final char in characters) {
+         final targetIndex =
+-            CharacterRosterStore.indexOfSlug(rawRoster, char.id.slug);
++            CharacterRosterStore.indexOfSlug(rawRoster, char.id.slug, fallbackName: char.name);
+         final charMap = CharacterDto.fromDomain(char).toMap();
+         if (targetIndex >= 0) {
+           rawRoster[targetIndex] = charMap;
+-- 
+2.53.0
+

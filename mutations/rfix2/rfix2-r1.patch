@@ -1,0 +1,43 @@
+From 1722eb48612b6c628a9727dc5c89fd7494ab7169 Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Mon, 14 Dec 2026 17:52:04 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20R1?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ compliance/srd_index/srd_name_exceptions.tsv                | 2 +-
+ test/infrastructure/compliance/srd_name_index_bar_test.dart | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/compliance/srd_index/srd_name_exceptions.tsv b/compliance/srd_index/srd_name_exceptions.tsv
+index 7d0aa344..8f7f3794 100644
+--- a/compliance/srd_index/srd_name_exceptions.tsv
++++ b/compliance/srd_index/srd_name_exceptions.tsv
+@@ -134,7 +134,7 @@ spell	name	Feign Death	not-in-srd		Spell not present in SRD 5.1 or SRD 5.2.1
+ spell	name	Friends	not-in-srd		Spell not present in SRD 5.1 or SRD 5.2.1
+ subclass	name	School of Evocation	display-variant	Evoker	SRD 5.1 subclass name on v2024 entity; SRD 5.2.1 calls it Evoker
+ subclass	name	The Fiend	display-variant	Fiend Patron	SRD 5.1 subclass name on v2024 entity; SRD 5.2.1 calls it Fiend Patron
+-subspecies	name	Hill Dwarf	other-edition	Hill Dwarf	Bundled entity is tagged v2024; present in SRD 5.1 index and absent from SRD 5.2.1 index
++subspecies	name	Hill Dwarf	not-in-srd		Mutation R1: reverted to not-in-srd
+ subspecies	name	Lightfoot Halfling	other-edition	Lightfoot	Bundled entity is tagged v2024; SRD 5.1 index lists it as Lightfoot and it is absent from SRD 5.2.1 index
+ subspecies	name	Mountain Dwarf	not-in-srd		Bundled entity is tagged v2024; absent from both SRD 5.1 and SRD 5.2.1 indexes
+ subspecies	name	Stout Halfling	not-in-srd		Bundled entity is tagged v2024; absent from both SRD 5.1 and SRD 5.2.1 indexes
+diff --git a/test/infrastructure/compliance/srd_name_index_bar_test.dart b/test/infrastructure/compliance/srd_name_index_bar_test.dart
+index 7f2948ce..57e71b4b 100644
+--- a/test/infrastructure/compliance/srd_name_index_bar_test.dart
++++ b/test/infrastructure/compliance/srd_name_index_bar_test.dart
+@@ -16,7 +16,7 @@ import '../../support/srd_name_index_loader.dart';
+ 
+ /// Frozen ceiling for bundled names not present in SRD 5.1 or SRD 5.2.1.
+ /// This number may only go down as items are removed or renamed in later slices.
+-const int kNotInSrdCeiling = 20;
++const int kNotInSrdCeiling = 21;
+ 
+ String _editionScopeFromRuleset(RulesetVersion version) {
+   return switch (version) {
+-- 
+2.53.0
+

@@ -1,0 +1,29 @@
+From e4a0fae4fe8137d549ed69275aad6c8f4a136c80 Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Mon, 14 Dec 2026 17:53:39 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20B1?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ lib/infrastructure/persistence/app_backup_service.dart | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/lib/infrastructure/persistence/app_backup_service.dart b/lib/infrastructure/persistence/app_backup_service.dart
+index f940b408..015fd374 100644
+--- a/lib/infrastructure/persistence/app_backup_service.dart
++++ b/lib/infrastructure/persistence/app_backup_service.dart
+@@ -346,7 +346,7 @@ class AppBackupService {
+       schemaVersion: currentSchemaVersion,
+       exportedAt: DateTime.now(),
+       settings: encodeAppBackupSettings(currentSettings),
+-      characters: exportedCharacters,
++      characters: const <Map<String, Object?>>[],
+       dicePresets: customPresets.map((p) => p.toMap()).toList(),
+       dprProfiles: dprProfiles.map((p) => p.toMap()).toList(),
+       customSpells: customSpells.map((s) => s.toMap()).toList(),
+-- 
+2.53.0
+

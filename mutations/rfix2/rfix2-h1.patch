@@ -1,0 +1,29 @@
+From 35e4f9a4c4753a7e459621cfbc092a23cd5c4b85 Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Mon, 14 Dec 2026 17:51:53 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20H1?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ tool/srd_index/build_srd_name_index.py | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/tool/srd_index/build_srd_name_index.py b/tool/srd_index/build_srd_name_index.py
+index 634fd7a9..f0c4ec44 100644
+--- a/tool/srd_index/build_srd_name_index.py
++++ b/tool/srd_index/build_srd_name_index.py
+@@ -160,7 +160,7 @@ def clean_raw_line(line: str) -> str:
+         .replace("\t", " ")
+         .replace("\u200b", "")
+     )
+-    s = re.sub(r"-?[\xad\u2010\u2011]+", "-", s)
++    s = re.sub(r"[\xad\u2010\u2011]", "-", s)
+     return s
+ 
+ 
+-- 
+2.53.0
+

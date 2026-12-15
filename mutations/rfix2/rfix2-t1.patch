@@ -1,0 +1,47 @@
+From 8c2ede460f5ce1328edf60efeed738c084b1dd67 Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Mon, 14 Dec 2026 17:52:37 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20T1?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ .../mappers/room_sync_payload_mapper.dart     | 20 ++++++++++++++++++-
+ 1 file changed, 19 insertions(+), 1 deletion(-)
+
+diff --git a/lib/infrastructure/mappers/room_sync_payload_mapper.dart b/lib/infrastructure/mappers/room_sync_payload_mapper.dart
+index d5f01f67..1e21136b 100644
+--- a/lib/infrastructure/mappers/room_sync_payload_mapper.dart
++++ b/lib/infrastructure/mappers/room_sync_payload_mapper.dart
+@@ -157,7 +157,25 @@ class RoomSyncPayloadMapper implements IRoomSyncPayloadPort {
+           }
+ 
+           try {
+-            final set = _parseStrictOrSet(payloadData);
++            final mutatedPayload = Map<Object?, Object?>.from(payloadData);
++            final rawTombstones = mutatedPayload['tombstones'];
++            if (rawTombstones is Map) {
++              final kept = <Object?, Object?>{};
++              for (final entry in rawTombstones.entries) {
++                try {
++                  final probe = <String, Object?>{
++                    'items': const <String, Object?>{},
++                    'tombstones': <Object?, Object?>{entry.key: entry.value},
++                  };
++                  _parseStrictOrSet(probe);
++                  kept[entry.key] = entry.value;
++                } catch (_) {
++                  // MUTATION T1: drop corrupted tombstone instead of rejecting.
++                }
++              }
++              mutatedPayload['tombstones'] = kept;
++            }
++            final set = _parseStrictOrSet(mutatedPayload);
+             return OrSetDeltaSyncMessage(
+               originNodeId: originNodeId,
+               originSeq: originSeq,
+-- 
+2.53.0
+
