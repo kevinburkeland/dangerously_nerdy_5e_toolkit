@@ -157,7 +157,25 @@ class RoomSyncPayloadMapper implements IRoomSyncPayloadPort {
           }
 
           try {
-            final set = _parseStrictOrSet(payloadData);
+            final mutatedPayload = Map<Object?, Object?>.from(payloadData);
+            final rawTombstones = mutatedPayload['tombstones'];
+            if (rawTombstones is Map) {
+              final kept = <Object?, Object?>{};
+              for (final entry in rawTombstones.entries) {
+                try {
+                  final probe = <String, Object?>{
+                    'items': const <String, Object?>{},
+                    'tombstones': <Object?, Object?>{entry.key: entry.value},
+                  };
+                  _parseStrictOrSet(probe);
+                  kept[entry.key] = entry.value;
+                } catch (_) {
+                  // MUTATION T1: drop corrupted tombstone instead of rejecting.
+                }
+              }
+              mutatedPayload['tombstones'] = kept;
+            }
+            final set = _parseStrictOrSet(mutatedPayload);
             return OrSetDeltaSyncMessage(
               originNodeId: originNodeId,
               originSeq: originSeq,
