@@ -136,7 +136,7 @@ class CharacterPersistenceService implements ICharacterRepository<Character> {
     await CharacterRosterStore.enqueueWrite(() async {
       final rawRoster = (await CharacterRosterStore.loadRawRoster(_db)).items;
       final targetIndex =
-          CharacterRosterStore.indexOfSlug(rawRoster, charToSave.id.slug);
+          CharacterRosterStore.indexOfSlug(rawRoster, charToSave.id.slug, fallbackName: charToSave.name);
 
       final charMap = charToSave.toMap();
       if (targetIndex >= 0) {
@@ -173,7 +173,7 @@ class CharacterPersistenceService implements ICharacterRepository<Character> {
       final rawRoster = (await CharacterRosterStore.loadRawRoster(_db)).items;
       for (final charToSave in characters) {
         final targetIndex =
-            CharacterRosterStore.indexOfSlug(rawRoster, charToSave.id.slug);
+            CharacterRosterStore.indexOfSlug(rawRoster, charToSave.id.slug, fallbackName: charToSave.name);
         final charMap = charToSave.toMap();
         if (targetIndex >= 0) {
           rawRoster[targetIndex] = charMap;

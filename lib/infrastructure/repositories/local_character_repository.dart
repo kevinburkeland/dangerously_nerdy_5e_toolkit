@@ -133,7 +133,7 @@ class LocalCharacterRepository implements ICharacterRepository<Character> {
     await CharacterRosterStore.enqueueWrite(() async {
       final rawRoster = await _loadRawPersistedRoster();
       final targetIndex =
-          CharacterRosterStore.indexOfSlug(rawRoster, character.id.slug);
+          CharacterRosterStore.indexOfSlug(rawRoster, character.id.slug, fallbackName: character.name);
 
       final charMap = CharacterDto.fromDomain(character).toMap();
       if (targetIndex >= 0) {
@@ -154,7 +154,7 @@ class LocalCharacterRepository implements ICharacterRepository<Character> {
       final rawRoster = await _loadRawPersistedRoster();
       for (final char in characters) {
         final targetIndex =
-            CharacterRosterStore.indexOfSlug(rawRoster, char.id.slug);
+            CharacterRosterStore.indexOfSlug(rawRoster, char.id.slug, fallbackName: char.name);
         final charMap = CharacterDto.fromDomain(char).toMap();
         if (targetIndex >= 0) {
           rawRoster[targetIndex] = charMap;

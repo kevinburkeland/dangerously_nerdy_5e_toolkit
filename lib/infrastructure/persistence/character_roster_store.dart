@@ -68,10 +68,15 @@ class CharacterRosterStore {
 
   /// Finds the index of the first record in [rawRoster] whose id slug equals
   /// [slug]. Matches strictly by id, never by display name.
-  static int indexOfSlug(List<Object?> rawRoster, String slug) {
+  static int indexOfSlug(
+    List<Object?> rawRoster,
+    String slug, {
+    String? fallbackName,
+  }) {
     if (slug.isEmpty) return -1;
     for (var i = 0; i < rawRoster.length; i++) {
-      if (extractIdSlug(rawRoster[i]) == slug) {
+      final existing = extractIdSlug(rawRoster[i]);
+      if (existing == slug || (fallbackName != null && existing == fallbackName)) {
         return i;
       }
     }
