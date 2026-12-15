@@ -18,6 +18,7 @@ import 'package:dangerously_nerdy_5e_toolkit/infrastructure/dtos/character_telem
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/mappers/room_sync_payload_mapper.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/party/character_status_codec.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/services/dice_room_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/services/logging_service.dart';
 import '../../test_doubles/in_memory_relay_hub.dart';
 import '../../test_doubles/loopback_signaling.dart';
 
@@ -294,6 +295,7 @@ class _StatusDevice {
       statusJson: encodeCharacterStatus(dto),
       nextTimestamp: clock.nextTimestamp,
       validateStatus: validateCharacterStatusForWriter,
+      logSink: const ForwardingLoggingServiceSink(),
     );
   }
 

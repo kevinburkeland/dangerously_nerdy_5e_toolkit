@@ -85,3 +85,46 @@ class LoggingService {
     );
   }
 }
+
+/// A [LogSink] that forwards every call to the installed [LoggingService] sink,
+/// so calling any method without an installed sink fails loudly with
+/// [StateError].
+class ForwardingLoggingServiceSink implements LogSink {
+  const ForwardingLoggingServiceSink();
+
+  @override
+  void info(String sanitizedMessage) {
+    LoggingService()._requireSink('logInfo').info(sanitizedMessage);
+  }
+
+  @override
+  void warning(String sanitizedMessage, [Object? error]) {
+    LoggingService()._requireSink('logWarning').warning(sanitizedMessage, error);
+  }
+
+  @override
+  void nonFatal(
+    Object? exception,
+    StackTrace? stackTrace, {
+    required String sanitizedReason,
+  }) {
+    LoggingService()._requireSink('logNonFatal').nonFatal(
+          exception,
+          stackTrace,
+          sanitizedReason: sanitizedReason,
+        );
+  }
+
+  @override
+  void fatal(
+    Object? exception,
+    StackTrace stackTrace, {
+    required String sanitizedReason,
+  }) {
+    LoggingService()._requireSink('logFatal').fatal(
+          exception,
+          stackTrace,
+          sanitizedReason: sanitizedReason,
+        );
+  }
+}

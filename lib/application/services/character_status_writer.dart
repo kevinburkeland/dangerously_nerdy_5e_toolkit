@@ -28,14 +28,14 @@ Future<bool> writeCharacterStatus({
   required String statusJson,
   required HybridLogicalClock Function() nextTimestamp,
   required CharacterStatusValidator validateStatus,
-  LogSink? logSink,
+  required LogSink logSink,
 }) async {
   final refusal = validateStatus(
     characterSlug: characterSlug,
     statusJson: statusJson,
   );
   if (refusal != null) {
-    logSink?.nonFatal(
+    logSink.nonFatal(
       FormatException(
         'Refused character status write: field=${refusal.field} (${refusal.reason})',
       ),

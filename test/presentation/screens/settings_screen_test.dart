@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:material_ui/material_ui.dart' hide ThemeMode;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:dangerously_nerdy_5e_toolkit/application/ports/app_restart_port.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/app_settings.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/dm_screen_data.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/providers/settings_provider.dart';
@@ -9,6 +10,14 @@ import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/settings_scree
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/persistence/debounced_storage_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/persistence/homebrew_persistence_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/services/preset_service.dart';
+import '../../test_doubles/fake_blob_store.dart';
+
+class _NoopAppRestartPort implements AppRestartPort {
+  const _NoopAppRestartPort();
+
+  @override
+  void restart() {}
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -40,8 +49,11 @@ void main() {
     await tester.pumpWidget(
       SettingsScope(
         notifier: settingsProvider,
-        child: const MaterialApp(
-          home: SettingsScreen(),
+        child: MaterialApp(
+          home: SettingsScreen(
+            appRestartPort: const _NoopAppRestartPort(),
+            blobStore: FakeBlobStore(),
+          ),
         ),
       ),
     );
@@ -93,8 +105,11 @@ void main() {
     await tester.pumpWidget(
       SettingsScope(
         notifier: settingsProvider,
-        child: const MaterialApp(
-          home: SettingsScreen(),
+        child: MaterialApp(
+          home: SettingsScreen(
+            appRestartPort: const _NoopAppRestartPort(),
+            blobStore: FakeBlobStore(),
+          ),
         ),
       ),
     );
@@ -132,8 +147,11 @@ void main() {
     await tester.pumpWidget(
       SettingsScope(
         notifier: settingsProvider,
-        child: const MaterialApp(
-          home: SettingsScreen(),
+        child: MaterialApp(
+          home: SettingsScreen(
+            appRestartPort: const _NoopAppRestartPort(),
+            blobStore: FakeBlobStore(),
+          ),
         ),
       ),
     );
@@ -164,8 +182,11 @@ void main() {
     await tester.pumpWidget(
       SettingsScope(
         notifier: settingsProvider,
-        child: const MaterialApp(
-          home: SettingsScreen(),
+        child: MaterialApp(
+          home: SettingsScreen(
+            appRestartPort: const _NoopAppRestartPort(),
+            blobStore: FakeBlobStore(),
+          ),
         ),
       ),
     );

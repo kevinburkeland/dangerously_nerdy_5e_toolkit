@@ -12,7 +12,6 @@ import '../../application/services/room_sync_orchestrator.dart';
 import '../../application/services/room_session_starter.dart';
 import '../../application/storage/storage_durability_coordinator.dart';
 import '../services/dice_room_service.dart';
-import '../persistence/app_backup_service.dart';
 import '../persistence/app_database_service.dart';
 import '../persistence/campaign_profile_service.dart';
 import '../persistence/dm_backup_service.dart';
@@ -219,11 +218,6 @@ Future<void> initServiceLocator({
   final resolvedAppRestart = appRestart ?? const AppRestartAdapter();
   sl.registerLazySingleton<AppRestartPort>(() => resolvedAppRestart);
 
-  AppBackupService().configure(
-    blobStore: resolvedBlobStore,
-    appRestart: resolvedAppRestart,
-  );
-
   sl.registerLazySingleton<BlobTransferService>(
     () => BlobTransferService(
       channel: sl<BlobChannelPort>(),
@@ -289,3 +283,11 @@ Future<void> initServiceLocator({
     nowMs: () => DateTime.now().millisecondsSinceEpoch,
   );
 }
+
+/// Resolves the required platform ports for [SettingsScreen] wipe and restart
+/// from the service locator (single production wiring source).
+({BlobStorePort blobStore, AppRestartPort appRestartPort})
+    resolveAppWipePorts() => (
+          blobStore: sl<BlobStorePort>(),
+          appRestartPort: sl<AppRestartPort>(),
+        );

@@ -1,7 +1,6 @@
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../application/blob/blob_store_port.dart';
-import '../../application/ports/app_restart_port.dart';
 import '../../domain/models/app_settings.dart';
 import '../../domain/models/custom_preset.dart';
 import '../../domain/models/characters/srd_backgrounds_library.dart';
@@ -237,21 +236,6 @@ class AppBackupService {
   factory AppBackupService() => _instance;
   AppBackupService._internal();
 
-  BlobStorePort? _configuredBlobStore;
-  AppRestartPort? _configuredAppRestart;
-
-  BlobStorePort? get configuredBlobStore => _configuredBlobStore;
-  AppRestartPort? get configuredAppRestart => _configuredAppRestart;
-
-  /// Configures platform ports used by Delete Everything (wired at startup).
-  void configure({
-    BlobStorePort? blobStore,
-    AppRestartPort? appRestart,
-  }) {
-    _configuredBlobStore = blobStore;
-    _configuredAppRestart = appRestart;
-  }
-
   /// Generates a JSON personal backup archive with diagnostics (characters, settings, presets, DPR builds, notes, and homebrew).
   Future<PersonalBackupExportResult> exportPersonalBackupWithDiagnostics(
     AppSettings currentSettings,
@@ -272,13 +256,11 @@ class AppBackupService {
           exportedCharacters.add(Map<String, Object?>.from(rawMap));
         } catch (e, st) {
           omittedMalformedCharacters++;
-          if (LoggingService.installedSink != null) {
-            LoggingService().logNonFatal(
-              e,
-              st,
-              reason: 'Omitted malformed character record from personal backup',
-            );
-          }
+          LoggingService().logNonFatal(
+            e,
+            st,
+            reason: 'Omitted malformed character record from personal backup',
+          );
         }
       }
     }
@@ -687,7 +669,7 @@ class AppBackupService {
   /// fails and reports every store wiped and every store that failed.
   Future<WipeAllDataResult> clearAllAppData({
     AppDatabaseService? db,
-    BlobStorePort? blobStore,
+    required BlobStorePort blobStore,
   }) async {
     final AppDatabaseService database;
     if (db != null) {
@@ -705,13 +687,11 @@ class AppBackupService {
         storesWiped.add(boxName);
       } catch (e, stackTrace) {
         storesFailed.add(boxName);
-        if (LoggingService.installedSink != null) {
-          LoggingService().logNonFatal(
-            e,
-            stackTrace,
-            reason: 'Failed to clear Hive box $boxName during Delete Everything',
-          );
-        }
+        LoggingService().logNonFatal(
+          e,
+          stackTrace,
+          reason: 'Failed to clear Hive box $boxName during Delete Everything',
+        );
       }
     }
 
@@ -722,37 +702,24 @@ class AppBackupService {
       storesWiped.add('shared_preferences');
     } catch (e, stackTrace) {
       storesFailed.add('shared_preferences');
-      if (LoggingService.installedSink != null) {
-        LoggingService().logNonFatal(
-          e,
-          stackTrace,
-          reason:
-              'Failed to clear SharedPreferences during Delete Everything',
-        );
-      }
+      LoggingService().logNonFatal(
+        e,
+        stackTrace,
+        reason: 'Failed to clear SharedPreferences during Delete Everything',
+      );
     }
 
     // 3. Clear the map image blob store
-    final BlobStorePort? resolvedBlobStore;
-    if (blobStore != null) {
-      resolvedBlobStore = blobStore;
-    } else {
-      resolvedBlobStore = _configuredBlobStore;
-    }
-    if (resolvedBlobStore != null) {
-      try {
-        await resolvedBlobStore.clearAll();
-        storesWiped.add('blob_store');
-      } catch (e, stackTrace) {
-        storesFailed.add('blob_store');
-        if (LoggingService.installedSink != null) {
-          LoggingService().logNonFatal(
-            e,
-            stackTrace,
-            reason: 'Failed to clear blob store during Delete Everything',
-          );
-        }
-      }
+    try {
+      await blobStore.clearAll();
+      storesWiped.add('blob_store');
+    } catch (e, stackTrace) {
+      storesFailed.add('blob_store');
+      LoggingService().logNonFatal(
+        e,
+        stackTrace,
+        reason: 'Failed to clear blob store during Delete Everything',
+      );
     }
 
     PresetService().clearCache();

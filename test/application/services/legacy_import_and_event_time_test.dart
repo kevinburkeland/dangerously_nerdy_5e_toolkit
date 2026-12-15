@@ -12,6 +12,7 @@ import 'package:dangerously_nerdy_5e_toolkit/infrastructure/party/party_event_he
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/party/party_loot_codec.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/party/party_loot_limits.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/persistence/campaign_profile_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/services/logging_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vtt_engine_core/vtt_engine_core.dart';
 
@@ -170,6 +171,7 @@ void main() {
         nowMs: fixedNowMs,
         encodeItem: encodeLootItem,
         checkItem: checkLootItemForWriter,
+        logSink: const ForwardingLoggingServiceSink(),
       );
 
       // Player claims item on device A after import
@@ -180,6 +182,7 @@ void main() {
         nextTimestamp: clockA.nextTimestamp,
         encodeItem: encodeLootItem,
         checkItem: checkLootItemForWriter,
+        logSink: const ForwardingLoggingServiceSink(),
         change: (before) => LootChangeApply(
           before!.copyWith(claimedByPlayer: 'Lyra Vale'),
         ),
@@ -213,6 +216,7 @@ void main() {
         nowMs: fixedNowMs + 4000,
         encodeItem: encodeLootItem,
         checkItem: checkLootItemForWriter,
+        logSink: const ForwardingLoggingServiceSink(),
       );
       final profileB = (await repoB.getProfile('camp-1'))!;
 
@@ -243,6 +247,7 @@ void main() {
         nowMs: fixedNowMs,
         encodeItem: encodeLootItem,
         checkItem: checkLootItemForWriter,
+        logSink: const ForwardingLoggingServiceSink(),
       );
 
       await writeLootChange(
@@ -252,6 +257,7 @@ void main() {
         nextTimestamp: clockA.nextTimestamp,
         encodeItem: encodeLootItem,
         checkItem: checkLootItemForWriter,
+        logSink: const ForwardingLoggingServiceSink(),
         change: (before) => LootChangeApply(
           before!.copyWith(
             isArchived: true,
@@ -277,6 +283,7 @@ void main() {
         nowMs: fixedNowMs + 4000,
         encodeItem: encodeLootItem,
         checkItem: checkLootItemForWriter,
+        logSink: const ForwardingLoggingServiceSink(),
       );
 
       final profileA = (await repoA.getProfile('camp-2'))!;
@@ -305,6 +312,7 @@ void main() {
         nowMs: fixedNowMs,
         encodeItem: encodeLootItem,
         checkItem: checkLootItemForWriter,
+        logSink: const ForwardingLoggingServiceSink(),
       );
       await importLegacyVaultAndHistory(
         repo: repoB,
@@ -314,6 +322,7 @@ void main() {
         nowMs: fixedNowMs + 5000,
         encodeItem: encodeLootItem,
         checkItem: checkLootItemForWriter,
+        logSink: const ForwardingLoggingServiceSink(),
       );
 
       final profileA = (await repoA.getProfile('camp-c'))!;
@@ -345,6 +354,7 @@ void main() {
         nowMs: fixedNowMs,
         encodeItem: encodeLootItem,
         checkItem: checkLootItemForWriter,
+        logSink: const ForwardingLoggingServiceSink(),
       );
       await importLegacyVaultAndHistory(
         repo: repoB,
@@ -354,6 +364,7 @@ void main() {
         nowMs: fixedNowMs + 5000,
         encodeItem: encodeLootItem,
         checkItem: checkLootItemForWriter,
+        logSink: const ForwardingLoggingServiceSink(),
       );
 
       final profileA = (await repoA.getProfile('camp-d'))!;
@@ -462,6 +473,7 @@ void main() {
           nowMs: fixedNowMs,
           encodeItem: encodeLootItem,
           checkItem: checkLootItemForWriter,
+        logSink: const ForwardingLoggingServiceSink(),
         );
         expect(res.importedEvents, 0, reason: 'run $run importedEvents');
         expect(res.skippedEvents, 5, reason: 'run $run skippedEvents');
@@ -496,6 +508,7 @@ void main() {
         nowMs: fixedNowMs,
         encodeItem: encodeLootItem,
         checkItem: checkLootItemForWriter,
+        logSink: const ForwardingLoggingServiceSink(),
       );
       expect(first.importedEvents, 5);
       expect(repo.updateProfileCalls, 1);
@@ -508,6 +521,7 @@ void main() {
         nowMs: fixedNowMs,
         encodeItem: encodeLootItem,
         checkItem: checkLootItemForWriter,
+        logSink: const ForwardingLoggingServiceSink(),
       );
       expect(second.importedEvents, 0);
       expect(repo.updateProfileCalls, 1);
@@ -630,6 +644,7 @@ void main() {
         nowMs: fixedNowMs,
         encodeItem: encodeLootItem,
         checkItem: checkLootItemForWriter,
+        logSink: const ForwardingLoggingServiceSink(),
       );
       expect(res.importedEvents, 1);
       expect(res.skippedEvents, 1);

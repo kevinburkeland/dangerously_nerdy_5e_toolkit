@@ -20,6 +20,7 @@ import 'package:dangerously_nerdy_5e_toolkit/infrastructure/mappers/room_sync_pa
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/party/party_event_helpers.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/party/party_loot_codec.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/services/dice_room_service.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/services/logging_service.dart';
 import '../../test_doubles/in_memory_relay_hub.dart';
 import '../../test_doubles/loopback_signaling.dart';
 
@@ -307,6 +308,7 @@ class _VaultDevice {
       nextTimestamp: clock.nextTimestamp,
       encodeItem: encodeLootItem,
       checkItem: checkLootItemForWriter,
+      logSink: const ForwardingLoggingServiceSink(),
     );
   }
 

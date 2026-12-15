@@ -114,7 +114,7 @@ Future<LootWriteResult> writeLootChange({
   }) checkItem,
   PartyEvent Function(PartyLootItem purged)? purgeEvent,
   int maxItems = CampaignProfile.maxPartyLootItems,
-  LogSink? logSink,
+  required LogSink logSink,
 }) async {
   // Pre-check against the current profile so unchanged, no-op, already-claimed,
   // or refused operations do not invoke repo.updateProfile (and therefore do
@@ -141,7 +141,7 @@ Future<LootWriteResult> writeLootChange({
         if (preChecked.item == null) {
           final field = preChecked.refusedField ?? 'root';
           final reason = preChecked.refusedReason ?? 'invalid loot item';
-          logSink?.nonFatal(
+          logSink.nonFatal(
             FormatException(
               'Refused vault write for $lootId: field=$field ($reason)',
             ),
@@ -167,7 +167,7 @@ Future<LootWriteResult> writeLootChange({
       if (parsed.item != null) {
         currentItem = parsed.item;
       } else {
-        logSink?.nonFatal(
+        logSink.nonFatal(
           FormatException(
             'Stored vault item $lootId failed check: field=${parsed.refusedField} (${parsed.refusedReason})',
           ),
@@ -192,7 +192,7 @@ Future<LootWriteResult> writeLootChange({
         if (checked.item == null) {
           final field = checked.refusedField ?? 'root';
           final reason = checked.refusedReason ?? 'invalid loot item';
-          logSink?.nonFatal(
+          logSink.nonFatal(
             FormatException(
               'Refused vault write for $lootId: field=$field ($reason)',
             ),

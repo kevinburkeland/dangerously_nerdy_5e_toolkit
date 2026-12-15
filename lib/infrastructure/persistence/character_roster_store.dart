@@ -122,14 +122,12 @@ class CharacterRosterStore {
         }
       }
     } catch (e, st) {
-      if (LoggingService.installedSink != null) {
-        LoggingService().logNonFatal(
-          e,
-          st,
-          reason:
-              'Failed to read legacy character roster from SharedPreferences',
-        );
-      }
+      LoggingService().logNonFatal(
+        e,
+        st,
+        reason:
+            'Failed to read legacy character roster from SharedPreferences',
+      );
     }
 
     return (items: <Object?>[], fromLegacyPrefs: false);

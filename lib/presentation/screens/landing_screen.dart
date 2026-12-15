@@ -26,6 +26,16 @@ import 'settings_screen.dart';
 import '../common/site_footer.dart';
 import '../../infrastructure/di/injection_container.dart';
 
+/// Builds [SettingsScreen] wired with the required production platform ports
+/// from the service locator.
+SettingsScreen buildProductionSettingsScreen() {
+  final ports = resolveAppWipePorts();
+  return SettingsScreen(
+    blobStore: ports.blobStore,
+    appRestartPort: ports.appRestartPort,
+  );
+}
+
 class LandingScreen extends StatefulWidget {
   const LandingScreen({super.key});
 
@@ -111,7 +121,7 @@ class _LandingScreenState extends State<LandingScreen> {
             icon: const Icon(Icons.settings_outlined),
             tooltip: 'Preferences & Theme Settings',
             onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute(builder: (_) => const SettingsScreen()),
+              MaterialPageRoute(builder: (_) => buildProductionSettingsScreen()),
             ),
           ),
           PopupMenuButton<String>(

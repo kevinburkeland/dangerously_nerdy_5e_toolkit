@@ -4,6 +4,7 @@ One line per slice, newest first. Each line: date, slice name, what changed for 
 Work before Map slice 1.1 (hardening passes 0 to 12) is in the git history.
 
 ## 2026-12-15
+- Network slice 7: Step 2 remove all 5 silent-logging installedSink guards and 7 nullable logSink pass-throughs (requiring non-nullable LogSink on writers and adding ForwardingLoggingServiceSink plus no_silent_logging_bar_test.dart), require BlobStorePort and AppRestartPort on clearAllAppData and SettingsScreen (removing AppBackupService.configure), update the Delete dialog to state clearly that only your data on this device is deleted (Delete My Data on This Device / Delete your data on this device?), and commit tool/mutations/network_slice_7.tsv (Fixes 2.1-2.4).
 - Network slice 7: Step 1 retire 6 rfix2 mutation branches, update Flutter (3.50.3), subosito/flutter-action (v2.24.0), pub dependencies, and firestore_rules_test npm dependencies (firebase 13.5.1, firebase-tools 15.40.0, tar 8.1.9) for the 14-day dependency look-ahead, and advance the fixture commit check baseline to the Network slice 7 start head (--slice net7) (Fixes 1.1-1.3).
 
 ## 2026-12-10

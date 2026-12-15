@@ -107,7 +107,7 @@ Future<LegacyVaultImportResult> importLegacyVaultAndHistory({
   }) checkItem,
   int maxItems = CampaignProfile.maxPartyLootItems,
   Duration maxEventFutureSkew = kMaxEventFutureSkew,
-  LogSink? logSink,
+  required LogSink logSink,
 }) async {
   final existing = await repo.getProfile(profileId);
   if (existing == null) {
@@ -264,7 +264,7 @@ Future<LegacyVaultImportResult> importLegacyVaultAndHistory({
         skippedEvents + (eventsToImport.length - actualImportedEvents),
   );
 
-  logSink?.nonFatal(
+  logSink.nonFatal(
     StateError('Legacy vault/history import completed'),
     StackTrace.current,
     sanitizedReason:
@@ -294,7 +294,7 @@ Future<bool> runLegacyCopiesImportAndCleanup({
     required String itemJson,
   }) checkItem,
   required Future<void> Function(Map<String, Object?> rawDoc) applyLegacyLedger,
-  LogSink? logSink,
+  required LogSink logSink,
 }) async {
   if (await markerStore.isDone(roomCode)) return false;
 
@@ -321,7 +321,7 @@ Future<bool> runLegacyCopiesImportAndCleanup({
   final lookup = await roomDocPort.lookupRoomDocument(roomCode: roomCode);
   if (lookup.isConfirmedGone) {
     await markerStore.markDone(roomCode);
-    logSink?.info(
+    logSink.info(
       'Room $roomCode document no longer exists; marked legacy copies import done without delete.',
     );
     return didWrite;

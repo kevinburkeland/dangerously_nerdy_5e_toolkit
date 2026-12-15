@@ -1339,7 +1339,7 @@ class PartyRoomService {
       characterSlug: character.id.slug,
       statusJson: statusJson,
       nextTimestamp: _clock.nextTimestamp,
-      validateStatus: validateCharacterStatusForWriter, logSink: LoggingService.installedSink,
+      validateStatus: validateCharacterStatusForWriter, logSink: const ForwardingLoggingServiceSink(),
     );
     if (!wrote) return;
 
@@ -1921,7 +1921,7 @@ class PartyRoomService {
         applyLegacyLedger: (rawDoc) => PartyLedgerLegacyImport.applyLegacyLedgerIfChanged(
           repo: _campaignProfileService.repo, profileId: profile.id, rawDoc: rawDoc, clock: _clock,
         ),
-        logSink: LoggingService.installedSink,
+        logSink: const ForwardingLoggingServiceSink(),
       );
       if (didWrite) {
         final updated = await _campaignProfileService.repo.getProfile(profile.id);
@@ -2992,7 +2992,7 @@ class PartyRoomService {
       nextTimestamp: _clock.nextTimestamp,
       encodeItem: encodeLootItem,
       checkItem: checkLootItemForWriter,
-      logSink: LoggingService.installedSink,
+      logSink: const ForwardingLoggingServiceSink(),
     );
 
     if (result.status == LootWriteStatus.written) {
@@ -3064,7 +3064,7 @@ class PartyRoomService {
       nextTimestamp: _clock.nextTimestamp,
       encodeItem: encodeLootItem,
       checkItem: checkLootItemForWriter,
-      logSink: LoggingService.installedSink,
+      logSink: const ForwardingLoggingServiceSink(),
     );
 
     if (result.status == LootWriteStatus.alreadyClaimed) {
@@ -3134,7 +3134,7 @@ class PartyRoomService {
       nextTimestamp: _clock.nextTimestamp,
       encodeItem: encodeLootItem,
       checkItem: checkLootItemForWriter,
-      logSink: LoggingService.installedSink,
+      logSink: const ForwardingLoggingServiceSink(),
     );
 
     if (result.status == LootWriteStatus.written) {
@@ -3187,7 +3187,7 @@ class PartyRoomService {
       nextTimestamp: _clock.nextTimestamp,
       encodeItem: encodeLootItem,
       checkItem: checkLootItemForWriter,
-      logSink: LoggingService.installedSink,
+      logSink: const ForwardingLoggingServiceSink(),
     );
 
     if (result.status == LootWriteStatus.written) {
@@ -3247,7 +3247,7 @@ class PartyRoomService {
       nextTimestamp: _clock.nextTimestamp,
       encodeItem: encodeLootItem,
       checkItem: checkLootItemForWriter,
-      logSink: LoggingService.installedSink,
+      logSink: const ForwardingLoggingServiceSink(),
     );
 
     if (result.status == LootWriteStatus.written) {

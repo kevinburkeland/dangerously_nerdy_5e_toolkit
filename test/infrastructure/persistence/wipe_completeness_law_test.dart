@@ -180,11 +180,9 @@ void main() {
     SharedPreferences.setMockInitialValues(<String, Object>{});
     await harness.setUp('wipe_law_');
     blobStore = FakeBlobStore();
-    AppBackupService().configure(blobStore: blobStore);
   });
 
   tearDown(() async {
-    AppBackupService().configure();
     await harness.tearDown();
   });
 
@@ -205,7 +203,7 @@ void main() {
   test('wipe completeness law: nothing survives clearAllAppData', () async {
     await _seedEveryStore(blobStore);
 
-    await AppBackupService().clearAllAppData();
+    await AppBackupService().clearAllAppData(blobStore: blobStore);
 
     // (a) Every Hive box is empty
     final nonEmptyBoxes = <String>[];

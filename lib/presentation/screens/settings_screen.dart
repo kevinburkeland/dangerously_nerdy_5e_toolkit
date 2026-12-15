@@ -20,12 +20,12 @@ import '../widgets/meters/animated_resource_meter.dart';
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({
     super.key,
-    this.appRestartPort,
-    this.blobStore,
+    required this.appRestartPort,
+    required this.blobStore,
   });
 
-  final AppRestartPort? appRestartPort;
-  final BlobStorePort? blobStore;
+  final AppRestartPort appRestartPort;
+  final BlobStorePort blobStore;
 
   @override
   State<SettingsScreen> createState() => _SettingsScreenState();
@@ -483,7 +483,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           ),
                           icon: const Icon(Icons.delete_forever_outlined,
                               size: 18),
-                          label: const Text('Clear All Data'),
+                          label: const Text('Delete My Data on This Device'),
                         ),
                       ],
                     ),
@@ -696,10 +696,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
     final confirm = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Delete everything on this device?'),
+        title: const Text('Delete your data on this device?'),
         content: const Text(
+          "Only your own data in this browser is deleted. Other players' devices and the room data on the server are not changed.\n\n"
           "This permanently deletes everything this app keeps in this browser: characters, campaigns (including the host keys for campaigns you run), homebrew, notes, dice presets, damage calculator builds, minion sessions, map images and settings. It can't be undone.\n\n"
-          "It does not delete room data on the server or anything on other players' devices.\n\n"
           'If you might want any of it back, use Export Characters & Homebrew and Export Campaign Snapshot first.',
         ),
         actions: [
@@ -712,7 +712,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               backgroundColor: theme.colorScheme.error,
             ),
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text('Delete Everything'),
+            child: const Text('Delete My Data'),
           ),
         ],
       ),
@@ -724,13 +724,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         blobStore: widget.blobStore,
       );
       if (wipeResult.succeeded) {
-        final AppRestartPort? restartPort;
-        if (widget.appRestartPort != null) {
-          restartPort = widget.appRestartPort;
-        } else {
-          restartPort = AppBackupService().configuredAppRestart;
-        }
-        restartPort?.restart();
+        widget.appRestartPort.restart();
       } else if (mounted) {
         messenger.showSnackBar(
           SnackBar(

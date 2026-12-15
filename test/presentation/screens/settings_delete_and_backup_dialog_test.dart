@@ -1,12 +1,19 @@
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:crypto/crypto.dart';
 import 'package:dangerously_nerdy_5e_toolkit/application/ports/app_restart_port.dart';
+import 'package:dangerously_nerdy_5e_toolkit/infrastructure/di/injection_container.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/persistence/app_database_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/persistence/local_storage_inventory.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/providers/settings_provider.dart';
+import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/landing_screen.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/settings_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce_flutter/hive_ce_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:vtt_engine_core/vtt_engine_core.dart';
 
 import '../../test_doubles/fake_blob_store.dart';
 
@@ -102,7 +109,7 @@ void main() {
     await tester.pumpWidget(buildSubject(provider));
     await tester.pumpAndSettle();
 
-    final clearBtn = find.text('Clear All Data');
+    final clearBtn = find.text('Delete My Data on This Device');
     await tester.scrollUntilVisible(
       clearBtn,
       300,
@@ -113,17 +120,17 @@ void main() {
     await tester.tap(clearBtn);
     await tester.pumpAndSettle();
 
-    expect(find.text('Delete everything on this device?'), findsOneWidget);
+    expect(find.text('Delete your data on this device?'), findsOneWidget);
     expect(
       find.text(
+        "Only your own data in this browser is deleted. Other players' devices and the room data on the server are not changed.\n\n"
         "This permanently deletes everything this app keeps in this browser: characters, campaigns (including the host keys for campaigns you run), homebrew, notes, dice presets, damage calculator builds, minion sessions, map images and settings. It can't be undone.\n\n"
-        "It does not delete room data on the server or anything on other players' devices.\n\n"
         'If you might want any of it back, use Export Characters & Homebrew and Export Campaign Snapshot first.',
       ),
       findsOneWidget,
     );
     expect(find.text('Cancel'), findsOneWidget);
-    expect(find.text('Delete Everything'), findsOneWidget);
+    expect(find.text('Delete My Data'), findsOneWidget);
 
     await tester.tap(find.text('Cancel'));
     await tester.pumpAndSettle();
@@ -144,7 +151,7 @@ void main() {
     await tester.pumpWidget(buildSubject(provider));
     await tester.pumpAndSettle();
 
-    final clearBtn = find.text('Clear All Data');
+    final clearBtn = find.text('Delete My Data on This Device');
     await tester.scrollUntilVisible(
       clearBtn,
       300,
@@ -155,7 +162,7 @@ void main() {
     await tester.tap(clearBtn);
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Delete Everything'));
+    await tester.tap(find.text('Delete My Data'));
     await tester.pumpAndSettle();
 
     expect(restartPort.restartCalls, equals(1));
@@ -173,7 +180,7 @@ void main() {
     await tester.pumpWidget(buildSubject(provider));
     await tester.pumpAndSettle();
 
-    final clearBtn = find.text('Clear All Data');
+    final clearBtn = find.text('Delete My Data on This Device');
     await tester.scrollUntilVisible(
       clearBtn,
       300,
@@ -184,7 +191,7 @@ void main() {
     await tester.tap(clearBtn);
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Delete Everything'));
+    await tester.tap(find.text('Delete My Data'));
     await tester.pumpAndSettle();
 
     expect(restartPort.restartCalls, equals(0));
@@ -194,6 +201,62 @@ void main() {
       ),
       findsOneWidget,
     );
+  });
+
+  testWidgets(
+      'Fix 2.2: production wiring builds SettingsScreen so Delete My Data clears map blobs and restarts once',
+      (WidgetTester tester) async {
+    sl.reset();
+    addTearDown(() {
+      sl.reset();
+    });
+    await initServiceLocator(
+      databaseService: AppDatabaseService.instance,
+      blobStore: blobStore,
+      appRestart: restartPort,
+    );
+
+    final sampleBytes = Uint8List.fromList([0xFF, 0xD8, 0xFF, 0xD9]);
+    await blobStore.put(
+      BlobRef(
+        sha256Hex: sha256.convert(sampleBytes).toString(),
+        byteSize: sampleBytes.length,
+        width: 1,
+        height: 1,
+        format: BlobFormat.jpeg,
+      ),
+      sampleBytes,
+      campaignId: 'camp_wiring_test',
+    );
+    expect(blobStore.count, equals(1));
+
+    final provider = SettingsProvider();
+    await tester.pumpWidget(
+      SettingsScope(
+        notifier: provider,
+        child: MaterialApp(
+          home: buildProductionSettingsScreen(),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    final clearBtn = find.text('Delete My Data on This Device');
+    await tester.scrollUntilVisible(
+      clearBtn,
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tester.ensureVisible(clearBtn);
+    await tester.pumpAndSettle();
+    await tester.tap(clearBtn);
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Delete My Data'));
+    await tester.pumpAndSettle();
+
+    expect(blobStore.count, equals(0));
+    expect(restartPort.restartCalls, equals(1));
   });
 
   testWidgets('Export Characters & Homebrew dialog lists every inventory Holds / Does not hold label',
@@ -230,4 +293,33 @@ void main() {
       }
     }
   });
+
+  test(
+    'Fix 2.3 repo-text bar: old Clear All Data and Delete everything on this device? strings appear nowhere under lib/',
+    () {
+      final libDir = Directory('lib');
+      expect(libDir.existsSync(), isTrue);
+      final violations = <String>[];
+      for (final file in libDir
+          .listSync(recursive: true)
+          .whereType<File>()
+          .where((f) => f.path.endsWith('.dart'))) {
+        final lines = file.readAsLinesSync();
+        for (var i = 0; i < lines.length; i++) {
+          final line = lines[i];
+          if (line.contains('Clear All Data') ||
+              line.contains('Delete everything on this device?')) {
+            violations.add('${file.path}:${i + 1}: ${line.trim()}');
+          }
+        }
+      }
+      expect(
+        violations,
+        isEmpty,
+        reason: 'Old delete-dialog wording still found under lib/:\n'
+            '${violations.join('\n')}',
+      );
+    },
+    tags: ['repo-text'],
+  );
 }
