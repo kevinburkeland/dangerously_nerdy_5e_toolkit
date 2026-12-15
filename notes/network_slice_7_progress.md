@@ -1,0 +1,55 @@
+# Network slice 7 progress notes
+Status: IN PROGRESS
+Start heads: core 497d4282adc1f767aad9d0f21db810362a1ddc98, ruleset 7fe337a9338f5df80f3078c9c489d00771fb5729, app f814fa16bf8bd3f0743f00b37f808efaf09c411b
+Last pushed heads (CI green): core 23896e0619f6bc3173a1c89378b0e86ab6b1d4b0, ruleset 43b1bfc1d52903fb72442ffdf2a1aed7f31bf072, app e47bd432593dc7b289256c004d043ce8518e344b
+Pins now: ruleset -> core ae3aed4124edddbfce22e5d2d642b57451444535; app -> core ae3aed4124edddbfce22e5d2d642b57451444535, ruleset 750020439625bcf2c7556f26e8e09d66423e36f9
+Fix ids: 1.1 1.2 1.3 2.1 2.2 2.3 2.4 3.1 3.2 3.3 3.4 3.5 4.1 4.2 4.3 4.4 4.5 4.6
+Mutation ids: L1 O1 N1 K1 R1 E1 P1
+
+## Fix titles
+Fix 1.1: Retire rfix2
+Fix 1.2: A look-ahead run of the dependency check
+Fix 1.3: CI checks this slice's fixture commits from its start head
+Fix 2.1: No log call depends on whether a sink is installed
+Fix 2.2: The wipe's blob store and restart port are required
+Fix 2.3: The Delete dialog says it deletes only your data on this device
+Fix 2.4: The mutation table for this slice is committed
+Fix 3.1: Every use of the campaign record is listed with its audience
+Fix 3.2: The sync wire has its own type with no notes
+Fix 3.3: Notes that arrive from another device are ignored
+Fix 3.4: A law shows no DM note ever reaches the wire
+Fix 3.5: The notes box and the docs say the notes stay on this device
+Fix 4.1: Relay messages need a room, known keys and a short life
+Fix 4.2: Signals need a room, known keys and a short life
+Fix 4.3: A hosted room's lobby changes need the host proof
+Fix 4.4: The relay and signal listeners are bounded
+Fix 4.5: The privacy policy and trust model say what the server keeps
+Fix 4.6: Kevin's deploy and console list is written down
+
+## Steps
+- [x] Step 1 Retire, look-ahead and fixture baseline: core 23896e0619f6bc3173a1c89378b0e86ab6b1d4b0 run 49640471489, ruleset 43b1bfc1d52903fb72442ffdf2a1aed7f31bf072 run 49640475420, app e47bd432593dc7b289256c004d043ce8518e344b run 49642857602
+- [ ] Step 2 No silent logging and the Delete dialog
+- [ ] Step 3 The DM notes stay on the DM device
+- [ ] Step 4 The server refuses junk
+- [ ] Step 5 Mutations and report
+
+## Fix checklist
+Fix 1.1 done: [Retire rfix2] Verified zero rfix2 branches in core and ruleset, retired six rfix2 branches in app via retire_mutation_branches.sh producing archive commit 43179b4f29eb3978e5f12b90268714b00f934e72 run 49640608742 and six archive tags, leaving zero remote mutation branches across all three repos.
+Fix 1.2 done: [A look-ahead run of the dependency check] Ran 14-day look-ahead (2026-12-29) across all three repos; updated target CI Dart SDK from 3.14.2 to 3.14.3 in core and ruleset workflows, and updated Flutter (3.50.3), subosito/flutter-action (v2.24.0), pub dependencies (pubspec.yaml and pubspec.lock), firestore_rules_test npm dependencies (package.json, package-lock.json), and dependency_exceptions.tsv in app so all three pass look-ahead.
+Fix 1.3 done: [CI checks this slice's fixture commits from its start head] Updated Verify Fixture Commits in core .github/workflows/ci.yml, ruleset .github/workflows/ci.yml, and app .github/workflows/release.yml to --slice net7 with each repo's Network slice 7 start head.
+
+## Mutation branches
+None
+
+## Red runs on main
+None
+
+## Resets
+None
+
+## Next
+Start Step 2 in the app repo: write the failing installedSink source bar, remove all silent-logging guards and nullable logSink pass-throughs, require the wipe blob store and restart port, update the Delete dialog texts, and commit the mutation table.
+
+## Open issues and deviations
+- Step 1: Updated local Flutter checkout from 3.50.2 to 3.50.3 (Dart 3.14.3) to match the Fix 1.2 14-day look-ahead update in pubspec.yaml.
+- Step 1: Inspection for Step 2 showed grep for installedSink in lib/ returns 12 sites besides logging_service.dart (5 guards and 7 pass-throughs in party_room_service.dart), whereas the prompt said "prints 9 lines besides the getter in logging_service.dart" ("5 guards", "4 pass-throughs"). All 12 will be removed in Step 2.
