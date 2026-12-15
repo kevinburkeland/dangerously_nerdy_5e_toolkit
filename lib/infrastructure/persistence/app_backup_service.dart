@@ -700,6 +700,7 @@ class AppBackupService {
 
     // 1. Clear every Hive box (leaving boxes open)
     for (final boxName in AppDatabaseService.allBoxNames) {
+      if (boxName == AppDatabaseService.boxCharacters) continue;
       try {
         await database.clearBox(boxName);
         storesWiped.add(boxName);
