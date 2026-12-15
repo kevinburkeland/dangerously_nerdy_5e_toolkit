@@ -56,7 +56,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: 💙 Set up Flutter SDK (Pinned Version)
-        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with:
           flutter-version-file: pubspec.yaml
           cache: true
@@ -102,7 +102,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: 💙 Set up Flutter SDK (Pinned Version)
-        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with:
           flutter-version-file: pubspec.yaml
           cache: true
@@ -153,7 +153,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: 💙 Set up Flutter SDK (Pinned Version)
-        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with:
           flutter-version-file: pubspec.yaml
           cache: true
@@ -193,7 +193,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: 💙 Set up Flutter SDK (Pinned Version)
-        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with:
           flutter-version-file: pubspec.yaml
           cache: true
@@ -326,8 +326,8 @@ jobs:
         run: ./scripts/test_check_fixture_commits.sh
 
       - name: 🔒 Verify Fixture Commits
-        # Baseline is the Review fix slice 2 start head; --slice names the slice whose rows may be used. Both move at the start of each slice.
-        run: python3 -I scripts/check_fixture_commits.py --slice rfix2 3ad3e294fe725b646340b8de952b734dbcec44d8 HEAD
+        # Baseline is the Network slice 7 start head; --slice names the slice whose rows may be used. Both move at the start of each slice.
+        run: python3 -I scripts/check_fixture_commits.py --slice net7 f814fa16bf8bd3f0743f00b37f808efaf09c411b HEAD
 
       - name: 🧪 Run Mutation Branch Script Self-Tests
         run: ./scripts/test_check_mutation_branches.sh
@@ -393,7 +393,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: 💙 Set up Flutter SDK (Pinned Version)
-        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with:
           flutter-version-file: pubspec.yaml
           cache: true
@@ -446,7 +446,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: 💙 Set up Flutter SDK (Pinned Version)
-        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        uses: subosito/flutter-action@65e5822761c45b7f5db6a348c78e39e77e3ff2dc # v2.24.0
         with:
           flutter-version-file: pubspec.yaml
           cache: true

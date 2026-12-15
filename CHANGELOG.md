@@ -3,6 +3,9 @@
 One line per slice, newest first. Each line: date, slice name, what changed for a user or a developer.
 Work before Map slice 1.1 (hardening passes 0 to 12) is in the git history.
 
+## 2026-12-15
+- Network slice 7: Step 1 retire 6 rfix2 mutation branches, update Flutter (3.50.3), subosito/flutter-action (v2.24.0), pub dependencies, and firestore_rules_test npm dependencies (firebase 13.5.1, firebase-tools 15.40.0, tar 8.1.9) for the 14-day dependency look-ahead, and advance the fixture commit check baseline to the Network slice 7 start head (--slice net7) (Fixes 1.1-1.3).
+
 ## 2026-12-10
 - Review fix slice 2: Step 5 add AppDatabaseService.allBoxNames and local_storage_inventory.dart, add BlobStorePort.clearAll and AppRestartPort so Delete Everything wipes every Hive box, SharedPreferences, and map image blobs and restarts the app (reporting any failed stores without restarting), rename settings backup to Export/Import Characters & Homebrew with inventory-driven summary text and schema v4 character export/import (preserving v3 import and excluding campaign secrets), add wipe/backup laws, widget tests, and source bar, and commit tool/mutations/review_fix_slice_2.tsv (Fixes 5.1-5.6).
 - Review fix slice 2: Step 4 extract CharacterRosterStore with id-only matching, serialized write queue, and legacy SharedPreferences migration on first save; delegate CharacterPersistenceService and LocalCharacterRepository to it; add 100-seed additive roster law, legacy/concurrency probes, and source bar; lower kDynamicCeiling from 973 to 947 (Fixes 4.1-4.3).
