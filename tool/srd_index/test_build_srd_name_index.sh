@@ -235,7 +235,11 @@ python3 -I "$GEN" \
   --seed "$D7/seed.tsv" \
   --denylist "$REPO_DIR/compliance/srd_denylist.txt" \
   --out-dir "$D7/out" \
-  --no-pdf-check > "$D7/gen.log" 2>&1
+  --no-pdf-check > "$D7/gen.log" 2>&1 || {
+  echo "FAIL SI7: expected single-hyphen Iron-Backed Tiger row; generator failed:"
+  cat "$D7/gen.log"
+  exit 1
+}
 if ! grep -q $'^monster\tIron-Backed Tiger\t7$' "$D7/out/srd_5_1_names.tsv"; then
   echo "FAIL SI7: expected single-hyphen Iron-Backed Tiger row; got:"
   grep 'Backed Tiger' "$D7/out/srd_5_1_names.tsv" || true
