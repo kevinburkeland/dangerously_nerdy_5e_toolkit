@@ -17,6 +17,16 @@ import '../widgets/homebrew/homebrew_refresher_dialog.dart';
 import '../widgets/interactive/pressable_card.dart';
 import '../widgets/meters/animated_resource_meter.dart';
 
+/// Builds [SettingsScreen] wired with the required production platform ports.
+SettingsScreen buildProductionSettingsScreen(
+  ({BlobStorePort blobStore, AppRestartPort appRestartPort}) ports,
+) {
+  return SettingsScreen(
+    blobStore: ports.blobStore,
+    appRestartPort: ports.appRestartPort,
+  );
+}
+
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({
     super.key,

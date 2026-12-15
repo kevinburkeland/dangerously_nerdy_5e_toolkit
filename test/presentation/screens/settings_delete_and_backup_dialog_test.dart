@@ -7,7 +7,6 @@ import 'package:dangerously_nerdy_5e_toolkit/infrastructure/di/injection_contain
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/persistence/app_database_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/persistence/local_storage_inventory.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/providers/settings_provider.dart';
-import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/landing_screen.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/screens/settings_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce_flutter/hive_ce_flutter.dart';
@@ -235,7 +234,7 @@ void main() {
       SettingsScope(
         notifier: provider,
         child: MaterialApp(
-          home: buildProductionSettingsScreen(),
+          home: buildProductionSettingsScreen(resolveAppWipePorts()),
         ),
       ),
     );
