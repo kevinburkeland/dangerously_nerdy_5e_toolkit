@@ -42,7 +42,7 @@ Fix 1.3 done: [CI checks this slice's fixture commits from its start head] Updat
 None
 
 ## Red runs on main
-None
+343336162a5bf9312075c2c88146833619afd43e red run 49647495324
 
 ## Resets
 None
@@ -53,3 +53,4 @@ Start Step 2 in the app repo: write the failing installedSink source bar, remove
 ## Open issues and deviations
 - Step 1: Updated local Flutter checkout from 3.50.2 to 3.50.3 (Dart 3.14.3) to match the Fix 1.2 14-day look-ahead update in pubspec.yaml.
 - Step 1: Inspection for Step 2 showed grep for installedSink in lib/ returns 12 sites besides logging_service.dart (5 guards and 7 pass-throughs in party_room_service.dart), whereas the prompt said "prints 9 lines besides the getter in logging_service.dart" ("5 guards", "4 pass-throughs"). All 12 will be removed in Step 2.
+Run 49647495324 cause: big_file_ratchet_test.dart failed because adding buildProductionSettingsScreen grew landing_screen.dart from 1568 to 1578 lines; fixed by 4c9f70355b12c3a3228e119e1850e2db4417fcc3
