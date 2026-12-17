@@ -10,5 +10,8 @@
     "sdpMid": "0",
     "sdpMLineIndex": 0
   },
-  "timestamp": 1729425600000
+  "timestamp": 1729425600000,
+  "expireAt": {
+    "__timestamp__": "2024-10-20T12:10:00.000Z"
+  }
 }
