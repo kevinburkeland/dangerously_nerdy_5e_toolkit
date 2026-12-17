@@ -708,7 +708,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
       builder: (ctx) => AlertDialog(
         title: const Text('Delete your data on this device?'),
         content: const Text(
-          "Only your own data in this browser is deleted. Other players' devices and the room data on the server are not changed.\n\n"
           "This permanently deletes everything this app keeps in this browser: characters, campaigns (including the host keys for campaigns you run), homebrew, notes, dice presets, damage calculator builds, minion sessions, map images and settings. It can't be undone.\n\n"
           'If you might want any of it back, use Export Characters & Homebrew and Export Campaign Snapshot first.',
         ),
