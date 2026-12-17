@@ -347,11 +347,13 @@ class RoomSyncPayloadMapper implements IRoomSyncPayloadPort {
     CrdtOrSet<String>? trackedRulesSet,
   }) {
     final dto = CampaignSyncPayloadDto.fromDomain(profile);
+    final wirePayload = Map<String, Object?>.from(dto.toMap())
+      ..['notesMarkdown'] = profile.notesMarkdown;
     final payloadMap = <String, dynamic>{
       'type': 'room_sync_full',
       'origin_node_id': originNodeId,
       'origin_seq': originSeq,
-      'payload': dto.toMap(),
+      'payload': wirePayload,
       'timestamp': timestamp,
       'party_purse_crdt': profile.partyPurse.toMap(),
     };
