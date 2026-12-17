@@ -142,12 +142,29 @@ test('Legacy Shapes and Least Privilege Suite (R4, R5, R6)', async (t) => {
       assert.deepStrictEqual(snap.data().memberPurses, { thorin: { gp: 25 }, bilbo: { sp: 10 } });
       assert.deepStrictEqual(snap.data().characterRoster, ['thorin', 'bilbo']);
 
-      // (g) First write of campaignId is ALLOWED
-      await assertSucceeds(
-        docRef.update({
+      // (g) First write of campaignId: on hosted rooms requires host proof (Fix 4.3); hostless still allows unproven write
+      if (type === 'hosted') {
+        await assertFails(
+          docRef.update({
+            campaignId: `camp-first-${type}`,
+          })
+        );
+        const firstProofBatch = unauthDb.batch();
+        firstProofBatch.set(docRef.collection('hostProof').doc('current'), {
+          hostKey: validHostKey,
+          at: FieldValue.serverTimestamp(),
+        });
+        firstProofBatch.update(docRef, {
           campaignId: `camp-first-${type}`,
-        })
-      );
+        });
+        await assertSucceeds(firstProofBatch.commit());
+      } else {
+        await assertSucceeds(
+          docRef.update({
+            campaignId: `camp-first-${type}`,
+          })
+        );
+      }
 
       // Verify campaignId was set
       const snapAfterFirst = await docRef.get();

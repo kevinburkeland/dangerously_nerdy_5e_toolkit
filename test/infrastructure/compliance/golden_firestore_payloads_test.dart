@@ -100,7 +100,9 @@ void main() {
         timestamp: 1729425600000,
       );
 
-      final map = signal.toMap();
+      final map = signal.toMap(
+        encodeTimestamp: (dt) => {'__timestamp__': dt.toUtc().toIso8601String()},
+      );
       _assertOrWriteFixture('$fixturesDir/signaling_message.json', map);
     });
 

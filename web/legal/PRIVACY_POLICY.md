@@ -33,7 +33,7 @@ The shared loot list and the party event log are sent directly between the devic
 
 Dice rolls are sent directly between the devices in a room. A device that joins later gets the recent rolls (at most the last 100, from the last 24 hours) from the other devices, not from Firestore. Dice rolls stored by earlier versions of the app carry an expiry time 24 hours after they were made.
 
-**How long it is kept:** relay messages, including relayed dice rolls, carry an expiry time one hour after they are sent. Room records are not deleted automatically today. Copies from earlier versions are deleted by the DM's device as described above; in a room whose DM never opens it again, they stay until they are removed by hand.
+**How long it is kept:** relay messages, including relayed dice rolls, carry an expiry time one hour after they are sent. Connection set-up messages (which contain the IP addresses your browser uses for direct connections) carry an expiry time ten minutes after they are sent. Room records are not deleted automatically today. Copies from earlier versions are deleted by the DM's device as described above; in a room whose DM never opens it again, they stay until they are removed by hand.
 
 ### C. Loading and using the app
 These services see your IP address and basic browser information (such as the user agent) when your browser talks to them. We do not receive or keep these logs ourselves.

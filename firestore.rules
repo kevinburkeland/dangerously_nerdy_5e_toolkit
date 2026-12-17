@@ -15,9 +15,30 @@ service cloud.firestore {
     }
 
     function isRecentTimestamp(ts) {
-      return ts is number 
+      // kMaxFutureTimestampSkewMs: 600000 (10 minutes)
+      return ts is number
         && ts >= (request.time.toMillis() - 86400000)
-        && ts <= (request.time.toMillis() + 86400000);
+        && ts <= (request.time.toMillis() + 600000);
+    }
+
+    function isValidSignalCandidate(cand) {
+      return cand is map
+        && cand.keys().hasOnly(['candidate', 'sdpMid', 'sdpMLineIndex'])
+        && cand.candidate is string
+        && cand.candidate.size() <= 4096
+        && (!('sdpMid' in cand) || cand.sdpMid == null || (cand.sdpMid is string && cand.sdpMid.size() <= 64))
+        && (!('sdpMLineIndex' in cand) || cand.sdpMLineIndex == null || cand.sdpMLineIndex is int);
+    }
+
+    function isValidHostedUnprovenLobbyUpdate(affected) {
+      return affected.hasOnly(['lastUpdated', 'expiresAt', 'isStateless', 'version'])
+        && (!affected.hasAny(['version'])
+            || (('version' in resource.data)
+                && resource.data.version is number
+                && request.resource.data.version is number
+                && request.resource.data.version == resource.data.version + 1)
+            || (!('version' in resource.data)
+                && request.resource.data.version == 1));
     }
 
     function proofPath(roomCode) {
@@ -108,6 +129,11 @@ service cloud.firestore {
                       || (('rulesetId' in request.resource.data) && request.resource.data.rulesetId == resource.data.rulesetId)
                       || hasHostProof(roomCode, effectiveHash(resource.data))
                     )
+                    && (
+                      effectiveHash(resource.data) == ''
+                      || hasHostProof(roomCode, effectiveHash(resource.data))
+                      || isValidHostedUnprovenLobbyUpdate(request.resource.data.diff(resource.data).affectedKeys())
+                    )
                     && isValidLobbyTypes(request.resource.data);
 
       allow delete: if effectiveHash(resource.data) == ''
@@ -130,15 +156,21 @@ service cloud.firestore {
       match /nodes/{toNodeId}/signals/{signalId} {
         allow get, list: if true;
 
-        allow create: if request.resource.data.roomCode == roomCode
+        allow create: if exists(roomPath(roomCode))
+                      && request.resource.data.keys().hasOnly(['id', 'roomCode', 'fromNodeId', 'toNodeId', 'type', 'sdp', 'candidate', 'timestamp', 'expireAt'])
+                      && request.resource.data.roomCode == roomCode
                       && request.resource.data.toNodeId == toNodeId
                       && request.resource.data.fromNodeId is string
                       && request.resource.data.fromNodeId.size() > 0
                       && request.resource.data.fromNodeId.size() <= 128
                       && request.resource.data.type in ['offer', 'answer', 'candidate', 'peerJoin', 'peerLeave']
                       && (!('sdp' in request.resource.data) || (request.resource.data.sdp is string && request.resource.data.sdp.size() <= 65536))
-                      && (!('candidate' in request.resource.data) || request.resource.data.candidate is map)
-                      && isRecentTimestamp(request.resource.data.timestamp);
+                      && (!('candidate' in request.resource.data) || isValidSignalCandidate(request.resource.data.candidate))
+                      && isRecentTimestamp(request.resource.data.timestamp)
+                      && request.resource.data.expireAt is timestamp
+                      && request.resource.data.expireAt > request.time
+                      // kMaxSignalExpireAtWindowMs: 900000 (15 minutes)
+                      && request.resource.data.expireAt.toMillis() <= (request.time.toMillis() + 900000);
 
         allow delete: if true;
         allow update: if false;
@@ -148,7 +180,9 @@ service cloud.firestore {
       match /relay_messages/{messageId} {
         allow get, list: if true;
         
-        allow create: if request.resource.data.id == messageId
+        allow create: if exists(roomPath(roomCode))
+                      && request.resource.data.keys().hasOnly(['id', 'senderId', 'payload', 'timestamp', 'expireAt'])
+                      && request.resource.data.id == messageId
                       && request.resource.data.senderId is string
                       && request.resource.data.senderId.size() > 0
                       && request.resource.data.senderId.size() <= 128
@@ -157,7 +191,9 @@ service cloud.firestore {
                       && request.resource.data.payload.size() < 1000000 
                       && isRecentTimestamp(request.resource.data.timestamp)
                       && request.resource.data.expireAt is timestamp
-                      && request.resource.data.expireAt > request.time;
+                      && request.resource.data.expireAt > request.time
+                      // kMaxRelayExpireAtWindowMs: 7200000 (2 hours)
+                      && request.resource.data.expireAt.toMillis() <= (request.time.toMillis() + 7200000);
         
         allow update: if false;
         allow delete: if false; 

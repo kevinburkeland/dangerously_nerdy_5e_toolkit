@@ -14,3 +14,4 @@ net4	5.7	test/fixtures/firestore_payloads/party_loot_item.json	PartyLootItem no 
 net5	3.3	test/fixtures/firestore_payloads/lobby_hostless.json	PartyRoomLobby no longer carries activePlayers (Network slice 5)
 net5	3.3	test/fixtures/firestore_payloads/lobby_hosted.json	PartyRoomLobby no longer carries activePlayers (Network slice 5)
 rfix1	3.4	test/fixtures/catalog_goldens/item_catalog_golden.json	Apparatus of the Crab uses its SRD 5.1 name in the 2014 edition too (Review fix slice 1 Fix 3.4)
+net7	4.2	test/fixtures/firestore_payloads/signaling_message.json	SignalingMessage now carries expireAt (+10 minutes) for Firestore TTL enforcement (Network slice 7 Fix 4.2)

@@ -3,6 +3,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
 import '../../services/logging_service.dart';
 import '../../../domain/opaque_id.dart';
+import 'firestore_transport_limits.dart';
 import 'signaling_message.dart';
 
 /// Adapter managing ephemeral WebRTC signaling (SDP offers, answers, ICE candidates)
@@ -121,9 +122,15 @@ class FirebaseSignalingAdapter {
       }
 
       _subscriptions.add(
-          localMailbox.snapshots().listen(handleSnapshot, onError: (_) {}));
+        buildSignalMailboxQuery(localMailbox, pruningThreshold)
+            .snapshots()
+            .listen(handleSnapshot, onError: (_) {}),
+      );
       _subscriptions.add(
-          broadcastMailbox.snapshots().listen(handleSnapshot, onError: (_) {}));
+        buildSignalMailboxQuery(broadcastMailbox, pruningThreshold)
+            .snapshots()
+            .listen(handleSnapshot, onError: (_) {}),
+      );
 
       // Rehydrate room stub and reset the 30-day lease on Firestore (H7: preserve campaignName)
       try {
@@ -224,6 +231,7 @@ class FirebaseSignalingAdapter {
     }
 
     final signalId = newOpaqueId();
+    final nowMs = DateTime.now().millisecondsSinceEpoch;
     final message = SignalingMessage(
       id: signalId,
       roomCode: _roomCode!,
@@ -232,7 +240,9 @@ class FirebaseSignalingAdapter {
       type: type,
       sdp: sdp,
       candidate: candidate,
-      timestamp: DateTime.now().millisecondsSinceEpoch,
+      timestamp: nowMs,
+      expireAt: DateTime.fromMillisecondsSinceEpoch(nowMs, isUtc: true)
+          .add(kSignalExpireAtDuration),
     );
 
     final path = 'rooms/$_roomCode/nodes/$toNodeId/signals/$signalId';
@@ -245,7 +255,7 @@ class FirebaseSignalingAdapter {
           .doc(toNodeId)
           .collection('signals')
           .doc(signalId)
-          .set(message.toMap());
+          .set(message.toMap(encodeTimestamp: Timestamp.fromDate));
     }
 
     _docIdToPath[signalId] = path;
@@ -373,4 +383,15 @@ class FirebaseSignalingAdapter {
     await cleanUpSignalingSession();
     await _incomingSignalsController.close();
   }
+}
+
+/// Builds the bounded Firestore query for a node or broadcast signal mailbox.
+Query<T> buildSignalMailboxQuery<T>(
+  CollectionReference<T> mailbox,
+  int minTimestampMs,
+) {
+  return mailbox
+      .where('timestamp', isGreaterThanOrEqualTo: minTimestampMs)
+      .orderBy('timestamp')
+      .limitToLast(kFirestoreListenerLimit);
 }

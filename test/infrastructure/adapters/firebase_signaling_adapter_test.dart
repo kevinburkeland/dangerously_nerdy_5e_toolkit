@@ -336,6 +336,80 @@ void main() {
       expect(writes.first.data['isStateless'], true);
       await testAdapter.disconnect();
     });
+
+    test(
+        'Fix 4.4: relay and both signal mailbox listeners apply timestamp bound, orderBy(timestamp), and limitToLast(100)',
+        () async {
+      final queryLog = <String>[];
+      final fakeFirestore = _FakeFailingFirestore(
+        roomExists: true,
+        roomData: {'campaignName': 'Bounded Room'},
+        writes: [],
+        queryLog: queryLog,
+      );
+
+      final fallback = FirebaseFallbackAdapter(firestore: fakeFirestore);
+      await fallback.initializeRoom('BOUND-RM', 'node-bound');
+      await fallback.disconnect();
+
+      final signaling = FirebaseSignalingAdapter(firestore: fakeFirestore);
+      await signaling.initialize(
+        roomCode: 'BOUND-RM',
+        localNodeId: 'node-bound',
+      );
+      await signaling.dispose();
+
+      // 1. Relay listener
+      expect(
+        queryLog.any((e) => e.startsWith('BOUND-RM/relay_messages:where(timestamp,gte=')),
+        isTrue,
+        reason: 'Relay listener must filter by timestamp >= threshold. Log: $queryLog',
+      );
+      expect(
+        queryLog,
+        contains('BOUND-RM/relay_messages:orderBy(timestamp)'),
+        reason: 'Relay listener must orderBy(timestamp). Log: $queryLog',
+      );
+      expect(
+        queryLog,
+        contains('BOUND-RM/relay_messages:limitToLast(100)'),
+        reason: 'Relay listener must cap at limitToLast(100). Log: $queryLog',
+      );
+
+      // 2. Local node signal mailbox listener
+      expect(
+        queryLog.any((e) => e.startsWith('BOUND-RM/nodes/node-bound/signals:where(timestamp,gte=')),
+        isTrue,
+        reason: 'Local signal mailbox must filter by timestamp >= threshold. Log: $queryLog',
+      );
+      expect(
+        queryLog,
+        contains('BOUND-RM/nodes/node-bound/signals:orderBy(timestamp)'),
+        reason: 'Local signal mailbox must orderBy(timestamp). Log: $queryLog',
+      );
+      expect(
+        queryLog,
+        contains('BOUND-RM/nodes/node-bound/signals:limitToLast(100)'),
+        reason: 'Local signal mailbox must cap at limitToLast(100). Log: $queryLog',
+      );
+
+      // 3. Broadcast '*' signal mailbox listener
+      expect(
+        queryLog.any((e) => e.startsWith('BOUND-RM/nodes/*/signals:where(timestamp,gte=')),
+        isTrue,
+        reason: 'Broadcast signal mailbox must filter by timestamp >= threshold. Log: $queryLog',
+      );
+      expect(
+        queryLog,
+        contains('BOUND-RM/nodes/*/signals:orderBy(timestamp)'),
+        reason: 'Broadcast signal mailbox must orderBy(timestamp). Log: $queryLog',
+      );
+      expect(
+        queryLog,
+        contains('BOUND-RM/nodes/*/signals:limitToLast(100)'),
+        reason: 'Broadcast signal mailbox must cap at limitToLast(100). Log: $queryLog',
+      );
+    });
   });
 }
 
@@ -345,12 +419,14 @@ class _FakeFailingDocRef implements DocumentReference<Map<String, dynamic>> {
   final bool exists;
   final Map<String, dynamic>? docData;
   final List<({String action, Map<String, dynamic> data})>? writes;
+  final List<String>? queryLog;
 
   _FakeFailingDocRef({
     this.path = '',
     this.exists = false,
     this.docData,
     this.writes,
+    this.queryLog,
   });
 
   @override
@@ -381,7 +457,10 @@ class _FakeFailingDocRef implements DocumentReference<Map<String, dynamic>> {
 
   @override
   CollectionReference<Map<String, dynamic>> collection(String collectionPath) =>
-      _FakeSignalingCollectionRef();
+      _FakeSignalingCollectionRef(
+        collectionPath: '$path/$collectionPath',
+        queryLog: queryLog,
+      );
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
@@ -404,15 +483,46 @@ class _FakeDocumentSnapshot implements DocumentSnapshot<Map<String, dynamic>> {
 
 class _FakeSignalingCollectionRef
     implements CollectionReference<Map<String, dynamic>> {
+  final String collectionPath;
+  final List<String>? queryLog;
+
+  _FakeSignalingCollectionRef({this.collectionPath = '', this.queryLog});
+
   @override
   DocumentReference<Map<String, dynamic>> doc([String? path]) =>
-      _FakeFailingDocRef();
+      _FakeFailingDocRef(
+        path: '$collectionPath/${path ?? ''}',
+        queryLog: queryLog,
+      );
 
   @override
   dynamic noSuchMethod(Invocation invocation) {
-    if (invocation.memberName == #where) return this;
-    if (invocation.memberName == #snapshots)
+    if (invocation.memberName == #where) {
+      final field = invocation.positionalArguments.isNotEmpty
+          ? invocation.positionalArguments.first
+          : null;
+      final gte = invocation.namedArguments[#isGreaterThanOrEqualTo];
+      queryLog?.add('$collectionPath:where($field,gte=$gte)');
+      return this;
+    }
+    if (invocation.memberName == #orderBy) {
+      final field = invocation.positionalArguments.isNotEmpty
+          ? invocation.positionalArguments.first
+          : null;
+      queryLog?.add('$collectionPath:orderBy($field)');
+      return this;
+    }
+    if (invocation.memberName == #limitToLast) {
+      final limit = invocation.positionalArguments.isNotEmpty
+          ? invocation.positionalArguments.first
+          : null;
+      queryLog?.add('$collectionPath:limitToLast($limit)');
+      return this;
+    }
+    if (invocation.memberName == #snapshots) {
+      queryLog?.add('$collectionPath:snapshots()');
       return const Stream<QuerySnapshot<Map<String, dynamic>>>.empty();
+    }
     return super.noSuchMethod(invocation);
   }
 }
@@ -422,11 +532,13 @@ class _FakeRoomsCollectionRef
   final bool roomExists;
   final Map<String, dynamic>? roomData;
   final List<({String action, Map<String, dynamic> data})>? writes;
+  final List<String>? queryLog;
 
   _FakeRoomsCollectionRef({
     this.roomExists = false,
     this.roomData,
     this.writes,
+    this.queryLog,
   });
 
   @override
@@ -436,6 +548,7 @@ class _FakeRoomsCollectionRef
         exists: roomExists,
         docData: roomData,
         writes: writes,
+        queryLog: queryLog,
       );
 
   @override
@@ -446,11 +559,13 @@ class _FakeFailingFirestore implements FirebaseFirestore {
   final bool roomExists;
   final Map<String, dynamic>? roomData;
   final List<({String action, Map<String, dynamic> data})>? writes;
+  final List<String>? queryLog;
 
   _FakeFailingFirestore({
     this.roomExists = false,
     this.roomData,
     this.writes,
+    this.queryLog,
   });
 
   @override
@@ -460,9 +575,13 @@ class _FakeFailingFirestore implements FirebaseFirestore {
         roomExists: roomExists,
         roomData: roomData,
         writes: writes,
+        queryLog: queryLog,
       );
     }
-    return _FakeSignalingCollectionRef();
+    return _FakeSignalingCollectionRef(
+      collectionPath: collectionPath,
+      queryLog: queryLog,
+    );
   }
 
   @override
@@ -472,6 +591,7 @@ class _FakeFailingFirestore implements FirebaseFirestore {
         exists: roomExists,
         docData: roomData,
         writes: writes,
+        queryLog: queryLog,
       );
 
   @override

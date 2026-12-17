@@ -3,6 +3,7 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:vtt_engine_core/ports/i_p2p_transport_port.dart';
 import '../../services/logging_service.dart';
+import 'firestore_transport_limits.dart';
 import '../../../domain/utils/crypto_utils.dart';
 import '../../../domain/opaque_id.dart';
 
@@ -149,8 +150,7 @@ class FirebaseFallbackAdapter implements IP2pTransportPort {
           .doc(_roomCode)
           .collection('relay_messages');
 
-      _subscription = collection
-          .where('timestamp', isGreaterThanOrEqualTo: queryThreshold)
+      _subscription = buildRelayMessagesQuery(collection, queryThreshold)
           .snapshots()
           .listen((snapshot) {
         for (final change in snapshot.docChanges) {
@@ -216,7 +216,7 @@ class FirebaseFallbackAdapter implements IP2pTransportPort {
       'payload': jsonPayload,
       'timestamp': DateTime.now().millisecondsSinceEpoch,
       'expireAt':
-          Timestamp.fromDate(DateTime.now().add(const Duration(hours: 1))),
+          Timestamp.fromDate(DateTime.now().add(kRelayExpireAtDuration)),
     };
 
     final path = 'rooms/$_roomCode/relay_messages/$messageId';
@@ -257,4 +257,15 @@ class FirebaseFallbackAdapter implements IP2pTransportPort {
       await _incomingPayloadsController.close();
     }
   }
+}
+
+/// Builds the bounded Firestore query for the relay_messages listener.
+Query<T> buildRelayMessagesQuery<T>(
+  CollectionReference<T> collection,
+  int minTimestampMs,
+) {
+  return collection
+      .where('timestamp', isGreaterThanOrEqualTo: minTimestampMs)
+      .orderBy('timestamp')
+      .limitToLast(kFirestoreListenerLimit);
 }

@@ -31,7 +31,8 @@ function preparePayload(raw) {
     if (val && typeof val === 'object' && val.__timestamp__) {
       const dt = new Date(val.__timestamp__);
       if (key === 'expireAt' && dt <= new Date()) {
-        data[key] = Timestamp.fromDate(new Date(Date.now() + 3600 * 1000));
+        const ttlMs = typeof data.type === 'string' ? 10 * 60 * 1000 : 3600 * 1000;
+        data[key] = Timestamp.fromDate(new Date(Date.now() + ttlMs));
       } else {
         data[key] = Timestamp.fromDate(dt);
       }
@@ -585,6 +586,7 @@ test('Write Sites and Golden Payloads Test Suite (R6)', async (t) => {
         type: 'offer',
         sdp: 'v=0\r\ntest-sdp',
         timestamp: Date.now(),
+        expireAt: Timestamp.fromDate(new Date(Date.now() + 10 * 60 * 1000)),
       })
     );
 

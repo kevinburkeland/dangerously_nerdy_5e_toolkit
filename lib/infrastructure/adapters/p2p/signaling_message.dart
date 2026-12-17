@@ -1,3 +1,5 @@
+import 'firestore_transport_limits.dart';
+
 enum SignalingType {
   offer,
   answer,
@@ -17,6 +19,7 @@ class SignalingMessage {
   final String? sdp;
   final Map<String, dynamic>? candidate;
   final int timestamp;
+  final DateTime? expireAt;
 
   const SignalingMessage({
     required this.id,
@@ -27,9 +30,20 @@ class SignalingMessage {
     this.sdp,
     this.candidate,
     required this.timestamp,
+    this.expireAt,
   });
 
-  Map<String, dynamic> toMap() {
+  /// Effective expiry timestamp written to Firestore (explicit [expireAt] or
+  /// [timestamp] + [kSignalExpireAtDuration]).
+  DateTime get effectiveExpireAt =>
+      expireAt ??
+      DateTime.fromMillisecondsSinceEpoch(timestamp, isUtc: true)
+          .add(kSignalExpireAtDuration);
+
+  Map<String, dynamic> toMap({
+    Object Function(DateTime)? encodeTimestamp,
+  }) {
+    final expiry = effectiveExpireAt;
     return {
       'id': id,
       'roomCode': roomCode,
@@ -39,6 +53,9 @@ class SignalingMessage {
       if (sdp != null) 'sdp': sdp,
       if (candidate != null) 'candidate': candidate,
       'timestamp': timestamp,
+      'expireAt': encodeTimestamp != null
+          ? encodeTimestamp(expiry)
+          : expiry.toUtc().toIso8601String(),
     };
   }
 
@@ -48,6 +65,17 @@ class SignalingMessage {
       (e) => e.name == typeStr,
       orElse: () => SignalingType.candidate,
     );
+
+    DateTime? parsedExpireAt;
+    final rawExpireAt = map['expireAt'];
+    if (rawExpireAt is DateTime) {
+      parsedExpireAt = rawExpireAt.toUtc();
+    } else if (rawExpireAt is String) {
+      parsedExpireAt = DateTime.tryParse(rawExpireAt)?.toUtc();
+    } else if (rawExpireAt is Map && rawExpireAt['__timestamp__'] is String) {
+      parsedExpireAt =
+          DateTime.tryParse(rawExpireAt['__timestamp__'] as String)?.toUtc();
+    }
 
     return SignalingMessage(
       id: docId ?? (map['id'] as String? ?? ''),
@@ -60,6 +88,7 @@ class SignalingMessage {
           ? Map<String, dynamic>.from(map['candidate'] as Map)
           : null,
       timestamp: (map['timestamp'] as num?)?.toInt() ?? 0,
+      expireAt: parsedExpireAt,
     );
   }
 }
