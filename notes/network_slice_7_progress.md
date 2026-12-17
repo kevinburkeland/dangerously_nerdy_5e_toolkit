@@ -1,7 +1,7 @@
 # Network slice 7 progress notes
 Status: IN PROGRESS
 Start heads: core 497d4282adc1f767aad9d0f21db810362a1ddc98, ruleset 7fe337a9338f5df80f3078c9c489d00771fb5729, app f814fa16bf8bd3f0743f00b37f808efaf09c411b
-Last pushed heads (CI green): core 23896e0619f6bc3173a1c89378b0e86ab6b1d4b0, ruleset 43b1bfc1d52903fb72442ffdf2a1aed7f31bf072, app 35937df5c36d39beec7a6bf8a4c7c43a0d204958
+Last pushed heads (CI green): core 23896e0619f6bc3173a1c89378b0e86ab6b1d4b0, ruleset 43b1bfc1d52903fb72442ffdf2a1aed7f31bf072, app ed365a3c813aeb7e92e45593e9faf1091770b0c0
 Pins now: ruleset -> core ae3aed4124edddbfce22e5d2d642b57451444535; app -> core ae3aed4124edddbfce22e5d2d642b57451444535, ruleset 750020439625bcf2c7556f26e8e09d66423e36f9
 Fix ids: 1.1 1.2 1.3 2.1 2.2 2.3 2.4 3.1 3.2 3.3 3.4 3.5 4.1 4.2 4.3 4.4 4.5 4.6
 Mutation ids: L1 O1 N1 K1 R1 E1 P1
@@ -30,7 +30,7 @@ Fix 4.6: Kevin's deploy and console list is written down
 - [x] Step 1 Retire, look-ahead and fixture baseline: core 23896e0619f6bc3173a1c89378b0e86ab6b1d4b0 run 49640471489, ruleset 43b1bfc1d52903fb72442ffdf2a1aed7f31bf072 run 49640475420, app e47bd432593dc7b289256c004d043ce8518e344b run 49642857602
 - [x] Step 2 No silent logging and the Delete dialog: app 7e85ab85931cf76823d2f8602145cb0ffd5c7343 run 49649160529
 - [x] Step 3 The DM notes stay on the DM device: app 35937df5c36d39beec7a6bf8a4c7c43a0d204958 run 49945757121
-- [ ] Step 4 The server refuses junk
+- [x] Step 4 The server refuses junk: app ed365a3c813aeb7e92e45593e9faf1091770b0c0 run 49949672292
 - [ ] Step 5 Mutations and report
 
 ## Fix checklist
@@ -46,6 +46,12 @@ Fix 3.2 done: [The sync wire has its own type with no notes] Added CampaignSyncP
 Fix 3.3 done: [Notes that arrive from another device are ignored] Updated RoomSyncPayloadMapper.parsePayload to decode via CampaignSyncPayloadDto.fromMap (stripping notesMarkdown/notesRegister to an empty zero-timestamp register so local notes always win reconciliation while preserving join equivalence), fixed Trigger D reply comparison in room_sync_orchestrator.dart, and updated sync tests that expected notes to sync.
 Fix 3.4 done: [A law shows no DM note ever reaches the wire] Added 100-seed dm_notes_never_on_wire_law_test.dart with local-DTO and plain-merge controls, verified failing first and passing after the fix.
 Fix 3.5 done: [The notes box and the docs say the notes stay on this device] Updated DmScratchpadAndPurseCard label and helper text with dm_scratchpad_and_purse_card_test.dart, updated dm_dashboard_test.dart, and updated docs/FEATURES.md and docs/ARCHITECTURE.md.
+Fix 4.1 done: [Relay messages need a room, known keys and a short life] Tightened relay_messages create in firestore.rules to require exists(roomPath), strict 5-key allowlist, 10-minute future-time cap, and 2-hour expireAt cap, verified by network_slice_7_junk_and_expiry.test.js and firestore_transport_limits_bar_test.dart.
+Fix 4.2 done: [Signals need a room, known keys and a short life] Tightened signals create in firestore.rules to require exists(roomPath), strict 9-key allowlist, candidate sub-key validation, 10-minute future-time cap, and required 15-minute expireAt cap while keeping signal delete open, added expireAt (+10 min) to SignalingMessage and signaling_message.json under the fixture protocol, and updated write_sites_and_golden.test.js.
+Fix 4.3 done: [A hosted room's lobby changes need the host proof] Audited all room document writes and reads, restricted unproven updates on hosted rooms in firestore.rules to lastUpdated, expiresAt, isStateless, and version (+1 only), added hosted-room lobby key law in network_slice_7_junk_and_expiry.test.js, and updated legacy_shapes_and_privilege.test.js step (g) for hosted rooms.
+Fix 4.4 done: [The relay and signal listeners are bounded] Added buildRelayMessagesQuery and buildSignalMailboxQuery with timestamp >= threshold, orderBy(timestamp), and limitToLast(100) in firebase_fallback_adapter.dart and firebase_signaling_adapter.dart, verified by recording-fake test and 150-message emulator query test.
+Fix 4.5 done: [The privacy policy and trust model say what the server keeps] Added the 10-minute signal expiry sentence to PRIVACY_POLICY.md and web/legal/PRIVACY_POLICY.md (byte-identical), extended privacy_policy_truth_test.dart, and updated the Open Player Writing trust model bullet in docs/ARCHITECTURE.md.
+Fix 4.6 done: [Kevin's deploy and console list is written down] Committed docs/DEPLOY_NETWORK_SLICE_7.md with the ordered Hosting-first, rules-second, TTL-policy, and App Check/budget-alert checklist.
 
 ## Mutation branches
 None
@@ -58,7 +64,7 @@ e13719119eaab337bb07900a267478838c466768 red run 49944174527
 None
 
 ## Next
-Start Step 4 in the app repo: write the failing Firestore rules tests for relay/signal existence, key allowlists, expiry/future-time caps, and hosted lobby host-proof updates, tighten firestore.rules, add expireAt to SignalingMessage and its golden fixture, bound the relay and signal listeners to 100 documents, update privacy policy and trust model, and write Kevin's deploy checklist.
+Start Step 5 in the app repo: run and push all 7 mutation branches (L1, O1, N1, K1, R1, E1, P1), verify check_mutation_branches.sh and check_mutation_outputs.py, run the exit checks and workflow_dispatch dependency checks, set Status to COMPLETE, and write report.md.
 
 ## Open issues and deviations
 - Step 1: Updated local Flutter checkout from 3.50.2 to 3.50.3 (Dart 3.14.3) to match the Fix 1.2 14-day look-ahead update in pubspec.yaml.
