@@ -180,8 +180,7 @@ service cloud.firestore {
       match /relay_messages/{messageId} {
         allow get, list: if true;
         
-        allow create: if exists(roomPath(roomCode))
-                      && request.resource.data.keys().hasOnly(['id', 'senderId', 'payload', 'timestamp', 'expireAt'])
+        allow create: if request.resource.data.keys().hasOnly(['id', 'senderId', 'payload', 'timestamp', 'expireAt'])
                       && request.resource.data.id == messageId
                       && request.resource.data.senderId is string
                       && request.resource.data.senderId.size() > 0
