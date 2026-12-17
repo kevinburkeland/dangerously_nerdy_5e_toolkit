@@ -47,6 +47,7 @@ None
 
 ## Red runs on main
 343336162a5bf9312075c2c88146833619afd43e red run 49647495324
+e13719119eaab337bb07900a267478838c466768 red run 49944174527
 
 ## Resets
 None
@@ -58,3 +59,4 @@ Start Step 3 in the app repo: audit CampaignProfile uses and fields, add a dedic
 - Step 1: Updated local Flutter checkout from 3.50.2 to 3.50.3 (Dart 3.14.3) to match the Fix 1.2 14-day look-ahead update in pubspec.yaml.
 - Step 1: Inspection for Step 2 showed grep for installedSink in lib/ returns 12 sites besides logging_service.dart (5 guards and 7 pass-throughs in party_room_service.dart), whereas the prompt said "prints 9 lines besides the getter in logging_service.dart" ("5 guards", "4 pass-throughs"). All 12 will be removed in Step 2.
 Run 49647495324 cause: big_file_ratchet_test.dart failed because adding buildProductionSettingsScreen grew landing_screen.dart from 1568 to 1578 lines; fixed by 4c9f70355b12c3a3228e119e1850e2db4417fcc3
+Run 49944174527 cause: removing local.notesRegister.merge in RoomStateReconciliationService broke reconcileProfileSafely == CampaignProfile.join tests, CampaignSyncPayloadDto triggered Pass 7.1 Source Bar 1 on memberPurses, dm_dashboard_test looked for the old notes label, and sync_liveness_test and map_slice_1_1_active_map_test expected notes to sync over the wire; fixed by 1951df2ede9cb47a6cfdb42248cc1e8cf71c50b6
