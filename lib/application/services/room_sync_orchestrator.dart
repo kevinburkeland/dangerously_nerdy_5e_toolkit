@@ -796,9 +796,12 @@ class RoomSyncOrchestrator {
           _lastEmittedProfile = applied;
         });
 
-        // Trigger D: reply when the sender is behind
+        // Trigger D: reply when the sender is behind (ignoring DM-local notes)
         if (effectiveRemoteForReply != null &&
-            applied != effectiveRemoteForReply) {
+            applied.copyWith(
+                  notesRegister: effectiveRemoteForReply!.notesRegister,
+                ) !=
+                effectiveRemoteForReply) {
           unawaited(_sendFullProfile(applied));
         }
       } catch (error, stackTrace) {

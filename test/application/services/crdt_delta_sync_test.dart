@@ -455,8 +455,13 @@ void main() {
             ? peerRepo.savedProfiles.last
             : peerRepo.activeProfile;
 
-        expect(peerProfile, equals(mutated),
-            reason: 'Peer profile must equal mutated profile for seed $seed ($type)');
+        // DM notes stay local and never sync to peers; every other field converges
+        expect(peerProfile?.notesRegister, equals(baseProfile.notesRegister),
+            reason: 'Peer notes must remain unchanged for seed $seed ($type)');
+        expect(
+            peerProfile,
+            equals(mutated.copyWith(notesRegister: baseProfile.notesRegister)),
+            reason: 'Peer profile (excluding DM-local notes) must equal mutated profile for seed $seed ($type)');
       }
 
       stdout.writeln('Sync law: checked $totalSeeds pairs. Payload counts: $payloadCounts');

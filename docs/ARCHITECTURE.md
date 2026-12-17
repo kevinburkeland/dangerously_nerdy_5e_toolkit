@@ -244,6 +244,7 @@ The Firestore database structure declared in `firestore.rules` enforces capabili
 - **Open Player Writing:** Any client holding the room code can write WebRTC signaling and fallback relay documents and refresh the room lease. This design ensures joining requires no administrative approval or host credentials.
 - **Non-Authoritative P2P Messaging:** State deltas exchanged peer-to-peer or over relay are not authorised per writer; any connected device can emit CRDT joins. DM-specific controls (such as moving any token or modifying foreign characters) are enforced solely in the client UI.
 - **App Check:** reCAPTCHA-based App Check is enforced in the Firebase console (external infrastructure configuration not represented in the repository) to mitigate automated abuse.
+- **DM Notes Stay Local:** DM notes are never sent to other devices; they live only in the browser where they were typed and in the DM backup.
 
 ## State-Based Distributed Synchronization (CvRDT)
 

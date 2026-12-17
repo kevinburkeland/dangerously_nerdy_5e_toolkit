@@ -799,14 +799,19 @@ void main() {
 
           if (expectedWinningNotes.isNotEmpty) {
             expect(
-              newestBroadcastNotes?.value,
-              equals(expectedWinningNotes),
-              reason: 'Schedule $s: newest broadcast notes must equal local notes winner',
+              newestBroadcastNotes?.value ?? '',
+              isEmpty,
+              reason: 'Schedule $s: broadcast payloads must never carry DM-local notes',
             );
             expect(
-              newestBroadcastNotes?.timestamp,
+              repo.activeProfile?.notesRegister.value,
+              equals(expectedWinningNotes),
+              reason: 'Schedule $s: local profile must retain winning local notes',
+            );
+            expect(
+              repo.activeProfile?.notesRegister.timestamp,
               equals(expectedNotesHlc),
-              reason: 'Schedule $s: newest broadcast notes timestamp must match local notes winner HLC',
+              reason: 'Schedule $s: local profile notes timestamp must match local notes winner HLC',
             );
           }
         }

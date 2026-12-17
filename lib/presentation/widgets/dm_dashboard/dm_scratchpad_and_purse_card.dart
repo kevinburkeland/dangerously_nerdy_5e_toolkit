@@ -164,7 +164,9 @@ class DmScratchpadAndPurseCard extends StatelessWidget {
               controller: notesController,
               maxLines: 8,
               decoration: const InputDecoration(
-                labelText: 'DM Scratchpad & Session Notes',
+                labelText: 'DM Scratchpad & Session Notes (only on this device)',
+                helperText:
+                    'Never sent to players. Kept only in this browser and in your DM backup.',
                 hintText: 'Type running notes, secrets, clues, loot...',
                 border: OutlineInputBorder(),
               ),

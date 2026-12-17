@@ -9,7 +9,7 @@ import '../../domain/models/domain/session_graph_models.dart';
 import '../../domain/utils/crypto_utils.dart';
 import '../../application/rules/dice/dice_roll_limits.dart';
 import '../../application/rules/dice/remote_roll_validator.dart';
-import '../dtos/campaign_profile_dto.dart';
+import '../dtos/campaign_sync_payload_dto.dart';
 import '../dtos/crdt/crdt_or_set_dto.dart';
 import '../services/logging_service.dart';
 
@@ -65,8 +65,8 @@ class RoomSyncPayloadMapper implements IRoomSyncPayloadPort {
             );
           }
 
-          final profileDto = CampaignProfileDto.fromMap(
-            Map<String, dynamic>.from(payloadData),
+          final profileDto = CampaignSyncPayloadDto.fromMap(
+            Map<String, Object?>.from(payloadData),
           );
           final domainProfile = profileDto.toDomain();
 
@@ -346,7 +346,7 @@ class RoomSyncPayloadMapper implements IRoomSyncPayloadPort {
     required int timestamp,
     CrdtOrSet<String>? trackedRulesSet,
   }) {
-    final dto = CampaignProfileDto.fromDomain(profile);
+    final dto = CampaignSyncPayloadDto.fromDomain(profile);
     final payloadMap = <String, dynamic>{
       'type': 'room_sync_full',
       'origin_node_id': originNodeId,

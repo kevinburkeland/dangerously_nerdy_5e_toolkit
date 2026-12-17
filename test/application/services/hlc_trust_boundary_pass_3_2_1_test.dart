@@ -197,6 +197,8 @@ void main() {
       );
 
       final rogueProfile = initialProfile.copyWith(
+        name: 'Malicious future poisoned name',
+        nameTimestamp: maliciousHlc,
         notesRegister: CrdtLwwRegister(
           value: 'Malicious future poisoned notes',
           timestamp: maliciousHlc,
@@ -254,6 +256,8 @@ void main() {
       );
 
       final remoteProfile = updatedLocalProfile.copyWith(
+        name: 'Valid remote collaborator title',
+        nameTimestamp: validRemoteHlc,
         notesRegister: CrdtLwwRegister(
           value: 'Valid remote collaborator notes',
           timestamp: validRemoteHlc,
@@ -270,9 +274,11 @@ void main() {
 
       await orchestrator.handleIncomingPayload(remotePayload);
 
-      // Verify acceptance: remote notes applied, clock observed the remote HLC
+      // Verify acceptance: remote name applied, DM-local notes untouched, clock observed the remote HLC
+      expect(repo.activeProfile!.name,
+          equals('Valid remote collaborator title'));
       expect(repo.activeProfile!.notesRegister.value,
-          equals('Valid remote collaborator notes'));
+          equals('Legitimate local note edit'));
       expect(clock.latest.physicalTime, equals(validSkewMs));
 
       // Next local tick must be strictly after the remote HLC with local ReplicaId

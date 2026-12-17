@@ -6,7 +6,7 @@ cd "$REPO_DIR"
 
 IGNORE_COUNT=45
 RAW_TYPE_CEILING=57
-INFERENCE_CEILING=103
+INFERENCE_CEILING=102
 
 # Ensure only root analysis_options.yaml exists
 options_files=()

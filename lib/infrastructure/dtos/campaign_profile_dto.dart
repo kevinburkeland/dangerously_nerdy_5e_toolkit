@@ -410,7 +410,7 @@ class CampaignProfileDto {
   }
 
   /// Deserializes a raw Map payload into [CampaignProfileDto] with complete legacy schema migrations.
-  factory CampaignProfileDto.fromMap(Map<String, dynamic> map) {
+  factory CampaignProfileDto.fromMap(Map<String, Object?> map) {
     final rawId = map['id'];
     if (rawId == null || rawId is! String || rawId.trim().isEmpty) {
       throw const FormatException('CampaignProfileDto.fromMap: "id" must not be null or empty.');

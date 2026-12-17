@@ -464,8 +464,8 @@ void main() {
         localTimestampMs: 1200,
       );
 
-      // Higher HLC timestamp wins deterministically without string concatenation bloat
-      expect(merged.notesMarkdown, equals('Remote notes: Trapped the chest.'));
+      // DM notes stay local: incoming remote notes are ignored and local notes are preserved
+      expect(merged.notesMarkdown, equals('Local notes: Discovered hidden cave.'));
       // No synthetic event is minted during reconciliation
       expect(
         merged.changeLog.any((e) => e.type == 'notesConflictOverwrite'),

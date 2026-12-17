@@ -292,6 +292,12 @@ void main() {
 
       // Remote profile update
       final remoteProfile = initialProfile.copyWith(
+        name: 'Inbound Chapter 2',
+        nameTimestamp: const HybridLogicalClock(
+          physicalTime: 1700000001000,
+          logicalCounter: 0,
+          nodeId: 'remote-node',
+        ),
         notesRegister: const CrdtLwwRegister<String>(
           value: 'Inbound Chapter 2 Notes',
           timestamp: HybridLogicalClock(
@@ -311,10 +317,12 @@ void main() {
       // Inject inbound network payload
       await orchestrator.handleIncomingPayload(inboundJson);
 
-      // Verify profile was saved locally
+      // Verify profile was saved locally (name synced, DM-local notes untouched)
       expect(mockRepo.savedImmediateProfiles.length, equals(1));
+      expect(mockRepo.savedImmediateProfiles.first.name,
+          equals('Inbound Chapter 2'));
       expect(mockRepo.savedImmediateProfiles.first.notesMarkdown,
-          equals('Inbound Chapter 2 Notes'));
+          equals(initialProfile.notesMarkdown));
 
       // Assert that echo loop prevention mutex suppressed broadcastPayload()
       expect(mockWebRtc.broadcastedPayloads, isEmpty);
@@ -638,6 +646,12 @@ void main() {
 
       // Inbound payload to be emitted by the fallback adapter when broadcast is retried on it
       final remoteProfile = initialProfile.copyWith(
+        name: 'Curse of the Frost - Reconciled In Fallback',
+        nameTimestamp: const HybridLogicalClock(
+          physicalTime: 1700000005000,
+          logicalCounter: 0,
+          nodeId: 'fallback-node',
+        ),
         notesRegister: const CrdtLwwRegister<String>(
           value: 'Curse of the Frost - Reconciled In Fallback',
           timestamp: HybridLogicalClock(
@@ -681,10 +695,12 @@ void main() {
       // Assert fallback adapter received the broadcasted outbound payload
       expect(mockFallback.broadcastedPayloads, isNotEmpty);
 
-      // Assert inbound payload from fallback was reconciled into the repository
+      // Assert inbound payload from fallback was reconciled into the repository (notes stay local)
       expect(
         mockRepo.savedImmediateProfiles.any(
-          (p) => p.notesMarkdown == 'Curse of the Frost - Reconciled In Fallback',
+          (p) =>
+              p.name == 'Curse of the Frost - Reconciled In Fallback' &&
+              p.notesMarkdown == initialProfile.notesMarkdown,
         ),
         isTrue,
       );
@@ -716,8 +732,14 @@ void main() {
 
       // 1. Process initial inbound profile at t = localTime - 500ms (1700000000000) with origin sequence 1
       final profile1 = initialProfile.copyWith(
+        name: 'Authoritative Title at 1700000000000',
+        nameTimestamp: const HybridLogicalClock(
+          physicalTime: 1700000000000,
+          logicalCounter: 0,
+          nodeId: 'node-remote-1',
+        ),
         notesRegister: const CrdtLwwRegister<String>(
-          value: 'Authoritative Title at 1700000000000',
+          value: 'Remote Notes Ignored',
           timestamp: HybridLogicalClock(
             physicalTime: 1700000000000,
             logicalCounter: 0,
@@ -735,8 +757,10 @@ void main() {
       await orchestrator.handleIncomingPayload(inbound1);
 
       expect(mockRepo.savedImmediateProfiles.length, equals(1));
-      expect(mockRepo.savedImmediateProfiles.last.notesMarkdown,
+      expect(mockRepo.savedImmediateProfiles.last.name,
           equals('Authoritative Title at 1700000000000'));
+      expect(mockRepo.savedImmediateProfiles.last.notesMarkdown,
+          equals(initialProfile.notesMarkdown));
       expect(orchestrator.lastProfileSyncTimestamp, equals(1700000000000));
       expect(orchestrator.processedPayloadHashes.length, equals(1));
 
@@ -792,8 +816,14 @@ void main() {
 
       // 5. Strictly newer packet at sequence 3
       final newerProfile = initialProfile.copyWith(
+        name: 'Newer Packet at 1700000002500',
+        nameTimestamp: const HybridLogicalClock(
+          physicalTime: 1700000002500,
+          logicalCounter: 0,
+          nodeId: 'node-remote-1',
+        ),
         notesRegister: const CrdtLwwRegister<String>(
-          value: 'Newer Packet at 1700000002500',
+          value: 'Remote Notes Ignored 3',
           timestamp: HybridLogicalClock(
             physicalTime: 1700000002500,
             logicalCounter: 0,
@@ -811,8 +841,10 @@ void main() {
       await orchestrator.handleIncomingPayload(inboundNewer);
 
       expect(mockRepo.savedImmediateProfiles.length, equals(4));
-      expect(mockRepo.savedImmediateProfiles.last.notesMarkdown,
+      expect(mockRepo.savedImmediateProfiles.last.name,
           equals('Newer Packet at 1700000002500'));
+      expect(mockRepo.savedImmediateProfiles.last.notesMarkdown,
+          equals(initialProfile.notesMarkdown));
       expect(orchestrator.lastProfileSyncTimestamp, equals(localTime + 2000));
     });
 
