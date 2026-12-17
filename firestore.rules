@@ -31,7 +31,7 @@ service cloud.firestore {
     }
 
     function isValidHostedUnprovenLobbyUpdate(affected) {
-      return affected.hasOnly(['lastUpdated', 'expiresAt', 'isStateless', 'version'])
+      return affected.hasOnly(['lastUpdated', 'expiresAt', 'isStateless', 'version', 'campaignName'])
         && (!affected.hasAny(['version'])
             || (('version' in resource.data)
                 && resource.data.version is number
