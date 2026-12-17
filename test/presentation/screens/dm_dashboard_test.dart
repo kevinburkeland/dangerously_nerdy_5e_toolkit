@@ -267,7 +267,10 @@ void main() {
       await tester.pumpAndSettle();
 
       final textFieldFinder =
-          find.widgetWithText(TextField, 'DM Scratchpad & Session Notes');
+          find.widgetWithText(
+            TextField,
+            'DM Scratchpad & Session Notes (only on this device)',
+          );
       expect(textFieldFinder, findsOneWidget);
 
       await tester.enterText(

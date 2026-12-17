@@ -426,7 +426,7 @@ void main() {
       expect(dm.node.messageCount, greaterThan(dmCountBefore));
       final finalPlayer = player.repo.activeProfile!;
       expect(finalPlayer.name, 'Dragon Heist');
-      expect(finalPlayer.notesMarkdown, 'the vault is under the tavern');
+      expect(finalPlayer.notesMarkdown, 'Base Notes');
       expect(finalPlayer.roomState.title, 'Vault Room');
       expect(finalPlayer.partyPurse.getBalance('gp'), 500);
 
@@ -577,7 +577,7 @@ void main() {
       expect(devA.repo.activeProfile!.name, 'Name from B');
       expect(devA.repo.activeProfile!.notesMarkdown, 'Notes from A');
       expect(devB.repo.activeProfile!.name, 'Name from B');
-      expect(devB.repo.activeProfile!.notesMarkdown, 'Notes from A');
+      expect(devB.repo.activeProfile!.notesMarkdown, 'Base Notes');
 
       devA.dispose();
       devB.dispose();
@@ -639,7 +639,7 @@ void main() {
 
       expect(devA.node.messageCount, greaterThan(aCountBefore));
       expect(devB.repo.activeProfile!.name, 'Ahead Name');
-      expect(devB.repo.activeProfile!.notesMarkdown, 'Ahead Notes');
+      expect(devB.repo.activeProfile!.notesMarkdown, 'Base Notes');
 
       // Control: when A and B are already equal, A sends nothing in reply
       final aCountBeforeEqual = devA.node.messageCount;
@@ -701,7 +701,7 @@ void main() {
       expect(devA.repo.activeProfile!.name, 'Name B');
       expect(devA.repo.activeProfile!.notesMarkdown, 'Notes A');
       expect(devB.repo.activeProfile!.name, 'Name B');
-      expect(devB.repo.activeProfile!.notesMarkdown, 'Notes A');
+      expect(devB.repo.activeProfile!.notesMarkdown, 'Base Notes');
 
       // Record message counts
       final countA = devA.node.messageCount;
@@ -770,7 +770,7 @@ void main() {
       expect(devA.repo.activeProfile!.name, 'Periodic Name B');
       expect(devA.repo.activeProfile!.notesMarkdown, 'Periodic Notes A');
       expect(devB.repo.activeProfile!.name, 'Periodic Name B');
-      expect(devB.repo.activeProfile!.notesMarkdown, 'Periodic Notes A');
+      expect(devB.repo.activeProfile!.notesMarkdown, 'Base Notes');
 
       devA.dispose();
       devB.dispose();
@@ -973,7 +973,11 @@ void main() {
 
         // Recorded edits for verification
         CrdtLwwRegister<String> maxName = base.nameRegister;
-        CrdtLwwRegister<String> maxNotes = base.notesRegister;
+        final localNotesByDevice = <String, CrdtLwwRegister<String>>{
+          'dm': base.notesRegister,
+          'p1': base.notesRegister,
+          'p2': base.notesRegister,
+        };
         CrdtLwwRegister<String> maxTitle = base.roomState.titleRegister;
         CrdtLwwRegister<String> maxDesc = base.roomState.descriptionRegister;
         CrdtLwwRegister<BlobRef?> maxMap = base.activeMapRegister;
@@ -1032,10 +1036,7 @@ void main() {
               });
               final readBack = chosenDev.repo.activeProfile!;
               if (editNotes) {
-                final wrote = readBack.notesRegister;
-                if (wrote.timestamp.compareTo(maxNotes.timestamp) > 0) {
-                  maxNotes = wrote;
-                }
+                localNotesByDevice[chosenKey] = readBack.notesRegister;
               } else {
                 final wrote = readBack.nameRegister;
                 if (wrote.timestamp.compareTo(maxName.timestamp) > 0) {
@@ -1236,16 +1237,27 @@ void main() {
         final p2Profile = devices['p2']!.repo.activeProfile!;
 
         try {
-          expect(dmProfile, equals(p1Profile),
-              reason: 'dm != p1 at seed $seed');
-          expect(p1Profile, equals(p2Profile),
-              reason: 'p1 != p2 at seed $seed');
+          // Shared fields converge identically; DM-local notes stay on each device
+          expect(
+            dmProfile.copyWith(notesRegister: base.notesRegister),
+            equals(p1Profile.copyWith(notesRegister: base.notesRegister)),
+            reason: 'dm != p1 (excluding local notes) at seed $seed',
+          );
+          expect(
+            p1Profile.copyWith(notesRegister: base.notesRegister),
+            equals(p2Profile.copyWith(notesRegister: base.notesRegister)),
+            reason: 'p1 != p2 (excluding local notes) at seed $seed',
+          );
 
-          // Each register equals recorded edit with greatest HLC stamp
+          // Each synced register equals recorded edit with greatest HLC stamp; notes stay local
           expect(dmProfile.nameRegister.value, equals(maxName.value),
               reason: 'name value mismatch at seed $seed');
-          expect(dmProfile.notesRegister.value, equals(maxNotes.value),
-              reason: 'notes value mismatch at seed $seed');
+          expect(dmProfile.notesRegister, equals(localNotesByDevice['dm']),
+              reason: 'dm local notes mismatch at seed $seed');
+          expect(p1Profile.notesRegister, equals(localNotesByDevice['p1']),
+              reason: 'p1 local notes mismatch at seed $seed');
+          expect(p2Profile.notesRegister, equals(localNotesByDevice['p2']),
+              reason: 'p2 local notes mismatch at seed $seed');
           expect(
               dmProfile.roomState.titleRegister.value, equals(maxTitle.value),
               reason: 'title value mismatch at seed $seed');

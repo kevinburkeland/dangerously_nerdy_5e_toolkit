@@ -113,8 +113,16 @@ class RoomStateReconciliationService {
     final mergedLastPlayedAt =
         local.lastPlayedAt.isAfter(remote.lastPlayedAt) ? local.lastPlayedAt : remote.lastPlayedAt;
 
-    // 2. Notes: DM-local only; never merged from remote sync payloads.
-    final mergedNotesRegister = local.notesRegister;
+    // 2. Notes: LWW CRDT register merge with fault isolation
+    // Note: room_sync_full decodes remote notes as empty at zero timestamp (0, 0, ''),
+    // so local notes always win on wire sync while preserving join equivalence.
+    CrdtLwwRegister<String> mergedNotesRegister = local.notesRegister;
+    try {
+      mergedNotesRegister = local.notesRegister.merge(remote.notesRegister);
+    } catch (e, st) {
+      faults.add(ReconciliationFieldFault(field: 'notesRegister', error: e, stackTrace: st));
+      mergedNotesRegister = local.notesRegister;
+    }
 
     // 2b. Active Map: LWW CRDT register merge with fault isolation
     CrdtLwwRegister<BlobRef?> mergedActiveMapRegister = local.activeMapRegister;

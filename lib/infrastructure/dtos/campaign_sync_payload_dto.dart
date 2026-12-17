@@ -51,7 +51,7 @@ class CampaignSyncPayloadDto {
   final Map<String, Object?> partyLootCrdt;
   final bool hasPartyLootCrdt;
   final Map<String, Object?> partyPurse;
-  final Map<String, Object?> memberPurses;
+  final Map<String, Object?> memberPursesMap;
   final List<Map<String, Object?>> changeLog;
   final List<Map<String, Object?>> unparsedPartyRoster;
   final List<Map<String, Object?>> unparsedMinions;
@@ -85,7 +85,7 @@ class CampaignSyncPayloadDto {
     this.partyLootCrdt = const {},
     this.hasPartyLootCrdt = false,
     this.partyPurse = const {},
-    this.memberPurses = const {},
+    this.memberPursesMap = const {},
     this.changeLog = const [],
     this.unparsedPartyRoster = const [],
     this.unparsedMinions = const [],
@@ -150,7 +150,7 @@ class CampaignSyncPayloadDto {
       hasPartyLootCrdt: profile.partyLoot.items.isNotEmpty ||
           profile.partyLoot.tombstones.isNotEmpty,
       partyPurse: Map<String, Object?>.from(profile.partyPurse.toMap()),
-      memberPurses: profile.memberPurses.map(
+      memberPursesMap: profile.memberPurses.map(
         (k, v) => MapEntry<String, Object?>(k, v.toMap()),
       ),
       changeLog: profile.changeLog
@@ -195,7 +195,7 @@ class CampaignSyncPayloadDto {
       partyLootCrdt: parsed.partyLootCrdt,
       hasPartyLootCrdt: parsed.hasPartyLootCrdt,
       partyPurse: Map<String, Object?>.from(parsed.partyPurse),
-      memberPurses: Map<String, Object?>.from(parsed.memberPurses),
+      memberPursesMap: Map<String, Object?>.from(parsed.memberPurses),
       changeLog: parsed.changeLog
           .map((e) => Map<String, Object?>.from(e))
           .toList(),
@@ -244,7 +244,7 @@ class CampaignSyncPayloadDto {
         'partyStatus_crdt': partyStatusCrdt,
       if (_hasCrdtContent(partyLootCrdt)) 'partyLoot_crdt': partyLootCrdt,
       'partyPurse': partyPurse,
-      'memberPurses': memberPurses,
+      'memberPurses': memberPursesMap,
       'changeLog': changeLog,
     };
     if (unparsedPartyRoster.isNotEmpty) {

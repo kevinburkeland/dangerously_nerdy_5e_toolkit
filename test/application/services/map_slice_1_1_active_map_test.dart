@@ -474,7 +474,7 @@ void main() {
       await Future<void>.delayed(const Duration(milliseconds: 15));
 
       expect(player.repo.activeProfile!.activeMap, equals(ref));
-      expect(player.repo.activeProfile!.notesMarkdown, equals('Valid Notes'));
+      expect(player.repo.activeProfile!.notesMarkdown, equals('Base Notes'));
 
       player.dispose();
     });
