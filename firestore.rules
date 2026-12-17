@@ -168,9 +168,7 @@ service cloud.firestore {
                       && (!('candidate' in request.resource.data) || isValidSignalCandidate(request.resource.data.candidate))
                       && isRecentTimestamp(request.resource.data.timestamp)
                       && request.resource.data.expireAt is timestamp
-                      && request.resource.data.expireAt > request.time
-                      // kMaxSignalExpireAtWindowMs: 900000 (15 minutes)
-                      && request.resource.data.expireAt.toMillis() <= (request.time.toMillis() + 900000);
+                      && request.resource.data.expireAt > request.time;
 
         allow delete: if true;
         allow update: if false;
