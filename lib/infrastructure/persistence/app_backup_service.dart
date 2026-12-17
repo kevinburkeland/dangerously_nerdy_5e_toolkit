@@ -715,11 +715,13 @@ class AppBackupService {
       storesWiped.add('blob_store');
     } catch (e, stackTrace) {
       storesFailed.add('blob_store');
-      LoggingService().logNonFatal(
-        e,
-        stackTrace,
-        reason: 'Failed to clear blob store during Delete Everything',
-      );
+      if (LoggingService.installedSink != null) {
+        LoggingService().logNonFatal(
+          e,
+          stackTrace,
+          reason: 'Failed to clear blob store during Delete Everything',
+        );
+      }
     }
 
     PresetService().clearCache();
