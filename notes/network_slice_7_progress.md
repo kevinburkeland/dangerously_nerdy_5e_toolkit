@@ -1,7 +1,7 @@
 # Network slice 7 progress notes
-Status: IN PROGRESS
+Status: COMPLETE
 Start heads: core 497d4282adc1f767aad9d0f21db810362a1ddc98, ruleset 7fe337a9338f5df80f3078c9c489d00771fb5729, app f814fa16bf8bd3f0743f00b37f808efaf09c411b
-Last pushed heads (CI green): core 23896e0619f6bc3173a1c89378b0e86ab6b1d4b0, ruleset 43b1bfc1d52903fb72442ffdf2a1aed7f31bf072, app ed365a3c813aeb7e92e45593e9faf1091770b0c0
+Last pushed heads (CI green): core 23896e0619f6bc3173a1c89378b0e86ab6b1d4b0, ruleset 43b1bfc1d52903fb72442ffdf2a1aed7f31bf072, app 05d678847a21242be668c2e11cf3c454277454be
 Pins now: ruleset -> core ae3aed4124edddbfce22e5d2d642b57451444535; app -> core ae3aed4124edddbfce22e5d2d642b57451444535, ruleset 750020439625bcf2c7556f26e8e09d66423e36f9
 Fix ids: 1.1 1.2 1.3 2.1 2.2 2.3 2.4 3.1 3.2 3.3 3.4 3.5 4.1 4.2 4.3 4.4 4.5 4.6
 Mutation ids: L1 O1 N1 K1 R1 E1 P1
@@ -31,7 +31,7 @@ Fix 4.6: Kevin's deploy and console list is written down
 - [x] Step 2 No silent logging and the Delete dialog: app 7e85ab85931cf76823d2f8602145cb0ffd5c7343 run 49649160529
 - [x] Step 3 The DM notes stay on the DM device: app 35937df5c36d39beec7a6bf8a4c7c43a0d204958 run 49945757121
 - [x] Step 4 The server refuses junk: app ed365a3c813aeb7e92e45593e9faf1091770b0c0 run 49949672292
-- [ ] Step 5 Mutations and report
+- [x] Step 5 Mutations and report: app 05d678847a21242be668c2e11cf3c454277454be run 49952713208
 
 ## Fix checklist
 Fix 1.1 done: [Retire rfix2] Verified zero rfix2 branches in core and ruleset, retired six rfix2 branches in app via retire_mutation_branches.sh producing archive commit 43179b4f29eb3978e5f12b90268714b00f934e72 run 49640608742 and six archive tags, leaving zero remote mutation branches across all three repos.
@@ -54,7 +54,13 @@ Fix 4.5 done: [The privacy policy and trust model say what the server keeps] Add
 Fix 4.6 done: [Kevin's deploy and console list is written down] Committed docs/DEPLOY_NETWORK_SLICE_7.md with the ordered Hosting-first, rules-second, TTL-policy, and App Check/budget-alert checklist.
 
 ## Mutation branches
-None
+mutation/net7-l1 26b67e8105eb828e2c3e222214b0d72e74bc4676
+mutation/net7-o1 3ccd14fc75c4b15b58ef3bed95d8ea5efec9ea12
+mutation/net7-n1 ff53880a047575a9f16811d2ae9ddc7bce569989
+mutation/net7-k1 90b5acc9fa7532a00468c6060627442d328567fc
+mutation/net7-r1 9f996756b4d999651c13719db0d549da429c7b98
+mutation/net7-e1 7547ed4f9f0f0f758b42be9b88b2587d85add61e
+mutation/net7-p1 9462a36409f984a6cae4a4d4942886e149f917b0
 
 ## Red runs on main
 343336162a5bf9312075c2c88146833619afd43e red run 49647495324
@@ -64,7 +70,7 @@ e13719119eaab337bb07900a267478838c466768 red run 49944174527
 None
 
 ## Next
-Start Step 5 in the app repo: run and push all 7 mutation branches (L1, O1, N1, K1, R1, E1, P1), verify check_mutation_branches.sh and check_mutation_outputs.py, run the exit checks and workflow_dispatch dependency checks, set Status to COMPLETE, and write report.md.
+None; Network slice 7 is complete.
 
 ## Open issues and deviations
 - Step 1: Updated local Flutter checkout from 3.50.2 to 3.50.3 (Dart 3.14.3) to match the Fix 1.2 14-day look-ahead update in pubspec.yaml.
