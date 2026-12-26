@@ -116,6 +116,70 @@ FROZEN_TICKED_STEP_RUN_NOTES = {
     'cleanup_slice_15_progress.md',
 }
 
+# Frozen notes that existed at start heads of Network slice 8 (exempt from Fix 1.6 Rule B predecessor check)
+FROZEN_PREDECESSOR_RED_RUNS_NOTES = {
+    'bonus_slice_1_1_progress.md',
+    'bonus_slice_1_progress.md',
+    'bonus_slice_2_progress.md',
+    'bonus_slice_3_progress.md',
+    'cleanup_slice_10_1_progress.md',
+    'cleanup_slice_10_progress.md',
+    'cleanup_slice_11_progress.md',
+    'cleanup_slice_12_progress.md',
+    'cleanup_slice_13_progress.md',
+    'cleanup_slice_14_progress.md',
+    'cleanup_slice_15_progress.md',
+    'cleanup_slice_16_progress.md',
+    'cleanup_slice_17_progress.md',
+    'cleanup_slice_18_progress.md',
+    'cleanup_slice_19_progress.md',
+    'cleanup_slice_20_progress.md',
+    'cleanup_slice_5_progress.md',
+    'cleanup_slice_6_progress.md',
+    'cleanup_slice_7_progress.md',
+    'cleanup_slice_8_progress.md',
+    'cleanup_slice_9_progress.md',
+    'mutation_evidence_backfill.md',
+    'network_slice_1_progress.md',
+    'network_slice_2_progress.md',
+    'network_slice_3_progress.md',
+    'network_slice_4_progress.md',
+    'network_slice_5_progress.md',
+    'network_slice_6_progress.md',
+    'network_slice_7_progress.md',
+    'review_fix_slice_1_progress.md',
+    'review_fix_slice_2_progress.md',
+}
+
+
+def parse_iso_dt(ts):
+    if not ts or not isinstance(ts, str):
+        return None
+    try:
+        cleaned = ts.strip()
+        if cleaned.endswith('Z'):
+            cleaned = cleaned[:-1] + '+00:00'
+        return datetime.fromisoformat(cleaned)
+    except Exception:
+        return None
+
+
+def get_notes_file_last_commit(file_path, repos):
+    abs_fp = os.path.abspath(file_path)
+    for r in repos:
+        abs_rp = os.path.abspath(r['path'])
+        rel = os.path.relpath(abs_fp, abs_rp)
+        if not rel.startswith('..') and os.path.exists(os.path.join(abs_rp, rel)):
+            res = subprocess.run(
+                ['git', '-C', r['path'], 'log', '-1', '--format=%H%n%cI', 'HEAD', '--', rel],
+                capture_output=True, text=True
+            )
+            if res.returncode == 0:
+                out_lines = [l.strip() for l in res.stdout.splitlines() if l.strip()]
+                if len(out_lines) >= 2:
+                    return out_lines[0].lower(), parse_iso_dt(out_lines[1])
+    return None, None
+
 
 def main():
     parser = argparse.ArgumentParser(description='Check commit SHAs and CI run IDs in notes files.')
@@ -717,6 +781,9 @@ def main():
 
                     repo_ranges.append((r, s_sha, e_sha))
 
+                # Precompute file metadata (Status, Last pushed heads, last commit sha/time) for Fix 1.6 Rules A & B
+                file_closing_sha, file_closing_dt = get_notes_file_last_commit(file_path, repo_entries)
+
                 for r, s_sha, e_sha in repo_ranges:
                     total_ranges_checked += 1
                     rev_res = subprocess.run(
@@ -739,6 +806,11 @@ def main():
                             for run in runs:
                                 h_sha = str(run.get('head_sha', '')).lower()
                                 if h_sha in slice_commits:
+                                    # Fix 1.6 Rule A: a closed slice stops collecting runs after its closing commit
+                                    if status_val == 'COMPLETE' and file_closing_dt is not None:
+                                        run_created_at = parse_iso_dt(run.get('created_at'))
+                                        if run_created_at is not None and run_created_at > file_closing_dt:
+                                            continue
                                     status = run.get('status')
                                     conc = run.get('conclusion')
                                     r_id = str(run.get('id', ''))
@@ -766,6 +838,86 @@ def main():
                                                         problems.append(
                                                             f"{file_path}: undisclosed failed attempt {att} of run {r_id} on {h_sha} in {owner_repo}"
                                                         )
+
+                # Fix 1.6 Rule B: next slice picks up post-close red/cancelled/failed-attempt runs on its start heads
+                if base_name not in FROZEN_PREDECESSOR_RED_RUNS_NOTES and (
+                    len(args.files) > 1 or os.path.basename(os.path.dirname(os.path.abspath(file_path))) == 'notes'
+                ):
+                    for r, s_sha, _e_sha in repo_ranges:
+                        preds = []
+                        for cand_fp in args.files:
+                            if os.path.abspath(cand_fp) == os.path.abspath(file_path):
+                                continue
+                            if not os.path.isfile(cand_fp):
+                                continue
+                            with open(cand_fp, 'r', encoding='utf-8', errors='replace') as cf:
+                                c_lines = cf.readlines()
+                            c_status = None
+                            c_last_shas = []
+                            for cl in c_lines:
+                                if cl.startswith('Status:'):
+                                    if 'COMPLETE' in cl:
+                                        c_status = 'COMPLETE'
+                                    elif 'IN PROGRESS' in cl:
+                                        c_status = 'IN PROGRESS'
+                                elif cl.startswith('Last pushed heads'):
+                                    c_last_shas = [s.lower() for s in hex_pattern.findall(cl) if len(s) == 40]
+                            if c_status != 'COMPLETE':
+                                continue
+                            c_close_sha, c_close_dt = get_notes_file_last_commit(cand_fp, repo_entries)
+                            if s_sha in c_last_shas or (c_close_sha is not None and s_sha == c_close_sha):
+                                preds.append((cand_fp, c_close_dt))
+
+                        if len(preds) == 0:
+                            problems.append(f"{file_path}: no predecessor notes file found for start head {s_sha}")
+                        elif len(preds) > 1:
+                            pred_names = ', '.join(p[0] for p in preds)
+                            problems.append(f"{file_path}: multiple predecessor notes files found for start head {s_sha}: {pred_names}")
+                        else:
+                            pred_fp, pred_closing_dt = preds[0]
+                            if pred_closing_dt is None:
+                                problems.append(f"{file_path}: cannot determine closing commit time of predecessor {pred_fp} for start head {s_sha}")
+                            elif r['github_name']:
+                                owner_repo = r['github_name']
+                                st, runs = fetch_repo_runs(owner_repo, oldest_start_date)
+                                if st != 200 or runs is None:
+                                    err_msg = f"HTTP {st}" if st else "network error"
+                                    problems.append(f"{file_path}: could not verify ({err_msg})")
+                                else:
+                                    for run in runs:
+                                        h_sha = str(run.get('head_sha', '')).lower()
+                                        if h_sha != s_sha:
+                                            continue
+                                        run_created_at = parse_iso_dt(run.get('created_at'))
+                                        if run_created_at is None or run_created_at <= pred_closing_dt:
+                                            continue
+                                        status = run.get('status')
+                                        conc = run.get('conclusion')
+                                        r_id = str(run.get('id', ''))
+                                        r_num = run.get('run_number', '?')
+                                        if status == 'completed':
+                                            if conc in RED_CONCLUSIONS:
+                                                if r_id not in red_run_claims_in_file:
+                                                    problems.append(
+                                                        f"{file_path}: undisclosed red run {r_id} (run number {r_num}) on {h_sha} in {owner_repo}"
+                                                    )
+                                            elif conc == 'cancelled':
+                                                if r_id not in cancelled_run_claims_in_file:
+                                                    problems.append(
+                                                        f"{file_path}: undisclosed cancelled run {r_id} (run number {r_num}) on {h_sha} in {owner_repo}"
+                                                    )
+                                            run_attempt = int(run.get('run_attempt') or 1)
+                                            if run_attempt > 1:
+                                                for att in range(1, run_attempt):
+                                                    att_st, att_data, att_url = fetch_run_attempt(owner_repo, r_id, att)
+                                                    if att_st != 200 or not isinstance(att_data, dict):
+                                                        att_err = f"HTTP {att_st}" if att_st else str(att_data)
+                                                        problems.append(f"{file_path}: could not verify attempt {att} of run {r_id} ({att_err} at {att_url})")
+                                                    elif att_data.get('conclusion') != 'success':
+                                                        if (r_id, att) not in red_attempt_claims_in_file:
+                                                            problems.append(
+                                                                f"{file_path}: undisclosed failed attempt {att} of run {r_id} on {h_sha} in {owner_repo}"
+                                                            )
 
         # 6. Fix checklist & Fix titles verification (Fix 1.2)
         base_name = os.path.basename(file_path)

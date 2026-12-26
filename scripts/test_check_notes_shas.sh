@@ -3561,8 +3561,213 @@ EOF
 )
 }
 
+# NS101 (Net slice 8 Fix 1.6): red run on a closed slice's final head created AFTER its closing commit is not reported for that file.
+case_NS101() {
+(
+  repo="$TMP_DIR/repo_ns101"
+  setup_repo "$repo"
+  sha_start=$(git -C "$repo" rev-parse HEAD)
+  echo "work" > "$repo/work.txt" && git -C "$repo" add work.txt && GIT_COMMITTER_DATE="2026-12-16T10:00:00Z" git -C "$repo" commit -m "work" >/dev/null
+  sha_code=$(git -C "$repo" rev-parse HEAD)
+  mkdir -p "$repo/notes"
+  notes1="$repo/notes/slice_prev_progress.md"
+  cat > "$notes1" <<EOF
+Status: COMPLETE
+Start heads: test $sha_start
+Last pushed heads (CI green): test $sha_code
+Step: $sha_code run 8101
+## Red runs on main
+None
+## Open issues and deviations
+None
+EOF
+  git -C "$repo" add notes/slice_prev_progress.md && GIT_COMMITTER_DATE="2026-12-17T02:00:00Z" git -C "$repo" commit -m "close slice prev" >/dev/null
+  sha_close=$(git -C "$repo" rev-parse HEAD)
+
+  echo "{\"id\": 8101, \"run_number\": 1, \"head_sha\": \"$sha_code\", \"status\": \"completed\", \"conclusion\": \"success\", \"created_at\": \"2026-12-16T10:05:00Z\"}" > "$SERVER_DIR/repos/test-org/test-repo/actions/runs/8101"
+  echo "{\"id\": 8102, \"run_number\": 2, \"head_sha\": \"$sha_close\", \"status\": \"completed\", \"conclusion\": \"failure\", \"created_at\": \"2026-12-21T14:00:00Z\"}" > "$SERVER_DIR/repos/test-org/test-repo/actions/runs/8102"
+  echo "{\"workflow_runs\": [{\"id\": 8101, \"run_number\": 1, \"head_sha\": \"$sha_code\", \"status\": \"completed\", \"conclusion\": \"success\", \"created_at\": \"2026-12-16T10:05:00Z\"}, {\"id\": 8102, \"run_number\": 2, \"head_sha\": \"$sha_close\", \"status\": \"completed\", \"conclusion\": \"failure\", \"created_at\": \"2026-12-21T14:00:00Z\"}]}" > "$SERVER_DIR/repos/test-org/test-repo/actions/runs.list.json"
+
+  # Pass notes1 alone (closed slice, frozen or checking Rule A only on notes1 via a frozen predecessor name)
+  notes1_frozen="$repo/notes/network_slice_7_progress.md"
+  cp "$notes1" "$notes1_frozen"
+  git -C "$repo" add notes/network_slice_7_progress.md && GIT_COMMITTER_DATE="2026-12-17T02:05:00Z" git -C "$repo" commit -m "close slice 7" >/dev/null
+  sha_close2=$(git -C "$repo" rev-parse HEAD)
+  echo "{\"id\": 8102, \"run_number\": 2, \"head_sha\": \"$sha_close2\", \"status\": \"completed\", \"conclusion\": \"failure\", \"created_at\": \"2026-12-21T14:00:00Z\"}" > "$SERVER_DIR/repos/test-org/test-repo/actions/runs/8102"
+  echo "{\"workflow_runs\": [{\"id\": 8101, \"run_number\": 1, \"head_sha\": \"$sha_code\", \"status\": \"completed\", \"conclusion\": \"success\", \"created_at\": \"2026-12-16T10:05:00Z\"}, {\"id\": 8102, \"run_number\": 2, \"head_sha\": \"$sha_close2\", \"status\": \"completed\", \"conclusion\": \"failure\", \"created_at\": \"2026-12-21T14:00:00Z\"}]}" > "$SERVER_DIR/repos/test-org/test-repo/actions/runs.list.json"
+
+  out=$(python3 -I "$CHECK_SCRIPT" --repo "$repo=test-org/test-repo" --api-base "$API_BASE" "$notes1_frozen" 2>&1)
+  [[ "$out" == *"All SHAs are valid commits"* ]] || { echo "FAIL NS101: expected closed slice to ignore post-close red run 8102, got: $out" >&2; exit 1; }
+)
+}
+
+# NS102 (Net slice 8 Fix 1.6): same post-close red run, NOT disclosed in next slice's file -> reported for next file, naming the run.
+case_NS102() {
+(
+  repo="$TMP_DIR/repo_ns102"
+  setup_repo "$repo"
+  sha_start=$(git -C "$repo" rev-parse HEAD)
+  echo "work" > "$repo/work.txt" && git -C "$repo" add work.txt && GIT_COMMITTER_DATE="2026-12-16T10:00:00Z" git -C "$repo" commit -m "work" >/dev/null
+  sha_code=$(git -C "$repo" rev-parse HEAD)
+  mkdir -p "$repo/notes"
+  notes1="$repo/notes/network_slice_7_progress.md"
+  cat > "$notes1" <<EOF
+Status: COMPLETE
+Start heads: test $sha_start
+Last pushed heads (CI green): test $sha_code
+Step: $sha_code run 8201
+## Red runs on main
+None
+## Open issues and deviations
+None
+EOF
+  git -C "$repo" add notes/network_slice_7_progress.md && GIT_COMMITTER_DATE="2026-12-17T02:00:00Z" git -C "$repo" commit -m "close slice 7" >/dev/null
+  sha_close=$(git -C "$repo" rev-parse HEAD)
+
+  echo "fix" > "$repo/fix.txt" && git -C "$repo" add fix.txt && GIT_COMMITTER_DATE="2026-12-26T10:00:00Z" git -C "$repo" commit -m "fix" >/dev/null
+  sha_next=$(git -C "$repo" rev-parse HEAD)
+  notes2="$repo/notes/network_slice_8_progress.md"
+  cat > "$notes2" <<EOF
+Status: IN PROGRESS
+Start heads: test $sha_close
+Last pushed heads (CI green): test $sha_next
+Step: $sha_next run 8203
+## Red runs on main
+None
+## Open issues and deviations
+None
+EOF
+
+  echo "{\"id\": 8201, \"run_number\": 1, \"head_sha\": \"$sha_code\", \"status\": \"completed\", \"conclusion\": \"success\", \"created_at\": \"2026-12-16T10:05:00Z\"}" > "$SERVER_DIR/repos/test-org/test-repo/actions/runs/8201"
+  echo "{\"id\": 8202, \"run_number\": 2, \"head_sha\": \"$sha_close\", \"status\": \"completed\", \"conclusion\": \"failure\", \"created_at\": \"2026-12-21T14:00:00Z\"}" > "$SERVER_DIR/repos/test-org/test-repo/actions/runs/8202"
+  echo "{\"id\": 8203, \"run_number\": 3, \"head_sha\": \"$sha_next\", \"status\": \"completed\", \"conclusion\": \"success\", \"created_at\": \"2026-12-26T10:05:00Z\"}" > "$SERVER_DIR/repos/test-org/test-repo/actions/runs/8203"
+  echo "{\"workflow_runs\": [{\"id\": 8201, \"run_number\": 1, \"head_sha\": \"$sha_code\", \"status\": \"completed\", \"conclusion\": \"success\", \"created_at\": \"2026-12-16T10:05:00Z\"}, {\"id\": 8202, \"run_number\": 2, \"head_sha\": \"$sha_close\", \"status\": \"completed\", \"conclusion\": \"failure\", \"created_at\": \"2026-12-21T14:00:00Z\"}, {\"id\": 8203, \"run_number\": 3, \"head_sha\": \"$sha_next\", \"status\": \"completed\", \"conclusion\": \"success\", \"created_at\": \"2026-12-26T10:05:00Z\"}]}" > "$SERVER_DIR/repos/test-org/test-repo/actions/runs.list.json"
+
+  set +e
+  out=$(python3 -I "$CHECK_SCRIPT" --repo "$repo=test-org/test-repo" --api-base "$API_BASE" "$notes1" "$notes2" 2>&1)
+  rc=$?
+  set -e
+  [ "$rc" -ne 0 ] || { echo "FAIL NS102: expected failure for undisclosed post-close run 8202 in next slice, got rc=0: $out" >&2; exit 1; }
+  [[ "$out" == *"network_slice_8_progress.md"* && "$out" == *"8202"* ]] || { echo "FAIL NS102: expected error naming network_slice_8_progress.md and 8202, got: $out" >&2; exit 1; }
+  [[ "$out" != *"network_slice_7_progress.md"* ]] || { echo "FAIL NS102: must not blame network_slice_7_progress.md, got: $out" >&2; exit 1; }
+)
+}
+
+# NS103 (Net slice 8 Fix 1.6): same post-close red run disclosed in next slice's file -> passes.
+case_NS103() {
+(
+  repo="$TMP_DIR/repo_ns103"
+  setup_repo "$repo"
+  sha_start=$(git -C "$repo" rev-parse HEAD)
+  echo "work" > "$repo/work.txt" && git -C "$repo" add work.txt && GIT_COMMITTER_DATE="2026-12-16T10:00:00Z" git -C "$repo" commit -m "work" >/dev/null
+  sha_code=$(git -C "$repo" rev-parse HEAD)
+  mkdir -p "$repo/notes"
+  notes1="$repo/notes/network_slice_7_progress.md"
+  cat > "$notes1" <<EOF
+Status: COMPLETE
+Start heads: test $sha_start
+Last pushed heads (CI green): test $sha_code
+Step: $sha_code run 8301
+## Red runs on main
+None
+## Open issues and deviations
+None
+EOF
+  git -C "$repo" add notes/network_slice_7_progress.md && GIT_COMMITTER_DATE="2026-12-17T02:00:00Z" git -C "$repo" commit -m "close slice 7" >/dev/null
+  sha_close=$(git -C "$repo" rev-parse HEAD)
+
+  echo "fix" > "$repo/fix.txt" && git -C "$repo" add fix.txt && GIT_COMMITTER_DATE="2026-12-26T10:00:00Z" git -C "$repo" commit -m "fix" >/dev/null
+  sha_next=$(git -C "$repo" rev-parse HEAD)
+  notes2="$repo/notes/network_slice_8_progress.md"
+  cat > "$notes2" <<EOF
+Status: IN PROGRESS
+Start heads: test $sha_close
+Last pushed heads (CI green): test $sha_next
+Step: $sha_next run 8303
+## Red runs on main
+$sha_close red run 8302
+## Open issues and deviations
+Run 8302 cause: scheduled dependency failure; fixed by $sha_next
+EOF
+
+  echo "{\"id\": 8301, \"run_number\": 1, \"head_sha\": \"$sha_code\", \"status\": \"completed\", \"conclusion\": \"success\", \"created_at\": \"2026-12-16T10:05:00Z\"}" > "$SERVER_DIR/repos/test-org/test-repo/actions/runs/8301"
+  echo "{\"id\": 8302, \"run_number\": 2, \"head_sha\": \"$sha_close\", \"status\": \"completed\", \"conclusion\": \"failure\", \"created_at\": \"2026-12-21T14:00:00Z\"}" > "$SERVER_DIR/repos/test-org/test-repo/actions/runs/8302"
+  echo "{\"id\": 8303, \"run_number\": 3, \"head_sha\": \"$sha_next\", \"status\": \"completed\", \"conclusion\": \"success\", \"created_at\": \"2026-12-26T10:05:00Z\"}" > "$SERVER_DIR/repos/test-org/test-repo/actions/runs/8303"
+  echo "{\"workflow_runs\": [{\"id\": 8301, \"run_number\": 1, \"head_sha\": \"$sha_code\", \"status\": \"completed\", \"conclusion\": \"success\", \"created_at\": \"2026-12-16T10:05:00Z\"}, {\"id\": 8302, \"run_number\": 2, \"head_sha\": \"$sha_close\", \"status\": \"completed\", \"conclusion\": \"failure\", \"created_at\": \"2026-12-21T14:00:00Z\"}, {\"id\": 8303, \"run_number\": 3, \"head_sha\": \"$sha_next\", \"status\": \"completed\", \"conclusion\": \"success\", \"created_at\": \"2026-12-26T10:05:00Z\"}]}" > "$SERVER_DIR/repos/test-org/test-repo/actions/runs.list.json"
+
+  out=$(python3 -I "$CHECK_SCRIPT" --repo "$repo=test-org/test-repo" --api-base "$API_BASE" "$notes1" "$notes2" 2>&1)
+  [[ "$out" == *"All SHAs are valid commits"* ]] || { echo "FAIL NS103: expected pass when next slice discloses post-close run 8302, got: $out" >&2; exit 1; }
+)
+}
+
+# NS104 (Net slice 8 Fix 1.6 control): red run on closed slice's range created BEFORE closing commit and not disclosed -> still reported for closed file.
+case_NS104() {
+(
+  repo="$TMP_DIR/repo_ns104"
+  setup_repo "$repo"
+  sha_start=$(git -C "$repo" rev-parse HEAD)
+  echo "work" > "$repo/work.txt" && git -C "$repo" add work.txt && GIT_COMMITTER_DATE="2026-12-16T10:00:00Z" git -C "$repo" commit -m "work" >/dev/null
+  sha_code=$(git -C "$repo" rev-parse HEAD)
+  mkdir -p "$repo/notes"
+  notes1="$repo/notes/network_slice_7_progress.md"
+  cat > "$notes1" <<EOF
+Status: COMPLETE
+Start heads: test $sha_start
+Last pushed heads (CI green): test $sha_code
+Step: $sha_code run 8401
+## Red runs on main
+None
+## Open issues and deviations
+None
+EOF
+  git -C "$repo" add notes/network_slice_7_progress.md && GIT_COMMITTER_DATE="2026-12-17T02:00:00Z" git -C "$repo" commit -m "close slice 7" >/dev/null
+
+  echo "{\"id\": 8401, \"run_number\": 1, \"head_sha\": \"$sha_code\", \"status\": \"completed\", \"conclusion\": \"success\", \"created_at\": \"2026-12-16T10:05:00Z\"}" > "$SERVER_DIR/repos/test-org/test-repo/actions/runs/8401"
+  echo "{\"id\": 8402, \"run_number\": 2, \"head_sha\": \"$sha_code\", \"status\": \"completed\", \"conclusion\": \"failure\", \"created_at\": \"2026-12-16T11:00:00Z\"}" > "$SERVER_DIR/repos/test-org/test-repo/actions/runs/8402"
+  echo "{\"workflow_runs\": [{\"id\": 8401, \"run_number\": 1, \"head_sha\": \"$sha_code\", \"status\": \"completed\", \"conclusion\": \"success\", \"created_at\": \"2026-12-16T10:05:00Z\"}, {\"id\": 8402, \"run_number\": 2, \"head_sha\": \"$sha_code\", \"status\": \"completed\", \"conclusion\": \"failure\", \"created_at\": \"2026-12-16T11:00:00Z\"}]}" > "$SERVER_DIR/repos/test-org/test-repo/actions/runs.list.json"
+
+  set +e
+  out=$(python3 -I "$CHECK_SCRIPT" --repo "$repo=test-org/test-repo" --api-base "$API_BASE" "$notes1" 2>&1)
+  rc=$?
+  set -e
+  [ "$rc" -ne 0 ] && [[ "$out" == *"network_slice_7_progress.md"* && "$out" == *"8402"* ]] || { echo "FAIL NS104: expected closed slice to report pre-close red run 8402, got rc=$rc: $out" >&2; exit 1; }
+)
+}
+
+# NS105 (Net slice 8 Fix 1.6): a start head with no predecessor file -> fails naming the head.
+case_NS105() {
+(
+  repo="$TMP_DIR/repo_ns105"
+  setup_repo "$repo"
+  sha_start=$(git -C "$repo" rev-parse HEAD)
+  echo "work" > "$repo/work.txt" && git -C "$repo" add work.txt && GIT_COMMITTER_DATE="2026-12-26T10:00:00Z" git -C "$repo" commit -m "work" >/dev/null
+  sha_next=$(git -C "$repo" rev-parse HEAD)
+  mkdir -p "$repo/notes"
+  notes2="$repo/notes/network_slice_8_progress.md"
+  cat > "$notes2" <<EOF
+Status: IN PROGRESS
+Start heads: test $sha_start
+Last pushed heads (CI green): test $sha_next
+Step: $sha_next run 8501
+## Red runs on main
+None
+## Open issues and deviations
+None
+EOF
+
+  echo "{\"id\": 8501, \"run_number\": 1, \"head_sha\": \"$sha_next\", \"status\": \"completed\", \"conclusion\": \"success\", \"created_at\": \"2026-12-26T10:05:00Z\"}" > "$SERVER_DIR/repos/test-org/test-repo/actions/runs/8501"
+  echo "{\"workflow_runs\": [{\"id\": 8501, \"run_number\": 1, \"head_sha\": \"$sha_next\", \"status\": \"completed\", \"conclusion\": \"success\", \"created_at\": \"2026-12-26T10:05:00Z\"}]}" > "$SERVER_DIR/repos/test-org/test-repo/actions/runs.list.json"
+
+  set +e
+  out=$(python3 -I "$CHECK_SCRIPT" --repo "$repo=test-org/test-repo" --api-base "$API_BASE" "$notes2" 2>&1)
+  rc=$?
+  set -e
+  [ "$rc" -ne 0 ] && [[ "$out" == *"$sha_start"* && "$out" == *"predecessor"* ]] || { echo "FAIL NS105: expected failure naming predecessor and $sha_start, got rc=$rc: $out" >&2; exit 1; }
+)
+}
+
 ALL_CASES=(
-  NS1 NS2 NS3 NS4 NS5 NS6 NS7 NS8 NS9 NS10 NS11 NS12 NS13 NS14 NS15 NS16 NS17 NS18 NS19 NS20 NS21 NS22 NS23 NS24 NS25 NS26 NS27 NS28 NS29 NS30 NS31 NS32 NS33 NS34 NS35 NS36 NS37 NS38 NS39 NS40 NS41 NS42 NS43 NS44 NS45 NS46 NS47 NS48 NS49 NS50 NS51 NS52 NS54 NS55 NS56 NS57 NS58 NS59 NS60 NS61 NS62 NS63 NS64 NS65 NS67 NS68 NS69 NS70 NS71 NS72 NS74 NS75 NS76 NS77 NS78 NS79 NS80 NS81 NS82 NS83 NS84 NS85 NS86 NS87 NS88 NS89 NS90 NS91 NS92 NS93 NS94 NS95 NS96 NS97 NS98 NS99 NS100
+  NS1 NS2 NS3 NS4 NS5 NS6 NS7 NS8 NS9 NS10 NS11 NS12 NS13 NS14 NS15 NS16 NS17 NS18 NS19 NS20 NS21 NS22 NS23 NS24 NS25 NS26 NS27 NS28 NS29 NS30 NS31 NS32 NS33 NS34 NS35 NS36 NS37 NS38 NS39 NS40 NS41 NS42 NS43 NS44 NS45 NS46 NS47 NS48 NS49 NS50 NS51 NS52 NS54 NS55 NS56 NS57 NS58 NS59 NS60 NS61 NS62 NS63 NS64 NS65 NS67 NS68 NS69 NS70 NS71 NS72 NS74 NS75 NS76 NS77 NS78 NS79 NS80 NS81 NS82 NS83 NS84 NS85 NS86 NS87 NS88 NS89 NS90 NS91 NS92 NS93 NS94 NS95 NS96 NS97 NS98 NS99 NS100 NS101 NS102 NS103 NS104 NS105
 )
 
 SELECTED_CASES=()
@@ -3605,7 +3810,7 @@ if [ "${#FAILED_CASES[@]}" -gt 0 ]; then
 fi
 
 if [ "$#" -eq 0 ]; then
-  echo "All notes SHA check self-tests passed (NS1 - NS100)."
+  echo "All notes SHA check self-tests passed (NS1 - NS105)."
 else
   echo "Selected notes SHA check self-tests passed (${#SELECTED_CASES[@]} case(s))."
 fi
