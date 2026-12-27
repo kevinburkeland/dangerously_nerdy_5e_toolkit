@@ -1,0 +1,39 @@
+From 26b67e8105eb828e2c3e222214b0d72e74bc4676 Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Wed, 16 Dec 2026 17:38:08 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20L1?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ .../persistence/app_backup_service.dart              | 12 +++++++-----
+ 1 file changed, 7 insertions(+), 5 deletions(-)
+
+diff --git a/lib/infrastructure/persistence/app_backup_service.dart b/lib/infrastructure/persistence/app_backup_service.dart
+index 6529c425..f0f02863 100644
+--- a/lib/infrastructure/persistence/app_backup_service.dart
++++ b/lib/infrastructure/persistence/app_backup_service.dart
+@@ -715,11 +715,13 @@ class AppBackupService {
+       storesWiped.add('blob_store');
+     } catch (e, stackTrace) {
+       storesFailed.add('blob_store');
+-      LoggingService().logNonFatal(
+-        e,
+-        stackTrace,
+-        reason: 'Failed to clear blob store during Delete Everything',
+-      );
++      if (LoggingService.installedSink != null) {
++        LoggingService().logNonFatal(
++          e,
++          stackTrace,
++          reason: 'Failed to clear blob store during Delete Everything',
++        );
++      }
+     }
+ 
+     PresetService().clearCache();
+-- 
+2.53.0
+

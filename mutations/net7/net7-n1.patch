@@ -1,0 +1,35 @@
+From ff53880a047575a9f16811d2ae9ddc7bce569989 Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Wed, 16 Dec 2026 17:38:24 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20N1?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ lib/infrastructure/mappers/room_sync_payload_mapper.dart | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/lib/infrastructure/mappers/room_sync_payload_mapper.dart b/lib/infrastructure/mappers/room_sync_payload_mapper.dart
+index 363f5bf7..524edbd0 100644
+--- a/lib/infrastructure/mappers/room_sync_payload_mapper.dart
++++ b/lib/infrastructure/mappers/room_sync_payload_mapper.dart
+@@ -347,11 +347,13 @@ class RoomSyncPayloadMapper implements IRoomSyncPayloadPort {
+     CrdtOrSet<String>? trackedRulesSet,
+   }) {
+     final dto = CampaignSyncPayloadDto.fromDomain(profile);
++    final wirePayload = Map<String, Object?>.from(dto.toMap())
++      ..['notesMarkdown'] = profile.notesMarkdown;
+     final payloadMap = <String, dynamic>{
+       'type': 'room_sync_full',
+       'origin_node_id': originNodeId,
+       'origin_seq': originSeq,
+-      'payload': dto.toMap(),
++      'payload': wirePayload,
+       'timestamp': timestamp,
+       'party_purse_crdt': profile.partyPurse.toMap(),
+     };
+-- 
+2.53.0
+

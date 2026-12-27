@@ -1,0 +1,29 @@
+From 9462a36409f984a6cae4a4d4942886e149f917b0 Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Wed, 16 Dec 2026 17:38:58 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20P1?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ firestore.rules | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/firestore.rules b/firestore.rules
+index bf073c08..c97b0ee6 100644
+--- a/firestore.rules
++++ b/firestore.rules
+@@ -31,7 +31,7 @@ service cloud.firestore {
+     }
+ 
+     function isValidHostedUnprovenLobbyUpdate(affected) {
+-      return affected.hasOnly(['lastUpdated', 'expiresAt', 'isStateless', 'version'])
++      return affected.hasOnly(['lastUpdated', 'expiresAt', 'isStateless', 'version', 'campaignName'])
+         && (!affected.hasAny(['version'])
+             || (('version' in resource.data)
+                 && resource.data.version is number
+-- 
+2.53.0
+

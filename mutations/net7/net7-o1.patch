@@ -1,0 +1,28 @@
+From 3ccd14fc75c4b15b58ef3bed95d8ea5efec9ea12 Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Wed, 16 Dec 2026 17:38:15 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20O1?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ lib/presentation/screens/settings_screen.dart | 1 -
+ 1 file changed, 1 deletion(-)
+
+diff --git a/lib/presentation/screens/settings_screen.dart b/lib/presentation/screens/settings_screen.dart
+index 944c89e4..d07d1abd 100644
+--- a/lib/presentation/screens/settings_screen.dart
++++ b/lib/presentation/screens/settings_screen.dart
+@@ -708,7 +708,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
+       builder: (ctx) => AlertDialog(
+         title: const Text('Delete your data on this device?'),
+         content: const Text(
+-          "Only your own data in this browser is deleted. Other players' devices and the room data on the server are not changed.\n\n"
+           "This permanently deletes everything this app keeps in this browser: characters, campaigns (including the host keys for campaigns you run), homebrew, notes, dice presets, damage calculator builds, minion sessions, map images and settings. It can't be undone.\n\n"
+           'If you might want any of it back, use Export Characters & Homebrew and Export Campaign Snapshot first.',
+         ),
+-- 
+2.53.0
+

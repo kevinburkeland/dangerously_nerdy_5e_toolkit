@@ -1,0 +1,37 @@
+From 90b5acc9fa7532a00468c6060627442d328567fc Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Wed, 16 Dec 2026 17:38:31 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20K1?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ lib/infrastructure/mappers/room_sync_payload_mapper.dart | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/lib/infrastructure/mappers/room_sync_payload_mapper.dart b/lib/infrastructure/mappers/room_sync_payload_mapper.dart
+index 363f5bf7..90f27adf 100644
+--- a/lib/infrastructure/mappers/room_sync_payload_mapper.dart
++++ b/lib/infrastructure/mappers/room_sync_payload_mapper.dart
+@@ -9,6 +9,7 @@ import '../../domain/models/domain/session_graph_models.dart';
+ import '../../domain/utils/crypto_utils.dart';
+ import '../../application/rules/dice/dice_roll_limits.dart';
+ import '../../application/rules/dice/remote_roll_validator.dart';
++import '../dtos/campaign_profile_dto.dart';
+ import '../dtos/campaign_sync_payload_dto.dart';
+ import '../dtos/crdt/crdt_or_set_dto.dart';
+ import '../services/logging_service.dart';
+@@ -65,7 +66,7 @@ class RoomSyncPayloadMapper implements IRoomSyncPayloadPort {
+             );
+           }
+ 
+-          final profileDto = CampaignSyncPayloadDto.fromMap(
++          final profileDto = CampaignProfileDto.fromMap(
+             Map<String, Object?>.from(payloadData),
+           );
+           final domainProfile = profileDto.toDomain();
+-- 
+2.53.0
+

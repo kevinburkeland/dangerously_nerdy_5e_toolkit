@@ -1,0 +1,31 @@
+From 7547ed4f9f0f0f758b42be9b88b2587d85add61e Mon Sep 17 00:00:00 2001
+From: Kevin Burkeland <kevin@burke.land>
+Date: Wed, 16 Dec 2026 17:38:51 -0800
+Subject: [PATCH] =?UTF-8?q?MUTATION=20=E2=80=94=20do=20not=20merge:=20E1?=
+MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+
+Signed-off-by: Kevin Burkeland <kevin@burke.land>
+---
+ firestore.rules | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+diff --git a/firestore.rules b/firestore.rules
+index bf073c08..ac03968d 100644
+--- a/firestore.rules
++++ b/firestore.rules
+@@ -168,9 +168,7 @@ service cloud.firestore {
+                       && (!('candidate' in request.resource.data) || isValidSignalCandidate(request.resource.data.candidate))
+                       && isRecentTimestamp(request.resource.data.timestamp)
+                       && request.resource.data.expireAt is timestamp
+-                      && request.resource.data.expireAt > request.time
+-                      // kMaxSignalExpireAtWindowMs: 900000 (15 minutes)
+-                      && request.resource.data.expireAt.toMillis() <= (request.time.toMillis() + 900000);
++                      && request.resource.data.expireAt > request.time;
+ 
+         allow delete: if true;
+         allow update: if false;
+-- 
+2.53.0
+
