@@ -95,7 +95,8 @@ class LoopbackSignaling extends FirebaseSignalingAdapter {
   String? _loopbackRoomCode;
   String? _loopbackLocalNodeId;
 
-  LoopbackSignaling(this.hub);
+  LoopbackSignaling(this.hub)
+      : super(nowMs: () => DateTime.now().millisecondsSinceEpoch);
 
   @override
   bool get isFirebaseAvailable => false;

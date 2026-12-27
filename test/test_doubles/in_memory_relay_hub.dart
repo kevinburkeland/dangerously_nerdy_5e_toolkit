@@ -27,6 +27,7 @@ class InMemoryRelayHub {
   FirebaseFallbackAdapter createAdapter(String nodeId) {
     late final FirebaseFallbackAdapter adapter;
     adapter = FirebaseFallbackAdapter(
+      nowMs: () => DateTime.now().millisecondsSinceEpoch,
       onWriteMessage: (path, data) async {
         final payload = data['payload'] as String? ?? '';
         final senderId = data['senderId']?.toString() ?? nodeId;

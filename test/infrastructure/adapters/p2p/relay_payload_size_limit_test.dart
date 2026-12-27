@@ -28,6 +28,7 @@ void main() {
     test('broadcastPayload: 999,999 characters is sent, 1,000,000 characters throws RelayPayloadTooLargeException', () async {
       final writtenMessages = <Map<String, dynamic>>[];
       final adapter = FirebaseFallbackAdapter(
+        nowMs: () => DateTime.now().millisecondsSinceEpoch,
         onWriteMessage: (path, data) async {
           writtenMessages.add({'path': path, 'data': data});
         },

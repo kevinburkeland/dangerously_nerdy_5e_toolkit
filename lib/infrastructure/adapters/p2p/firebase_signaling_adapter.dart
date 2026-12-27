@@ -11,6 +11,7 @@ import 'signaling_message.dart';
 class FirebaseSignalingAdapter {
   final FirebaseFirestore? _firestore;
   final Future<void> Function(String path)? _onDeleteDocument;
+  final int Function() _nowMs;
 
   String? _roomCode;
   String? _localNodeId;
@@ -39,6 +40,7 @@ class FirebaseSignalingAdapter {
   int? _lastPruningThreshold;
 
   FirebaseSignalingAdapter({
+    required this._nowMs,
     this._firestore,
     this._onDeleteDocument,
     this.slidingTtlMs = defaultSlidingTtlMs,
@@ -78,8 +80,7 @@ class FirebaseSignalingAdapter {
     _subscriptions.clear();
 
     // Strict 60-second sliding TTL window to prune historical signaling residue
-    final pruningThreshold =
-        DateTime.now().millisecondsSinceEpoch - slidingTtlMs;
+    final pruningThreshold = _nowMs() - slidingTtlMs;
     _lastPruningThreshold = pruningThreshold;
 
     if (isFirebaseAvailable) {
@@ -98,7 +99,7 @@ class FirebaseSignalingAdapter {
           .collection('signals');
 
       void handleSnapshot(QuerySnapshot<Map<String, dynamic>> snapshot) {
-        final now = DateTime.now().millisecondsSinceEpoch;
+        final now = _nowMs();
         for (final change in snapshot.docChanges) {
           if (change.type == DocumentChangeType.added) {
             final data = change.doc.data();
@@ -231,7 +232,7 @@ class FirebaseSignalingAdapter {
     }
 
     final signalId = newOpaqueId();
-    final nowMs = DateTime.now().millisecondsSinceEpoch;
+    final nowMs = _nowMs();
     final message = SignalingMessage(
       id: signalId,
       roomCode: _roomCode!,
@@ -272,7 +273,7 @@ class FirebaseSignalingAdapter {
   /// Injects an incoming signal (used for testing or non-cloud signaling).
   /// Enforces sliding TTL to discard expired signaling residue.
   void emitIncomingSignal(SignalingMessage message) {
-    final now = DateTime.now().millisecondsSinceEpoch;
+    final now = _nowMs();
     if (now - message.timestamp > slidingTtlMs) {
       // Discard stale signaling residue beyond sliding TTL
       return;

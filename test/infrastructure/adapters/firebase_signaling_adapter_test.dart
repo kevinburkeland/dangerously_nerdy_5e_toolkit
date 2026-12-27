@@ -14,6 +14,7 @@ void main() {
     setUp(() {
       deletedPaths = [];
       adapter = FirebaseSignalingAdapter(
+        nowMs: () => DateTime.now().millisecondsSinceEpoch,
         onDeleteDocument: (path) async {
           deletedPaths.add(path);
         },
@@ -249,7 +250,10 @@ void main() {
     test('Zero phantom tracked document paths on failed network writes',
         () async {
       final fakeFirestore = _FakeFailingFirestore();
-      final failingAdapter = FirebaseSignalingAdapter(firestore: fakeFirestore);
+      final failingAdapter = FirebaseSignalingAdapter(
+        nowMs: () => DateTime.now().millisecondsSinceEpoch,
+        firestore: fakeFirestore,
+      );
 
       await failingAdapter.initialize(
           roomCode: 'FAIL-ROOM', localNodeId: 'node-fail');
@@ -271,7 +275,10 @@ void main() {
         roomExists: false,
         writes: writes,
       );
-      final testAdapter = FirebaseSignalingAdapter(firestore: fakeFirestore);
+      final testAdapter = FirebaseSignalingAdapter(
+        nowMs: () => DateTime.now().millisecondsSinceEpoch,
+        firestore: fakeFirestore,
+      );
 
       await testAdapter.initialize(
         roomCode: 'MISSING-ROOM',
@@ -290,7 +297,10 @@ void main() {
         roomData: {'roomCode': 'EXIST-ROOM', 'isStateless': true},
         writes: writes,
       );
-      final testAdapter = FirebaseSignalingAdapter(firestore: fakeFirestore);
+      final testAdapter = FirebaseSignalingAdapter(
+        nowMs: () => DateTime.now().millisecondsSinceEpoch,
+        firestore: fakeFirestore,
+      );
 
       await testAdapter.initialize(
         roomCode: 'EXIST-ROOM',
@@ -311,7 +321,10 @@ void main() {
         roomExists: false,
         writes: writes,
       );
-      final testAdapter = FirebaseFallbackAdapter(firestore: fakeFirestore);
+      final testAdapter = FirebaseFallbackAdapter(
+        nowMs: () => DateTime.now().millisecondsSinceEpoch,
+        firestore: fakeFirestore,
+      );
 
       await testAdapter.initializeRoom('MISSING-ROOM', 'node-missing');
 
@@ -327,7 +340,10 @@ void main() {
         roomData: {'roomCode': 'EXIST-ROOM', 'isStateless': true},
         writes: writes,
       );
-      final testAdapter = FirebaseFallbackAdapter(firestore: fakeFirestore);
+      final testAdapter = FirebaseFallbackAdapter(
+        nowMs: () => DateTime.now().millisecondsSinceEpoch,
+        firestore: fakeFirestore,
+      );
 
       await testAdapter.initializeRoom('EXIST-ROOM', 'node-exist');
 
@@ -348,11 +364,17 @@ void main() {
         queryLog: queryLog,
       );
 
-      final fallback = FirebaseFallbackAdapter(firestore: fakeFirestore);
+      final fallback = FirebaseFallbackAdapter(
+        nowMs: () => DateTime.now().millisecondsSinceEpoch,
+        firestore: fakeFirestore,
+      );
       await fallback.initializeRoom('BOUND-RM', 'node-bound');
       await fallback.disconnect();
 
-      final signaling = FirebaseSignalingAdapter(firestore: fakeFirestore);
+      final signaling = FirebaseSignalingAdapter(
+        nowMs: () => DateTime.now().millisecondsSinceEpoch,
+        firestore: fakeFirestore,
+      );
       await signaling.initialize(
         roomCode: 'BOUND-RM',
         localNodeId: 'node-bound',
@@ -410,6 +432,44 @@ void main() {
         reason: 'Broadcast signal mailbox must cap at limitToLast(100). Log: $queryLog',
       );
     });
+
+    test(
+      'Fix 2.2: signal timestamp and expireAt come from injected network clock',
+      () async {
+        final writes = <({String action, Map<String, dynamic> data})>[];
+        final fakeFirestore = _FakeFailingFirestore(
+          roomExists: true,
+          roomData: {'campaignName': 'Clock Room'},
+          writes: writes,
+        );
+        // Fixed fake network time far from wall clock (2026-06-01T12:00:00Z)
+        const fakeNowMs = 1780315200000;
+        final clockAdapter = FirebaseSignalingAdapter(
+          nowMs: () => fakeNowMs,
+          firestore: fakeFirestore,
+        );
+        await clockAdapter.initialize(
+          roomCode: 'CLOCK-RM',
+          localNodeId: 'node-alpha',
+        );
+        await clockAdapter.sendOffer(toNodeId: 'node-beta', sdp: 'v=0');
+        await clockAdapter.dispose();
+
+        final signalWrites =
+            writes.where((w) => w.action == 'set').toList();
+        expect(signalWrites, hasLength(1));
+        final data = signalWrites.single.data;
+        expect(data['timestamp'], equals(fakeNowMs));
+        final expireAt = (data['expireAt'] as Timestamp).toDate().toUtc();
+        expect(
+          expireAt,
+          equals(
+            DateTime.fromMillisecondsSinceEpoch(fakeNowMs, isUtc: true)
+                .add(const Duration(minutes: 10)),
+          ),
+        );
+      },
+    );
   });
 }
 
@@ -459,6 +519,7 @@ class _FakeFailingDocRef implements DocumentReference<Map<String, dynamic>> {
   CollectionReference<Map<String, dynamic>> collection(String collectionPath) =>
       _FakeSignalingCollectionRef(
         collectionPath: '$path/$collectionPath',
+        writes: writes,
         queryLog: queryLog,
       );
 
@@ -484,14 +545,20 @@ class _FakeDocumentSnapshot implements DocumentSnapshot<Map<String, dynamic>> {
 class _FakeSignalingCollectionRef
     implements CollectionReference<Map<String, dynamic>> {
   final String collectionPath;
+  final List<({String action, Map<String, dynamic> data})>? writes;
   final List<String>? queryLog;
 
-  _FakeSignalingCollectionRef({this.collectionPath = '', this.queryLog});
+  _FakeSignalingCollectionRef({
+    this.collectionPath = '',
+    this.writes,
+    this.queryLog,
+  });
 
   @override
   DocumentReference<Map<String, dynamic>> doc([String? path]) =>
       _FakeFailingDocRef(
         path: '$collectionPath/${path ?? ''}',
+        writes: writes,
         queryLog: queryLog,
       );
 

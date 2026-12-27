@@ -209,6 +209,7 @@ void main() {
     setUp(() {
       deletedSignalingDocs = [];
       signalingAdapter = FirebaseSignalingAdapter(
+        nowMs: () => DateTime.now().millisecondsSinceEpoch,
         onDeleteDocument: (path) async {
           deletedSignalingDocs.add(path);
         },
@@ -2253,7 +2254,8 @@ class _RecordingSignalingAdapter extends FirebaseSignalingAdapter {
   int _activeListeners = 0;
   final List<String> events = [];
 
-  _RecordingSignalingAdapter({super.onDeleteDocument});
+  _RecordingSignalingAdapter({super.onDeleteDocument})
+      : super(nowMs: () => DateTime.now().millisecondsSinceEpoch);
 
   @override
   Stream<SignalingMessage> watchIncomingSignals() {

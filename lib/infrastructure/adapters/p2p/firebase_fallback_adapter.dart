@@ -36,6 +36,7 @@ class FirebaseFallbackAdapter implements IP2pTransportPort {
   final FirebaseFirestore? _firestore;
   final Future<void> Function(String path, Map<String, dynamic> data)?
       _onWriteMessage;
+  final int Function() _nowMs;
 
   String? _roomCode;
   String? _localNodeId;
@@ -50,6 +51,7 @@ class FirebaseFallbackAdapter implements IP2pTransportPort {
   int? _lastQueryThreshold;
 
   FirebaseFallbackAdapter({
+    required this._nowMs,
     this._firestore,
     this._onWriteMessage,
   });
@@ -117,7 +119,7 @@ class FirebaseFallbackAdapter implements IP2pTransportPort {
     }
 
     // 30-second skew tolerance buffer (now - 30000)
-    final queryThreshold = DateTime.now().millisecondsSinceEpoch - 30000;
+    final queryThreshold = _nowMs() - 30000;
     _lastQueryThreshold = queryThreshold;
 
     if (isFirebaseAvailable) {
@@ -210,13 +212,16 @@ class FirebaseFallbackAdapter implements IP2pTransportPort {
     }
 
     final messageId = newOpaqueId();
+    final nowMs = _nowMs();
     final messageData = {
       'id': messageId,
       'senderId': _localNodeId,
       'payload': jsonPayload,
-      'timestamp': DateTime.now().millisecondsSinceEpoch,
-      'expireAt':
-          Timestamp.fromDate(DateTime.now().add(kRelayExpireAtDuration)),
+      'timestamp': nowMs,
+      'expireAt': Timestamp.fromDate(
+        DateTime.fromMillisecondsSinceEpoch(nowMs, isUtc: true)
+            .add(kRelayExpireAtDuration),
+      ),
     };
 
     final path = 'rooms/$_roomCode/relay_messages/$messageId';

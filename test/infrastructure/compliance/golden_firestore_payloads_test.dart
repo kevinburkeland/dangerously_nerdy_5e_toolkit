@@ -129,6 +129,7 @@ void main() {
     test('relay_message.json payload matches FirebaseFallbackAdapter onWriteMessage seam', () async {
       Map<String, dynamic>? capturedData;
       final adapter = FirebaseFallbackAdapter(
+        nowMs: () => DateTime.now().millisecondsSinceEpoch,
         onWriteMessage: (path, data) async {
           capturedData = Map<String, dynamic>.from(data);
         },

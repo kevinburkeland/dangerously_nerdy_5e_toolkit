@@ -187,7 +187,9 @@ Future<void> initServiceLocator({
   } else {
     int transportNowMs() => DateTime.now().millisecondsSinceEpoch;
     final webRtcAdapter = WebRtcMeshAdapter(
-      signalingAdapter: FirebaseSignalingAdapter(),
+      signalingAdapter: FirebaseSignalingAdapter(
+        nowMs: () => sl<ClockSyncService>().currentNetworkTimeMs,
+      ),
       nowMs: transportNowMs,
       offerTimeout: TransportTimings.production.offerTimeout,
     );
@@ -199,7 +201,9 @@ Future<void> initServiceLocator({
         CascadingTransportRouter(
           localWifiAdapter: LocalWifiTransportAdapter(),
           webRtcAdapter: sl<WebRtcMeshAdapter>(),
-          firebaseFallbackAdapter: FirebaseFallbackAdapter(),
+          firebaseFallbackAdapter: FirebaseFallbackAdapter(
+            nowMs: () => sl<ClockSyncService>().currentNetworkTimeMs,
+          ),
           timings: TransportTimings.production,
           nowMs: transportNowMs,
         ));

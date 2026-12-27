@@ -244,6 +244,7 @@ void main() {
           () async {
         final deletedDocPaths = <String>[];
         final signalingAdapter = FirebaseSignalingAdapter(
+          nowMs: () => DateTime.now().millisecondsSinceEpoch,
           onDeleteDocument: (path) async {
             deletedDocPaths.add(path);
           },

@@ -11,6 +11,7 @@ void main() {
     setUp(() {
       writtenMessages = [];
       adapter = FirebaseFallbackAdapter(
+        nowMs: () => DateTime.now().millisecondsSinceEpoch,
         onWriteMessage: (path, data) async {
           writtenMessages.add({'path': path, 'data': data});
         },
@@ -190,5 +191,34 @@ void main() {
       expect(adapter.processedPayloadHashes.contains(hashA), isFalse);
       expect(adapter.processedPayloadHashes.contains(hashB), isTrue);
     });
+
+    test(
+      'Fix 2.2: relay timestamp and expireAt come from injected network clock',
+      () async {
+        const fakeNowMs = 1780315200000;
+        final recorded = <Map<String, dynamic>>[];
+        final clockAdapter = FirebaseFallbackAdapter(
+          nowMs: () => fakeNowMs,
+          onWriteMessage: (path, data) async {
+            recorded.add({'path': path, 'data': data});
+          },
+        );
+        await clockAdapter.initializeRoom('CLOCK-RELAY', 'node-a');
+        await clockAdapter.broadcastPayload('{"op":"ping"}');
+        await clockAdapter.disconnect();
+
+        expect(recorded, hasLength(1));
+        final data = recorded.single['data'] as Map<String, dynamic>;
+        expect(data['timestamp'], equals(fakeNowMs));
+        final expireAt = (data['expireAt'] as Timestamp).toDate().toUtc();
+        expect(
+          expireAt,
+          equals(
+            DateTime.fromMillisecondsSinceEpoch(fakeNowMs, isUtc: true)
+                .add(const Duration(hours: 1)),
+          ),
+        );
+      },
+    );
   });
 }
