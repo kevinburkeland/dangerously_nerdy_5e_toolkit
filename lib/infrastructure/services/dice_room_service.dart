@@ -237,21 +237,33 @@ class DiceRoomService implements IRemoteRollIngestor {
     required String playerName,
     bool remember = true,
   }) {
+    final transport = _requireTransport();
+    final orchestrator = _requireOrchestrator();
+    final starter = _requireSessionStarter();
     _joinRoomInternal(
       secret.roomId,
       playerName,
       remember: remember,
       joinSecret: secret,
+      transport: transport,
+      orchestrator: orchestrator,
+      starter: starter,
     );
   }
 
   /// Joins an existing room by legacy room code or campaign room id.
   void joinRoom(String roomCode, String playerName, {bool remember = true}) {
+    final transport = _requireTransport();
+    final orchestrator = _requireOrchestrator();
+    final starter = _requireSessionStarter();
     _joinRoomInternal(
       roomCode,
       playerName,
       remember: remember,
       joinSecret: null,
+      transport: transport,
+      orchestrator: orchestrator,
+      starter: starter,
     );
   }
 
@@ -260,10 +272,10 @@ class DiceRoomService implements IRemoteRollIngestor {
     String playerName, {
     required bool remember,
     required JoinSecret? joinSecret,
+    required IP2pTransportPort transport,
+    required RoomSyncOrchestrator orchestrator,
+    required RoomSessionStarter starter,
   }) {
-    final transport = _requireTransport();
-    final orchestrator = _requireOrchestrator();
-    final starter = _requireSessionStarter();
     final cleanCode = roomCode.trim().toUpperCase();
     final cleanName = playerName.trim();
     if (cleanCode.isNotEmpty && cleanName.isNotEmpty) {

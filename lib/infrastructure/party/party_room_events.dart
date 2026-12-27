@@ -48,7 +48,7 @@ class PartyOutboxAction {
     this.retryCount = 0,
   });
 
-  Map<String, dynamic> toMap() => {
+  Map<String, Object?> toMap() => {
         'id': id,
         'roomCode': roomCode,
         'actionType': actionType,
@@ -57,7 +57,7 @@ class PartyOutboxAction {
         'retryCount': retryCount,
       };
 
-  factory PartyOutboxAction.fromMap(Map<String, dynamic> map) =>
+  factory PartyOutboxAction.fromMap(Map<String, Object?> map) =>
       PartyOutboxAction(
         id: map['id'] as String? ?? '',
         roomCode: map['roomCode'] as String? ?? '',
