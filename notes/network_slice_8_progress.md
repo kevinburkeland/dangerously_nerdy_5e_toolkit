@@ -1,7 +1,7 @@
 # Network slice 8 progress notes
 Status: IN PROGRESS
 Start heads: core 23896e0619f6bc3173a1c89378b0e86ab6b1d4b0, ruleset 43b1bfc1d52903fb72442ffdf2a1aed7f31bf072, app d07ffd051e725dc4ac2765c6b9b556743a6997d9
-Last pushed heads (CI green): core 9c4181ed855eec0042a59a5de2d1e9bd52e24e03, ruleset 341a2b627eaf1f5f5529156c2b6cdc9217addaa6, app 634a7af9526fc9d9864ec478035136ce462dfc28
+Last pushed heads (CI green): core 9c4181ed855eec0042a59a5de2d1e9bd52e24e03, ruleset 341a2b627eaf1f5f5529156c2b6cdc9217addaa6, app 17627ff84eedd65b031fac625e3ed65b2a9c4032
 Pins now: ruleset -> core ae3aed4124edddbfce22e5d2d642b57451444535; app -> core ae3aed4124edddbfce22e5d2d642b57451444535, ruleset 750020439625bcf2c7556f26e8e09d66423e36f9
 Fix ids: 1.1 1.2 1.3 1.4 1.5 1.6 2.1 2.2 2.3 3.1 3.2 3.3 3.4 3.5 4.1 4.2 4.3 4.4 4.5 5.1 5.2 5.3 5.4 5.5
 Mutation ids: D1 T1 W1 H1 C1 S1 F1 V1 R1
@@ -35,7 +35,7 @@ Fix 5.5: Kevin's deploy and console list is written down
 ## Steps
 - [x] Step 1 Retire, dependency check and fixture baseline: core 9c4181ed855eec0042a59a5de2d1e9bd52e24e03 run 52026037975, ruleset 341a2b627eaf1f5f5529156c2b6cdc9217addaa6 run 52026045527, app 16e6481c50ef8ee2554478598e441af7ac2b0178 run 52028557857
 - [x] Step 2 Wire map law and network time: app 634a7af9526fc9d9864ec478035136ce462dfc28 run 52034468829
-- [ ] Step 3 Join secret and derived room id
+- [x] Step 3 Join secret and derived room id: app 17627ff84eedd65b031fac625e3ed65b2a9c4032 run 52039559898
 - [ ] Step 4 Invite links
 - [ ] Step 5 Streamer mode and docs
 - [ ] Step 6 Mutations and report
@@ -50,6 +50,11 @@ Fix 1.6 done: [A red run after a slice closed belongs to the next slice] Added R
 Fix 2.1 done: [The wire map equals the local map minus the notes for every field] Added 100-seed equivalence and key-coverage law plus stored-format and DM-backup fixture checks and both controls in test/infrastructure/dtos/campaign_sync_payload_equivalence_law_test.dart.
 Fix 2.2 done: [Signal and relay times come from network time] Required int Function() nowMs on FirebaseSignalingAdapter and FirebaseFallbackAdapter wired to ClockSyncService.currentNetworkTimeMs in lib/infrastructure/di/injection_container.dart for all signal/relay writes and listener thresholds, added adapter clock tests and firestore_rules_test/test/network_slice_8_fast_clock.test.js.
 Fix 2.3 done: [The mutation table for this slice is committed] Committed tool/mutations/network_slice_8.tsv with all nine app mutation rows (D1, T1, W1, H1, C1, S1, F1, V1, R1) and verified scripts/test_check_mutation_outputs.sh passes.
+Fix 3.1 done: [One join secret type and one room id derivation] Added lib/domain/utils/join_secret.dart with JoinSecret and isDerivedRoomId using HMAC-SHA256 key dn5e-room-id-v1, known-answer and 100-seed law tests in test/domain/utils/join_secret_test.dart, and regex parity bar in test/infrastructure/compliance/derived_room_id_rules_regex_test.dart.
+Fix 3.2 done: [New rooms get a join secret and a derived id] Deleted CryptoUtils.generateRoomCode and DiceRoomService.generateRoomCode, updated PartyRoomService.createCampaign and JoinCreateRoomDialog to generate JoinSecret and derived room ids, added joinCampaignBySecret and DiceRoomService.joinRoomBySecret, and added test/infrastructure/party/join_secret_room_creation_test.dart.
+Fix 3.3 done: [The join secret is stored only on this device] Added optional JoinSecret field to lib/domain/models/party/campaign_membership.dart and persisted dice_room_persisted_join_secret in lib/infrastructure/services/dice_room_service.dart while keeping legacy reads intact and extending test/infrastructure/persistence/personal_backup_round_trip_law_test.dart.
+Fix 3.4 done: [The server creates new rooms only at derived ids] Tightened rooms create in firestore.rules to require derived ROOM-<26> ids, added firestore_rules_test/test/network_slice_8_room_ids.test.js, updated golden lobby fixtures via Fixture change commit 014258b5da84e6f14c28d8ed3d2e57f909448045 and fixture_change_allowlist.tsv, and seeded legacy create tests with rules disabled.
+Fix 3.5 done: [The join secret never leaves this device] Added JOIN- redaction to LoggingService.sanitizeMessage in lib/infrastructure/services/logging_service.dart, updated test/infrastructure/services/logging_service_test.dart, and added 100-seed test/infrastructure/party/join_secret_never_leaves_device_law_test.dart with control.
 
 ## Mutation branches
 None
@@ -63,7 +68,7 @@ ad66fbf7becaa4351f9f696c768f839c332d3e2c red run 52026557985
 None
 
 ## Next
-Begin Step 3 by adding the JoinSecret value type and HMAC-SHA256 room id derivation, switching new campaign and dice rooms to join secrets, tightening room creation rules, and adding the never-leaves-device law.
+Begin Step 4 by adding the invite link builder and parser, wiring startup URL fragment reading and clearing, updating join dialogs and copy buttons to invite links, and extending the boot smoke test with the invite smoke check.
 
 ## Open issues and deviations
 - Step 1: The outputs folder did not exist at start and was created before writing workspace_check.txt.
