@@ -57,6 +57,7 @@ None
 ## Red runs on main
 d07ffd051e725dc4ac2765c6b9b556743a6997d9 red run 50817689214
 ad66fbf7becaa4351f9f696c768f839c332d3e2c red run 52026557985
+28cf35961a8a7db2430c22738371de6a8783efb8 red run 52038003372
 
 ## Resets
 None
@@ -72,3 +73,4 @@ Begin Step 3 by adding the JoinSecret value type and HMAC-SHA256 room id derivat
 - Step 1: Fix 1.6 Rule B matches a predecessor notes file by either its Last pushed heads or its closing commit SHA on HEAD because notes/network_slice_7_progress.md's Last pushed heads names 05d678847a21242be668c2e11cf3c454277454be while its closing commit is d07ffd051e725dc4ac2765c6b9b556743a6997d9.
 Run 50817689214 cause: scheduled dependency check failed with schema error on new transitive package cli_util having current null; fixed by ad66fbf7becaa4351f9f696c768f839c332d3e2c
 Run 52026557985 cause: updating firebase-tools to 16.0.1 failed Firestore Security Rules Tests because firebase-tools 16 requires Java 25 while CI and local host run Java 21; fixed by 9e9b9fd647c341d4f66268765040f176323c4638
+Run 52038003372 cause: dynamic_ratchet_test exceeded kDynamicCeiling (946 vs 944) due to two Map<String, dynamic> parameters in joinCampaignBySecret and _joinCampaignInternal and unbound_collaborator_law_test saw DiceRoomService.joinRoom delegating _requireTransport to _joinRoomInternal; fixed by 41eb95de8d5bcbe37834ebfeb617ba63419fc64c
