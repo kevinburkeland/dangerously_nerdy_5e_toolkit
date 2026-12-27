@@ -167,12 +167,10 @@ void main() {
         await target.putProfile(res.profile);
       }
 
-      const roomCode = 'VLT61';
-      await partyA.createCampaign(
-        customRoomCode: roomCode,
+      final roomCode = (await partyA.createCampaign(
         campaignName: 'Two Device Vault Room',
         playerName: 'DM',
-      );
+      )).roomCode;
       final profileA = await partyA.profileForRoom(roomCode, allowCreate: false);
       final profileId = profileA.id;
       await repoA.setActiveProfileId(profileId);

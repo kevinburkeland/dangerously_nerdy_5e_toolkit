@@ -145,14 +145,13 @@ void main() {
         purse: PartyPurse(pp: 2, gp: 100, sp: 50),
       );
       final partyService = PartyRoomService();
-      await partyService.createCampaign(
+      final created = await partyService.createCampaign(
         campaignName: 'Lothlorien',
         playerName: 'DM',
-        customRoomCode: 'LOTHO1',
       );
 
       final session = await partyService.linkCharacterToCampaign(
-        roomCode: 'LOTHO1',
+        roomCode: created.roomCode,
         character: hero,
         existingRosterName: 'Sylas',
       );

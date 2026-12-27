@@ -330,20 +330,19 @@ void main() {
       await CharacterPersistenceService().saveCharacter(hero);
 
       final partyService = PartyRoomService();
-      await partyService.createCampaign(
+      final created = await partyService.createCampaign(
         campaignName: 'Deep Mine Expedition',
         playerName: 'Dain',
-        customRoomCode: 'DWARF1',
       );
       await partyService.linkCharacterToCampaign(
-        roomCode: 'DWARF1',
+        roomCode: created.roomCode,
         character: hero,
         existingRosterName: 'Dain',
       );
 
       await tester.pumpWidget(_buildTestApp(
         home: PartyRoomScreen(
-          roomCode: 'DWARF1',
+          roomCode: created.roomCode,
           initialPlayerName: 'Dain',
           partyService: partyService,
         ),

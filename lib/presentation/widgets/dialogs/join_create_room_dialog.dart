@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import '../../../domain/models/party/campaign_membership.dart';
+import '../../../domain/utils/join_secret.dart';
 import '../../../infrastructure/services/dice_room_service.dart';
 
 class JoinCreateRoomDialog extends StatefulWidget {
@@ -44,6 +45,7 @@ class _JoinCreateRoomDialogState extends State<JoinCreateRoomDialog> {
   late final TextEditingController _roomController;
   final DiceRoomService _roomService = DiceRoomService();
   bool _rememberRoom = true;
+  JoinSecret? _pendingSecret;
 
   @override
   void initState() {
@@ -68,7 +70,16 @@ class _JoinCreateRoomDialogState extends State<JoinCreateRoomDialog> {
   void _submit() {
     final name = _nameController.text.trim();
     final room = _roomController.text.trim().toUpperCase();
-    if (name.isNotEmpty && room.isNotEmpty) {
+    final parsedSecret = _pendingSecret ?? JoinSecret.tryParse(room);
+    if (name.isNotEmpty && parsedSecret != null) {
+      _roomService.joinRoomBySecret(
+        secret: parsedSecret,
+        playerName: name,
+        remember: _rememberRoom,
+      );
+      widget.onJoinRoom?.call(parsedSecret.roomId, name);
+      Navigator.pop(context);
+    } else if (name.isNotEmpty && room.isNotEmpty) {
       _roomService.joinRoom(room, name, remember: _rememberRoom);
       widget.onJoinRoom?.call(room, name);
       Navigator.pop(context);
@@ -213,8 +224,10 @@ class _JoinCreateRoomDialogState extends State<JoinCreateRoomDialog> {
                         horizontal: 10, vertical: 16),
                   ),
                   onPressed: () {
+                    final secret = JoinSecret.generate();
                     setState(() {
-                      _roomController.text = _roomService.generateRoomCode();
+                      _pendingSecret = secret;
+                      _roomController.text = 'New invite-only room';
                     });
                   },
                   child: const Column(

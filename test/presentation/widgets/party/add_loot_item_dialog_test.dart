@@ -50,12 +50,10 @@ void main() {
         await harness.tearDown();
       });
 
-      const roomCode = 'DLG53';
-      await partyService.createCampaign(
-        customRoomCode: roomCode,
+      final roomCode = (await partyService.createCampaign(
         campaignName: 'Full Vault Dialog',
         playerName: 'DM',
-      );
+      )).roomCode;
       final profile = await partyService.profileForRoom(roomCode, allowCreate: false);
       final now = DateTime.utc(2026, 12, 7);
       await campRepo.updateProfile(profile.id, (current) {

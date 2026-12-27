@@ -11,7 +11,7 @@ import '../../application/services/room_sync_orchestrator.dart';
 import '../../application/services/room_session_starter.dart';
 import 'package:vtt_engine_core/ports/i_p2p_transport_port.dart';
 import 'package:vtt_engine_core/models/room_roll.dart';
-import '../../domain/utils/secure_random.dart';
+import '../../domain/utils/join_secret.dart';
 import 'logging_service.dart';
 import '../party/campaign_registry_service.dart';
 
@@ -19,11 +19,13 @@ class RoomSession {
   final String roomCode;
   final String playerName;
   final bool isRemembered;
+  final JoinSecret? joinSecret;
 
   RoomSession({
     required this.roomCode,
     required this.playerName,
     this.isRemembered = true,
+    this.joinSecret,
   });
 }
 
@@ -31,6 +33,7 @@ class DiceRoomService implements IRemoteRollIngestor {
   static const _kPersistedRoomCode = 'dice_room_persisted_code';
   static const _kPersistedPlayerName = 'dice_room_persisted_player_name';
   static const _kPersistedRemember = 'dice_room_persisted_remember';
+  static const _kPersistedJoinSecret = 'dice_room_persisted_join_secret';
   static const _kPersistedRoomRollsPrefix = 'dice_room_rolls_';
 
   static final DiceRoomService _instance = DiceRoomService._internal();
@@ -130,6 +133,7 @@ class DiceRoomService implements IRemoteRollIngestor {
 
   String? get activeRoomCode => activeSessionNotifier.value?.roomCode;
   String? get playerName => activeSessionNotifier.value?.playerName;
+  JoinSecret? get activeJoinSecret => activeSessionNotifier.value?.joinSecret;
   bool get isSessionRemembered =>
       activeSessionNotifier.value?.isRemembered ?? false;
 
@@ -144,6 +148,9 @@ class DiceRoomService implements IRemoteRollIngestor {
       final remember = prefs.getBool(_kPersistedRemember) ?? false;
       final savedRoom = prefs.getString(_kPersistedRoomCode);
       final savedName = prefs.getString(_kPersistedPlayerName);
+      final savedSecretRaw = prefs.getString(_kPersistedJoinSecret);
+      final savedSecret =
+          savedSecretRaw != null ? JoinSecret.tryParse(savedSecretRaw) : null;
 
       if (remember &&
           savedRoom != null &&
@@ -158,6 +165,7 @@ class DiceRoomService implements IRemoteRollIngestor {
             roomCode: cleanRoom,
             playerName: cleanName,
             isRemembered: true,
+            joinSecret: savedSecret,
           );
         }
         await _loadPersistedRolls(cleanRoom);
@@ -223,8 +231,36 @@ class DiceRoomService implements IRemoteRollIngestor {
     }
   }
 
-  /// Joins a room, with optional persistent storage across app visits
+  /// Joins a dice room using a cryptographic [JoinSecret], deriving its room id.
+  void joinRoomBySecret({
+    required JoinSecret secret,
+    required String playerName,
+    bool remember = true,
+  }) {
+    _joinRoomInternal(
+      secret.roomId,
+      playerName,
+      remember: remember,
+      joinSecret: secret,
+    );
+  }
+
+  /// Joins an existing room by legacy room code or campaign room id.
   void joinRoom(String roomCode, String playerName, {bool remember = true}) {
+    _joinRoomInternal(
+      roomCode,
+      playerName,
+      remember: remember,
+      joinSecret: null,
+    );
+  }
+
+  void _joinRoomInternal(
+    String roomCode,
+    String playerName, {
+    required bool remember,
+    required JoinSecret? joinSecret,
+  }) {
     final transport = _requireTransport();
     final orchestrator = _requireOrchestrator();
     final starter = _requireSessionStarter();
@@ -235,10 +271,11 @@ class DiceRoomService implements IRemoteRollIngestor {
         roomCode: cleanCode,
         playerName: cleanName,
         isRemembered: remember,
+        joinSecret: joinSecret,
       );
 
       // Async write to persistent storage
-      _persistSession(cleanCode, cleanName, remember);
+      _persistSession(cleanCode, cleanName, remember, joinSecret: joinSecret);
       _loadPersistedRolls(cleanCode);
 
       // Connect P2P transport mesh & start room synchronization
@@ -291,7 +328,11 @@ class DiceRoomService implements IRemoteRollIngestor {
   }
 
   Future<void> _persistSession(
-      String roomCode, String playerName, bool remember) async {
+    String roomCode,
+    String playerName,
+    bool remember, {
+    JoinSecret? joinSecret,
+  }) async {
     try {
       final prefs = await SharedPreferences.getInstance();
       if (remember) {
@@ -299,12 +340,18 @@ class DiceRoomService implements IRemoteRollIngestor {
           prefs.setBool(_kPersistedRemember, true),
           prefs.setString(_kPersistedRoomCode, roomCode),
           prefs.setString(_kPersistedPlayerName, playerName),
+          if (joinSecret != null)
+            prefs.setString(
+                _kPersistedJoinSecret, joinSecret.revealForInviteLink)
+          else
+            prefs.remove(_kPersistedJoinSecret),
         ]);
       } else {
         await Future.wait([
           prefs.remove(_kPersistedRemember),
           prefs.remove(_kPersistedRoomCode),
           prefs.remove(_kPersistedPlayerName),
+          prefs.remove(_kPersistedJoinSecret),
         ]);
       }
     } catch (e, stackTrace) {
@@ -356,6 +403,7 @@ class DiceRoomService implements IRemoteRollIngestor {
         prefs.remove(_kPersistedRemember),
         prefs.remove(_kPersistedRoomCode),
         prefs.remove(_kPersistedPlayerName),
+        prefs.remove(_kPersistedJoinSecret),
       ]);
     } catch (e, stackTrace) {
       LoggingService().logNonFatal(
@@ -621,16 +669,6 @@ class DiceRoomService implements IRemoteRollIngestor {
         reason: 'P2P broadcastRoll failed for room $cleanCode',
       );
     }
-  }
-
-  /// Helper to generate a random 6-character uppercase room code
-  String generateRoomCode() {
-    const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-    String result = '';
-    for (int i = 0; i < 6; i++) {
-      result += chars[secureRandom.nextInt(chars.length)];
-    }
-    return 'ROOM-$result';
   }
 
   void disposeRoomStream(String roomCode) {

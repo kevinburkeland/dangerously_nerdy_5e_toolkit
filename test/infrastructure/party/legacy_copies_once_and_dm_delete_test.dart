@@ -262,15 +262,13 @@ void main() {
   group('Fix 5.1: each device reads old copies at most once', () {
     test('new service instance over same marker store makes 0 legacy reads',
         () async {
-      const roomCode = 'ROOM-ONCE1';
       final service1 = makeService();
       PartyRoomService.setCustomInstanceForTesting(service1);
 
-      await service1.createCampaign(
-        customRoomCode: roomCode,
+      final roomCode = (await service1.createCampaign(
         campaignName: 'Once Campaign',
         playerName: 'Player One',
-      );
+      )).roomCode;
 
       await triggerStreamSession(service1, roomCode);
       expect(fakePort.legacyLootReadCalls, 1);
@@ -284,15 +282,13 @@ void main() {
 
     test('read failure leaves no marker and new service instance reads again',
         () async {
-      const roomCode = 'ROOM-ERR1';
       final service1 = makeService();
       PartyRoomService.setCustomInstanceForTesting(service1);
 
-      await service1.createCampaign(
-        customRoomCode: roomCode,
+      final roomCode = (await service1.createCampaign(
         campaignName: 'Retry Campaign',
         playerName: 'Player Retry',
-      );
+      )).roomCode;
 
       fakePort.shouldThrowOnLegacyRead = StateError('transient read failure');
       await triggerStreamSession(service1, roomCode);
@@ -312,15 +308,14 @@ void main() {
     test(
         '(a) DM device runs updateProfile, then one deleteLegacyRoomCopies, then marker; new instance makes 0 reads and 0 deletes',
         () async {
-      const roomCode = 'ROOM-DM1';
       final service1 = makeService();
       PartyRoomService.setCustomInstanceForTesting(service1);
 
       final session = await service1.createCampaign(
-        customRoomCode: roomCode,
         campaignName: 'DM Campaign',
         playerName: 'DM Host',
       );
+      final roomCode = session.roomCode;
       final profile = (await localRepo.loadAllProfiles()).firstWhere(
         (p) => p.roomState.roomCode.toUpperCase() == session.roomCode,
       );
@@ -357,18 +352,16 @@ void main() {
 
     test('(b) player device imports, makes 0 deleteLegacyRoomCopies calls, and sets marker',
         () async {
-      const roomCode = 'ROOM-PLR1';
       const dmHostKey = 'dm-secret-host-key-1234';
       final dmHostHash = CryptoUtils.sha256Hex(dmHostKey);
 
       final service1 = makeService();
       PartyRoomService.setCustomInstanceForTesting(service1);
 
-      await service1.createCampaign(
-        customRoomCode: roomCode,
+      final roomCode = (await service1.createCampaign(
         campaignName: 'Player View Campaign',
         playerName: 'Player Two',
-      );
+      )).roomCode;
       // Replace membership with player (no hostKey) and seed room doc with DM's hostKeyHash
       await registry.saveMembership(
         CampaignMembership(
@@ -393,15 +386,13 @@ void main() {
     });
 
     test('(c) import read throws -> 0 delete calls and no marker', () async {
-      const roomCode = 'ROOM-READERR';
       final service1 = makeService();
       PartyRoomService.setCustomInstanceForTesting(service1);
 
-      await service1.createCampaign(
-        customRoomCode: roomCode,
+      final roomCode = (await service1.createCampaign(
         campaignName: 'Read Fail DM',
         playerName: 'DM Host',
-      );
+      )).roomCode;
       fakePort.shouldThrowOnLegacyRead = StateError('network down');
 
       await triggerStreamSession(service1, roomCode);
@@ -413,15 +404,14 @@ void main() {
     test(
         '(d) delete throws UnauthorizedHostActionException -> logged once, no marker; new instance reads, imports nothing new, and retries delete',
         () async {
-      const roomCode = 'ROOM-UNAUTH';
       final service1 = makeService();
       PartyRoomService.setCustomInstanceForTesting(service1);
 
       final session = await service1.createCampaign(
-        customRoomCode: roomCode,
         campaignName: 'Unauth Delete DM',
         playerName: 'DM Host',
       );
+      final roomCode = session.roomCode;
       fakePort.roomDataByCode[roomCode] = {
         'roomCode': roomCode,
         'campaignName': 'Unauth Delete DM',
@@ -455,15 +445,13 @@ void main() {
     });
 
     test('(e) room with no hostKeyHash -> 0 delete calls', () async {
-      const roomCode = 'ROOM-NOHASH';
       final service1 = makeService();
       PartyRoomService.setCustomInstanceForTesting(service1);
 
-      await service1.createCampaign(
-        customRoomCode: roomCode,
+      final roomCode = (await service1.createCampaign(
         campaignName: 'Hostless Room',
         playerName: 'Player Hostless',
-      );
+      )).roomCode;
       // Seed hostless room document & local lobby with empty hostKeyHash
       fakePort.roomDataByCode[roomCode] = {
         'roomCode': roomCode,

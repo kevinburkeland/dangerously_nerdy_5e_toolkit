@@ -120,12 +120,10 @@ void main() {
 
   group('Fix 4.1: Party actions log events in synced CampaignProfile.changeLog', () {
     test('depositCoins writes coinDeposit event into profile changeLog in one updateProfile call', () async {
-      const roomCode = 'EV41A';
-      await partyService.createCampaign(
-        customRoomCode: roomCode,
+      final roomCode = (await partyService.createCampaign(
         campaignName: 'Event Sync A',
         playerName: 'DM',
-      );
+      )).roomCode;
       final beforeCalls = countingRepo.updateProfileCalls;
 
       await partyService.depositCoins(
@@ -146,12 +144,10 @@ void main() {
     });
 
     test('logging 205 events keeps the newest 200 in profile.changeLog', () async {
-      const roomCode = 'EV41B';
-      await partyService.createCampaign(
-        customRoomCode: roomCode,
+      final roomCode = (await partyService.createCampaign(
         campaignName: 'Event Cap Campaign',
         playerName: 'DM',
-      );
+      )).roomCode;
 
       for (var i = 1; i <= 205; i++) {
         await partyService.logEvent(
@@ -170,13 +166,11 @@ void main() {
 
   group('Fix 4.2: streamEvents reads synced campaign and updates on active profile changes', () {
     test('remote event merged into active profile makes streamEvents emit it; other room does not emit', () async {
-      const roomA = 'EV42A';
       const roomB = 'EV42B';
-      await partyService.createCampaign(
-        customRoomCode: roomA,
+      final roomA = (await partyService.createCampaign(
         campaignName: 'Room A',
         playerName: 'DM',
-      );
+      )).roomCode;
       final profileA = await partyService.profileForRoom(roomA, allowCreate: false);
       await countingRepo.setActiveProfileId(profileA.id);
 
@@ -257,12 +251,10 @@ void main() {
 
   group('Fix 4.3: character sheet change logged once per campaign', () {
     test('adding a feat to a linked character logs exactly one featAdded event in the room profile', () async {
-      const roomCode = 'EV43A';
-      await partyService.createCampaign(
-        customRoomCode: roomCode,
+      final roomCode = (await partyService.createCampaign(
         campaignName: 'Sheet Sync Campaign',
         playerName: 'DM',
-      );
+      )).roomCode;
 
       final draft = CharacterDraft()
         ..characterName = 'Lyra Vale'

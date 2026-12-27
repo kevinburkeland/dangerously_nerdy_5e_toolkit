@@ -195,7 +195,7 @@ test('Write Sites and Golden Payloads Test Suite (R6)', async (t) => {
 
   // lib/services/party/party_room_service.dart: createCampaign
   await t.test('party_room_service.dart: createCampaign write is ALLOWED', async () => {
-    const roomCode = 'ROOM_CREATE_1';
+    const roomCode = 'ROOM-QUGXZ2J5G5G3W43N2BFE4LM8UL';
     const payload = {
       roomCode,
       campaignName: 'New Adventure',
@@ -437,7 +437,7 @@ test('Write Sites and Golden Payloads Test Suite (R6)', async (t) => {
 
   // lib/services/party/party_room_service.dart: flushOutbox (createRoom allowed; legacy loot batch denied)
   await t.test('party_room_service.dart: flushOutbox createRoom is ALLOWED and legacy addLoot/claimLoot batch is DENIED', async () => {
-    const roomCode = 'ROOM_OUTBOX_1';
+    const roomCode = 'ROOM-WZU7BGYHBTHC6TEHZ35TMK8YG2';
     const unauthDb = testEnv.unauthenticatedContext().firestore();
 
     // 1. Replay createRoom
@@ -685,7 +685,7 @@ test('Write Sites and Golden Payloads Test Suite (R6)', async (t) => {
 
   // lib/services/dice_room_service.dart: _touchRoomInFirestore allowed; legacy broadcastRoll denied
   await t.test('dice_room_service.dart: _touchRoomInFirestore is ALLOWED and legacy broadcastRoll is DENIED', async () => {
-    const roomCode = 'ROOM_DICE_1';
+    const roomCode = 'ROOM-XD8MMHHASRMSCUMTNWYBBH4TE7';
     const unauthDb = testEnv.unauthenticatedContext().firestore();
 
     // 1. _touchRoomInFirestore when doc does not exist

@@ -234,14 +234,13 @@ void main() {
 
       final character = buildCharacterFromDraft(draft);
 
-      await partyService.createCampaign(
-        customRoomCode: 'PALADIN_ROOM',
+      final created = await partyService.createCampaign(
         campaignName: 'Paladin Campaign',
         playerName: 'DM',
       );
 
       final session = await partyService.linkCharacterToCampaign(
-        roomCode: 'PALADIN_ROOM',
+        roomCode: created.roomCode,
         character: character,
         existingRosterName: 'Sir Reginald',
         isNewImport: true,
@@ -255,7 +254,7 @@ void main() {
 
       // Also verify synced profile partyStatus holds minified JSON without markdown
       final profile = await partyService.profileForRoom(
-        'PALADIN_ROOM',
+        created.roomCode,
         allowCreate: false,
       );
       final statusJson = profile.partyStatusOf(character.id.slug);

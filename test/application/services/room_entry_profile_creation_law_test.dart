@@ -197,20 +197,20 @@ void main() {
     });
 
     test('Control: All operations succeed when campaign is created/opened first', () async {
-      await service.createCampaign(
+      final created = await service.createCampaign(
         campaignName: 'Active Campaign',
-        customRoomCode: 'ACTIVE1',
         playerName: 'DM',
       );
+      final activeCode = created.roomCode;
       expect(repo.allProfiles, hasLength(1));
 
       final hero = _createHero('aragorn', 'Aragorn', gp: 10);
-      await service.addCharacterToRoster(roomCode: 'ACTIVE1', characterName: 'aragorn', playerName: 'DM');
-      await service.linkCharacterToCampaign(roomCode: 'ACTIVE1', character: hero);
-      await service.depositCoins(roomCode: 'ACTIVE1', playerName: 'DM', gp: 20);
-      await service.withdrawCoins(roomCode: 'ACTIVE1', playerName: 'DM', gp: 5);
-      await service.updateMemberPurse(roomCode: 'ACTIVE1', characterName: 'aragorn', characterSlug: 'aragorn', newPurse: PartyPurse(gp: 20), performedBy: 'DM');
-      await service.updateCharacterTelemetry(roomCode: 'ACTIVE1', character: hero);
+      await service.addCharacterToRoster(roomCode: activeCode, characterName: 'aragorn', playerName: 'DM');
+      await service.linkCharacterToCampaign(roomCode: activeCode, character: hero);
+      await service.depositCoins(roomCode: activeCode, playerName: 'DM', gp: 20);
+      await service.withdrawCoins(roomCode: activeCode, playerName: 'DM', gp: 5);
+      await service.updateMemberPurse(roomCode: activeCode, characterName: 'aragorn', characterSlug: 'aragorn', newPurse: PartyPurse(gp: 20), performedBy: 'DM');
+      await service.updateCharacterTelemetry(roomCode: activeCode, character: hero);
 
       final profile = await repo.getActiveProfile();
       expect(profile, isNotNull);

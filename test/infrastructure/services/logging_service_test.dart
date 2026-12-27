@@ -24,6 +24,14 @@ void main() {
       final sanitized = logger.sanitizeMessage(rawMsg);
       expect(sanitized, 'Firestore connection retrying in 500ms');
     });
+
+    test('Fix 3.5: sanitizeMessage redacts JOIN- secrets', () {
+      const secretBody = '23456789ABCDEFGHJKLMNPQRST';
+      const rawMsg = 'Join failed for JOIN-$secretBody on startup';
+      final sanitized = logger.sanitizeMessage(rawMsg);
+      expect(sanitized, isNot(contains(secretBody)));
+      expect(sanitized, equals('Join failed for JOIN-[REDACTED] on startup'));
+    });
   });
 
   group('Fix 6.2: LoggingService pure LogSink port contract', () {

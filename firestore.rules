@@ -94,6 +94,7 @@ service cloud.firestore {
       allow list: if false;
 
       allow create: if isValidRoomCode(roomCode)
+                    && roomCode.matches('^ROOM-[2-9A-HJ-NP-Z]{26}$')
                     && request.resource.data.keys().hasOnly(allowedLobbyKeys())
                     && isValidName(request.resource.data.campaignName)
                     && (!('roomCode' in request.resource.data) || request.resource.data.roomCode.lower() == roomCode.lower())

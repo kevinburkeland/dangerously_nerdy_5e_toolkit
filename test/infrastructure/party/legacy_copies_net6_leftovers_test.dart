@@ -214,14 +214,12 @@ void main() {
     test(
       '(a) confirmed gone: no delete call, marker is set, and new run makes 0 legacy reads',
       () async {
-        const roomCode = 'ROOM-GONE1';
         final service1 = makeService();
         PartyRoomService.setCustomInstanceForTesting(service1);
-        await service1.createCampaign(
-          customRoomCode: roomCode,
+        final roomCode = (await service1.createCampaign(
           campaignName: 'Gone Campaign',
           playerName: 'DM Host',
-        );
+        )).roomCode;
         // Simulate Firestore room document no longer existing (confirmed gone).
         fakePort.roomDataByCode.remove(roomCode);
         fakePort.shouldThrowOnLegacyDelete = UnauthorizedHostActionException();
@@ -255,14 +253,12 @@ void main() {
     );
 
     test('(b) could not check: no delete call, no marker', () async {
-      const roomCode = 'ROOM-ERR01';
       final service = makeService();
       PartyRoomService.setCustomInstanceForTesting(service);
-      await service.createCampaign(
-        customRoomCode: roomCode,
+      final roomCode = (await service.createCampaign(
         campaignName: 'Err Campaign',
         playerName: 'DM Host',
-      );
+      )).roomCode;
       fakePort.shouldThrowOnGet = Exception('Firebase not initialised');
 
       await triggerStreamSession(service, roomCode);
@@ -274,14 +270,12 @@ void main() {
     test(
       '(c) found with matching hostKeyHash: delete called once, then marker set',
       () async {
-        const roomCode = 'ROOM-FND01';
         final service = makeService();
         PartyRoomService.setCustomInstanceForTesting(service);
-        await service.createCampaign(
-          customRoomCode: roomCode,
+        final roomCode = (await service.createCampaign(
           campaignName: 'Found Campaign',
           playerName: 'DM Host',
-        );
+        )).roomCode;
         final hostKey = registry.getMembership(roomCode)!.hostKey!;
         fakePort.roomDataByCode[roomCode] = {
           'roomCode': roomCode,
@@ -300,14 +294,12 @@ void main() {
     test(
       'first pass writes once, second and third passes make 0 updateProfile calls',
       () async {
-        const roomCode = 'ROOM-LDG01';
         final service1 = makeService();
         PartyRoomService.setCustomInstanceForTesting(service1);
-        await service1.createCampaign(
-          customRoomCode: roomCode,
+        final roomCode = (await service1.createCampaign(
           campaignName: 'Ledger Campaign',
           playerName: 'DM Host',
-        );
+        )).roomCode;
         final hostKey = registry.getMembership(roomCode)!.hostKey!;
         // Add legacy ledger fields to the room document.
         fakePort.roomDataByCode[roomCode] = {
@@ -346,14 +338,13 @@ void main() {
     test(
       'control: room document with new ledger value gets its one updateProfile call',
       () async {
-        const roomCode = 'ROOM-LDG02';
         final service = makeService();
         PartyRoomService.setCustomInstanceForTesting(service);
         final session = await service.createCampaign(
-          customRoomCode: roomCode,
           campaignName: 'Ledger Control',
           playerName: 'DM Host',
         );
+        final roomCode = session.roomCode;
         final profile = (await localRepo.loadAllProfiles()).firstWhere(
           (p) => p.roomState.roomCode.toUpperCase() == session.roomCode,
         );
@@ -378,7 +369,6 @@ void main() {
     test(
       'skips event 7 minutes ahead of time source even when HLC clock is 10 minutes ahead',
       () async {
-        const roomCode = 'ROOM-CLK01';
         final baseMs =
             DateTime.utc(2026, 12, 10, 12, 0, 0).millisecondsSinceEpoch;
         final hlcAheadClock = StatefulHlcClock(
@@ -392,10 +382,10 @@ void main() {
         );
         PartyRoomService.setCustomInstanceForTesting(service);
         final session = await service.createCampaign(
-          customRoomCode: roomCode,
           campaignName: 'Clock Campaign',
           playerName: 'DM Host',
         );
+        final roomCode = session.roomCode;
         final profile = (await localRepo.loadAllProfiles()).firstWhere(
           (p) => p.roomState.roomCode.toUpperCase() == session.roomCode,
         );
@@ -440,7 +430,6 @@ void main() {
     test(
       'clock.latest is unchanged before and after an import that writes nothing',
       () async {
-        const roomCode = 'ROOM-CLK02';
         final baseMs =
             DateTime.utc(2026, 12, 10, 12, 0, 0).millisecondsSinceEpoch;
         final fixedClock = StatefulHlcClock(
@@ -452,11 +441,10 @@ void main() {
           nowMsProvider: () => baseMs,
         );
         PartyRoomService.setCustomInstanceForTesting(service);
-        await service.createCampaign(
-          customRoomCode: roomCode,
+        final roomCode = (await service.createCampaign(
           campaignName: 'No-Write Clock Campaign',
           playerName: 'DM Host',
-        );
+        )).roomCode;
         fakePort.roomDataByCode[roomCode] = {
           'roomCode': roomCode,
         };

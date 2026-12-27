@@ -66,13 +66,12 @@ void main() {
   test(
       'Step 5 guard: starting streamSession imports 2 old loot items and 2 old events from fake port into profile',
       () async {
-    const roomCode = 'ROOM-GRD5';
 
     final session = await partyService.createCampaign(
-      customRoomCode: roomCode,
       campaignName: 'Guard Campaign',
       playerName: 'DM Guard',
     );
+    final roomCode = session.roomCode;
     final profile = (await campaignRepo.loadAllProfiles()).firstWhere(
       (p) => p.roomState.roomCode.toUpperCase() == session.roomCode,
     );

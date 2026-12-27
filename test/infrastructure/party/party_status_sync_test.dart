@@ -182,12 +182,10 @@ void main() {
   });
 
   test('Fix 4.2: updateCharacterTelemetry writes encoded status into CampaignProfile.partyStatus', () async {
-    const roomCode = 'STAT42A';
-    await partyService.createCampaign(
-      customRoomCode: roomCode,
+    final roomCode = (await partyService.createCampaign(
       campaignName: 'Status 4.2A',
       playerName: 'DM',
-    );
+    )).roomCode;
     final character = _makeTestCharacter(currentHp: 6);
     await partyService.linkCharacterToCampaign(
       roomCode: roomCode,
@@ -211,12 +209,10 @@ void main() {
   });
 
   test('Fix 4.2: calling updateCharacterTelemetry again with unchanged character writes nothing', () async {
-    const roomCode = 'STAT42B';
-    await partyService.createCampaign(
-      customRoomCode: roomCode,
+    final roomCode = (await partyService.createCampaign(
       campaignName: 'Status 4.2B',
       playerName: 'DM',
-    );
+    )).roomCode;
     final character = _makeTestCharacter(currentHp: 6);
     await partyService.linkCharacterToCampaign(
       roomCode: roomCode,
@@ -252,12 +248,10 @@ void main() {
   });
 
   test('Fix 4.2: linkCharacterToCampaign writes roster, purse seed, and status in one updateProfile transform', () async {
-    const roomCode = 'STAT42C';
-    await partyService.createCampaign(
-      customRoomCode: roomCode,
+    final roomCode = (await partyService.createCampaign(
       campaignName: 'Status 4.2C',
       playerName: 'DM',
-    );
+    )).roomCode;
     final character = _makeTestCharacter(currentHp: 7);
     final updatesBefore = countingRepo.updateProfileCalls;
 
@@ -278,12 +272,10 @@ void main() {
   });
 
   test('Fix 4.3: remote profile change with new status emits updated PartySessionState on streamSession', () async {
-    const roomCode = 'STAT43A';
-    await partyService.createCampaign(
-      customRoomCode: roomCode,
+    final roomCode = (await partyService.createCampaign(
       campaignName: 'Status 4.3A',
       playerName: 'DM',
-    );
+    )).roomCode;
     final character = _makeTestCharacter(currentHp: 8);
     await partyService.linkCharacterToCampaign(
       roomCode: roomCode,
@@ -319,12 +311,10 @@ void main() {
   });
 
   test('Fix 4.3: refused status is omitted from partyTelemetry and logged once across three rebuilds', () async {
-    const roomCode = 'STAT43B';
-    await partyService.createCampaign(
-      customRoomCode: roomCode,
+    final roomCode = (await partyService.createCampaign(
       campaignName: 'Status 4.3B',
       playerName: 'DM',
-    );
+    )).roomCode;
     final character = _makeTestCharacter(currentHp: 8);
     await partyService.linkCharacterToCampaign(
       roomCode: roomCode,
@@ -369,18 +359,14 @@ void main() {
   });
 
   test('Fix 4.3: status change for another room profile does not emit for this room', () async {
-    const roomA = 'STAT43X';
-    const roomB = 'STAT43Y';
-    await partyService.createCampaign(
-      customRoomCode: roomA,
+    final roomA = (await partyService.createCampaign(
       campaignName: 'Room A',
       playerName: 'DM',
-    );
-    await partyService.createCampaign(
-      customRoomCode: roomB,
+    )).roomCode;
+    final roomB = (await partyService.createCampaign(
       campaignName: 'Room B',
       playerName: 'DM',
-    );
+    )).roomCode;
 
     final emittedA = <PartySessionState>[];
     final sub = partyService.streamSession(roomA).listen((s) {
@@ -402,12 +388,10 @@ void main() {
   });
 
   test('Fix 4.4: removing a character from the roster removes its partyStatus and survives merge with older copy', () async {
-    const roomCode = 'STAT44';
-    await partyService.createCampaign(
-      customRoomCode: roomCode,
+    final roomCode = (await partyService.createCampaign(
       campaignName: 'Status 4.4',
       playerName: 'DM',
-    );
+    )).roomCode;
     final character = _makeTestCharacter(currentHp: 8);
     await partyService.linkCharacterToCampaign(
       roomCode: roomCode,

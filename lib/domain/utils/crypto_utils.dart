@@ -1,26 +1,9 @@
 import 'dart:convert';
 import 'package:crypto/crypto.dart';
 import '../opaque_id.dart';
-import 'secure_random.dart';
 
 /// Cryptographic and security helper utilities for DangerouslyNerdy 5e Toolkit.
 class CryptoUtils {
-  static const String _roomCharset =
-      '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'; // Unambiguous chars
-
-  /// Generates an unguessable 6-character campaign room code (e.g., "ROOM-A1B2C3")
-  static String generateRoomCode({bool includePrefix = true}) {
-    final buffer = StringBuffer();
-    if (includePrefix) {
-      buffer.write('ROOM-');
-    }
-    for (int i = 0; i < 6; i++) {
-      final idx = secureRandom.nextInt(_roomCharset.length);
-      buffer.write(_roomCharset[idx]);
-    }
-    return buffer.toString();
-  }
-
   /// Generates a cryptographically secure UUID v4 string for host administrative passkeys
   static String generateHostKey() => newOpaqueId();
 

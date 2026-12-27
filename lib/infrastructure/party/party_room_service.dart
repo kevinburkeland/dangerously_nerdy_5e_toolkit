@@ -17,6 +17,9 @@ import '../../domain/models/party/party_room_lobby.dart';
 import '../migration/party_ledger_legacy_import.dart';
 import '../di/injection_container.dart';
 import '../../domain/utils/crypto_utils.dart';
+import '../../domain/utils/join_secret.dart';
+import 'party_room_events.dart';
+export 'party_room_events.dart';
 import '../../application/services/character_status_writer.dart';
 import '../../application/ports/legacy_copies_marker_store.dart';
 import '../../application/services/legacy_vault_import.dart';
@@ -52,78 +55,6 @@ class UnauthorizedHostActionException implements Exception {
 
 class RoomProfileNotFoundError extends StateError {
   RoomProfileNotFoundError(super.message);
-}
-
-class ClaimConflictEvent {
-  final String roomCode;
-  final String lootId;
-  final String itemName;
-  final String winnerPlayer;
-  final String attemptedPlayer;
-
-  const ClaimConflictEvent({
-    required this.roomCode,
-    required this.lootId,
-    required this.itemName,
-    required this.winnerPlayer,
-    required this.attemptedPlayer,
-  });
-}
-
-class PurseOverdraftEvent {
-  final String roomCode;
-  final String denomination;
-  final int requestedDeduct;
-  final int previousBalance;
-  final String playerName;
-
-  const PurseOverdraftEvent({
-    required this.roomCode,
-    required this.denomination,
-    required this.requestedDeduct,
-    required this.previousBalance,
-    required this.playerName,
-  });
-}
-
-/// Outbox item for queuing offline sync operations
-class PartyOutboxAction {
-  final String id;
-  final String roomCode;
-  final String actionType; // 'addLoot', 'coinDelta', 'claimItem', 'archiveItem'
-  final Map<String, dynamic> payload;
-  final DateTime timestamp;
-  int retryCount;
-
-  PartyOutboxAction({
-    required this.id,
-    required this.roomCode,
-    required this.actionType,
-    required this.payload,
-    required this.timestamp,
-    this.retryCount = 0,
-  });
-
-  Map<String, dynamic> toMap() => {
-        'id': id,
-        'roomCode': roomCode,
-        'actionType': actionType,
-        'payload': payload,
-        'timestamp': timestamp.toIso8601String(),
-        'retryCount': retryCount,
-      };
-
-  factory PartyOutboxAction.fromMap(Map<String, dynamic> map) =>
-      PartyOutboxAction(
-        id: map['id'] as String? ?? '',
-        roomCode: map['roomCode'] as String? ?? '',
-        actionType: map['actionType'] as String? ?? '',
-        payload: Map<String, dynamic>.from(map['payload'] as Map? ?? {}),
-        timestamp: map['timestamp'] != null
-            ? DateTime.tryParse(map['timestamp'] as String) ?? DateTime.now()
-            : DateTime.now(),
-        retryCount: (map['retryCount'] as num?)?.toInt() ?? 0,
-      );
 }
 
 /// Central service managing multi-campaign Party Rooms, subcollection streams,
@@ -725,19 +656,16 @@ class PartyRoomService {
   // 1. EXPLICIT CREATE VS JOIN WORKFLOWS
   // =========================================================================
 
-  /// Explicit Room Creation: Generates fresh room code + private hostKey,
-  /// saves DM membership locally, and creates Firestore root document.
   Future<PartySessionState> createCampaign({
     required String campaignName,
     required String playerName,
-    String? customRoomCode,
     String? linkProfileId,
   }) async {
     final cleanName =
         campaignName.trim().isEmpty ? 'My 5e Campaign' : campaignName.trim();
     final cleanPlayer = playerName.trim().isEmpty ? 'DM' : playerName.trim();
-    final roomCode =
-        customRoomCode?.trim().toUpperCase() ?? CryptoUtils.generateRoomCode();
+    final joinSecret = JoinSecret.generate();
+    final roomCode = joinSecret.roomId;
     final hostKey = CryptoUtils.generateHostKey();
     final hostKeyHash = CryptoUtils.sha256Hex(hostKey);
 
@@ -810,12 +738,12 @@ class PartyRoomService {
       }
     }
 
-    // 2. Save host membership in local registry with private hostKey
     final membership = CampaignMembership(
       roomCode: roomCode,
       campaignName: cleanName,
       role: CampaignRole.host,
       hostKey: hostKey,
+      joinSecret: joinSecret,
       characterId: cleanPlayer,
       lastPlayed: now,
     );
@@ -842,8 +770,31 @@ class PartyRoomService {
 
   /// Explicit Room Join:
   /// 1. If exists in Firestore -> Join session, register as player (or preserve/claim DM role if hostKey provided).
-  /// 2. If NOT in Firestore BUT exists with valid hostKey -> Rehydrate.
-  /// 3. If NOT in Firestore AND NO valid key/record -> Throw CampaignNotFoundException (Zero Ghost Documents).
+  Future<PartySessionState> joinCampaignBySecret({
+    required JoinSecret secret,
+    required String playerName,
+    String? hostKey,
+    String? characterId,
+    Character? characterSnapshot,
+    String? existingRosterName,
+    bool isNewImport = true,
+    @visibleForTesting Map<String, dynamic>? rawDoc,
+  }) =>
+      _joinCampaignInternal(
+        codeCandidates: [secret.roomId],
+        primaryCode: secret.roomId,
+        joinSecret: secret,
+        notFoundMessage:
+            "This invite link doesn't match an open room. Ask the DM for a new link.",
+        playerName: playerName,
+        hostKey: hostKey,
+        characterId: characterId,
+        characterSnapshot: characterSnapshot,
+        existingRosterName: existingRosterName,
+        isNewImport: isNewImport,
+        rawDoc: rawDoc,
+      );
+
   Future<PartySessionState> joinCampaign({
     required String roomCode,
     required String playerName,
@@ -853,19 +804,11 @@ class PartyRoomService {
     String? existingRosterName,
     bool isNewImport = true,
     @visibleForTesting Map<String, dynamic>? rawDoc,
-  }) async {
+  }) {
     final cleanCode = roomCode.trim().toUpperCase().replaceAll(' ', '');
-    final cleanPlayer =
-        playerName.trim().isEmpty ? 'Adventurer' : playerName.trim();
-    final providedHostKey = hostKey != null && hostKey.trim().isNotEmpty
-        ? CryptoUtils.extractHostKey(hostKey)
-        : null;
-
     if (cleanCode.isEmpty) {
       throw CampaignNotFoundException('Please enter a valid room code.');
     }
-
-    // Support both prefixed (ROOM-A1B2C3) and raw 6-character (A1B2C3) formats interchangeably
     final codeCandidates = <String>{
       cleanCode,
       if (cleanCode.startsWith('ROOM-'))
@@ -877,6 +820,40 @@ class PartyRoomService {
       else
         'ROOM_$cleanCode',
     }.toList();
+    return _joinCampaignInternal(
+      codeCandidates: codeCandidates,
+      primaryCode: cleanCode,
+      joinSecret: null,
+      notFoundMessage: 'Campaign not found. Please check code with your DM.',
+      playerName: playerName,
+      hostKey: hostKey,
+      characterId: characterId,
+      characterSnapshot: characterSnapshot,
+      existingRosterName: existingRosterName,
+      isNewImport: isNewImport,
+      rawDoc: rawDoc,
+    );
+  }
+
+  Future<PartySessionState> _joinCampaignInternal({
+    required List<String> codeCandidates,
+    required String primaryCode,
+    required JoinSecret? joinSecret,
+    required String notFoundMessage,
+    required String playerName,
+    String? hostKey,
+    String? characterId,
+    Character? characterSnapshot,
+    String? existingRosterName,
+    bool isNewImport = true,
+    Map<String, dynamic>? rawDoc,
+  }) async {
+    final cleanCode = primaryCode;
+    final cleanPlayer =
+        playerName.trim().isEmpty ? 'Adventurer' : playerName.trim();
+    final providedHostKey = hostKey != null && hostKey.trim().isNotEmpty
+        ? CryptoUtils.extractHostKey(hostKey)
+        : null;
 
     PartyRoomLobby? cloudLobby;
     String matchedCode = cleanCode;
@@ -1016,6 +993,7 @@ class PartyRoomService {
         campaignName: cloudLobby.campaignName,
         role: role,
         hostKey: savedHostKey,
+        joinSecret: joinSecret ?? existingMembership?.joinSecret,
         characterId: targetCharId,
         lastPlayed: DateTime.now(),
       );
@@ -1106,7 +1084,12 @@ class PartyRoomService {
       }
 
       _emitSession(matchedCode);
-      _diceRoomService.joinRoom(matchedCode, cleanPlayer);
+      if (joinSecret != null) {
+        _diceRoomService.joinRoomBySecret(
+            secret: joinSecret, playerName: cleanPlayer);
+      } else {
+        _diceRoomService.joinRoom(matchedCode, cleanPlayer);
+      }
 
       // Flush any pending outbox items
       unawaited(flushOutbox(matchedCode));
@@ -1135,9 +1118,7 @@ class PartyRoomService {
       }
     }
 
-    // Case 3: Does NOT exist anywhere -> Reject without creating documents
-    throw CampaignNotFoundException(
-        'Campaign not found. Please check code with your DM.');
+    throw CampaignNotFoundException(notFoundMessage);
   }
 
   /// Ensures the room stub exists in Firestore and local cache, renewing the 30-day lease whenever called.

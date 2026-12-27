@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vtt_engine_core/models/room_roll.dart';
 import 'package:dangerously_nerdy_5e_toolkit/application/rules/dice/dice_roll_limits.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/utils/join_secret.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/services/dice_room_service.dart';
 import '../../test_doubles/service_test_configurator.dart';
 
@@ -27,11 +28,12 @@ void main() {
 
   group('DiceRoomService Tests', () {
     test('generateRoomCode produces 6-character uppercase room format', () {
-      final service = DiceRoomService();
-      final code = service.generateRoomCode();
+      final secret = JoinSecret.generate();
+      final code = secret.roomId;
 
       expect(code, startsWith('ROOM-'));
-      expect(code.length, 11); // 'ROOM-' (5) + 6 chars
+      expect(code.length, 31); // 'ROOM-' (5) + 26 derived chars
+      expect(isDerivedRoomId(code), isTrue);
     });
 
     test('broadcasting roll updates real-time stream subscriber', () async {

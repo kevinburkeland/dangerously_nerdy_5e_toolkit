@@ -490,13 +490,10 @@ void main() {
         clock: clock,
       );
       sl.registerSingleton<PartyRoomService>(roomService);
-      const roomCode = 'CR-P7DM';
-
-      await roomService.createCampaign(
+      final roomCode = (await roomService.createCampaign(
         campaignName: 'Pass 7 Campaign',
         playerName: 'DM',
-        customRoomCode: roomCode,
-      );
+      )).roomCode;
 
       final character = Character(
         languages: const [],

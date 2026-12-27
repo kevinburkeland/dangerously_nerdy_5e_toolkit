@@ -258,19 +258,18 @@ void main() {
       // First, create campaign legitimately
       final created = await service.createCampaign(
         campaignName: 'Existing Campaign',
-        customRoomCode: 'EXIST1',
         playerName: 'DM',
       );
       final createdProfile = repo.allProfiles.first;
       expect(repo.allProfiles, hasLength(1));
-      expect(created.roomCode, equals('EXIST1'));
+      final existingCode = created.roomCode;
       final originalReads = recordingPort.getRoomDocumentCalls.length;
 
       // Ensure lobby is cached
-      expect(service.getCachedLobby('EXIST1'), isNotNull);
+      expect(service.getCachedLobby(existingCode), isNotNull);
 
       // Now call openRoomProfile with cached lobby
-      final resolved = await service.openRoomProfile('EXIST1');
+      final resolved = await service.openRoomProfile(existingCode);
       expect(resolved.id, equals(createdProfile.id));
       expect(repo.allProfiles, hasLength(1));
       // Reads should be 0 new reads (same as today: existing profile resolved directly without extra fetch)

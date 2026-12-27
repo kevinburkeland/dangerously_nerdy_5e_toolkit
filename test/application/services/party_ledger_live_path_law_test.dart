@@ -167,7 +167,6 @@ void main() {
 
       for (int seed = 0; seed < totalSeeds; seed++) {
         final rng = Random(seed + 1000);
-        final roomCode = 'ROOM$seed';
 
         final repIdA = ReplicaId('node_a_$seed');
         final repIdB = ReplicaId('node_b_$seed');
@@ -229,11 +228,11 @@ void main() {
         );
 
         // 1. Initialize room on Replica A
-        await serviceA.createCampaign(
+        final createdA = await serviceA.createCampaign(
           campaignName: 'Campaign $seed',
-          customRoomCode: roomCode,
           playerName: 'DM_A',
         );
+        final roomCode = createdA.roomCode;
         final profileA0 = repoA.allProfiles.first;
         final profileId = profileA0.id;
 

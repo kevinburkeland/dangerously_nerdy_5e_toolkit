@@ -53,7 +53,6 @@ class _SpyPartyRoomService extends PartyRoomService {
   Future<PartySessionState> createCampaign({
     required String campaignName,
     required String playerName,
-    String? customRoomCode,
     String? linkProfileId,
   }) async {
     calls.add('createCampaign');

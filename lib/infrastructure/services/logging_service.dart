@@ -36,13 +36,16 @@ class LoggingService {
   /// Regex patterns for stripping sensitive user PII from crash logs
   static final RegExp _roomCodeRegex =
       RegExp(r'ROOM-[A-Z0-9]{4,30}', caseSensitive: false);
+  static final RegExp _joinSecretRegex =
+      RegExp(r'JOIN-[2-9A-HJ-NP-Z]{4,30}', caseSensitive: false);
   static final RegExp _emailRegex =
       RegExp(r'[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}');
 
-  /// Redacts sensitive information (room codes, emails, PII) from log messages
+  /// Redacts sensitive information (room codes, join secrets, emails, PII) from log messages
   String sanitizeMessage(String input) {
     var clean = input.replaceAll(_emailRegex, '[REDACTED_EMAIL]');
     clean = clean.replaceAll(_roomCodeRegex, 'ROOM-[REDACTED]');
+    clean = clean.replaceAll(_joinSecretRegex, 'JOIN-[REDACTED]');
     return clean;
   }
 

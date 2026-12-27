@@ -8,6 +8,7 @@ import 'package:dangerously_nerdy_5e_toolkit/domain/models/custom_preset.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/dice_roll.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/dpr/dpr_models.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/party/campaign_membership.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/utils/join_secret.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/di/injection_container.dart' as di;
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/fluff/entity_fluff_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/party/campaign_registry_service.dart';
@@ -170,6 +171,27 @@ void main() {
         oledPitchBlack: true,
       );
 
+      // Fix 3.3 privacy extension: seed a membership with a known JoinSecret
+      final seededSecret =
+          JoinSecret.tryParse('JOIN-23456789ABCDEFGHJKLMNPQRST')!;
+      final seededSecretBody = seededSecret.revealForInviteLink
+          .substring(JoinSecret.prefix.length);
+      final seededSecretMembership = CampaignMembership(
+        roomCode: seededSecret.roomId,
+        campaignName: 'Secret Invite Campaign',
+        role: CampaignRole.host,
+        hostKey: _kSecretHostKey,
+        joinSecret: seededSecret,
+        lastPlayed: DateTime.utc(2026, 12, 26),
+      );
+      // Control: the seeded membership's own toMap() text DOES contain the body
+      expect(
+        jsonEncode(seededSecretMembership.toMap()),
+        contains(seededSecretBody),
+      );
+      await CampaignRegistryService()
+          .saveMembership(seededSecretMembership);
+
       // Export
       final exportedJson =
           await AppBackupService().exportFullBackupJson(seededSettings);
@@ -178,6 +200,9 @@ void main() {
       expect(exportedJson.contains(_kSecretHostKey), isFalse);
       expect(exportedJson.contains('secret_camp_id'), isFalse);
       expect(exportedJson.contains('SEC999'), isFalse);
+      expect(exportedJson.contains(seededSecret.revealForInviteLink), isFalse);
+      expect(exportedJson.contains(seededSecretBody), isFalse);
+      expect(exportedJson.contains(seededSecret.roomId), isFalse);
 
       // Exported JSON contains characters and data for every inFullBackup: true inventory entry
       final decoded = jsonDecode(exportedJson) as Map<String, Object?>;

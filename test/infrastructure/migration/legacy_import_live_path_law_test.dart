@@ -94,7 +94,6 @@ void main() {
 
       for (int seed = 1; seed <= totalSeeds; seed++) {
         final rng = Random(seed + 3000);
-        final roomCode = 'ROOM_$seed';
 
         final charPool = [
           {'name': 'Aria', 'slug': 'aria'},
@@ -143,13 +142,7 @@ void main() {
           legacyMemberPurses[slug] = Map<String, dynamic>.from(memberScalars);
         }
 
-        final legacyDoc = <String, dynamic>{
-          'roomCode': roomCode,
-          'partyTelemetry': partyTelemetry,
-          'characterRoster': characterRoster,
-          'partyPurse': legacyPartyPurse,
-          'memberPurses': legacyMemberPurses,
-        };
+        // (legacyDoc built after createCampaign with its derived roomCode)
 
         // Initialize 2 replicas
         final repIdA = ReplicaId('rep_a_$seed');
@@ -195,11 +188,18 @@ void main() {
         );
 
         // Setup campaign on A
-        await serviceA.createCampaign(
+        final createdA = await serviceA.createCampaign(
           campaignName: 'Campaign $seed',
-          customRoomCode: roomCode,
           playerName: 'DM_A',
         );
+        final roomCode = createdA.roomCode;
+        final legacyDoc = <String, dynamic>{
+          'roomCode': roomCode,
+          'partyTelemetry': partyTelemetry,
+          'characterRoster': characterRoster,
+          'partyPurse': legacyPartyPurse,
+          'memberPurses': legacyMemberPurses,
+        };
         final profileA0 = repoA.allProfiles.first;
         final profileId = profileA0.id;
 

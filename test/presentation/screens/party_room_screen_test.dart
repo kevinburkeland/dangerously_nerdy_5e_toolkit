@@ -184,21 +184,11 @@ void main() {
     });
 
     testWidgets('Renders header, coin purse card, and tabs', (tester) async {
-      const roomCode = 'ROOM-TEST01';
-      final membership = CampaignMembership(
-        roomCode: roomCode,
+      final created = await partyService.createCampaign(
         campaignName: 'Chronicles of the Dragon',
-        role: CampaignRole.host,
-        hostKey: 'secret-key-1',
-        characterId: 'DM Kevin',
-        lastPlayed: DateTime.now(),
-      );
-      await registry.saveMembership(membership);
-      await partyService.createCampaign(
-        campaignName: 'Chronicles of the Dragon',
-        customRoomCode: roomCode,
         playerName: 'DM Kevin',
       );
+      final roomCode = created.roomCode;
 
       await partyService.depositCoins(
         roomCode: roomCode,
@@ -258,21 +248,11 @@ void main() {
         tester.view.resetDevicePixelRatio();
       });
 
-      const roomCode = 'ROOM-TEST03';
-      final membership = CampaignMembership(
-        roomCode: roomCode,
+      final created = await partyService.createCampaign(
         campaignName: 'Item Test Campaign',
-        role: CampaignRole.host,
-        hostKey: 'test-key',
-        characterId: 'DM',
-        lastPlayed: DateTime.now(),
-      );
-      await registry.saveMembership(membership);
-      await partyService.createCampaign(
-        campaignName: 'Item Test Campaign',
-        customRoomCode: roomCode,
         playerName: 'DM',
       );
+      final roomCode = created.roomCode;
 
       final ring = PartyLootItem(
         id: 'ring_protection_1',
@@ -341,21 +321,11 @@ void main() {
         tester.view.resetDevicePixelRatio();
       });
 
-      const roomCode = 'ROOM-ROSTER01';
-      final membership = CampaignMembership(
-        roomCode: roomCode,
+      final created = await partyService.createCampaign(
         campaignName: 'Fellowship Campaign',
-        role: CampaignRole.host,
-        hostKey: 'host-secret',
-        characterId: 'Alden',
-        lastPlayed: DateTime.now(),
-      );
-      await registry.saveMembership(membership);
-      await partyService.createCampaign(
-        campaignName: 'Fellowship Campaign',
-        customRoomCode: roomCode,
         playerName: 'DM',
       );
+      final roomCode = created.roomCode;
 
       await partyService.addCharacterToRoster(
         roomCode: roomCode,
@@ -616,21 +586,11 @@ void main() {
       await tester.pumpAndSettle();
 
       // 2. DM role
-      const dmRoom = 'ROOM-MAP-DM';
-      final dmMem = CampaignMembership(
-        roomCode: dmRoom,
+      final createdDm = await partyService.createCampaign(
         campaignName: 'DM Campaign',
-        role: CampaignRole.host,
-        hostKey: 'secret-dm-key',
-        characterId: 'DM Kevin',
-        lastPlayed: DateTime.now(),
-      );
-      await registry.saveMembership(dmMem);
-      await partyService.createCampaign(
-        campaignName: 'DM Campaign',
-        customRoomCode: dmRoom,
         playerName: 'DM Kevin',
       );
+      final dmRoom = createdDm.roomCode;
 
       await tester.pumpWidget(const SizedBox());
       await tester.pumpWidget(createWidgetUnderTest(dmRoom, partyService, registry));

@@ -191,16 +191,16 @@ void main() {
       addTearDown(() => tester.view.resetPhysicalSize());
 
       final partyService = PartyRoomService();
-      await partyService.createCampaign(
+      final created = await partyService.createCampaign(
         campaignName: 'Empty Room Expedition',
         playerName: 'Aria',
-        customRoomCode: 'EMPTY1',
       );
+      final roomCode = created.roomCode;
 
       await tester.pumpWidget(MaterialApp(
         theme: ThemeData.dark(useMaterial3: true),
         home: PartyRoomScreen(
-          roomCode: 'EMPTY1',
+          roomCode: roomCode,
           initialPlayerName: 'Aria',
           partyService: partyService,
         ),
@@ -208,7 +208,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(PartyRoomScreen), findsOneWidget);
-      expect(find.textContaining('EMPTY1'), findsWidgets);
+      expect(find.textContaining(roomCode), findsWidgets);
       expect(find.byType(Tab), findsNWidgets(3));
       expect(tester.takeException(), isNull);
     });
@@ -219,16 +219,16 @@ void main() {
       addTearDown(() => tester.view.resetPhysicalSize());
 
       final partyService = PartyRoomService();
-      await partyService.createCampaign(
+      final created = await partyService.createCampaign(
         campaignName: 'Narrow Room Expedition',
         playerName: 'Aria',
-        customRoomCode: 'NARRW1',
       );
+      final roomCode = created.roomCode;
 
       await tester.pumpWidget(MaterialApp(
         theme: ThemeData.dark(useMaterial3: true),
         home: PartyRoomScreen(
-          roomCode: 'NARRW1',
+          roomCode: roomCode,
           initialPlayerName: 'Aria',
           partyService: partyService,
         ),
@@ -236,7 +236,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(PartyRoomScreen), findsOneWidget);
-      expect(find.textContaining('NARRW1'), findsWidgets);
+      expect(find.textContaining(roomCode), findsWidgets);
       expectNoCharacterizationErrors(tester);
     });
 
@@ -251,18 +251,18 @@ void main() {
       await CharacterPersistenceService().saveCharacter(hero);
 
       final partyService = PartyRoomService();
-      await partyService.createCampaign(
+      final created = await partyService.createCampaign(
         campaignName: 'Dragonspire Vault',
         playerName: 'Lyra Dawnstar',
-        customRoomCode: 'VAULT1',
       );
+      final roomCode = created.roomCode;
       await partyService.linkCharacterToCampaign(
-        roomCode: 'VAULT1',
+        roomCode: roomCode,
         character: hero,
         existingRosterName: 'Lyra Dawnstar',
       );
       await partyService.addLootItem(
-        roomCode: 'VAULT1',
+        roomCode: roomCode,
         playerName: 'Lyra Dawnstar',
         item: PartyLootItem(
           id: 'loot_sunblade_1',
@@ -278,7 +278,7 @@ void main() {
       await tester.pumpWidget(MaterialApp(
         theme: ThemeData.dark(useMaterial3: true),
         home: PartyRoomScreen(
-          roomCode: 'VAULT1',
+          roomCode: roomCode,
           initialPlayerName: 'Lyra Dawnstar',
           partyService: partyService,
         ),
@@ -320,13 +320,13 @@ void main() {
       addTearDown(() => tester.view.resetPhysicalSize());
 
       final partyService = PartyRoomService();
-      await partyService.createCampaign(
+      final created = await partyService.createCampaign(
         campaignName: 'Filter Check Room',
         playerName: 'Bram',
-        customRoomCode: 'FILT01',
       );
+      final roomCode = created.roomCode;
       await partyService.addLootItem(
-        roomCode: 'FILT01',
+        roomCode: roomCode,
         playerName: 'Bram',
         item: PartyLootItem(
           id: 'loot_potion_1',
@@ -339,7 +339,7 @@ void main() {
         ),
       );
       await partyService.addLootItem(
-        roomCode: 'FILT01',
+        roomCode: roomCode,
         playerName: 'Bram',
         item: PartyLootItem(
           id: 'loot_rope_1',
@@ -355,7 +355,7 @@ void main() {
       await tester.pumpWidget(MaterialApp(
         theme: ThemeData.dark(useMaterial3: true),
         home: PartyRoomScreen(
-          roomCode: 'FILT01',
+          roomCode: roomCode,
           initialPlayerName: 'Bram',
           partyService: partyService,
         ),
@@ -385,20 +385,22 @@ void main() {
   });
 
   group('Fix 3.3: PartyRoomScreen full interaction characterization', () {
+    late String richRoomCode;
+
     Future<PartyRoomService> seedRichRoom({bool isHost = true}) async {
       final hero = _makeHero('hero_aria', 'Aria');
       await CharacterPersistenceService().saveCharacter(hero);
 
       final partyService = PartyRoomService();
-      await partyService.createCampaign(
+      final created = await partyService.createCampaign(
         campaignName: 'Starfall Keep',
         playerName: 'Aria',
-        customRoomCode: 'RICH01',
       );
+      richRoomCode = created.roomCode;
       if (!isHost) {
         await testRegistry.saveMembership(
           CampaignMembership(
-            roomCode: 'RICH01',
+            roomCode: richRoomCode,
             campaignName: 'Starfall Keep',
             role: CampaignRole.player,
             lastPlayed: DateTime.utc(2026, 11, 1),
@@ -406,41 +408,41 @@ void main() {
         );
       }
       await partyService.linkCharacterToCampaign(
-        roomCode: 'RICH01',
+        roomCode: richRoomCode,
         character: hero,
         existingRosterName: 'Aria',
       );
       await partyService.addCharacterToRoster(
-        roomCode: 'RICH01',
+        roomCode: richRoomCode,
         characterName: 'Bram',
         playerName: 'Aria',
       );
       await partyService.addCharacterToRoster(
-        roomCode: 'RICH01',
+        roomCode: richRoomCode,
         characterName: 'Cora',
         playerName: 'Aria',
       );
       final replica = sl<ReplicaId>();
       await partyService.updateMemberPurse(
-        roomCode: 'RICH01',
+        roomCode: richRoomCode,
         characterName: 'Aria',
         newPurse: const PartyPurse.empty().modifyCoin('gp', 50, replicaId: replica),
         performedBy: 'Aria',
       );
       await partyService.updateMemberPurse(
-        roomCode: 'RICH01',
+        roomCode: richRoomCode,
         characterName: 'Bram',
         newPurse: const PartyPurse.empty().modifyCoin('gp', 25, replicaId: replica),
         performedBy: 'Aria',
       );
       await partyService.updateMemberPurse(
-        roomCode: 'RICH01',
+        roomCode: richRoomCode,
         characterName: 'Cora',
         newPurse: const PartyPurse.empty().modifyCoin('gp', 10, replicaId: replica),
         performedBy: 'Aria',
       );
       await partyService.depositCoins(
-        roomCode: 'RICH01',
+        roomCode: richRoomCode,
         playerName: 'Aria',
         gp: 100,
         sp: 20,
@@ -448,7 +450,7 @@ void main() {
 
       // 3 active loot items: 1 unclaimed, 1 claimed by Aria, 1 assigned to Bram
       await partyService.addLootItem(
-        roomCode: 'RICH01',
+        roomCode: richRoomCode,
         playerName: 'Aria',
         item: PartyLootItem(
           id: 'loot_chalice',
@@ -461,7 +463,7 @@ void main() {
         ),
       );
       await partyService.addLootItem(
-        roomCode: 'RICH01',
+        roomCode: richRoomCode,
         playerName: 'Aria',
         item: PartyLootItem(
           id: 'loot_sword',
@@ -475,7 +477,7 @@ void main() {
         ),
       );
       await partyService.addLootItem(
-        roomCode: 'RICH01',
+        roomCode: richRoomCode,
         playerName: 'Aria',
         item: PartyLootItem(
           id: 'loot_cloak',
@@ -491,7 +493,7 @@ void main() {
 
       // 2 trashed items
       await partyService.addLootItem(
-        roomCode: 'RICH01',
+        roomCode: richRoomCode,
         playerName: 'Aria',
         item: PartyLootItem(
           id: 'loot_trash_1',
@@ -504,12 +506,12 @@ void main() {
         ),
       );
       await partyService.archiveLootItem(
-        roomCode: 'RICH01',
+        roomCode: richRoomCode,
         lootId: 'loot_trash_1',
         playerName: 'Aria',
       );
       await partyService.addLootItem(
-        roomCode: 'RICH01',
+        roomCode: richRoomCode,
         playerName: 'Aria',
         item: PartyLootItem(
           id: 'loot_trash_2',
@@ -522,19 +524,19 @@ void main() {
         ),
       );
       await partyService.archiveLootItem(
-        roomCode: 'RICH01',
+        roomCode: richRoomCode,
         lootId: 'loot_trash_2',
         playerName: 'Aria',
       );
 
       // 5 dice rolls via the bound DiceRoomService (within 24h window)
-      testDiceService.joinRoom('RICH01', 'Aria', remember: false);
+      testDiceService.joinRoom(richRoomCode, 'Aria', remember: false);
       final now = DateTime.now();
       for (var i = 1; i <= 5; i++) {
         await testDiceService.broadcastRoll(
           RoomRoll(
             id: 'roll_$i',
-            roomCode: 'RICH01',
+            roomCode: richRoomCode,
             playerName: i.isOdd ? 'Aria' : 'Bram',
             formulaString: '1d20+$i',
             total: 10 + i,
@@ -554,7 +556,7 @@ void main() {
       return MaterialApp(
         theme: ThemeData.dark(useMaterial3: true),
         home: PartyRoomScreen(
-          roomCode: 'RICH01',
+          roomCode: richRoomCode,
           initialPlayerName: 'Aria',
           partyService: partyService,
           registry: testRegistry,
@@ -581,7 +583,7 @@ void main() {
 
         // Header & active character banner
         expect(find.text('Starfall Keep'), findsOneWidget);
-        expect(find.textContaining('RICH01'), findsWidgets);
+        expect(find.textContaining(richRoomCode), findsWidgets);
         expect(find.text('Aria'), findsWidgets);
         expect(find.text('Sheet'), findsOneWidget);
 
@@ -620,7 +622,7 @@ void main() {
         await tester.pumpAndSettle();
         // Trigger local broadcast emission once Trash StreamBuilder is mounted
         // (known broadcast-before-subscribe timing in PartyHistoryAndTrashTab).
-        partyService.streamLoot('RICH01', includeArchived: true);
+        partyService.streamLoot(richRoomCode, includeArchived: true);
         await tester.pumpAndSettle();
         expect(find.text('Cracked Wand'), findsOneWidget);
         expect(find.text('Rusty Dagger'), findsOneWidget);
@@ -642,7 +644,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.byType(SnackBar), findsOneWidget);
-      expect(find.textContaining('RICH01'), findsWidgets);
+      expect(find.textContaining(richRoomCode), findsWidgets);
       expectNoCharacterizationErrors(tester);
     });
 
@@ -722,7 +724,7 @@ void main() {
       await tester.tap(find.text('Deposit Coins').last);
       await tester.pumpAndSettle();
 
-      final session = partyService.getCachedSession('RICH01');
+      final session = partyService.getCachedSession(richRoomCode);
       expect(session!.getMemberPurse('Aria').gp, 65);
       expect(find.textContaining('65 GP'), findsWidgets);
       expectNoCharacterizationErrors(tester);
@@ -750,7 +752,7 @@ void main() {
       await tester.tap(find.text('Deposit').last);
       await tester.pumpAndSettle();
 
-      final session = partyService.getCachedSession('RICH01');
+      final session = partyService.getCachedSession(richRoomCode);
       expect(session!.partyPurse.gp, 125);
       expectNoCharacterizationErrors(tester);
     });
@@ -772,7 +774,7 @@ void main() {
       await tester.tap(find.text('Claim').first);
       await tester.pumpAndSettle();
 
-      final items = await partyService.streamLoot('RICH01').first;
+      final items = await partyService.streamLoot(richRoomCode).first;
       final chalice = items.firstWhere((i) => i.id == 'loot_chalice');
       expect(chalice.claimedByPlayer, 'Aria');
       expect(find.text('In Vault (Unclaimed)'), findsNothing);
@@ -800,7 +802,7 @@ void main() {
       await tester.tap(find.text('Cora').last);
       await tester.pumpAndSettle();
 
-      final items = await partyService.streamLoot('RICH01').first;
+      final items = await partyService.streamLoot(richRoomCode).first;
       expect(items.any((i) => i.claimedByPlayer == 'Cora'), isTrue);
       expect(find.text('Claimed: Cora'), findsOneWidget);
       expectNoCharacterizationErrors(tester);
@@ -819,7 +821,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.text('Vault Trash & Restore'));
       await tester.pumpAndSettle();
-      partyService.streamLoot('RICH01', includeArchived: true);
+      partyService.streamLoot(richRoomCode, includeArchived: true);
       await tester.pumpAndSettle();
 
       expect(find.text('Cracked Wand'), findsOneWidget);
@@ -833,7 +835,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Restored "Cracked Wand" to party vault!'), findsOneWidget);
-      final allLoot = await partyService.streamLoot('RICH01', includeArchived: true).first;
+      final allLoot = await partyService.streamLoot(richRoomCode, includeArchived: true).first;
       final wand = allLoot.firstWhere((i) => i.id == 'loot_trash_1');
       final dagger = allLoot.firstWhere((i) => i.id == 'loot_trash_2');
       expect(wand.isArchived, isFalse, reason: 'Cracked Wand must be restored');

@@ -214,12 +214,10 @@ void main() {
 
   group('Fix 5.2: Vault changes write to synced campaign with event in one transform', () {
     test('after addLootItem, profile has encoded partyLootItemOf and itemAdd event from one updateProfile call', () async {
-      const roomCode = 'VLT52A';
-      await partyService.createCampaign(
-        customRoomCode: roomCode,
+      final roomCode = (await partyService.createCampaign(
         campaignName: 'Vault Sync A',
         playerName: 'DM',
-      );
+      )).roomCode;
       final beforeCalls = countingRepo.updateProfileCalls;
       final item = _makeItem('loot_52a', name: 'Silver Ring');
 
@@ -241,12 +239,10 @@ void main() {
     });
 
     test('same toggleAttunement twice writes once', () async {
-      const roomCode = 'VLT52B';
-      await partyService.createCampaign(
-        customRoomCode: roomCode,
+      final roomCode = (await partyService.createCampaign(
         campaignName: 'Vault Attune',
         playerName: 'DM',
-      );
+      )).roomCode;
       await partyService.addLootItem(
         roomCode: roomCode,
         playerName: 'DM',
@@ -273,12 +269,10 @@ void main() {
     });
 
     test('claim on an item claimed by another name writes nothing, sends one ClaimConflictEvent, and leaves first claim', () async {
-      const roomCode = 'VLT52C';
-      await partyService.createCampaign(
-        customRoomCode: roomCode,
+      final roomCode = (await partyService.createCampaign(
         campaignName: 'Vault Claim Conflict',
         playerName: 'DM',
-      );
+      )).roomCode;
       await partyService.addLootItem(
         roomCode: roomCode,
         playerName: 'DM',
@@ -316,15 +310,13 @@ void main() {
     });
 
     test('unclaim removes local character inventory instance and restoreLootItem rejects wrong host key', () async {
-      const roomCode = 'VLT52D';
       final lyra = _makeCharacter('Lyra Vale');
       await charRepo.saveCharacter(lyra);
 
-      await partyService.createCampaign(
-        customRoomCode: roomCode,
+      final roomCode = (await partyService.createCampaign(
         campaignName: 'Vault Unclaim & HostKey',
         playerName: 'DM',
-      );
+      )).roomCode;
       await partyService.addLootItem(
         roomCode: roomCode,
         playerName: 'DM',
@@ -371,12 +363,10 @@ void main() {
 
   group('Fix 5.3: Vault cap of 200 items drops oldest archived first, else returns vaultFull', () {
     test('200 items with 2 archived: adding one purges oldest archived and logs itemPurge', () async {
-      const roomCode = 'VLT53A';
-      await partyService.createCampaign(
-        customRoomCode: roomCode,
+      final roomCode = (await partyService.createCampaign(
         campaignName: 'Vault Cap Trash',
         playerName: 'DM',
-      );
+      )).roomCode;
       final profile = await partyService.profileForRoom(roomCode, allowCreate: false);
       final baseTime = DateTime.utc(2026, 12, 1);
 
@@ -425,12 +415,10 @@ void main() {
     });
 
     test('200 active items with none archived: adding one writes nothing and returns vaultFull', () async {
-      const roomCode = 'VLT53B';
-      await partyService.createCampaign(
-        customRoomCode: roomCode,
+      final roomCode = (await partyService.createCampaign(
         campaignName: 'Vault Cap Full',
         playerName: 'DM',
-      );
+      )).roomCode;
       final profile = await partyService.profileForRoom(roomCode, allowCreate: false);
       await countingRepo.updateProfile(profile.id, (current) {
         var working = current;
@@ -454,13 +442,11 @@ void main() {
 
   group('Fix 5.4: streamLoot reads synced campaign, omits refused items, and updates live', () {
     test('item added on another device emits on streamLoot; invalid item omitted and logged once; other room does not emit', () async {
-      const roomA = 'VLT54A';
       const roomB = 'VLT54B';
-      await partyService.createCampaign(
-        customRoomCode: roomA,
+      final roomA = (await partyService.createCampaign(
         campaignName: 'Vault Stream A',
         playerName: 'DM',
-      );
+      )).roomCode;
       final profileA = await partyService.profileForRoom(roomA, allowCreate: false);
       await countingRepo.setActiveProfileId(profileA.id);
 
@@ -517,15 +503,13 @@ void main() {
 
   group('Fix 5.5: Lost claim race notifies and drops local character item', () {
     test('device A claims for Lyra Vale, newer claim for Bren merges in -> one ClaimConflictEvent and Lyra drops item', () async {
-      const roomCode = 'VLT55A';
       final lyra = _makeCharacter('Lyra Vale');
       await charRepo.saveCharacter(lyra);
 
-      await partyService.createCampaign(
-        customRoomCode: roomCode,
+      final roomCode = (await partyService.createCampaign(
         campaignName: 'Claim Race Room',
         playerName: 'DM',
-      );
+      )).roomCode;
       final profile = await partyService.profileForRoom(roomCode, allowCreate: false);
       await countingRepo.setActiveProfileId(profile.id);
 

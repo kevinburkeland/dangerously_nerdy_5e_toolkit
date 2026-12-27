@@ -131,30 +131,30 @@ void main() {
     test(
         'ensureRoomExists creates or rehydrates room stub and resets 30-day lease',
         () async {
-      await partyService.createCampaign(
-        customRoomCode: 'ROOM-STUB01',
+      final created = await partyService.createCampaign(
         campaignName: 'Stateless Adventure',
         playerName: 'DM',
       );
+      final roomCode = created.roomCode;
 
       final stub = await partyService.ensureRoomExists(
-        roomCode: 'ROOM-STUB01',
+        roomCode: roomCode,
         campaignName: 'Stateless Adventure',
       );
 
-      expect(stub.roomCode, equals('ROOM-STUB01'));
+      expect(stub.roomCode, equals(roomCode));
       expect(stub.campaignName, equals('Stateless Adventure'));
       expect(
           stub.expiresAt.isAfter(DateTime.now().add(const Duration(days: 28))),
           isTrue);
 
-      final cached = partyService.getCachedSession('ROOM-STUB01');
+      final cached = partyService.getCachedSession(roomCode);
       expect(cached, isNotNull);
       expect(cached!.campaignName, equals('Stateless Adventure'));
 
       // Re-calling ensureRoomExists refreshes the lease
       final refreshed = await partyService.ensureRoomExists(
-        roomCode: 'ROOM-STUB01',
+        roomCode: roomCode,
         campaignName: 'Stateless Adventure Updated',
       );
       expect(refreshed.campaignName, equals('Stateless Adventure Updated'));
@@ -799,7 +799,6 @@ void main() {
     test('depositCoins and withdrawCoins update purse and do not wedge outbox',
         () async {
       final session = await partyService.createCampaign(
-        customRoomCode: 'ROOM-COIN01',
         campaignName: 'Treasure Vault',
         playerName: 'DM',
       );

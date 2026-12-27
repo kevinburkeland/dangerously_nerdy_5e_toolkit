@@ -47,12 +47,10 @@ void main() {
       );
       PartyRoomService.setCustomInstanceForTesting(partyService);
 
-      const roomCode = 'EVGRD4';
-      await partyService.createCampaign(
-        customRoomCode: roomCode,
+      final roomCode = (await partyService.createCampaign(
         campaignName: 'Event Guard Campaign',
         playerName: 'DM',
-      );
+      )).roomCode;
       await Future<void>.delayed(const Duration(milliseconds: 5));
 
       await partyService.depositCoins(

@@ -202,12 +202,10 @@ void main() {
       await repoA.putProfile(res.profile);
     }
 
-    const roomCode = 'TWO51';
-    await partyA.createCampaign(
-      customRoomCode: roomCode,
+    final roomCode = (await partyA.createCampaign(
       campaignName: 'Two Device Status Room',
       playerName: 'DM',
-    );
+    )).roomCode;
     final profileA = await partyA.profileForRoom(roomCode, allowCreate: false);
     final profileId = profileA.id;
 

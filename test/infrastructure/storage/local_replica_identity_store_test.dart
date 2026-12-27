@@ -250,12 +250,10 @@ void main() {
         clock: StatefulHlcClock(replicaId: authoritativeId),
       );
 
-      const roomCode = 'ROOM99';
-      await partyService.createCampaign(
-        customRoomCode: roomCode,
+      final roomCode = (await partyService.createCampaign(
         campaignName: 'Test Campaign',
         playerName: 'DM',
-      );
+      )).roomCode;
 
       // Add a member with personal coins
       await partyService.updateMemberPurse(

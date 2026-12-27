@@ -465,13 +465,12 @@ void main() {
       expect(placeholderP1.roomState.titleRegister.timestamp, equals(HybridLogicalClock.genesis));
 
       // P4: createCampaign with linkProfileId of placeholder
-      const newCode = 'JOIN4NEW';
-      await service.createCampaign(
+      final createdP4 = await service.createCampaign(
         campaignName: 'New Campaign',
         playerName: 'DM',
-        customRoomCode: newCode,
         linkProfileId: 'camp_p4_orig',
       );
+      final newCode = createdP4.roomCode;
 
       final p4 = (await repo.getProfile('camp_p4_orig'))!;
       expect(p4.id, equals('camp_p4_orig'));

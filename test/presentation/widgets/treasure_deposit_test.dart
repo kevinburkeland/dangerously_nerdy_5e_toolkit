@@ -1,7 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:dangerously_nerdy_5e_toolkit/domain/models/party/campaign_membership.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/party/campaign_registry_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/party/party_room_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/theme/app_theme.dart';
@@ -73,21 +72,11 @@ void main() {
 
     testWidgets('Depositing generated hoard into connected campaign vault',
         (tester) async {
-      const roomCode = 'ROOM-HOARD1';
-      final membership = CampaignMembership(
-        roomCode: roomCode,
+      final created = await partyService.createCampaign(
         campaignName: 'Hoard Test Campaign',
-        role: CampaignRole.host,
-        hostKey: 'secret-key',
-        characterId: 'DM Kevin',
-        lastPlayed: DateTime.now(),
-      );
-      await registry.saveMembership(membership);
-      await partyService.createCampaign(
-        campaignName: 'Hoard Test Campaign',
-        customRoomCode: roomCode,
         playerName: 'DM Kevin',
       );
+      final roomCode = created.roomCode;
 
       await tester.pumpWidget(createWidgetUnderTest());
       await tester.pumpAndSettle();

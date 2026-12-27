@@ -137,7 +137,6 @@ void main() {
     }
 
     test('Case (i): Created by createCampaign with no link', () async {
-      const roomCode = 'CR-ORIGIN1';
       final repA = ReplicaId('rep_a_i');
       final repB = ReplicaId('rep_b_i');
       final clockA = StatefulHlcClock(replicaId: repA);
@@ -175,11 +174,11 @@ void main() {
       );
 
       // DM creates campaign on Device A
-      await serviceA.createCampaign(
+      final created = await serviceA.createCampaign(
         campaignName: 'Origin 1 Campaign',
-        customRoomCode: roomCode,
         playerName: 'DM',
       );
+      final roomCode = created.roomCode;
 
       final cachedSession = serviceA.getCachedSession(roomCode)!;
       final cachedLobby = serviceA.getCachedLobby(roomCode)!;
@@ -254,7 +253,6 @@ void main() {
     });
 
     test('Case (ii): Linked from DM dashboard via linkProfileId', () async {
-      const roomCode = 'CR-ORIGIN2';
       final repA = ReplicaId('rep_a_ii');
       final repB = ReplicaId('rep_b_ii');
       final clockA = StatefulHlcClock(replicaId: repA);
@@ -300,12 +298,12 @@ void main() {
       final linkedId = existingProfile.id;
 
       // DM creates room linking this profile
-      await serviceA.createCampaign(
+      final created = await serviceA.createCampaign(
         campaignName: 'Linked Room',
-        customRoomCode: roomCode,
         playerName: 'DM',
         linkProfileId: linkedId,
       );
+      final roomCode = created.roomCode;
 
       final cachedSession = serviceA.getCachedSession(roomCode)!;
       final cachedLobby = serviceA.getCachedLobby(roomCode)!;

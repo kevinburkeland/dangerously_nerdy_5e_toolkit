@@ -81,13 +81,11 @@ void main() {
 
     final character = buildCharacterFromDraft(draft);
     final slug = character.id.slug;
-    const roomCode = 'GUARD4';
 
-    await partyService.createCampaign(
-      customRoomCode: roomCode,
+    final roomCode = (await partyService.createCampaign(
       campaignName: 'Guard Campaign',
       playerName: 'DM',
-    );
+    )).roomCode;
 
     final emitted = <PartySessionState>[];
     final sub = partyService.streamSession(roomCode).listen((state) {

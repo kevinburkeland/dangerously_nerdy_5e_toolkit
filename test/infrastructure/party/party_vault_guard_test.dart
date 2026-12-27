@@ -88,12 +88,10 @@ void main() {
       final character = buildCharacterFromDraft(draft);
       await charRepo.saveCharacter(character);
 
-      const roomCode = 'VLTGRD5';
-      await partyService.createCampaign(
-        customRoomCode: roomCode,
+      final roomCode = (await partyService.createCampaign(
         campaignName: 'Vault Guard Campaign',
         playerName: 'DM',
-      );
+      )).roomCode;
       await CampaignRegistryService().loadMemberships();
       final hostKey = CampaignRegistryService()
           .memberships

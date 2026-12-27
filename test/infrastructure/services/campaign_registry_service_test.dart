@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/models/party/campaign_membership.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/party/campaign_registry_service.dart';
 import 'package:dangerously_nerdy_5e_toolkit/domain/utils/crypto_utils.dart';
+import 'package:dangerously_nerdy_5e_toolkit/domain/utils/join_secret.dart';
 import 'package:dangerously_nerdy_5e_toolkit/presentation/widgets/dialogs/join_create_room_dialog.dart';
 
 void main() {
@@ -84,11 +85,12 @@ void main() {
     });
 
     test('CryptoUtils room code generator generates unguessable codes', () {
-      final code1 = CryptoUtils.generateRoomCode();
-      final code2 = CryptoUtils.generateRoomCode();
+      final code1 = JoinSecret.generate().roomId;
+      final code2 = JoinSecret.generate().roomId;
 
       expect(code1, startsWith('ROOM-'));
-      expect(code1.length, equals(11)); // ROOM- + 6 chars
+      expect(code1.length, equals(31)); // ROOM- + 26 derived chars
+      expect(isDerivedRoomId(code1), isTrue);
       expect(code1, isNot(equals(code2)));
     });
 

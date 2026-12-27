@@ -137,7 +137,6 @@ void main() {
 
       final sessionA = await partyServiceA.createCampaign(
         campaignName: 'Fellowship',
-        customRoomCode: 'FELLOW',
         playerName: 'DM',
       );
 
@@ -177,8 +176,8 @@ void main() {
         createdAt: profileA.createdAt,
         lastPlayedAt: profileA.lastPlayedAt,
         roomState: RoomNodeState(
-          roomId: 'room_FELLOW',
-          roomCode: 'FELLOW',
+          roomId: 'room_${sessionA.roomCode}',
+          roomCode: sessionA.roomCode,
           title: 'Fellowship Staging',
           titleTimestamp: clockB.nextTimestamp(),
         ),
@@ -532,7 +531,6 @@ void main() {
       expect(
         () => partyService.createCampaign(
           campaignName: 'Linked Room',
-          customRoomCode: 'LINK1',
           playerName: 'DM',
           linkProfileId: 'camp_unlinked',
         ),

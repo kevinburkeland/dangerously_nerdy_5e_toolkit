@@ -20,7 +20,7 @@ void main() {
 
     test('lobby_hosted.json payload matches real PartyRoomLobby.toMap()', () {
       final lobby = PartyRoomLobby(
-        roomCode: 'GOLDEN1',
+        roomCode: 'ROOM-QUGXZ2J5G5G3W43N2BFE4LM8UL',
         campaignName: "Kevin's Campaign",
         hostKeyHash:
             '2cf24dba5fb0a30e26e83b2ac5b9e29e1b161e5c1fa7425e73043362938b9824',
@@ -38,8 +38,8 @@ void main() {
 
     test('lobby_hostless.json payload matches real PartyRoomLobby.toMap()', () {
       final lobby = PartyRoomLobby(
-        roomCode: 'GOLDEN2',
-        campaignName: 'Dice Room GOLDEN2',
+        roomCode: 'ROOM-WZU7BGYHBTHC6TEHZ35TMK8YG2',
+        campaignName: 'Dice Room ROOM-WZU7BGYHBTHC6TEHZ35TMK8YG2',
         hostKeyHash: '',
         version: 1,
         createdAt: DateTime.utc(2026, 10, 20, 12, 0, 0),

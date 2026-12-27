@@ -103,8 +103,8 @@ void main() {
     });
 
     test('createCampaign is create-only; throws RoomAlreadyExistsException if doc exists', () async {
-      const roomCode = 'ROOM_EXISTING';
-      fakeRoomDocPort.existingRooms.add(roomCode);
+      fakeRoomDocPort.shouldThrowOnCreate =
+          RoomAlreadyExistsException('room code already in use');
 
       final service = sl<PartyRoomService>();
       service.setFirebaseAvailableForTesting(true);
@@ -112,7 +112,6 @@ void main() {
 
       await expectLater(
         () => service.createCampaign(
-          customRoomCode: roomCode,
           campaignName: 'New Campaign',
           playerName: 'DM',
         ),
@@ -120,8 +119,10 @@ void main() {
       );
 
       // Invariant: local registry is NOT updated if server rejected code
-      expect(registry.getMembership(roomCode), isNull);
-      expect(service.getCachedLobby(roomCode), isNull);
+      expect(fakeRoomDocPort.createRoomCalls.length, equals(1));
+      final attemptedRoomCode = fakeRoomDocPort.createRoomCalls.first.roomCode;
+      expect(registry.getMembership(attemptedRoomCode), isNull);
+      expect(service.getCachedLobby(attemptedRoomCode), isNull);
     });
 
     test('ensureRoomExists without hostKey refreshes lease and NEVER creates doc', () async {

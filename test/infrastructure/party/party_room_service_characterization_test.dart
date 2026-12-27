@@ -42,14 +42,13 @@ void main() {
       // 2. Proves uses registered IRoomDocumentPort by watching one write call land on the fake
       partyService.setFirebaseAvailableForTesting(true);
 
-      await partyService.createCampaign(
+      final created = await partyService.createCampaign(
         campaignName: 'Dragon Heist',
         playerName: 'DungeonMaster',
-        customRoomCode: 'ROOM-ABC',
       );
 
       expect(fakeRoomDocPort.createRoomCalls.length, equals(1));
-      expect(fakeRoomDocPort.createRoomCalls.first.roomCode, equals('ROOM-ABC'));
+      expect(fakeRoomDocPort.createRoomCalls.first.roomCode, equals(created.roomCode));
     });
   });
 }

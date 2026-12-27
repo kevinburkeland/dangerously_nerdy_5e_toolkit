@@ -96,7 +96,6 @@ void main() {
         () => isolatedParty.createCampaign(
           campaignName: 'Unbound Test',
           playerName: 'Player1',
-          customRoomCode: 'UNBOUND1',
         ),
         throwsA(
           isA<StateError>().having(
@@ -126,10 +125,9 @@ void main() {
         diceRoomService: boundDiceService,
       );
 
-      await controlledParty.createCampaign(
+      final created = await controlledParty.createCampaign(
         campaignName: 'Bound Test',
         playerName: 'Player2',
-        customRoomCode: 'BOUND01',
       );
 
       // Wait a microtask / tick if transport connection is async
@@ -137,8 +135,8 @@ void main() {
 
       // Reaches isolated transport once
       expect(isolatedTransport.initializedRooms.length, equals(1));
-      expect(
-          isolatedTransport.initializedRooms.first.roomCode, equals('BOUND01'));
+      expect(isolatedTransport.initializedRooms.first.roomCode,
+          equals(created.roomCode));
 
       // Global fake transport still untouched
       expect(globalTransport.initializedRooms, isEmpty);
