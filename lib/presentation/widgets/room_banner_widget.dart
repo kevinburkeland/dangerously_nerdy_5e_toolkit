@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter/services.dart';
 import '../../application/services/cascading_transport_router.dart';
 import '../../application/services/room_connection_telemetry.dart';
 import '../../application/services/room_sync_orchestrator.dart';
@@ -15,8 +14,10 @@ import '../../infrastructure/party/shared_room_campaign_opener.dart';
 import '../../infrastructure/persistence/campaign_profile_service.dart';
 import '../../infrastructure/services/logging_service.dart';
 import '../theme/app_theme.dart';
+import '../../domain/invite_link.dart';
 import '../../domain/opaque_id.dart';
 import 'dialogs/join_create_room_dialog.dart';
+import 'party/copy_room_invite.dart';
 
 class RoomBannerWidget extends StatefulWidget {
   final DiceRoomService roomService;
@@ -267,18 +268,30 @@ class _RoomBannerWidgetState extends State<RoomBannerWidget> {
                 const SizedBox(width: 4),
                 IconButton(
                   icon: Icon(Icons.copy, color: primary, size: 17),
-                  tooltip: 'Copy Room Code',
+                  tooltip: copyRoomInviteLabel(
+                    hasSecret: (session?.joinSecret ??
+                            CampaignRegistryService()
+                                .getMembership(roomCode)
+                                ?.joinSecret) !=
+                        null,
+                  ),
                   visualDensity: VisualDensity.compact,
                   padding: EdgeInsets.zero,
                   constraints:
                       const BoxConstraints(minWidth: 32, minHeight: 32),
                   onPressed: () {
-                    Clipboard.setData(ClipboardData(text: roomCode));
-                    ScaffoldMessenger.of(context).showSnackBar(
-                      SnackBar(
-                        content: Text('Copied "$roomCode" to clipboard!'),
-                        duration: const Duration(seconds: 2),
-                      ),
+                    final membership =
+                        CampaignRegistryService().getMembership(roomCode);
+                    final secret =
+                        session?.joinSecret ?? membership?.joinSecret;
+                    final kind = membership != null
+                        ? InviteKind.campaign
+                        : InviteKind.dice;
+                    copyRoomInvite(
+                      context,
+                      roomCode: roomCode,
+                      kind: kind,
+                      joinSecret: secret,
                     );
                   },
                 ),

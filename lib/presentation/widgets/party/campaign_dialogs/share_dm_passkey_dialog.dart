@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import '../../../../domain/models/party/campaign_membership.dart';
 import '../../../../infrastructure/services/haptic_service.dart';
+import '../copy_room_invite.dart';
 
 class ShareDmPasskeyDialog extends StatelessWidget {
   final CampaignMembership membership;
@@ -82,7 +83,7 @@ class ShareDmPasskeyDialog extends StatelessWidget {
         TextButton(
           onPressed: () {
             Clipboard.setData(ClipboardData(
-                text: 'Room: ${membership.roomCode}\nHostKey: $hostKey'));
+                text: buildPasskeyCopyPayload(membership: membership)));
             HapticService.lightImpact(context);
             ScaffoldMessenger.of(context).showSnackBar(
               const SnackBar(content: Text('DM Passkey copied to clipboard!')),

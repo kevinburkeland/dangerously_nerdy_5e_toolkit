@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter/services.dart';
 import '../../domain/opaque_id.dart';
 import '../../domain/models/party/campaign_membership.dart';
 import '../../domain/models/party/party_session_state.dart';
@@ -8,6 +7,8 @@ import 'package:vtt_engine_core/models/room_roll.dart';
 import '../../infrastructure/services/dice_room_service.dart';
 import '../../infrastructure/services/haptic_service.dart';
 import '../../infrastructure/party/campaign_registry_service.dart';
+import '../widgets/party/copy_room_invite.dart';
+import '../../domain/invite_link.dart';
 import '../../infrastructure/party/party_room_service.dart';
 import '../../infrastructure/services/logging_service.dart';
 import '../../infrastructure/persistence/character_persistence_service.dart';
@@ -240,13 +241,11 @@ class _PartyRoomScreenState extends State<PartyRoomScreen>
   }
 
   void _copyRoomCode() {
-    Clipboard.setData(ClipboardData(text: _roomCode));
-    HapticService.lightImpact(context);
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text('Room Code "$_roomCode" copied to clipboard!'),
-        behavior: SnackBarBehavior.floating,
-      ),
+    copyRoomInvite(
+      context,
+      roomCode: _roomCode,
+      kind: InviteKind.campaign,
+      joinSecret: _currentMembership?.joinSecret,
     );
   }
 
@@ -331,28 +330,33 @@ class _PartyRoomScreenState extends State<PartyRoomScreen>
                         ],
                       ],
                     ),
-                    InkWell(
-                      onTap: _copyRoomCode,
-                      borderRadius: BorderRadius.circular(4),
-                      child: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Flexible(
-                            child: Text(
-                              _roomCode,
-                              style: TextStyle(
-                                fontSize: 12,
-                                fontWeight: FontWeight.w600,
-                                letterSpacing: 1.0,
-                                color: colorScheme.primary,
+                    Tooltip(
+                      message: copyRoomInviteLabel(
+                        hasSecret: _currentMembership?.joinSecret != null,
+                      ),
+                      child: InkWell(
+                        onTap: _copyRoomCode,
+                        borderRadius: BorderRadius.circular(4),
+                        child: Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Flexible(
+                              child: Text(
+                                _roomCode,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                  letterSpacing: 1.0,
+                                  color: colorScheme.primary,
+                                ),
+                                overflow: TextOverflow.ellipsis,
                               ),
-                              overflow: TextOverflow.ellipsis,
                             ),
-                          ),
-                          const SizedBox(width: 4),
-                          Icon(Icons.copy,
-                              size: 12, color: colorScheme.primary),
-                        ],
+                            const SizedBox(width: 4),
+                            Icon(Icons.copy,
+                                size: 12, color: colorScheme.primary),
+                          ],
+                        ),
                       ),
                     ),
                   ],

@@ -84,7 +84,7 @@ class _CreateCampaignDialogState extends State<CreateCampaignDialog> {
         ScaffoldMessenger.of(context).showSnackBar(
           SnackBar(
             content: Text(
-                'Campaign "${session.campaignName}" created! Room Code: ${session.roomCode}'),
+                'Campaign "${session.campaignName}" created. Use Copy invite link to invite your players.'),
             backgroundColor: Colors.green.shade700,
           ),
         );

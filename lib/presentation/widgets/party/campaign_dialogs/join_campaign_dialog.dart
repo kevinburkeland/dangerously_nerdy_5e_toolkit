@@ -4,20 +4,35 @@ import 'package:vtt_ruleset_dnd5e/vtt_ruleset_dnd5e.dart';
 import '../../../../infrastructure/services/haptic_service.dart';
 import '../../../../infrastructure/party/party_room_service.dart';
 import '../../../../infrastructure/persistence/character_persistence_service.dart';
+import '../../../../domain/invite_link.dart';
 import '../../../../domain/utils/crypto_utils.dart';
+import '../../../../domain/utils/join_secret.dart';
 
 class JoinCampaignDialog extends StatefulWidget {
   final String? initialRoomCode;
+  final InviteLink? initialInvite;
   final Function(String roomCode)? onJoined;
 
-  const JoinCampaignDialog({super.key, this.initialRoomCode, this.onJoined});
+  const JoinCampaignDialog({
+    super.key,
+    this.initialRoomCode,
+    this.initialInvite,
+    this.onJoined,
+  });
 
-  static Future<void> show(BuildContext context,
-      {String? initialRoomCode, Function(String roomCode)? onJoined}) {
+  static Future<void> show(
+    BuildContext context, {
+    String? initialRoomCode,
+    InviteLink? initialInvite,
+    Function(String roomCode)? onJoined,
+  }) {
     return showDialog<void>(
       context: context,
       builder: (ctx) => JoinCampaignDialog(
-          initialRoomCode: initialRoomCode, onJoined: onJoined),
+        initialRoomCode: initialRoomCode,
+        initialInvite: initialInvite,
+        onJoined: onJoined,
+      ),
     );
   }
 
@@ -30,6 +45,7 @@ class _JoinCampaignDialogState extends State<JoinCampaignDialog> {
   final _nameController = TextEditingController();
   final _existingSlotController = TextEditingController();
   final _passkeyController = TextEditingController();
+  JoinSecret? _pendingSecret;
   bool _isDmJoin = false;
   bool _isLoading = false;
   final PartyRoomService _partyService = PartyRoomService();
@@ -46,13 +62,32 @@ class _JoinCampaignDialogState extends State<JoinCampaignDialog> {
   @override
   void initState() {
     super.initState();
-    _roomController = TextEditingController(text: widget.initialRoomCode ?? '');
+    _pendingSecret = widget.initialInvite?.secret;
+    _roomController = TextEditingController(
+      text: _pendingSecret != null ? '' : (widget.initialRoomCode ?? ''),
+    );
     _roomController.addListener(_onRoomCodeChanged);
     _loadSavedCharacters();
   }
 
   void _onRoomCodeChanged() {
-    final code = _roomController.text.trim().toUpperCase();
+    final raw = _roomController.text.trim();
+    if (_pendingSecret == null && raw.isNotEmpty) {
+      final parsedInvite = InviteLink.tryParse(raw);
+      if (parsedInvite != null) {
+        setState(() {
+          _pendingSecret = parsedInvite.secret;
+          _roomController.clear();
+        });
+        _refreshRosterForCode(parsedInvite.secret.roomId);
+        return;
+      }
+    }
+    final code = _pendingSecret?.roomId ?? raw.toUpperCase();
+    _refreshRosterForCode(code);
+  }
+
+  void _refreshRosterForCode(String code) {
     final cached = _partyService.getCachedSession(code);
     if (cached != null && cached.characterRoster.isNotEmpty) {
       if (mounted) {
@@ -103,11 +138,25 @@ class _JoinCampaignDialogState extends State<JoinCampaignDialog> {
       _passkeyController.text = text.trim();
     }
 
-    // If room code is also present in copied block
-    final roomMatch = RegExp(r'Room\s*:\s*([^\s\n\r]+)', caseSensitive: false)
-        .firstMatch(text);
-    if (roomMatch != null && _roomController.text.trim().isEmpty) {
-      _roomController.text = roomMatch.group(1)!.trim().toUpperCase();
+    // Invite: <link> wins over Room: <code> when both are present.
+    final inviteMatch =
+        RegExp(r'Invite\s*:\s*([^\s\n\r]+)', caseSensitive: false)
+            .firstMatch(text);
+    final parsedBlockInvite = inviteMatch != null
+        ? InviteLink.tryParse(inviteMatch.group(1)!)
+        : null;
+    if (parsedBlockInvite != null) {
+      _pendingSecret = parsedBlockInvite.secret;
+      _roomController.clear();
+    } else {
+      final roomMatch =
+          RegExp(r'Room\s*:\s*([^\s\n\r]+)', caseSensitive: false)
+              .firstMatch(text);
+      if (roomMatch != null &&
+          _pendingSecret == null &&
+          _roomController.text.trim().isEmpty) {
+        _roomController.text = roomMatch.group(1)!.trim().toUpperCase();
+      }
     }
 
     setState(() => _isDmJoin = true);
@@ -122,12 +171,16 @@ class _JoinCampaignDialogState extends State<JoinCampaignDialog> {
   }
 
   Future<void> _submit() async {
-    final roomCode = _roomController.text.trim().toUpperCase();
+    final rawInput = _roomController.text.trim();
+    final parsedFromInput =
+        _pendingSecret == null ? InviteLink.tryParse(rawInput) : null;
+    final secretToUse = _pendingSecret ?? parsedFromInput?.secret;
+    final roomCode = rawInput.toUpperCase();
     final passkey = _isDmJoin ? _passkeyController.text.trim() : '';
 
-    if (roomCode.isEmpty) {
+    if (secretToUse == null && roomCode.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Please enter a room code.')),
+        const SnackBar(content: Text('Please enter an invite link or room code.')),
       );
       return;
     }
@@ -158,19 +211,30 @@ class _JoinCampaignDialogState extends State<JoinCampaignDialog> {
     HapticService.selectionTick(context);
 
     try {
-      final session = await _partyService.joinCampaign(
-        roomCode: roomCode,
-        playerName: playerName,
-        hostKey: passkey.isNotEmpty ? passkey : null,
-        characterId: linkedChar?.id.slug,
-        characterSnapshot: linkedChar,
-        existingRosterName: (!_importAsNew &&
-                linkedChar != null &&
-                targetExistingSlot.isNotEmpty)
-            ? targetExistingSlot
-            : null,
-        isNewImport: _importAsNew || linkedChar == null,
-      );
+      final existingSlotArg = (!_importAsNew &&
+              linkedChar != null &&
+              targetExistingSlot.isNotEmpty)
+          ? targetExistingSlot
+          : null;
+      final session = secretToUse != null
+          ? await _partyService.joinCampaignBySecret(
+              secret: secretToUse,
+              playerName: playerName,
+              hostKey: passkey.isNotEmpty ? passkey : null,
+              characterId: linkedChar?.id.slug,
+              characterSnapshot: linkedChar,
+              existingRosterName: existingSlotArg,
+              isNewImport: _importAsNew || linkedChar == null,
+            )
+          : await _partyService.joinCampaign(
+              roomCode: roomCode,
+              playerName: playerName,
+              hostKey: passkey.isNotEmpty ? passkey : null,
+              characterId: linkedChar?.id.slug,
+              characterSnapshot: linkedChar,
+              existingRosterName: existingSlotArg,
+              isNewImport: _importAsNew || linkedChar == null,
+            );
 
       if (mounted) {
         Navigator.pop(context);
@@ -254,26 +318,48 @@ class _JoinCampaignDialogState extends State<JoinCampaignDialog> {
                   TextStyle(color: colorScheme.onSurfaceVariant, fontSize: 13),
             ),
             const SizedBox(height: 16),
-            TextField(
-              controller: _roomController,
-              autofocus: widget.initialRoomCode == null ||
-                  widget.initialRoomCode!.isEmpty,
-              maxLength: 30,
-              textCapitalization: TextCapitalization.characters,
-              textInputAction: TextInputAction.next,
-              inputFormatters: [
-                FilteringTextInputFormatter.allow(RegExp(r'[a-zA-Z0-9\-]')),
-                TextInputFormatter.withFunction((oldVal, newVal) =>
-                    newVal.copyWith(text: newVal.text.toUpperCase())),
-              ],
-              decoration: InputDecoration(
-                labelText: 'Room Code',
-                hintText: 'e.g. ROOM-A1B2C3',
-                border:
-                    OutlineInputBorder(borderRadius: BorderRadius.circular(10)),
-                counterText: '',
+            if (_pendingSecret != null)
+              InputDecorator(
+                decoration: InputDecoration(
+                  labelText: 'Invite link or room code',
+                  border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10)),
+                ),
+                child: Row(
+                  children: [
+                    Icon(Icons.link, size: 18, color: colorScheme.primary),
+                    const SizedBox(width: 8),
+                    const Expanded(
+                      child: Text(
+                        'Invite link received',
+                        style: TextStyle(fontWeight: FontWeight.w600),
+                      ),
+                    ),
+                    TextButton(
+                      onPressed: () {
+                        setState(() {
+                          _pendingSecret = null;
+                          _roomController.clear();
+                        });
+                      },
+                      child: const Text('Clear'),
+                    ),
+                  ],
+                ),
+              )
+            else
+              TextField(
+                controller: _roomController,
+                autofocus: widget.initialRoomCode == null ||
+                    widget.initialRoomCode!.isEmpty,
+                textInputAction: TextInputAction.next,
+                decoration: InputDecoration(
+                  labelText: 'Invite link or room code',
+                  hintText: 'Paste the invite link from your DM',
+                  border: OutlineInputBorder(
+                      borderRadius: BorderRadius.circular(10)),
+                ),
               ),
-            ),
             const SizedBox(height: 14),
 
             // Character Linking Options (if not DM join)

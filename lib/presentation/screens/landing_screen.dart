@@ -19,6 +19,9 @@ import '../widgets/dialogs/legal_dialogs.dart';
 import '../widgets/app_logo.dart';
 import '../widgets/glyphs/dnd_glyph.dart';
 import '../widgets/party/campaign_dialogs.dart';
+import '../widgets/dialogs/join_create_room_dialog.dart';
+import '../../application/services/startup_invite_handler.dart';
+import '../../domain/invite_link.dart';
 import '../widgets/room_banner_widget.dart';
 import 'dm_dashboard_screen.dart';
 import 'party_room_screen.dart';
@@ -27,7 +30,12 @@ import '../common/site_footer.dart';
 import '../../infrastructure/di/injection_container.dart';
 
 class LandingScreen extends StatefulWidget {
-  const LandingScreen({super.key});
+  final StartupInviteResult startupInvite;
+
+  const LandingScreen({
+    super.key,
+    this.startupInvite = const StartupInviteResult.none(),
+  });
 
   @override
   State<LandingScreen> createState() => _LandingScreenState();
@@ -36,6 +44,7 @@ class LandingScreen extends StatefulWidget {
 class _LandingScreenState extends State<LandingScreen> {
   final TextEditingController _searchController = TextEditingController();
   String _searchQuery = '';
+  bool _handledStartupInvite = false;
 
   late final List<LandingToolItem> _tools;
 
@@ -44,6 +53,49 @@ class _LandingScreenState extends State<LandingScreen> {
     super.initState();
     _tools = LandingToolRegistry.defaultTools;
     sl<PartyRoomService>().syncAllExistingCampaignsToFirestore();
+    if (widget.startupInvite.status != StartupInviteStatus.none) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        _handleStartupInviteIfNeeded();
+      });
+    }
+  }
+
+  void _handleStartupInviteIfNeeded() {
+    if (!mounted || _handledStartupInvite) return;
+    _handledStartupInvite = true;
+    final result = widget.startupInvite;
+    if (result.status == StartupInviteStatus.invalid) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(StartupInviteResult.invalidMessage),
+          behavior: SnackBarBehavior.floating,
+        ),
+      );
+      return;
+    }
+    final invite = result.invite;
+    if (invite == null) return;
+    if (invite.kind == InviteKind.dice) {
+      JoinCreateRoomDialog.show(
+        context,
+        campaigns: CampaignRegistryService().memberships,
+        initialInvite: invite,
+      );
+    } else {
+      JoinCampaignDialog.show(
+        context,
+        initialInvite: invite,
+        onJoined: (roomCode) {
+          if (!mounted) return;
+          Navigator.push(
+            context,
+            MaterialPageRoute<void>(
+              builder: (_) => PartyRoomScreen(roomCode: roomCode),
+            ),
+          );
+        },
+      );
+    }
   }
 
   @override

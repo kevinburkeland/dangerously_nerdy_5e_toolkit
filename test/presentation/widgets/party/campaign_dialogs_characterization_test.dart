@@ -539,17 +539,19 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Join Existing Campaign'), findsOneWidget);
-      expect(find.text('Room Code'), findsOneWidget);
-      expect(find.text('e.g. ROOM-A1B2C3'), findsOneWidget);
+      expect(find.text('Invite link or room code'), findsOneWidget);
+      expect(find.text('Paste the invite link from your DM'), findsOneWidget);
       expect(find.text('Cancel'), findsOneWidget);
       expect(find.text('Join Room'), findsOneWidget);
       expect(find.text('ROOM-INIT12'), findsOneWidget);
 
       // Empty room code validation
-      await tester.enterText(find.widgetWithText(TextField, 'Room Code'), '');
+      await tester.enterText(
+          find.widgetWithText(TextField, 'Invite link or room code'), '');
       await tester.tap(find.text('Join Room'));
       await tester.pumpAndSettle();
-      expect(find.text('Please enter a room code.'), findsOneWidget);
+      expect(find.text('Please enter an invite link or room code.'),
+          findsOneWidget);
       expect(spyPartyService.calls, isEmpty);
 
       // Cancel
@@ -562,7 +564,8 @@ void main() {
       await tester.tap(find.text('Open'));
       await tester.pumpAndSettle();
       await tester.enterText(
-          find.widgetWithText(TextField, 'Room Code'), 'room-abc123');
+          find.widgetWithText(TextField, 'Invite link or room code'),
+          'room-abc123');
       await tester.tap(find.text('Join Room'));
       await tester.pumpAndSettle();
 

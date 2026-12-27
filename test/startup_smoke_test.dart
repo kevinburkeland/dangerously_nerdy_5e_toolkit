@@ -4,6 +4,7 @@ import 'package:vtt_engine_core/crdt/replica_id.dart';
 import 'package:vtt_engine_core/crdt/stateful_hlc_clock.dart';
 import 'package:vtt_engine_core/ports/i_campaign_repository.dart';
 import 'package:vtt_engine_core/ports/i_character_repository.dart';
+import 'package:dangerously_nerdy_5e_toolkit/application/services/invite_url_port.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/di/injection_container.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/repositories/local_campaign_repository.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/repositories/local_character_repository.dart';
@@ -15,6 +16,16 @@ import 'package:dangerously_nerdy_5e_toolkit/infrastructure/party/party_room_ser
 import 'test_doubles/fake_room_document_port.dart';
 import 'test_doubles/hive_test_harness.dart';
 import 'test_doubles/service_test_configurator.dart';
+
+class _NoopInviteUrlPort implements InviteUrlPort {
+  const _NoopInviteUrlPort();
+
+  @override
+  String currentFragment() => '';
+
+  @override
+  void replaceFragmentWithNothing() {}
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -63,6 +74,7 @@ void main() {
     final rootWidget = await completeNormalStartup(
       AppServices.instance,
       LoggingService(),
+      inviteUrlPort: const _NoopInviteUrlPort(),
       initServices: () async {
         throw StateError('boom');
       },
@@ -82,6 +94,7 @@ void main() {
     final rootWidget = await completeNormalStartup(
       AppServices.instance,
       LoggingService(),
+      inviteUrlPort: const _NoopInviteUrlPort(),
       initServices: () async {},
       runMigration: () async {
         throw StateError('migration boom');
@@ -102,6 +115,7 @@ void main() {
     final rootWidget = await completeNormalStartup(
       AppServices.instance,
       LoggingService(),
+      inviteUrlPort: const _NoopInviteUrlPort(),
       initServices: () async {},
       runMigration: () async {},
       setupFirebase: () async {},

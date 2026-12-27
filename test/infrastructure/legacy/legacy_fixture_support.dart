@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:hive_ce_flutter/hive_ce_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vtt_engine_core/ports/i_campaign_repository.dart';
+import 'package:dangerously_nerdy_5e_toolkit/application/services/invite_url_port.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/di/injection_container.dart';
 import 'package:dangerously_nerdy_5e_toolkit/infrastructure/repositories/local_character_repository.dart';
 import 'package:dangerously_nerdy_5e_toolkit/main.dart';
@@ -126,6 +127,7 @@ class LegacyFixtureSupport {
     await completeNormalStartup(
       services,
       LoggingService(),
+      inviteUrlPort: const _LegacyNoopInviteUrlPort(),
       setupFirebase: () async {},
     );
   }
@@ -734,4 +736,14 @@ class LegacyFixtureSupport {
     }
     return problems;
   }
+}
+
+class _LegacyNoopInviteUrlPort implements InviteUrlPort {
+  const _LegacyNoopInviteUrlPort();
+
+  @override
+  String currentFragment() => '';
+
+  @override
+  void replaceFragmentWithNothing() {}
 }

@@ -7,6 +7,9 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'firebase_options.dart';
 import 'infrastructure/di/injection_container.dart';
+import 'application/services/invite_url_port.dart';
+import 'application/services/startup_invite_handler.dart';
+import 'infrastructure/adapters/browser_invite_url_adapter.dart';
 import 'domain/models/app_settings.dart' hide ThemeMode;
 import 'presentation/visual/visual_ui.dart';
 import 'presentation/providers/settings_provider.dart';
@@ -185,10 +188,13 @@ class StartupFailedPage extends StatelessWidget {
 Future<Widget> completeNormalStartup(
   AppServices services,
   LoggingService logger, {
+  required InviteUrlPort inviteUrlPort,
+  StartupInviteResult? preCapturedInvite,
   @visibleForTesting Future<void> Function()? initServices,
   @visibleForTesting Future<void> Function()? runMigration,
   @visibleForTesting Future<void> Function()? setupFirebase,
 }) async {
+  final startupInvite = preCapturedInvite ?? takeInviteFromUrl(inviteUrlPort);
   try {
     await (initServices ?? initServiceLocator)();
     await (runMigration ?? runStartupMigrationFromServices)();
@@ -268,7 +274,7 @@ Future<Widget> completeNormalStartup(
 
     return SettingsScope(
       notifier: settingsProvider,
-      child: const DangerouslyNerdy5eToolkitApp(),
+      child: DangerouslyNerdy5eToolkitApp(startupInvite: startupInvite),
     );
   } catch (error, stack) {
     logger.logFatal(
@@ -449,6 +455,10 @@ void main() {
   // Install the production log sink first: every LoggingService call throws
   // until a sink is installed, and storage start-up logs on success.
   LoggingService.installSink(const ConsoleLogSink());
+  const inviteUrlPort = BrowserInviteUrlAdapter();
+  // Capture and clear any invite fragment before Flutter's binding reads
+  // window.location.hash as a route.
+  final startupInvite = takeInviteFromUrl(inviteUrlPort);
   runZonedGuarded<Future<void>>(() async {
     WidgetsFlutterBinding.ensureInitialized();
 
@@ -499,7 +509,12 @@ void main() {
           home: StorageUnavailablePage(
             databaseService: AppDatabaseService.instance,
             onRetrySuccess: () async {
-              runApp(await completeNormalStartup(services, logger));
+              runApp(await completeNormalStartup(
+                services,
+                logger,
+                inviteUrlPort: inviteUrlPort,
+                preCapturedInvite: startupInvite,
+              ));
             },
           ),
         ),
@@ -507,7 +522,12 @@ void main() {
       return;
     }
 
-    runApp(await completeNormalStartup(services, logger));
+    runApp(await completeNormalStartup(
+      services,
+      logger,
+      inviteUrlPort: inviteUrlPort,
+      preCapturedInvite: startupInvite,
+    ));
   }, (Object error, StackTrace stack) {
     AppServices.instance.logger.logFatal(error, stack,
         reason: 'runZonedGuarded uncaught zone exception');
@@ -515,7 +535,12 @@ void main() {
 }
 
 class DangerouslyNerdy5eToolkitApp extends StatefulWidget {
-  const DangerouslyNerdy5eToolkitApp({super.key});
+  final StartupInviteResult startupInvite;
+
+  const DangerouslyNerdy5eToolkitApp({
+    super.key,
+    this.startupInvite = const StartupInviteResult.none(),
+  });
 
   @override
   State<DangerouslyNerdy5eToolkitApp> createState() =>
@@ -588,7 +613,7 @@ class _DangerouslyNerdy5eToolkitAppState
         accent: s.fantasyAccent,
         oledPitchBlack: s.oledPitchBlack,
       ),
-      home: const LandingScreen(),
+      home: LandingScreen(startupInvite: widget.startupInvite),
     );
   }
 }
