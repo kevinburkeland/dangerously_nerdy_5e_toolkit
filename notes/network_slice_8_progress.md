@@ -1,7 +1,7 @@
 # Network slice 8 progress notes
 Status: IN PROGRESS
 Start heads: core 23896e0619f6bc3173a1c89378b0e86ab6b1d4b0, ruleset 43b1bfc1d52903fb72442ffdf2a1aed7f31bf072, app d07ffd051e725dc4ac2765c6b9b556743a6997d9
-Last pushed heads (CI green): core 9c4181ed855eec0042a59a5de2d1e9bd52e24e03, ruleset 341a2b627eaf1f5f5529156c2b6cdc9217addaa6, app 16e6481c50ef8ee2554478598e441af7ac2b0178
+Last pushed heads (CI green): core 9c4181ed855eec0042a59a5de2d1e9bd52e24e03, ruleset 341a2b627eaf1f5f5529156c2b6cdc9217addaa6, app 634a7af9526fc9d9864ec478035136ce462dfc28
 Pins now: ruleset -> core ae3aed4124edddbfce22e5d2d642b57451444535; app -> core ae3aed4124edddbfce22e5d2d642b57451444535, ruleset 750020439625bcf2c7556f26e8e09d66423e36f9
 Fix ids: 1.1 1.2 1.3 1.4 1.5 1.6 2.1 2.2 2.3 3.1 3.2 3.3 3.4 3.5 4.1 4.2 4.3 4.4 4.5 5.1 5.2 5.3 5.4 5.5
 Mutation ids: D1 T1 W1 H1 C1 S1 F1 V1 R1
@@ -34,7 +34,7 @@ Fix 5.5: Kevin's deploy and console list is written down
 
 ## Steps
 - [x] Step 1 Retire, dependency check and fixture baseline: core 9c4181ed855eec0042a59a5de2d1e9bd52e24e03 run 52026037975, ruleset 341a2b627eaf1f5f5529156c2b6cdc9217addaa6 run 52026045527, app 16e6481c50ef8ee2554478598e441af7ac2b0178 run 52028557857
-- [ ] Step 2 Wire map law and network time
+- [x] Step 2 Wire map law and network time: app 634a7af9526fc9d9864ec478035136ce462dfc28 run 52034468829
 - [ ] Step 3 Join secret and derived room id
 - [ ] Step 4 Invite links
 - [ ] Step 5 Streamer mode and docs
@@ -47,6 +47,9 @@ Fix 1.3 done: [The npm exception rows are renewed or cleared] Audited all five N
 Fix 1.4 done: [A look-ahead run of the dependency check] Ran 14-day look-ahead (2027-01-09) across all three repos; updated Dart SDK to 3.14.4 and dart-lang/setup-dart to v1.9.0 in core and ruleset workflows (both pass) and updated Flutter to 3.50.4 in app pubspec.yaml (only firebase-tools 15.40.0 remains behind 16.0.1 due to Java 25 requirement).
 Fix 1.5 done: [CI checks this slice's fixture commits from its start head] Updated Verify Fixture Commits in core .github/workflows/ci.yml, ruleset .github/workflows/ci.yml, and app .github/workflows/release.yml to --slice net8 with each repo's Network slice 8 start head.
 Fix 1.6 done: [A red run after a slice closed belongs to the next slice] Added Rule A (closed slice cutoff at closing commit time) and Rule B (next slice discloses post-close runs on start heads with frozen set of existing notes files) to scripts/check_notes_shas.py and self-tests in scripts/test_check_notes_shas.sh leaving notes/network_slice_7_progress.md unchanged.
+Fix 2.1 done: [The wire map equals the local map minus the notes for every field] Added 100-seed equivalence and key-coverage law plus stored-format and DM-backup fixture checks and both controls in test/infrastructure/dtos/campaign_sync_payload_equivalence_law_test.dart.
+Fix 2.2 done: [Signal and relay times come from network time] Required int Function() nowMs on FirebaseSignalingAdapter and FirebaseFallbackAdapter wired to ClockSyncService.currentNetworkTimeMs in lib/infrastructure/di/injection_container.dart for all signal/relay writes and listener thresholds, added adapter clock tests and firestore_rules_test/test/network_slice_8_fast_clock.test.js.
+Fix 2.3 done: [The mutation table for this slice is committed] Committed tool/mutations/network_slice_8.tsv with all nine app mutation rows (D1, T1, W1, H1, C1, S1, F1, V1, R1) and verified scripts/test_check_mutation_outputs.sh passes.
 
 ## Mutation branches
 None
@@ -59,7 +62,7 @@ ad66fbf7becaa4351f9f696c768f839c332d3e2c red run 52026557985
 None
 
 ## Next
-Begin Step 2 by writing the CampaignSyncPayloadDto equivalence law, switching signaling and relay timestamps to injected network time, and committing the Network slice 8 mutation table.
+Begin Step 3 by adding the JoinSecret value type and HMAC-SHA256 room id derivation, switching new campaign and dice rooms to join secrets, tightening room creation rules, and adding the never-leaves-device law.
 
 ## Open issues and deviations
 - Step 1: The outputs folder did not exist at start and was created before writing workspace_check.txt.
