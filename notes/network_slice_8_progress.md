@@ -1,7 +1,7 @@
 # Network slice 8 progress notes
 Status: IN PROGRESS
 Start heads: core 23896e0619f6bc3173a1c89378b0e86ab6b1d4b0, ruleset 43b1bfc1d52903fb72442ffdf2a1aed7f31bf072, app d07ffd051e725dc4ac2765c6b9b556743a6997d9
-Last pushed heads (CI green): core 9c4181ed855eec0042a59a5de2d1e9bd52e24e03, ruleset 341a2b627eaf1f5f5529156c2b6cdc9217addaa6, app 17627ff84eedd65b031fac625e3ed65b2a9c4032
+Last pushed heads (CI green): core 9c4181ed855eec0042a59a5de2d1e9bd52e24e03, ruleset 341a2b627eaf1f5f5529156c2b6cdc9217addaa6, app b6dab3e9c5c43518871af9a0bf86c3e4aee62dd9
 Pins now: ruleset -> core ae3aed4124edddbfce22e5d2d642b57451444535; app -> core ae3aed4124edddbfce22e5d2d642b57451444535, ruleset 750020439625bcf2c7556f26e8e09d66423e36f9
 Fix ids: 1.1 1.2 1.3 1.4 1.5 1.6 2.1 2.2 2.3 3.1 3.2 3.3 3.4 3.5 4.1 4.2 4.3 4.4 4.5 5.1 5.2 5.3 5.4 5.5
 Mutation ids: D1 T1 W1 H1 C1 S1 F1 V1 R1
@@ -36,7 +36,7 @@ Fix 5.5: Kevin's deploy and console list is written down
 - [x] Step 1 Retire, dependency check and fixture baseline: core 9c4181ed855eec0042a59a5de2d1e9bd52e24e03 run 52026037975, ruleset 341a2b627eaf1f5f5529156c2b6cdc9217addaa6 run 52026045527, app 16e6481c50ef8ee2554478598e441af7ac2b0178 run 52028557857
 - [x] Step 2 Wire map law and network time: app 634a7af9526fc9d9864ec478035136ce462dfc28 run 52034468829
 - [x] Step 3 Join secret and derived room id: app 17627ff84eedd65b031fac625e3ed65b2a9c4032 run 52039559898
-- [ ] Step 4 Invite links
+- [x] Step 4 Invite links: app b6dab3e9c5c43518871af9a0bf86c3e4aee62dd9 run 52407104882
 - [ ] Step 5 Streamer mode and docs
 - [ ] Step 6 Mutations and report
 
@@ -55,6 +55,11 @@ Fix 3.2 done: [New rooms get a join secret and a derived id] Deleted CryptoUtils
 Fix 3.3 done: [The join secret is stored only on this device] Added optional JoinSecret field to lib/domain/models/party/campaign_membership.dart and persisted dice_room_persisted_join_secret in lib/infrastructure/services/dice_room_service.dart while keeping legacy reads intact and extending test/infrastructure/persistence/personal_backup_round_trip_law_test.dart.
 Fix 3.4 done: [The server creates new rooms only at derived ids] Tightened rooms create in firestore.rules to require derived ROOM-<26> ids, added firestore_rules_test/test/network_slice_8_room_ids.test.js, updated golden lobby fixtures via Fixture change commit 014258b5da84e6f14c28d8ed3d2e57f909448045 and fixture_change_allowlist.tsv, and seeded legacy create tests with rules disabled.
 Fix 3.5 done: [The join secret never leaves this device] Added JOIN- redaction to LoggingService.sanitizeMessage in lib/infrastructure/services/logging_service.dart, updated test/infrastructure/services/logging_service_test.dart, and added 100-seed test/infrastructure/party/join_secret_never_leaves_device_law_test.dart with control.
+Fix 4.1 done: [One invite link format with one builder and one reader] Added lib/domain/invite_link.dart with InviteLink.build and InviteLink.tryParse, 100-seed law with control in test/domain/invite_link_law_test.dart, and repo-text check in test/infrastructure/compliance/invite_link_source_bar_test.dart.
+Fix 4.2 done: [Opening an invite link opens the right dialog and clears the address bar] Added lib/application/services/invite_url_port.dart, lib/application/services/startup_invite_handler.dart, and lib/infrastructure/adapters/browser_invite_url_adapter.dart, wired required InviteUrlPort in lib/main.dart (Option 1 before WidgetsFlutterBinding.ensureInitialized) and lib/presentation/common/landing_startup_invite.dart, and added test/application/services/startup_invite_handler_test.dart.
+Fix 4.3 done: [The join fields accept an invite or an existing old code and nothing else] Updated lib/presentation/widgets/party/campaign_dialogs/join_campaign_dialog.dart and lib/presentation/widgets/dialogs/join_create_room_dialog.dart to parse invite links and secrets, verify typed old dice room codes against the server, and added test/presentation/widgets/party/invite_join_dialogs_test.dart.
+Fix 4.4 done: [Copy invite link replaces copy room code for new rooms] Added lib/presentation/widgets/party/copy_room_invite.dart, updated room_banner_widget.dart, party_room_screen.dart, create_campaign_dialog.dart, join_create_room_dialog.dart, and share_dm_passkey_dialog.dart, and added test/presentation/widgets/party/copy_room_invite_test.dart.
+Fix 4.5 done: [The boot smoke test opens an invite link and nothing leaks] Extended firestore_rules_test/boot_smoke.mjs with the invite smoke check verifying join dialog opening, cleared address bar, zero leaked requests or console logs, and both PASS lines in CI.
 
 ## Mutation branches
 None
@@ -69,7 +74,7 @@ ad66fbf7becaa4351f9f696c768f839c332d3e2c red run 52026557985
 - Step 4: saved interrupted uncommitted Step 4 CI-fix edits to step_4_interrupted.diff, step_4_interrupted_status.txt, and step_4_interrupted_landing_startup_invite.dart in the outputs folder and reset app working tree to origin/main (8243d8e76a650e811e86cd2be721720c29036ae0) on resume.
 
 ## Next
-Begin Step 4 by adding the invite link builder and parser, wiring startup URL fragment reading and clearing, updating join dialogs and copy buttons to invite links, and extending the boot smoke test with the invite smoke check.
+Begin Step 5 by adding RoomCodeLabel and roomCodeText with the presentation source bar, adding Streamer mode and passkey masking, adding Referrer-Policy no-referrer, updating the privacy policy and docs, and writing the deploy guide.
 
 ## Open issues and deviations
 - Step 1: The outputs folder did not exist at start and was created before writing workspace_check.txt.
