@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -50,13 +52,13 @@ String buildPasskeyCopyPayload({
 
 /// The single presentation helper for copying a room invite link (for rooms
 /// with a [JoinSecret]) or a legacy room code (for old rooms).
-Future<void> copyRoomInvite(
+void copyRoomInvite(
   BuildContext context, {
   required String roomCode,
   required InviteKind kind,
   required JoinSecret? joinSecret,
   Uri? origin,
-}) async {
+}) {
   final String clipboardText;
   final String snackBarText;
 
@@ -72,8 +74,7 @@ Future<void> copyRoomInvite(
     snackBarText = 'Room code copied.';
   }
 
-  await Clipboard.setData(ClipboardData(text: clipboardText));
-  if (!context.mounted) return;
+  unawaited(Clipboard.setData(ClipboardData(text: clipboardText)));
   HapticService.lightImpact(context);
   ScaffoldMessenger.of(context).showSnackBar(
     SnackBar(

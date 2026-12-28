@@ -1,10 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import '../../../application/services/room_document_port.dart';
 import '../../../domain/invite_link.dart';
 import '../../../domain/models/party/campaign_membership.dart';
 import '../../../domain/utils/join_secret.dart';
-import '../../../infrastructure/di/injection_container.dart';
+import '../../../infrastructure/party/party_room_service.dart';
 import '../../../infrastructure/services/dice_room_service.dart';
 import '../party/copy_room_invite.dart';
 
@@ -133,7 +132,9 @@ class _JoinCreateRoomDialogState extends State<JoinCreateRoomDialog> {
       setState(() => _isChecking = true);
       Map<String, Object?>? doc;
       try {
-        doc = await sl<IRoomDocumentPort>().getRoomDocument(roomCode: room);
+        doc = await PartyRoomService()
+            .roomDocPort
+            .getRoomDocument(roomCode: room);
       } catch (_) {
         doc = null;
       }

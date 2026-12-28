@@ -275,7 +275,7 @@ void main() {
         // Dropdown is above the Room Code field.
         final dropdownTop = tester.getTopLeft(find.text('Your campaigns')).dy;
         final roomCodeTop =
-            tester.getTopLeft(find.widgetWithText(TextField, 'Room Code')).dy;
+            tester.getTopLeft(find.widgetWithText(TextField, 'Invite link or room code')).dy;
         expect(dropdownTop, lessThan(roomCodeTop));
 
         // Open dropdown and check ordering of entries (newest lastPlayed first).
@@ -316,7 +316,7 @@ void main() {
         await tester.pumpAndSettle();
 
         final roomCodeField = tester.widget<TextField>(
-          find.widgetWithText(TextField, 'Room Code'),
+          find.widgetWithText(TextField, 'Invite link or room code'),
         );
         expect(roomCodeField.controller?.text, equals('CAMP-OLD'));
       },
@@ -339,7 +339,7 @@ void main() {
         expect(find.text('Shared Dice Room'), findsOneWidget);
         expect(find.text('Your campaigns'), findsNothing);
         expect(find.byType(DropdownButtonFormField<String>), findsNothing);
-        expect(find.widgetWithText(TextField, 'Room Code'), findsOneWidget);
+        expect(find.widgetWithText(TextField, 'Invite link or room code'), findsOneWidget);
       },
     );
 

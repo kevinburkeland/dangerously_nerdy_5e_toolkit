@@ -163,7 +163,12 @@ void main() {
     SharedPreferences.setMockInitialValues({});
     resetTestServices();
     sl.reset();
-    PartyRoomService.setCustomInstanceForTesting(FakePartyRoomService());
+    final fakePartyService = FakePartyRoomService();
+    (fakePartyService.roomDocPort as RecordingRoomDocumentPort)
+        .roomDataByCode['ROOM-ELVEN'] = <String, dynamic>{
+      'roomCode': 'ROOM-ELVEN',
+    };
+    PartyRoomService.setCustomInstanceForTesting(fakePartyService);
     final mockTransport = MockP2pTransport();
     final fakeOrch = FakeRoomSyncOrchestrator();
     final fakeStarter = FakeRoomSessionStarter();
@@ -238,7 +243,7 @@ void main() {
 
     expect(find.text('Shared Dice Room'), findsOneWidget);
     expect(find.text('Your Display Name'), findsOneWidget);
-    expect(find.text('Room Code'), findsOneWidget);
+    expect(find.text('Invite link or room code'), findsOneWidget);
     expect(find.text('Remember room on this device'), findsOneWidget);
     expect(find.text('Enter Room'), findsOneWidget);
 
@@ -290,7 +295,8 @@ void main() {
         find.widgetWithText(TextField, 'Your Display Name'), 'Sylas');
     // Enter room code and submit via Enter (onSubmitted)
     await tester.enterText(
-        find.widgetWithText(TextField, 'Room Code'), 'ROOM-ELVEN');
+        find.widgetWithText(TextField, 'Invite link or room code'),
+        'ROOM-ELVEN');
     await tester.testTextInput.receiveAction(TextInputAction.done);
     await tester.pumpAndSettle();
 

@@ -39,7 +39,7 @@ const Map<String, int> kBigFileAllowlist = {
   'lib/domain/models/characters/srd_classes_library.dart': 1794,
   'lib/infrastructure/modules/dnd5e/ingestion/dnd5e_ingestion_capability.dart': 1658,
   'lib/domain/models/spells/level_4_spells.dart': 1527,
-  'lib/presentation/screens/landing_screen.dart': 1568,
+  'lib/presentation/screens/landing_screen.dart': 1558,
 };
 
 /// Counts the number of newline characters (`\n`, byte 0x0A) in bytes,

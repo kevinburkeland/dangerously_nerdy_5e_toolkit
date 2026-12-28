@@ -108,7 +108,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Join Existing Campaign'), findsOneWidget);
-      expect(find.text('Room Code'), findsOneWidget);
+      expect(find.text('Invite link or room code'), findsOneWidget);
     });
   });
 }

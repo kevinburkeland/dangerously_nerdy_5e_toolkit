@@ -269,11 +269,11 @@ class _RoomBannerWidgetState extends State<RoomBannerWidget> {
                 IconButton(
                   icon: Icon(Icons.copy, color: primary, size: 17),
                   tooltip: copyRoomInviteLabel(
-                    hasSecret: (session?.joinSecret ??
-                            CampaignRegistryService()
+                    hasSecret: session?.joinSecret != null ||
+                        CampaignRegistryService()
                                 .getMembership(roomCode)
-                                ?.joinSecret) !=
-                        null,
+                                ?.joinSecret !=
+                            null,
                   ),
                   visualDensity: VisualDensity.compact,
                   padding: EdgeInsets.zero,
