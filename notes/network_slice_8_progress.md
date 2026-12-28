@@ -63,9 +63,10 @@ None
 d07ffd051e725dc4ac2765c6b9b556743a6997d9 red run 50817689214
 ad66fbf7becaa4351f9f696c768f839c332d3e2c red run 52026557985
 28cf35961a8a7db2430c22738371de6a8783efb8 red run 52038003372
+8243d8e76a650e811e86cd2be721720c29036ae0 red run 52042925170
 
 ## Resets
-None
+- Step 4: saved interrupted uncommitted Step 4 CI-fix edits to step_4_interrupted.diff, step_4_interrupted_status.txt, and step_4_interrupted_landing_startup_invite.dart in the outputs folder and reset app working tree to origin/main (8243d8e76a650e811e86cd2be721720c29036ae0) on resume.
 
 ## Next
 Begin Step 4 by adding the invite link builder and parser, wiring startup URL fragment reading and clearing, updating join dialogs and copy buttons to invite links, and extending the boot smoke test with the invite smoke check.
@@ -79,3 +80,4 @@ Begin Step 4 by adding the invite link builder and parser, wiring startup URL fr
 Run 50817689214 cause: scheduled dependency check failed with schema error on new transitive package cli_util having current null; fixed by ad66fbf7becaa4351f9f696c768f839c332d3e2c
 Run 52026557985 cause: updating firebase-tools to 16.0.1 failed Firestore Security Rules Tests because firebase-tools 16 requires Java 25 while CI and local host run Java 21; fixed by 9e9b9fd647c341d4f66268765040f176323c4638
 Run 52038003372 cause: dynamic_ratchet_test exceeded kDynamicCeiling (946 vs 944) due to two Map<String, dynamic> parameters in joinCampaignBySecret and _joinCampaignInternal and unbound_collaborator_law_test saw DiceRoomService.joinRoom delegating _requireTransport to _joinRoomInternal; fixed by 41eb95de8d5bcbe37834ebfeb617ba63419fc64c
+Run 52042925170 cause: landing_screen.dart grew past its 1568-line big-file ratchet, join_create_room_dialog.dart imported injection_container.dart and room_banner_widget.dart added a ?? CampaignRegistryService() default exceeding service_locator_bars_test ceilings, async copyRoomInvite delayed the confirmation snackbar, and three widget tests still asserted the old Room Code label; fixed by 1f0764214637eb172065758df8c8a8e7fb55c9ab
